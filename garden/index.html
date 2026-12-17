@@ -270,28 +270,28 @@ function dist3(a,b){ return Math.hypot(a[0]-b[0], a[1]-b[1], a[2]-b[2]); }
 
 /* ---------------- palette ---------------- */
 var C = {
-  grassDeep : [0.435,0.533,0.386],
-  grassMid  : [0.553,0.655,0.474],
-  grassLight: [0.671,0.745,0.549],
-  grassDry  : [0.741,0.729,0.561],
-  pathA     : [0.886,0.845,0.753],
-  pathB     : [0.831,0.788,0.694],
-  pathWorn  : [0.812,0.784,0.678],
-  stone     : [0.792,0.773,0.714],
-  stoneDark : [0.686,0.667,0.612],
-  trunk     : [0.467,0.392,0.310],
-  trunkDark : [0.369,0.306,0.243],
-  leafDeep  : [0.373,0.463,0.353],
-  leafMid   : [0.478,0.573,0.427],
-  leafLight : [0.600,0.678,0.514],
-  wallCream : [0.937,0.918,0.859],
-  wallShade : [0.871,0.851,0.792],
-  roof      : [0.463,0.533,0.451],
-  roofDark  : [0.384,0.447,0.376],
-  copper    : [0.541,0.639,0.596],
-  window    : [0.847,0.733,0.502],
-  windowDk  : [0.396,0.404,0.353],
-  wood      : [0.478,0.412,0.325],
+  grassDeep : [0.278,0.376,0.243],
+  grassMid  : [0.404,0.510,0.325],
+  grassLight: [0.545,0.635,0.408],
+  grassDry  : [0.706,0.678,0.478],
+  pathA     : [0.812,0.757,0.635],
+  pathB     : [0.749,0.694,0.573],
+  pathWorn  : [0.694,0.651,0.537],
+  stone     : [0.741,0.722,0.663],
+  stoneDark : [0.588,0.573,0.522],
+  trunk     : [0.404,0.333,0.263],
+  trunkDark : [0.302,0.243,0.192],
+  leafDeep  : [0.243,0.337,0.235],
+  leafMid   : [0.353,0.443,0.306],
+  leafLight : [0.494,0.565,0.384],
+  wallCream : [0.949,0.925,0.859],
+  wallShade : [0.871,0.847,0.784],
+  roof      : [0.400,0.478,0.420],
+  roofDark  : [0.325,0.396,0.349],
+  copper    : [0.482,0.596,0.549],
+  window    : [0.925,0.788,0.518],
+  windowDk  : [0.286,0.302,0.267],
+  wood      : [0.443,0.365,0.271],
   lavender  : [0.588,0.510,0.714],
   lavenderLt: [0.729,0.663,0.827],
   rose      : [0.867,0.596,0.612],
@@ -320,35 +320,34 @@ function fbm(x,y){
 
 /* ---------------- world constants ---------------- */
 var WATER_Y   = -2.6;
-var LIB       = { x:-5.0, z:-104.0, y:0.9 };
+var TERRACE_Y = 3.45;
+var LIB       = { x:-15.0, z:-90.0, y:3.45 };
 var EYE_H     = 1.62;
-var FOG_K     = 0.0052;
-var SUN_DIR   = norm3([-0.42, 0.36, -0.83]);
-var SKY_TOP   = [0.600,0.702,0.769];
-var SKY_HOR   = [0.957,0.929,0.878];
-var FOG_COL   = [0.925,0.914,0.867];
-var SUN_COL   = [1.0,0.925,0.800];
-var SKY_AMB   = [0.478,0.522,0.565];
+var FOG_K     = 0.0042;
+var SUN_DIR   = norm3([0.52, 0.30, -0.62]);
+var SKY_TOP   = [0.451,0.596,0.694];
+var SKY_HOR   = [0.965,0.933,0.875];
+var FOG_COL   = [0.878,0.869,0.831];
+var SUN_COL   = [1.0,0.902,0.741];
+var SKY_AMB   = [0.520,0.560,0.600];
+var GRD_AMB   = [0.310,0.290,0.215];
 
 /* ---------------- terrain height ---------------- */
 function baseHeight(x,z){
-  var h = 0.90*Math.sin(x*0.048+0.6)*Math.cos(z*0.042-0.3)
-        + 0.55*Math.sin((x*0.8+z*1.15)*0.028+1.3)
-        + 0.28*Math.sin(x*0.13+z*0.09);
-  // far side hills
-  h += 6.2*smoothstep(38,120,-x);
-  h += 4.6*smoothstep(48,135,x);
-  h += 3.4*smoothstep(64,150,z);
-  // bluff toward the sea
-  h += 2.6*smoothstep(58,88,-z);
-  // coastal drop
-  h -= 16.0*smoothstep(106,148,-z);
+  var h = 0.85*Math.sin(x*0.048+0.6)*Math.cos(z*0.042-0.3)
+        + 0.50*Math.sin((x*0.8+z*1.15)*0.028+1.3)
+        + 0.25*Math.sin(x*0.13+z*0.09);
+  h += 5.0*smoothstep(38,120,-x);
+  h += 4.2*smoothstep(48,135,x);
+  h += 3.0*smoothstep(64,150,z);
+  h += 3.4*smoothstep(56,74,-z)*(1.0-smoothstep(96,116,-z));
+  h -= 14.0*smoothstep(98,122,-z);
   return h;
 }
 
 /* ---------------- path ---------------- */
-var CTRL = [[0,26],[0.4,17],[-1.2,8],[-3.8,-1],[-5.0,-10],[-3.6,-19],[-0.4,-26],[3.6,-33],
-            [7.5,-41],[9.0,-50],[8.5,-59],[10.0,-68],[12.0,-76]];
+var CTRL = [[0,30],[0.6,20],[-1.0,11],[-3.6,2],[-5.2,-7],[-4.0,-16],[-1.0,-24],[3.2,-32],
+            [7.2,-40],[9.4,-49],[8.6,-58],[10.6,-66],[13.0,-74]];
 
 function catmull(p0,p1,p2,p3,t){
   var t2=t*t, t3=t2*t;
@@ -368,7 +367,7 @@ function buildPath(){
 
   var hs = [], k;
   for(i=0;i<raw.length;i++) hs.push(baseHeight(raw[i][0], raw[i][1]));
-  var sm = [], win = 12;
+  var sm = [], win = 14;
   for(i=0;i<raw.length;i++){
     var sum=0, cnt=0;
     for(k=-win;k<=win;k++){ var id=clamp(i+k,0,raw.length-1); sum+=hs[id]; cnt++; }
@@ -399,8 +398,11 @@ function buildPath(){
     var tx=b.x-a.x, tz=b.z-a.z, l=Math.hypot(tx,tz)||1;
     tx/=l; tz/=l;
     pts[i].tx=tx; pts[i].tz=tz;
-    pts[i].rx=-tz; pts[i].rz=tx;        // 오른쪽 방향
+    pts[i].rx=-tz; pts[i].rz=tx;
     pts[i].yaw=Math.atan2(tx,tz);
+    // 마지막 구간은 전망대 높이로 부드럽게
+    var ds = total - pts[i].s;
+    if(ds < 9) pts[i].y = lerp(TERRACE_Y, pts[i].y, ds/9);
   }
   return { pts: pts, length: total, step: step };
 }
@@ -419,32 +421,41 @@ function pathAt(s){
     tx: tx, tz: tz, rx: -tz, rz: tx, yaw: Math.atan2(tx,tz)
   };
 }
+var _pathCoarse = [];
 function nearestPath(x,z){
-  var best=1e9, bi=0;
-  for(var i=0;i<PATH.pts.length;i+=4){
-    var p=PATH.pts[i], dx=p.x-x, dz=p.z-z, d=dx*dx+dz*dz;
+  if(!_pathCoarse.length){
+    for(var q=0;q<PATH.pts.length;q+=4) _pathCoarse.push(PATH.pts[q]);
+  }
+  var best=1e9, bi=0, i, p, dx, dz, d;
+  for(i=0;i<_pathCoarse.length;i++){
+    p=_pathCoarse[i]; dx=p.x-x; dz=p.z-z; d=dx*dx+dz*dz;
     if(d<best){ best=d; bi=i; }
   }
-  // refine
-  for(var k=Math.max(0,bi-5); k<Math.min(PATH.pts.length,bi+6); k++){
-    var q=PATH.pts[k], dx2=q.x-x, dz2=q.z-z, d2=dx2*dx2+dz2*dz2;
-    if(d2<best){ best=d2; bi=k; }
+  var c = bi*4;
+  for(var k=Math.max(0,c-5); k<Math.min(PATH.pts.length,c+6); k++){
+    p=PATH.pts[k]; dx=p.x-x; dz=p.z-z; d=dx*dx+dz*dz;
+    if(d<best){ best=d; bi=k; }
   }
   return PATH.pts[bi];
 }
 
-/* ---------------- terrain height with flattening ---------------- */
+/* terrace flatten box */
+function boxFactor(x, x0, x1, soft){
+  return smoothstep(x0-soft, x0, x) * (1.0 - smoothstep(x1, x1+soft, x));
+}
 function terrainHeight(x,z){
   var h = baseHeight(x,z);
   var p = nearestPath(x,z);
   var d = Math.hypot(p.x-x, p.z-z);
-  var w = smoothstep(1.9, 7.2, d);
-  h = lerp(p.y + 0.015, h, w);
+  h = lerp(p.y + 0.015, h, smoothstep(2.0, 8.0, d));
 
-  // library pad
+  // 전망대(테라스)
+  var tf = boxFactor(x, 4.5, 21.5, 3.0) * boxFactor(z, -96.0, -76.0, 3.0);
+  h = lerp(TERRACE_Y, h, 1.0 - tf);
+
+  // 도서관 마당
   var dl = Math.hypot(LIB.x-x, LIB.z-z);
-  var wl = smoothstep(11, 24, dl);
-  h = lerp(LIB.y, h, wl);
+  h = lerp(LIB.y, h, smoothstep(10, 26, dl));
   return h;
 }
 
@@ -484,7 +495,7 @@ function quadGrad(m,a,b,c,d,ca,cb,cc,cd,sway){
   triGrad(m,a,c,d,ca,cc,cd,sway);
 }
 
-function rotY(p, cx, cy, cz, ang){
+function rotY(p, cx, cz, ang){
   var s=Math.sin(ang), c=Math.cos(ang);
   var x=p[0]-cx, z=p[2]-cz;
   return [cx + x*c + z*s, p[1], cz - x*s + z*c];
@@ -496,11 +507,14 @@ function addBox(m, cx,cy,cz, sx,sy,sz, col, ang, sway){
     [cx-hx,cy-hy,cz-hz],[cx+hx,cy-hy,cz-hz],[cx+hx,cy+hy,cz-hz],[cx-hx,cy+hy,cz-hz],
     [cx-hx,cy-hy,cz+hz],[cx+hx,cy-hy,cz+hz],[cx+hx,cy+hy,cz+hz],[cx-hx,cy+hy,cz+hz]
   ];
-  if(ang) for(var i=0;i<8;i++) base[i]=rotY(base[i],cx,cy,cz,ang);
+  if(ang) for(var i=0;i<8;i++) base[i]=rotY(base[i],cx,cz,ang);
   var faces = [[0,1,2,3],[5,4,7,6],[4,0,3,7],[1,5,6,2],[3,2,6,7],[4,5,1,0]];
   for(var f=0;f<6;f++){
     var q=faces[f];
-    quad(m, base[q[0]], base[q[1]], base[q[2]], base[q[3]], col, sway);
+    var shade = 1.0;
+    if(f===0||f===1) shade = 1.04;       // top / bottom
+    else if(f===4||f===5) shade = 0.97;  // z faces
+    quad(m, base[q[0]], base[q[1]], base[q[2]], base[q[3]], mulc(col,shade), sway);
   }
 }
 function addCylinder(m, p0, p1, r0, r1, sides, col, sway, jitterAmt){
@@ -525,221 +539,55 @@ function addCylinder(m, p0, p1, r0, r1, sides, col, sway, jitterAmt){
   }
 }
 function addEllipsoid(m, cx,cy,cz, rx,ry,rz, segU, segV, colFn, sway){
-  var rows=[];
-  for(var v=0; v<=segV; v++){
-    var phi = v/segV*Math.PI;
-    var row=[];
-    for(var u=0; u<=segU; u++){
+  var rows=[], v, u;
+  for(v=0; v<=segV; v++){
+    var phi = v/segV*Math.PI, row=[];
+    for(u=0; u<=segU; u++){
       var th = u/segU*Math.PI*2;
       var nx = Math.sin(phi)*Math.cos(th);
       var ny = Math.cos(phi);
       var nz = Math.sin(phi)*Math.sin(th);
       row.push({
         p: [cx+nx*rx, cy+ny*ry, cz+nz*rz],
-        n: norm3([nx/rx, ny/ry, nz/rz]),
+        n: norm3([nx/Math.max(rx,0.001), ny/Math.max(ry,0.001), nz/Math.max(rz,0.001)]),
         c: colFn(nx,ny,nz)
       });
     }
     rows.push(row);
   }
-  for(var v2=0; v2<segV; v2++){
-    for(var u2=0; u2<segU; u2++){
-      var a=rows[v2][u2], b=rows[v2][u2+1], c=rows[v2+1][u2+1], d=rows[v2+1][u2];
+  for(v=0; v<segV; v++){
+    for(u=0; u<segU; u++){
+      var a=rows[v][u], b=rows[v][u+1], c=rows[v+1][u+1], d=rows[v+1][u];
       vert(m,a.p,a.n,a.c,sway); vert(m,b.p,b.n,b.c,sway); vert(m,c.p,c.n,c.c,sway);
       vert(m,a.p,a.n,a.c,sway); vert(m,c.p,c.n,c.c,sway); vert(m,d.p,d.n,d.c,sway);
     }
   }
 }
 
-/* ---------------- world meshes ---------------- */
-var MESH = {};
+/* ---------------- scent data ---------------- */
 var SCENTS = [
-  { s:0.10, side:-1, name:'라벤더',      en:'Lavender',     line:'잘 자는 밤을 부르는 향. 베개 끝에 한 방울.' },
-  { s:0.26, side: 1, name:'로즈',        en:'Rose',         line:'마음이 조여올 때, 따뜻하게 감싸 주는 향.' },
-  { s:0.42, side:-1, name:'페퍼민트',    en:'Peppermint',   line:'숨이 답답할 때, 시원하게 트여 주는 향.' },
-  { s:0.58, side: 1, name:'레몬',        en:'Lemon',        line:'무거운 공기를 밝게 씻어 주는 향.' },
-  { s:0.74, side:-1, name:'프랑킨센스',  en:'Frankincense', line:'기도하던 자리의 향. 마음을 가라앉히는.' },
-  { s:0.90, side: 1, name:'샌달우드',    en:'Sandalwood',   line:'오래된 나무의 온기. 생각을 느리게 하는 향.' }
+  { s:0.09, side:-1, name:'라벤더',      en:'Lavender',     line:'잘 자는 밤을 부르는 향. 베개 끝에 한 방울.' },
+  { s:0.25, side: 1, name:'로즈',        en:'Rose',         line:'마음이 조여올 때, 따뜻하게 감싸 주는 향.' },
+  { s:0.41, side:-1, name:'페퍼민트',    en:'Peppermint',   line:'숨이 답답할 때, 시원하게 트여 주는 향.' },
+  { s:0.57, side: 1, name:'레몬',        en:'Lemon',        line:'무거운 공기를 밝게 씻어 주는 향.' },
+  { s:0.73, side:-1, name:'프랑킨센스',  en:'Frankincense', line:'기도하던 자리의 향. 마음을 가라앉히는.' },
+  { s:0.89, side: 1, name:'샌달우드',    en:'Sandalwood',   line:'오래된 나무의 온기. 생각을 느리게 하는 향.' }
 ];
+
+/* ---------------- world ---------------- */
+var MESH = {};
 
 function buildWorld(){
   var rnd = mulberry32(20261217);
   var i, j, k;
 
-  /* ---------- terrain ---------- */
-  var TN = 108, X0=-160, Z0=-190, SX=320, SZ=340;
-  var heights = new Float32Array((TN+1)*(TN+1));
-  var xs = new Float32Array(TN+1), zs = new Float32Array(TN+1);
-  for(i=0;i<=TN;i++){ xs[i]=X0+SX*i/TN; zs[i]=Z0+SZ*i/TN; }
-  for(j=0;j<=TN;j++){
-    for(i=0;i<=TN;i++){
-      heights[j*(TN+1)+i] = terrainHeight(xs[i], zs[j]);
-    }
-  }
-  var terr = newMesh();
-  var grads = new Float32Array((TN+1)*(TN+1)*3);
-  for(j=0;j<=TN;j++){
-    for(i=0;i<=TN;i++){
-      var idx = j*(TN+1)+i;
-      var hl = heights[j*(TN+1)+Math.max(0,i-1)];
-      var hr = heights[j*(TN+1)+Math.min(TN,i+1)];
-      var hd = heights[Math.max(0,j-1)*(TN+1)+i];
-      var hu = heights[Math.min(TN,j+1)*(TN+1)+i];
-      var nx = (hl-hr)/(2*(SX/TN));
-      var nz = (hd-hu)/(2*(SZ/TN));
-      grads[idx*3]=nx; grads[idx*3+1]=1; grads[idx*3+2]=nz;
-    }
-  }
-  for(j=0;j<=TN;j++){
-    for(i=0;i<=TN;i++){
-      var idxa=j*(TN+1)+i;
-      var x=xs[i], z=zs[j], y=heights[idxa];
-      var n = norm3([grads[idxa*3], grads[idxa*3+1], grads[idxa*3+2]]);
-      var nz1 = fbm(x*0.05+11.3, z*0.05-4.7);
-      var nz2 = fbm(x*0.19-3.1, z*0.19+8.2);
-      var col = mixc(C.grassMid, C.grassLight, clamp(nz1*1.15,0,1));
-      col = mixc(col, C.grassDeep, clamp((nz2-0.45)*1.3,0,1)*0.85);
-      col = mixc(col, C.grassDry, clamp((nz1-0.55)*1.4,0,1)*0.5);
-      // worn earth beside the path
-      var pn = nearestPath(x,z);
-      var pd = Math.hypot(pn.x-x, pn.z-z);
-      if(pd < 3.4) col = mixc(col, C.pathWorn, smoothstep(3.4,1.9,pd)*0.55);
-      // shoreline sand
-      if(y < WATER_Y+1.6 && z < -96){
-        col = mixc(col, [0.855,0.824,0.737], smoothstep(WATER_Y+1.6, WATER_Y+0.4, y));
-      }
-      // subtle height shading
-      col = mulc(col, 0.94 + 0.10*clamp(y*0.3+0.5,0,1));
-      vert(terr, [x,y,z], n, col, 0);
-    }
-  }
-  var terrTri = [];
-  for(j=0;j<TN;j++){
-    for(i=0;i<TN;i++){
-      var a=j*(TN+1)+i, b=a+1, c=(j+1)*(TN+1)+i+1, d=(j+1)*(TN+1)+i;
-      terrTri.push(a,b,c, a,c,d);
-    }
-  }
-  // build indexed-ish by appending vertices in order (non-indexed draw)
-  var terrPlain = newMesh();
-  for(k=0;k<terrTri.length;k++){
-    var vi = terrTri[k];
-    terrPlain.p.push(terr.p[vi*3], terr.p[vi*3+1], terr.p[vi*3+2]);
-    terrPlain.n.push(terr.n[vi*3], terr.n[vi*3+1], terr.n[vi*3+2]);
-    terrPlain.c.push(terr.c[vi*3], terr.c[vi*3+1], terr.c[vi*3+2]);
-    terrPlain.s.push(0);
-    terrPlain.u.push(0,0);
-    terrPlain.count++;
-  }
-  MESH.terrain = terrPlain;
-
-  /* ---------- path ribbon ---------- */
-  var pathMesh = newMesh();
-  var half = 1.18;
-  for(i=0;i<PATH.pts.length-1;i++){
-    var p0=PATH.pts[i], p1=PATH.pts[i+1];
-    var w0 = half + 0.10*Math.sin(i*0.21);
-    var w1 = half + 0.10*Math.sin((i+1)*0.21);
-    var a0=[p0.x-p0.rx*w0, p0.y+0.028, p0.z-p0.rz*w0];
-    var a1=[p0.x+p0.rx*w0, p0.y+0.028, p0.z+p0.rz*w0];
-    var b0=[p1.x-p1.rx*w1, p1.y+0.028, p1.z-p1.rz*w1];
-    var b1=[p1.x+p1.rx*w1, p1.y+0.028, p1.z+p1.rz*w1];
-    var sh = 0.955 + 0.06*vnoise(i*0.35, 2.2);
-    var cA = mulc(mixc(C.pathA, C.pathB, vnoise(i*0.4,5.1)), sh);
-    var cB = mulc(mixc(C.pathA, C.pathB, vnoise(i*0.4,9.3)), sh*0.985);
-    quadGrad(pathMesh, a0,a1,b1,b0, cA,cA,cB,cB, 0);
-  }
-  MESH.path = pathMesh;
-
-  /* ---------- stones at path edge ---------- */
-  var stoneMesh = newMesh();
-  for(i=0;i<PATH.pts.length;i+=9){
-    for(var sd=-1; sd<=1; sd+=2){
-      var p = PATH.pts[i];
-      var off = half + 0.14 + rnd()*0.12;
-      var x2 = p.x + p.rx*sd*off, z2 = p.z + p.rz*sd*off;
-      var y2 = terrainHeight(x2,z2)+0.02;
-      var r = 0.14+rnd()*0.10;
-      addEllipsoid(stoneMesh, x2, y2+0.01, z2, r*1.5, r*0.55, r*1.2, 6, 3,
-        function(){ return jit(C.stone, rnd(), 0.10); }, 0);
-    }
-  }
-  MESH.stones = stoneMesh;
-
-  /* ---------- grass tufts ---------- */
-  var grass = newMesh();
-  function tuft(x,y,z,scale,col,swayAmt){
-    var h = 0.30*scale, w = 0.055*scale;
-    for(var b=0;b<3;b++){
-      var ang = b*1.05 + rnd()*0.8;
-      var dx = Math.cos(ang)*w, dz = Math.sin(ang)*w;
-      var tipx = x + Math.cos(ang)*0.05*scale, tipz = z + Math.sin(ang)*0.05*scale;
-      var baseC = mulc(col, 0.82);
-      var tipC  = mulc(col, 1.12);
-      triGrad(grass,
-        [x-dx, y, z-dz], [x+dx, y, z+dz], [tipx, y+h, tipz],
-        baseC, baseC, tipC, swayAmt);
-    }
-  }
-  var grassCount = 1500;
-  for(i=0;i<grassCount;i++){
-    var sPos = rnd()*PATH.length;
-    var pp = pathAt(sPos);
-    var sideG = rnd()<0.5?-1:1;
-    var dist = 1.5 + Math.pow(rnd(),0.7)*22;
-    // keep a clear strip beside the path
-    var gx = pp.x + pp.rx*sideG*dist + (rnd()-0.5)*2.4;
-    var gz = pp.z + pp.rz*sideG*dist + (rnd()-0.5)*2.4;
-    var gy = terrainHeight(gx,gz);
-    var near = 1 - clamp(dist/16,0,1);
-    var col = mixc(C.grassMid, C.grassLight, rnd()*0.9);
-    col = mixc(col, C.grassDry, (rnd()<0.18? rnd()*0.7:0));
-    tuft(gx, gy, gz, 0.75 + near*0.9 + rnd()*0.35, col, 0.55 + near*0.45);
-  }
-  // tall plumes right at the path edge
-  for(i=0;i<260;i++){
-    var sP = rnd()*PATH.length;
-    var q = pathAt(sP);
-    var side = rnd()<0.5?-1:1;
-    var off2 = half + 0.35 + rnd()*1.4;
-    var x3=q.x+q.rx*side*off2, z3=q.z+q.rz*side*off2;
-    var y3=terrainHeight(x3,z3);
-    var hh = 0.55 + rnd()*0.5;
-    var colP = mixc(C.grassDry, C.grassLight, rnd()*0.6);
-    for(var b2=0;b2<2;b2++){
-      var ang2 = b2*1.57 + rnd();
-      var wx = Math.cos(ang2)*0.035, wz=Math.sin(ang2)*0.035;
-      triGrad(grass,
-        [x3-wx,y3,z3-wz],[x3+wx,y3,z3+wz],[x3+Math.cos(ang2)*0.12*hh, y3+hh, z3+Math.sin(ang2)*0.12*hh],
-        mulc(colP,0.86), mulc(colP,0.86), colP, 0.85);
-    }
-  }
-  MESH.grass = grass;
-
-  /* ---------- small wildflowers ---------- */
-  var wild = newMesh();
-  var wildCols = [C.white, mixc(C.white,[0.94,0.86,0.72],0.5), C.lavenderLt, C.roseLight];
-  for(i=0;i<620;i++){
-    var sW = rnd()*PATH.length;
-    var pw = pathAt(sW);
-    var sideW = rnd()<0.5?-1:1;
-    var dW = 1.7 + Math.pow(rnd(),0.8)*9;
-    var cxp = pw.x + pw.rx*sideW*dW + (rnd()-0.5)*1.6;
-    var czp = pw.z + pw.rz*sideW*dW + (rnd()-0.5)*1.6;
-    var cyp = terrainHeight(cxp,czp);
-    var wc = wildCols[Math.floor(rnd()*wildCols.length)];
-    var sz = 0.05+rnd()*0.05;
-    addEllipsoid(wild, cxp, cyp+0.16+rnd()*0.10, czp, sz, sz*0.75, sz, 5, 3,
-      function(){ return jit(wc, rnd(), 0.12); }, 0.5);
-  }
-  MESH.wild = wild;
-
-  /* ---------- trees ---------- */
-  var trees = newMesh();
+  /* ---------- 자리 잡기: 향기 지점 ---------- */
   var scentSpots = SCENTS.map(function(sc){
     var p = pathAt(sc.s*PATH.length);
-    var dist = 2.9 + (sc.side<0? 0.2:0.5);
-    return { x: p.x + p.rx*sc.side*dist, z: p.z + p.rz*sc.side*dist, p:p, sc:sc };
+    var dist = 2.7 + (sc.side<0 ? 0.25 : 0.55);
+    var x = p.x + p.rx*sc.side*dist;
+    var z = p.z + p.rz*sc.side*dist;
+    return { x:x, z:z, y: terrainHeight(x,z), p:p, sc:sc, side:sc.side };
   });
 
   function farFromScents(x,z,mind){
@@ -748,386 +596,668 @@ function buildWorld(){
     }
     return true;
   }
-
-  function addTree(x,z,scale,kind){
-    var y = terrainHeight(x,z);
-    var hgt = (4.2 + rnd()*2.6)*scale;
-    var lean = (rnd()-0.5)*0.35;
-    var trunkTop = [x + lean, y + hgt*0.62, z + (rnd()-0.5)*0.3];
-    addCylinder(trees, [x,y-0.15,z], trunkTop, 0.15*scale, 0.075*scale, 6,
-      jit(C.trunk, rnd(), 0.16), 0.02, 0.18);
-    // a couple of branches
-    for(var b=0;b<2;b++){
-      var ang = rnd()*6.28;
-      addCylinder(trees, [x,y+hgt*0.35,z],
-        [x+Math.cos(ang)*0.5*scale, y+hgt*0.62+rnd()*0.3, z+Math.sin(ang)*0.5*scale],
-        0.06*scale, 0.03*scale, 5, jit(C.trunkDark, rnd(), 0.2), 0.06, 0.1);
-    }
-    var baseC = kind===0 ? C.leafMid : (kind===1 ? C.leafDeep : C.leafLight);
-    var blobs = 3 + Math.floor(rnd()*2);
-    for(var b2=0;b2<blobs;b2++){
-      var r = (1.05 + rnd()*0.75)*scale;
-      var ang2 = rnd()*Math.PI*2, rad = rnd()*0.85*scale;
-      var bx = x + Math.cos(ang2)*rad + lean*0.7;
-      var bz = z + Math.sin(ang2)*rad;
-      var by = y + hgt*0.72 + (rnd()-0.35)*0.9*scale;
-      var cc = mixc(baseC, C.leafLight, rnd()*0.55);
-      (function(cc2, seed){
-        addEllipsoid(trees, bx, by, bz, r*1.05, r*0.82, r*1.05, 8, 6,
-          function(nx,ny,nz){
-            var t = clamp(ny*0.5+0.5,0,1);
-            var c2 = mixc(mulc(cc2,0.86), mixc(cc2,C.leafLight,0.8), t*0.7);
-            var k = 1 + (hash2(seed+nx*7.1, ny*5.3+nz*3.7)-0.5)*0.14;
-            return [clamp(c2[0]*k,0,1), clamp(c2[1]*k,0,1), clamp(c2[2]*k,0,1)];
-          }, 0.10);
-      })(cc, rnd()*100);
-    }
+  function inTerrace(x,z){
+    return (x>2 && x<24 && z>-99 && z<-73);
   }
 
-  // entrance framing trees
-  addTree(-5.6, 22.5, 1.15, 0);
-  addTree(5.8, 20.0, 1.05, 2);
-  addTree(-8.5, 14.0, 1.0, 1);
-  addTree(8.6, 9.0, 1.1, 0);
+  /* ---------- 자리 잡기: 나무 ---------- */
+  var treeList = [];
+  function planTree(x,z,scale,kind){
+    treeList.push({ x:x, z:z, y: terrainHeight(x,z), scale:scale, kind:kind, seed: rnd()*100 });
+  }
+  // 입구를 감싸는 나무들
+  planTree(-5.8, 26.0, 1.20, 0);
+  planTree(6.2, 23.5, 1.05, 2);
+  planTree(-9.2, 17.0, 1.00, 1);
+  planTree(9.4, 12.0, 1.10, 0);
+  planTree(-11.5, 30.0, 1.15, 2);
+  planTree(11.0, 31.5, 1.0, 0);
 
-  var treeCount = 0, attempts = 0;
-  while(treeCount < 62 && attempts < 900){
+  var attempts = 0, added = 0;
+  while(added < 70 && attempts < 1200){
     attempts++;
     var sT = rnd()*PATH.length;
     var pt = pathAt(sT);
     var sideT = rnd()<0.5?-1:1;
-    var dT = 4.0 + Math.pow(rnd(),0.65)*15;
-    var tx2 = pt.x + pt.rx*sideT*dT + (rnd()-0.5)*2.5;
-    var tz2 = pt.z + pt.rz*sideT*dT + (rnd()-0.5)*2.5;
-    if(Math.hypot(tx2-LIB.x, tz2-LIB.z) < 15) continue;
-    if(!farFromScents(tx2,tz2,4.5)) continue;
-    addTree(tx2, tz2, 0.85+rnd()*0.55, Math.floor(rnd()*3));
-    treeCount++;
+    var dT = 3.8 + Math.pow(rnd(),0.62)*17;
+    var tx2 = pt.x + pt.rx*sideT*dT + (rnd()-0.5)*2.6;
+    var tz2 = pt.z + pt.rz*sideT*dT + (rnd()-0.5)*2.6;
+    if(inTerrace(tx2,tz2)) continue;
+    if(Math.hypot(tx2-LIB.x, tz2-LIB.z) < 14) continue;
+    if(!farFromScents(tx2,tz2,4.0)) continue;
+    var tooClose = false;
+    for(k=0;k<treeList.length;k++){
+      if(Math.hypot(treeList[k].x-tx2, treeList[k].z-tz2) < 3.4){ tooClose = true; break; }
+    }
+    if(tooClose) continue;
+    planTree(tx2, tz2, 0.82+rnd()*0.55, Math.floor(rnd()*3));
+    added++;
   }
-  // tree line framing the library and sea
-  for(i=0;i<26;i++){
-    var lx = -78 + i*6.2 + (rnd()-0.5)*3;
-    var lz = -96 - rnd()*10;
-    if(Math.abs(lx-LIB.x) < 12) continue;
-    addTree(lx, lz, 0.9+rnd()*0.5, Math.floor(rnd()*2));
+  // 도서관 좌우의 나무, 바다 쪽 낮은 숲
+  planTree(LIB.x-11.5, LIB.z+6.0, 1.25, 1);
+  planTree(LIB.x+11.0, LIB.z+5.0, 1.15, 1);
+  for(i=0;i<16;i++){
+    var lx = -74 + i*9.5 + (rnd()-0.5)*4;
+    var lz = -86 - rnd()*10;
+    if(Math.abs(lx-LIB.x) < 13) continue;
+    planTree(lx, lz, 0.85+rnd()*0.45, Math.floor(rnd()*2));
   }
-  // two poplars by the library
-  addTree(LIB.x-10.5, LIB.z+4, 1.25, 1);
-  addTree(LIB.x+10.5, LIB.z+3, 1.2, 1);
-  MESH.trees = trees;
+  for(i=0;i<12;i++){
+    planTree(-60 - rnd()*50, 10 + rnd()*70, 1.0+rnd()*0.5, 1);
+    planTree(45 + rnd()*55, -10 + rnd()*60, 1.0+rnd()*0.5, Math.floor(rnd()*2));
+  }
 
-  /* ---------- low shrubs / hedges beside the path ---------- */
-  var shrubs = newMesh();
-  for(i=0;i<150;i++){
+  /* ---------- 자리 잡기: 관목 ---------- */
+  var shrubList = [];
+  for(i=0;i<210;i++){
     var sS = rnd()*PATH.length;
     var ps = pathAt(sS);
     var sideS = rnd()<0.5?-1:1;
-    var dS = 1.9 + Math.pow(rnd(),1.4)*5.5;
-    var shx = ps.x + ps.rx*sideS*dS + (rnd()-0.5)*1.2;
-    var shz = ps.z + ps.rz*sideS*dS + (rnd()-0.5)*1.2;
-    if(!farFromScents(shx,shz,2.6)) continue;
-    var shy = terrainHeight(shx,shz);
-    var rr = 0.45+rnd()*0.55;
-    var sc2 = mixc(C.leafDeep, C.leafMid, rnd());
-    (function(cc, seed){
-      addEllipsoid(shrubs, shx, shy+rr*0.55, shz, rr*1.25, rr*0.85, rr*1.2, 7, 5,
-        function(nx,ny,nz){
-          var t = clamp(ny*0.5+0.5,0,1);
-          var c2 = mixc(mulc(cc,0.82), mixc(cc,C.leafLight,0.55), t*0.8);
-          var k = 1 + (hash2(seed+nx*9.1, ny*4.2+nz*6.3)-0.5)*0.12;
-          return [clamp(c2[0]*k,0,1), clamp(c2[1]*k,0,1), clamp(c2[2]*k,0,1)];
-        }, 0.06);
-    })(sc2, rnd()*90);
+    var dS = 1.85 + Math.pow(rnd(),1.5)*6.5;
+    var shx = ps.x + ps.rx*sideS*dS + (rnd()-0.5)*1.0;
+    var shz = ps.z + ps.rz*sideS*dS + (rnd()-0.5)*1.0;
+    if(inTerrace(shx,shz)) continue;
+    if(!farFromScents(shx,shz,2.4)) continue;
+    shrubList.push({ x:shx, z:shz, y:terrainHeight(shx,shz), r:0.34+rnd()*0.42,
+      col: mixc(C.leafDeep, C.leafMid, rnd()), seed: rnd()*90, flower: rnd()<0.28 });
   }
+
+  /* ---------- 지형 ---------- */
+  var TN = 112, X0=-170, Z0=-200, SX=340, SZ=360;
+  var heights = new Float32Array((TN+1)*(TN+1));
+  var xs = new Float32Array(TN+1), zs = new Float32Array(TN+1);
+  for(i=0;i<=TN;i++){ xs[i]=X0+SX*i/TN; zs[i]=Z0+SZ*i/TN; }
+  for(j=0;j<=TN;j++){
+    for(i=0;i<=TN;i++) heights[j*(TN+1)+i] = terrainHeight(xs[i], zs[j]);
+  }
+  var terr = newMesh();
+  var vcount = (TN+1)*(TN+1);
+  var gn = new Float32Array(vcount*3);
+  for(j=0;j<=TN;j++){
+    for(i=0;i<=TN;i++){
+      var idx = j*(TN+1)+i;
+      var hl = heights[j*(TN+1)+Math.max(0,i-1)];
+      var hr = heights[j*(TN+1)+Math.min(TN,i+1)];
+      var hd = heights[Math.max(0,j-1)*(TN+1)+i];
+      var hu = heights[Math.min(TN,j+1)*(TN+1)+i];
+      gn[idx*3]   = (hl-hr)/(2*(SX/TN));
+      gn[idx*3+1] = 1;
+      gn[idx*3+2] = (hd-hu)/(2*(SZ/TN));
+    }
+  }
+  // 나무·관목 아래 그늘 (대략적인 앰비언트 오클루전)
+  var aoField = null;
+  function aoAt(x,z){
+    var ao = 1.0;
+    for(var q=0;q<treeList.length;q++){
+      var t2=treeList[q];
+      var d = Math.hypot(t2.x-x, t2.z-z);
+      var rad = 2.2*t2.scale;
+      if(d < rad) ao -= (1 - d/rad) * 0.20;
+    }
+    for(var q2=0;q2<shrubList.length;q2++){
+      var s2=shrubList[q2];
+      var d2 = Math.hypot(s2.x-x, s2.z-z);
+      if(d2 < s2.r*1.6) ao -= (1 - d2/(s2.r*1.6)) * 0.10;
+    }
+    return clamp(ao, 0.55, 1.0);
+  }
+  for(j=0;j<=TN;j++){
+    for(i=0;i<=TN;i++){
+      var idxa=j*(TN+1)+i;
+      var x=xs[i], z=zs[j], y=heights[idxa];
+      var n = norm3([gn[idxa*3], gn[idxa*3+1], gn[idxa*3+2]]);
+      var nz1 = fbm(x*0.045+11.3, z*0.045-4.7);
+      var nz2 = fbm(x*0.16-3.1, z*0.16+8.2);
+      var col = mixc(C.grassMid, C.grassLight, clamp(nz1*1.25-0.1,0,1));
+      col = mixc(col, C.grassDeep, clamp((nz2-0.42)*1.4,0,1)*0.9);
+      col = mixc(col, C.grassDry, clamp((nz1-0.62)*1.6,0,1)*0.45);
+      var pn = nearestPath(x,z);
+      var pd = Math.hypot(pn.x-x, pn.z-z);
+      if(pd < 3.6) col = mixc(col, C.pathWorn, smoothstep(3.6,2.0,pd)*0.6);
+      if(y < WATER_Y+2.0 && z < -80){
+        col = mixc(col, [0.812,0.784,0.702], smoothstep(WATER_Y+2.0, WATER_Y+0.3, y));
+      }
+      col = mulc(col, 0.95 + 0.09*clamp(y*0.25+0.5,0,1));
+      col = mulc(col, aoAt(x,z));
+      // 테라스 가장자리: 흙빛
+      if(inTerrace(x,z)) col = mixc(col, C.stone, 0.35);
+      vert(terr, [x,y,z], n, col, 0);
+    }
+  }
+  var terrPlain = newMesh();
+  for(j=0;j<TN;j++){
+    for(i=0;i<TN;i++){
+      var a=j*(TN+1)+i, b=a+1, c=(j+1)*(TN+1)+i+1, d=(j+1)*(TN+1)+i;
+      [a,b,c,a,c,d].forEach(function(vi2){
+        terrPlain.p.push(terr.p[vi2*3], terr.p[vi2*3+1], terr.p[vi2*3+2]);
+        terrPlain.n.push(terr.n[vi2*3], terr.n[vi2*3+1], terr.n[vi2*3+2]);
+        terrPlain.c.push(terr.c[vi2*3], terr.c[vi2*3+1], terr.c[vi2*3+2]);
+        terrPlain.s.push(0); terrPlain.u.push(0,0); terrPlain.count++;
+      });
+    }
+  }
+  MESH.terrain = terrPlain;
+
+  /* ---------- 길 ---------- */
+  var pathMesh = newMesh();
+  var half = 0.98;
+  for(i=0;i<PATH.pts.length-1;i++){
+    var p0=PATH.pts[i], p1=PATH.pts[i+1];
+    var w0 = half + 0.09*Math.sin(i*0.23);
+    var w1 = half + 0.09*Math.sin((i+1)*0.23);
+    var e0 = w0*0.72, e1 = w1*0.72;
+    var a0=[p0.x-p0.rx*w0, p0.y+0.030, p0.z-p0.rz*w0];
+    var a1=[p0.x+p0.rx*w0, p0.y+0.030, p0.z+p0.rz*w0];
+    var b0=[p1.x-p1.rx*w1, p1.y+0.030, p1.z-p1.rz*w1];
+    var b1=[p1.x+p1.rx*w1, p1.y+0.030, p1.z+p1.rz*w1];
+    // 가운데(밝은 모래) + 양쪽 어깨(조금 진한 흙)
+    var midA0=[p0.x-p0.rx*e0, p0.y+0.032, p0.z-p0.rz*e0];
+    var midA1=[p0.x+p0.rx*e0, p0.y+0.032, p0.z+p0.rz*e0];
+    var midB0=[p1.x-p1.rx*e1, p1.y+0.032, p1.z-p1.rz*e1];
+    var midB1=[p1.x+p1.rx*e1, p1.y+0.032, p1.z+p1.rz*e1];
+    var sh = 0.97 + 0.05*vnoise(i*0.31, 2.2);
+    var cA = mulc(mixc(C.pathA, C.pathB, vnoise(i*0.37,5.1)), sh);
+    var cB = mulc(mixc(C.pathA, C.pathB, vnoise(i*0.37,9.3)), sh*0.99);
+    quadGrad(pathMesh, a0,a1,midA1,midA0, mulc(cA,0.93), mulc(cA,0.93), cA, cA, 0);
+    quadGrad(pathMesh, midA0,midA1,midB1,midB0, cA,cA,cB,cB, 0);
+    quadGrad(pathMesh, midA0,midA1,b1,b0, mulc(cB,0.93), mulc(cB,0.93), mulc(cB,0.90), mulc(cB,0.90), 0);
+  }
+  MESH.path = pathMesh;
+
+  /* ---------- 길가의 돌 ---------- */
+  var stoneMesh = newMesh();
+  for(i=10;i<PATH.pts.length-6;i+=13){
+    for(var sd=-1; sd<=1; sd+=2){
+      var p = PATH.pts[i];
+      var off = half + 0.18 + rnd()*0.16;
+      var x2 = p.x + p.rx*sd*off, z2 = p.z + p.rz*sd*off;
+      var y2 = terrainHeight(x2,z2);
+      var r = 0.11+rnd()*0.09;
+      addEllipsoid(stoneMesh, x2, y2+0.02, z2, r*1.7, r*0.5, r*1.2, 7, 3,
+        function(){ return jit(C.stone, rnd(), 0.12); }, 0);
+    }
+  }
+  MESH.stones = stoneMesh;
+
+  /* ---------- 풀 ---------- */
+  var grass = newMesh();
+  function tuft(x,y,z,scale,baseC,tipC,swayAmt){
+    var h = 0.34*scale, w = 0.06*scale;
+    for(var b=0;b<3;b++){
+      var ang = b*1.05 + rnd()*0.9;
+      var dx = Math.cos(ang)*w, dz = Math.sin(ang)*w;
+      var tipx = x + Math.cos(ang)*0.06*scale, tipz = z + Math.sin(ang)*0.06*scale;
+      triGrad(grass, [x-dx, y, z-dz], [x+dx, y, z+dz], [tipx, y+h, tipz],
+        baseC, baseC, tipC, swayAmt);
+    }
+  }
+  var grassCount = 1900;
+  for(i=0;i<grassCount;i++){
+    var sPos = rnd()*PATH.length;
+    var pp = pathAt(sPos);
+    var sideG = rnd()<0.5?-1:1;
+    var dist = 1.35 + Math.pow(rnd(),0.75)*20;
+    var gx = pp.x + pp.rx*sideG*dist + (rnd()-0.5)*2.2;
+    var gz = pp.z + pp.rz*sideG*dist + (rnd()-0.5)*2.2;
+    if(inTerrace(gx,gz)) continue;
+    var gy = terrainHeight(gx,gz);
+    var near = 1 - clamp(dist/14,0,1);
+    var base = mixc(C.grassDeep, C.grassMid, rnd()*0.75);
+    var tip = mixc(C.grassMid, C.grassLight, 0.55 + rnd()*0.45);
+    if(rnd()<0.12){ base = mixc(base, C.grassDry, 0.35); tip = mixc(tip, C.grassDry, 0.55); }
+    tuft(gx, gy, gz, 0.8 + near*1.0 + rnd()*0.4, base, tip, 0.55 + near*0.45);
+  }
+  // 길가의 키 큰 풀
+  for(i=0;i<300;i++){
+    var sP = rnd()*PATH.length;
+    var q = pathAt(sP);
+    var side = rnd()<0.5?-1:1;
+    var off2 = half + 0.32 + rnd()*1.2;
+    var x3=q.x+q.rx*side*off2, z3=q.z+q.rz*side*off2;
+    var y3=terrainHeight(x3,z3);
+    var hh = 0.7 + rnd()*0.7;
+    var colP = mixc(C.grassMid, C.grassDry, 0.25+rnd()*0.4);
+    for(var b2=0;b2<3;b2++){
+      var ang2 = b2*1.05 + rnd();
+      var wx = Math.cos(ang2)*0.04, wz=Math.sin(ang2)*0.04;
+      triGrad(grass,
+        [x3-wx,y3,z3-wz],[x3+wx,y3,z3+wz],[x3+Math.cos(ang2)*0.15*hh, y3+hh, z3+Math.sin(ang2)*0.15*hh],
+        mulc(colP,0.72), mulc(colP,0.72), colP, 0.8);
+    }
+  }
+  MESH.grass = grass;
+
+  /* ---------- 들꽃 (군집) ---------- */
+  var wild = newMesh();
+  var wildPalette = [C.white, [0.957,0.898,0.784], C.lavenderLt, C.roseLight, [0.949,0.878,0.631]];
+  for(var patch=0; patch<52; patch++){
+    var sW = rnd()*PATH.length;
+    var pw = pathAt(sW);
+    var sideW = rnd()<0.5?-1:1;
+    var dW = 1.6 + Math.pow(rnd(),0.9)*7;
+    var cx0 = pw.x + pw.rx*sideW*dW;
+    var cz0 = pw.z + pw.rz*sideW*dW;
+    if(inTerrace(cx0,cz0)) continue;
+    var wc = wildPalette[Math.floor(rnd()*wildPalette.length)];
+    var cntW = 7 + Math.floor(rnd()*14);
+    for(i=0;i<cntW;i++){
+      var aW = rnd()*6.283, rW = rnd()*1.25;
+      var cxp = cx0 + Math.cos(aW)*rW, czp = cz0 + Math.sin(aW)*rW;
+      var cyp = terrainHeight(cxp,czp);
+      var sz = 0.045+rnd()*0.04;
+      addEllipsoid(wild, cxp, cyp+0.20+rnd()*0.16, czp, sz, sz*0.8, sz, 5, 3,
+        function(){ return jit(wc, rnd(), 0.10); }, 0.45);
+    }
+  }
+  MESH.wild = wild;
+
+  /* ---------- 나무 만들기 ---------- */
+  var trees = newMesh();
+  function leafColor(base, seed){
+    return function(nx,ny,nz){
+      var t = clamp(ny*0.5+0.5, 0, 1);
+      var low = mixc(base, [0.20,0.27,0.22], 0.45);
+      var high = mixc(base, [0.74,0.78,0.54], 0.42);
+      var c2 = mixc(low, high, Math.pow(t, 0.85));
+      var k = 1 + (hash2(seed+nx*7.1, ny*5.3+nz*3.7)-0.5)*0.16;
+      return [clamp(c2[0]*k,0,1), clamp(c2[1]*k,0,1), clamp(c2[2]*k,0,1)];
+    };
+  }
+  function makeTree(t){
+    var x=t.x, z=t.z, y=t.y, scale=t.scale, kind=t.kind;
+    if(kind === 1){
+      /* 측백·사이프러스: 좁고 높은 수형 */
+      var hh = (5.0 + rnd()*2.2)*scale;
+      addCylinder(trees, [x,y-0.2,z], [x+0.1, y+hh*0.30, z], 0.19*scale, 0.11*scale, 6,
+        jit(C.trunkDark, rnd(), 0.2), 0.02, 0.15);
+      var base1 = mixc(C.leafDeep, C.leafMid, rnd()*0.5);
+      for(var b=0;b<4;b++){
+        var t2 = b/3;
+        var r = (1.05 - t2*0.62)*scale;
+        addEllipsoid(trees, x + t2*0.12*scale, y + hh*(0.22 + t2*0.26), z,
+          r, r*1.35, r, 7, 5, leafColor(base1, t.seed + b*13), 0.05);
+      }
+      return;
+    }
+    /* 활엽수 */
+    var hgt = (3.6 + rnd()*2.2)*scale;
+    var lean = (rnd()-0.5)*0.4;
+    var topY = y + hgt*0.72;
+    addCylinder(trees, [x,y-0.2,z], [x+lean*0.5, topY, z], 0.26*scale, 0.12*scale, 7,
+      jit(C.trunk, rnd(), 0.16), 0.02, 0.2);
+    for(var br=0;br<3;br++){
+      var ang = rnd()*6.28;
+      addCylinder(trees, [x, y+hgt*0.42, z],
+        [x+Math.cos(ang)*0.75*scale, y+hgt*0.78+rnd()*0.4, z+Math.sin(ang)*0.75*scale],
+        0.085*scale, 0.035*scale, 5, jit(C.trunkDark, rnd(), 0.2), 0.05, 0.12);
+    }
+    var baseC = kind===0 ? C.leafMid : (kind===2 ? C.leafLight : C.leafDeep);
+    if(rnd() < 0.16) baseC = mixc([0.847,0.780,0.769], C.leafMid, 0.25); // 꽃나무
+    var blobs = 5 + Math.floor(rnd()*3);
+    for(var b2=0;b2<blobs;b2++){
+      var r2 = (0.95 + rnd()*0.75)*scale;
+      var ang2 = (b2/blobs)*6.283 + rnd()*0.7;
+      var rad = (0.35 + rnd()*0.95)*scale;
+      var bx = x + Math.cos(ang2)*rad + lean*0.5;
+      var bz = z + Math.sin(ang2)*rad;
+      var by = topY + (rnd()-0.25)*1.1*scale;
+      addEllipsoid(trees, bx, by, bz, r2*1.05, r2*0.78, r2*1.05, 8, 6,
+        leafColor(baseC, t.seed + b2*7.3), 0.09);
+    }
+    // 꼭대기 잎
+    addEllipsoid(trees, x+lean*0.5, topY + 0.9*scale, z, 0.75*scale, 0.5*scale, 0.75*scale,
+      7, 5, leafColor(mixc(baseC, C.leafLight, 0.4), t.seed+51), 0.09);
+  }
+  treeList.forEach(makeTree);
+  MESH.trees = trees;
+
+  /* ---------- 관목 ---------- */
+  var shrubs = newMesh();
+  shrubList.forEach(function(s){
+    addEllipsoid(shrubs, s.x, s.y + s.r*0.62, s.z, s.r*1.25, s.r*0.95, s.r*1.15, 7, 5,
+      leafColor(s.col, s.seed), 0.05);
+    addEllipsoid(shrubs, s.x + s.r*0.5, s.y + s.r*0.42, s.z + s.r*0.3, s.r*0.8, s.r*0.6, s.r*0.75, 6, 4,
+      leafColor(mixc(s.col, C.leafDeep, 0.3), s.seed+17), 0.05);
+    if(s.flower){
+      for(var f2=0;f2<6;f2++){
+        var a=rnd()*6.28, r=rnd()*s.r*1.15;
+        addEllipsoid(shrubs, s.x+Math.cos(a)*r, s.y+s.r*0.75+rnd()*s.r*0.5, s.z+Math.sin(a)*r,
+          0.055,0.05,0.055, 4,3, function(){ return jit(rnd()<0.5?C.white:[0.965,0.867,0.808], rnd(), 0.08); }, 0.05);
+      }
+    }
+  });
   MESH.shrubs = shrubs;
 
-  /* ---------- scent plants ---------- */
+  /* ---------- 향기 식물 ---------- */
   var plants = newMesh();
-  function clusterAt(cx,cz,radius,fn){
-    var y0 = terrainHeight(cx,cz);
-    fn(cx,y0,cz);
-  }
   function spike(m,x,y,z,h,colBase,colTip){
-    var w=0.045;
-    triGrad(m,[x-w,y,z],[x+w,y,z],[x+0.02,y+h,z], mulc(colBase,0.9), mulc(colBase,0.9), colTip, 0.35);
-    triGrad(m,[x,y,z-w],[x,y,z+w],[x+0.02,y+h,z], mulc(colBase,0.85), mulc(colBase,0.85), colTip, 0.35);
+    var w=0.05;
+    triGrad(m,[x-w,y,z],[x+w,y,z],[x+0.02,y+h,z], mulc(colBase,0.85), mulc(colBase,0.85), colTip, 0.3);
+    triGrad(m,[x,y,z-w],[x,y,z+w],[x+0.02,y+h,z], mulc(colBase,0.80), mulc(colBase,0.80), colTip, 0.3);
   }
   function leafCross(m,x,y,z,h,w,col,sway){
-    triGrad(m,[x-w,y,z],[x+w,y,z],[x,y+h,z], mulc(col,0.85), mulc(col,0.85), col, sway);
-    triGrad(m,[x,y,z-w],[x,y,z+w],[x,y+h,z], mulc(col,0.85), mulc(col,0.85), col, sway);
+    triGrad(m,[x-w,y,z],[x+w,y,z],[x,y+h,z], mulc(col,0.8), mulc(col,0.8), col, sway);
+    triGrad(m,[x,y,z-w],[x,y,z+w],[x,y+h,z], mulc(col,0.75), mulc(col,0.75), col, sway);
   }
 
   scentSpots.forEach(function(spot, si){
-    var y0 = terrainHeight(spot.x, spot.z);
-    // gentle soil ring under each planting
-    addEllipsoid(plants, spot.x, y0+0.02, spot.z, 1.55, 0.09, 1.35, 10, 4,
-      function(){ return jit(mixc(C.pathWorn, C.grassDeep, 0.35), rnd(), 0.10); }, 0);
+    var y0 = spot.y;
+    // 밑동 흙
+    addEllipsoid(plants, spot.x, y0+0.02, spot.z, 1.5, 0.10, 1.3, 10, 4,
+      function(){ return jit(mixc(C.pathWorn, C.grassDeep, 0.45), rnd(), 0.10); }, 0);
 
-    if(si===0){ // lavender field
+    if(si===0){
       for(var r=0;r<4;r++){
-        for(var c=0;c<9;c++){
-          var lx = spot.x - 1.1 + c*0.28 + (rnd()-0.5)*0.12;
-          var lz = spot.z - 0.9 + r*0.55 + (rnd()-0.5)*0.14;
+        for(var c=0;c<10;c++){
+          var lx = spot.x - 1.15 + c*0.26 + (rnd()-0.5)*0.10;
+          var lz = spot.z - 0.85 + r*0.52 + (rnd()-0.5)*0.12;
           var ly = terrainHeight(lx,lz);
           for(var sp=0;sp<3;sp++){
-            var ox=(rnd()-0.5)*0.12, oz=(rnd()-0.5)*0.12;
-            spike(plants, lx+ox, ly+0.05, lz+oz, 0.34+rnd()*0.12, C.lavender, C.lavenderLt);
+            spike(plants, lx+(rnd()-0.5)*0.12, ly+0.05, lz+(rnd()-0.5)*0.12,
+              0.36+rnd()*0.14, C.lavender, C.lavenderLt);
           }
-          leafCross(plants, lx, ly, lz, 0.16, 0.07, mixc(C.grassMid,C.leafDeep,0.4), 0.3);
+          leafCross(plants, lx, ly, lz, 0.15, 0.07, mixc(C.grassMid,C.leafDeep,0.5), 0.3);
         }
       }
-    } else if(si===1){ // rose bushes
+    } else if(si===1){
       for(var b=0;b<3;b++){
-        var bx = spot.x + (b-1)*0.85 + (rnd()-0.5)*0.2;
+        var bx = spot.x + (b-1)*0.9 + (rnd()-0.5)*0.2;
         var bz = spot.z + (rnd()-0.5)*0.7;
         var by = terrainHeight(bx,bz);
-        addEllipsoid(plants, bx, by+0.42, bz, 0.58, 0.52, 0.58, 8, 5,
-          function(nx,ny,nz){
-            var t=clamp(ny*0.5+0.5,0,1);
-            var c2 = mixc(C.leafDeep, C.leafMid, t*0.9);
-            var k=1+(hash2(nx*6.3,ny*7.1+nz*3.3)-0.5)*0.12;
-            return [clamp(c2[0]*k,0,1), clamp(c2[1]*k,0,1), clamp(c2[2]*k,0,1)];
-          }, 0.05);
-        for(var f2=0;f2<8;f2++){
-          var ang=rnd()*6.28, rad=rnd()*0.45;
-          addEllipsoid(plants, bx+Math.cos(ang)*rad, by+0.55+rnd()*0.35, bz+Math.sin(ang)*rad,
-            0.075,0.06,0.075,5,3,function(){ return jit(rnd()<0.5?C.rose:C.roseLight, rnd(), 0.1); }, 0.05);
+        addEllipsoid(plants, bx, by+0.4, bz, 0.6, 0.5, 0.6, 8, 5, leafColor(C.leafDeep, rnd()*40), 0.04);
+        for(var f2=0;f2<9;f2++){
+          var ang=rnd()*6.28, rad=rnd()*0.48;
+          addEllipsoid(plants, bx+Math.cos(ang)*rad, by+0.52+rnd()*0.34, bz+Math.sin(ang)*rad,
+            0.075,0.06,0.075,5,3,function(){ return jit(rnd()<0.45?C.rose:C.roseLight, rnd(), 0.1); }, 0.05);
         }
       }
-    } else if(si===2){ // peppermint patch
-      for(var mi=0;mi<70;mi++){
-        var mx = spot.x + (rnd()-0.5)*2.1;
-        var mz = spot.z + (rnd()-0.5)*1.7;
+    } else if(si===2){
+      for(var mi=0;mi<80;mi++){
+        var mx = spot.x + (rnd()-0.5)*2.0;
+        var mz = spot.z + (rnd()-0.5)*1.6;
         var my = terrainHeight(mx,mz);
-        leafCross(plants, mx, my, mz, 0.18+rnd()*0.16, 0.06, mixc(C.mint, C.leafLight, rnd()*0.5), 0.4);
-        if(rnd()<0.25){
-          addEllipsoid(plants, mx, my+0.26, mz, 0.04,0.04,0.04, 4,3,
-            function(){ return jit(C.lavenderLt, rnd(), 0.1); }, 0.35);
+        leafCross(plants, mx, my, mz, 0.17+rnd()*0.16, 0.055,
+          mixc(C.mint, C.leafLight, rnd()*0.45), 0.4);
+        if(rnd()<0.22){
+          addEllipsoid(plants, mx, my+0.24, mz, 0.04,0.04,0.04, 4,3,
+            function(){ return jit(C.lavenderLt, rnd(), 0.1); }, 0.3);
         }
       }
-    } else if(si===3){ // lemon tree
-      var ly2 = y0;
-      addCylinder(plants, [spot.x, ly2, spot.z], [spot.x+0.1, ly2+1.5, spot.z-0.1],
+    } else if(si===3){
+      addCylinder(plants, [spot.x, y0, spot.z], [spot.x+0.12, y0+1.55, spot.z-0.1],
         0.11, 0.07, 6, jit(C.trunk, rnd(), 0.15), 0.02, 0.12);
       for(var lb=0;lb<3;lb++){
         var ang3=rnd()*6.28, rad3=rnd()*0.5;
-        addEllipsoid(plants, spot.x+Math.cos(ang3)*rad3, ly2+1.75+rnd()*0.3, spot.z+Math.sin(ang3)*rad3,
-          0.85,0.72,0.85, 8,6,
-          function(nx,ny,nz){
-            var t=clamp(ny*0.5+0.5,0,1);
-            var c2=mixc(C.leafMid, C.leafLight, t*0.85);
-            var k=1+(hash2(nx*5.7,ny*6.1+nz*4.4)-0.5)*0.12;
-            return [clamp(c2[0]*k,0,1), clamp(c2[1]*k,0,1), clamp(c2[2]*k,0,1)];
-          }, 0.08);
+        addEllipsoid(plants, spot.x+Math.cos(ang3)*rad3, y0+1.78+rnd()*0.3, spot.z+Math.sin(ang3)*rad3,
+          0.85,0.7,0.85, 8,6, leafColor(C.leafMid, rnd()*30), 0.06);
       }
-      for(var lf=0;lf<14;lf++){
-        var a4=rnd()*6.28, r4=0.35+rnd()*0.55;
-        addEllipsoid(plants, spot.x+Math.cos(a4)*r4, ly2+1.55+rnd()*0.55, spot.z+Math.sin(a4)*r4,
-          0.075,0.08,0.075, 5,4, function(){ return jit(C.lemon, rnd(), 0.12); }, 0.08);
+      for(var lf=0;lf<15;lf++){
+        var a4=rnd()*6.28, r4=0.32+rnd()*0.58;
+        addEllipsoid(plants, spot.x+Math.cos(a4)*r4, y0+1.55+rnd()*0.6, spot.z+Math.sin(a4)*r4,
+          0.075,0.08,0.075, 5,4, function(){ return jit(C.lemon, rnd(), 0.12); }, 0.06);
       }
-      for(var wf=0;wf<10;wf++){
-        var a5=rnd()*6.28, r5=0.3+rnd()*0.6;
-        addEllipsoid(plants, spot.x+Math.cos(a5)*r5, ly2+1.7+rnd()*0.5, spot.z+Math.sin(a5)*r5,
-          0.05,0.05,0.05, 4,3, function(){ return jit(C.white, rnd(), 0.06); }, 0.08);
+      for(var wf=0;wf<12;wf++){
+        var a5=rnd()*6.28, r5=0.3+rnd()*0.65;
+        addEllipsoid(plants, spot.x+Math.cos(a5)*r5, y0+1.72+rnd()*0.5, spot.z+Math.sin(a5)*r5,
+          0.05,0.05,0.05, 4,3, function(){ return jit(C.white, rnd(), 0.06); }, 0.06);
       }
-    } else if(si===4){ // frankincense — small gnarled tree
-      addCylinder(plants, [spot.x, y0, spot.z], [spot.x-0.18, y0+1.1, spot.z+0.1], 0.13, 0.08, 6,
+    } else if(si===4){
+      addCylinder(plants, [spot.x, y0, spot.z], [spot.x-0.2, y0+1.15, spot.z+0.12], 0.14, 0.085, 6,
         jit(C.trunkDark, rnd(), 0.15), 0.03, 0.1);
-      addCylinder(plants, [spot.x-0.1, y0+0.55, spot.z], [spot.x+0.45, y0+1.25, spot.z-0.25], 0.07, 0.04, 5,
+      addCylinder(plants, [spot.x-0.1, y0+0.6, spot.z], [spot.x+0.5, y0+1.3, spot.z-0.3], 0.07, 0.04, 5,
         jit(C.trunkDark, rnd(), 0.2), 0.05, 0.1);
       for(var fb=0;fb<3;fb++){
         var a6=rnd()*6.28, r6=rnd()*0.45;
-        addEllipsoid(plants, spot.x+Math.cos(a6)*r6-0.1, y0+1.35+rnd()*0.35, spot.z+Math.sin(a6)*r6,
-          0.6,0.48,0.6, 7,5,
-          function(nx,ny,nz){
-            var t=clamp(ny*0.5+0.5,0,1);
-            var c2=mixc(mulc(C.frank,0.82), C.frank, t);
-            var k=1+(hash2(nx*7.3,ny*3.9+nz*5.1)-0.5)*0.1;
-            return [clamp(c2[0]*k,0,1), clamp(c2[1]*k,0,1), clamp(c2[2]*k,0,1)];
-          }, 0.06);
+        addEllipsoid(plants, spot.x+Math.cos(a6)*r6-0.1, y0+1.4+rnd()*0.35, spot.z+Math.sin(a6)*r6,
+          0.6,0.46,0.6, 7,5, leafColor(mixc(C.frank,[0.706,0.678,0.478],0.3), rnd()*20), 0.05);
       }
-      for(var ff=0;ff<9;ff++){
+      for(var ff=0;ff<10;ff++){
         var a7=rnd()*6.28, r7=0.2+rnd()*0.55;
-        addEllipsoid(plants, spot.x+Math.cos(a7)*r7, y0+1.3+rnd()*0.45, spot.z+Math.sin(a7)*r7,
-          0.055,0.055,0.055, 4,3, function(){ return jit([0.965,0.945,0.905], rnd(), 0.05); }, 0.06);
+        addEllipsoid(plants, spot.x+Math.cos(a7)*r7, y0+1.35+rnd()*0.45, spot.z+Math.sin(a7)*r7,
+          0.05,0.05,0.05, 4,3, function(){ return jit([0.965,0.945,0.905], rnd(), 0.05); }, 0.05);
       }
-    } else { // sandalwood shrub
+    } else {
       for(var sb=0;sb<3;sb++){
         var a8=rnd()*6.28, r8=rnd()*0.4;
-        addEllipsoid(plants, spot.x+Math.cos(a8)*r8, y0+0.5+rnd()*0.25, spot.z+Math.sin(a8)*r8,
-          0.72,0.6,0.72, 7,5,
-          function(nx,ny,nz){
-            var t=clamp(ny*0.5+0.5,0,1);
-            var c2=mixc(mulc(C.sandal,0.8), mixc(C.sandal,C.grassDry,0.5), t);
-            var k=1+(hash2(nx*6.9,ny*4.7+nz*7.1)-0.5)*0.13;
-            return [clamp(c2[0]*k,0,1), clamp(c2[1]*k,0,1), clamp(c2[2]*k,0,1)];
-          }, 0.06);
+        addEllipsoid(plants, spot.x+Math.cos(a8)*r8, y0+0.48+rnd()*0.25, spot.z+Math.sin(a8)*r8,
+          0.72,0.58,0.72, 7,5, leafColor(C.sandal, rnd()*25), 0.05);
       }
-      for(var sf=0;sf<10;sf++){
+      for(var sf=0;sf<12;sf++){
         var a9=rnd()*6.28, r9=0.25+rnd()*0.55;
-        addEllipsoid(plants, spot.x+Math.cos(a9)*r9, y0+0.75+rnd()*0.4, spot.z+Math.sin(a9)*r9,
-          0.05,0.05,0.05, 4,3, function(){ return jit([0.86,0.78,0.62], rnd(), 0.08); }, 0.06);
+        addEllipsoid(plants, spot.x+Math.cos(a9)*r9, y0+0.72+rnd()*0.4, spot.z+Math.sin(a9)*r9,
+          0.05,0.05,0.05, 4,3, function(){ return jit([0.851,0.761,0.596], rnd(), 0.08); }, 0.05);
       }
     }
   });
   MESH.plants = plants;
 
-  /* ---------- benches ---------- */
+  /* ---------- 벤치 ---------- */
   var bench = newMesh();
-  function addBench(sPos, side){
-    var p = pathAt(sPos);
-    var off = 2.5;
-    var bx = p.x + p.rx*side*off, bz = p.z + p.rz*side*off;
+  function addBench(bx,bz,ang){
     var by = terrainHeight(bx,bz);
-    var ang = Math.atan2(-p.rx*side, -p.rz*side);
-    addBox(bench, bx, by+0.42, bz, 1.7, 0.10, 0.52, jit(C.wood,0.4,0.08), ang);
-    addBox(bench, bx, by+0.20, bz, 0.16, 0.42, 0.44, C.stoneDark, ang);
-    addBox(bench, bx+Math.cos(ang+Math.PI/2)*0.65, by+0.20, bz-Math.sin(ang+Math.PI/2)*0.65, 0.16, 0.42, 0.44, C.stoneDark, ang);
-    addBox(bench, bx-Math.cos(ang+Math.PI/2)*0.65, by+0.20, bz+Math.sin(ang+Math.PI/2)*0.65, 0.16, 0.42, 0.44, C.stoneDark, ang);
+    addBox(bench, bx, by+0.44, bz, 1.6, 0.09, 0.5, jit(C.wood,0.4,0.08), ang);
+    addBox(bench, bx-Math.cos(ang)*0.62, by+0.21, bz+Math.sin(ang)*0.62, 0.14, 0.42, 0.42, C.stoneDark, ang);
+    addBox(bench, bx+Math.cos(ang)*0.62, by+0.21, bz-Math.sin(ang)*0.62, 0.14, 0.42, 0.42, C.stoneDark, ang);
   }
-  addBench(PATH.length*0.50, -1);
-  addBench(PATH.length*0.955, 1);
+  (function(){
+    var bp = pathAt(PATH.length*0.47);
+    addBench(bp.x + bp.rx*2.6, bp.z + bp.rz*2.6, bp.yaw + 0.2);
+    var bp2 = pathAt(PATH.length*0.98);
+    addBench(bp2.x - 2.6, bp2.z - 1.4, bp2.yaw + 1.55);
+  })();
   MESH.bench = bench;
 
-  /* ---------- library ---------- */
+  /* ---------- 퍼걸러 (길 위의 아치) ---------- */
+  var perg = newMesh();
+  function addPergola(sPos){
+    var p = pathAt(sPos);
+    var y = p.y;
+    var ang = p.yaw;
+    var halfW = 1.75;
+    var postC = jit(C.wood, 0.5, 0.05);
+    for(var s2=-1;s2<=1;s2+=2){
+      for(var l2=-0.6;l2<=0.6;l2+=1.2){
+        var px = p.x + p.rx*s2*halfW + p.tx*l2;
+        var pz = p.z + p.rz*s2*halfW + p.tz*l2;
+        var py = terrainHeight(px,pz);
+        addBox(perg, px, py+1.25, pz, 0.13, 2.5, 0.13, postC, ang);
+      }
+    }
+    // 상부 들보
+    for(var l3=-0.6;l3<=0.6;l3+=1.2){
+      var bx = p.x + p.tx*l3, bz = p.z + p.tz*l3;
+      addBox(perg, bx, y+2.55, bz, halfW*2+0.5, 0.12, 0.16, postC, ang);
+      addBox(perg, bx, y+2.72, bz, 0.10, 0.10, halfW*2+0.4, postC, ang);
+    }
+    // 덩굴 잎
+    for(var v2=0;v2<26;v2++){
+      var a2 = rnd()*6.28, r2 = rnd()*halfW;
+      var vx = p.x + p.rx*a2*0 + Math.cos(a2)*r2;
+      var vz = p.z + Math.sin(a2)*r2;
+      addEllipsoid(perg, vx, y+2.45+rnd()*0.35, vz, 0.22+rnd()*0.18, 0.16, 0.22+rnd()*0.18, 6,4,
+        leafColor(mixc(C.leafMid, C.leafLight, rnd()*0.5), rnd()*50), 0.05);
+    }
+    for(var vd=0;vd<2;vd++){
+      var side3 = vd?1:-1;
+      for(var vv=0;vv<10;vv++){
+        var ang4 = rnd()*6.28;
+        addEllipsoid(perg, p.x + p.rx*side3*halfW + Math.cos(ang4)*0.14, y+0.5+rnd()*1.8,
+          p.z + p.rz*side3*halfW + Math.sin(ang4)*0.14, 0.12, 0.1, 0.12, 5,4,
+          leafColor(C.leafDeep, rnd()*40), 0.03);
+      }
+    }
+  }
+  addPergola(PATH.length*0.19);
+  addPergola(PATH.length*0.64);
+  MESH.pergola = perg;
+
+  /* ---------- 전망대(테라스) ---------- */
+  var terrace = newMesh();
+  (function(){
+    for(var gx=4.8; gx<21.2; gx+=1.45){
+      for(var gz=-94.5; gz<-77.6; gz+=1.2){
+        addBox(terrace, gx, TERRACE_Y+0.015, gz, 1.36, 0.07, 1.12,
+          jit(mixc(C.stone, C.pathA, 0.35), rnd(), 0.09), (rnd()-0.5)*0.04);
+      }
+    }
+    // 난간 (바다 쪽)
+    for(var bx0=5; bx0<21; bx0+=2.6){
+      addBox(terrace, bx0, TERRACE_Y+0.24, -95.2, 0.34, 0.48, 0.30, C.stoneDark);
+      addBox(terrace, bx0, TERRACE_Y+0.52, -95.2, 0.42, 0.10, 0.38, C.stone);
+      addBox(terrace, bx0+1.3, TERRACE_Y+0.46, -95.2, 2.6, 0.10, 0.16, C.stone);
+    }
+    // 도서관으로 이어지는 돌길
+    var pEnd = { x: 6.0, z: -86.0 };
+    var libDoor = { x: LIB.x + 3.0, z: LIB.z + 8.6 };
+    var steps2 = 24;
+    for(var si2=0; si2<steps2; si2++){
+      var t2 = si2/(steps2-1);
+      var sx = lerp(pEnd.x, libDoor.x, t2);
+      var sz = lerp(pEnd.z, libDoor.z, t2);
+      var sy = terrainHeight(sx,sz)+0.03;
+      addBox(terrace, sx, sy, sz, 1.7, 0.06, 1.05, jit(mixc(C.pathA,C.stone,0.45), rnd(), 0.08), 0.1);
+    }
+  })();
+  MESH.terrace = terrace;
+
+  /* ---------- 테라 도서관 ---------- */
   var lib = newMesh();
   (function(){
     var cx=LIB.x, cz=LIB.z, y=LIB.y;
-    var W=13.0, D=9.0, H=4.8;
-    // plinth & steps
-    addBox(lib, cx, y+0.45, cz, W+1.6, 0.9, D+1.4, C.stoneDark);
-    addBox(lib, cx, y+0.95, cz+ (D/2)+1.6, 6.0, 0.28, 1.5, mixc(C.stone,C.stoneDark,0.3));
-    addBox(lib, cx, y+0.70, cz+ (D/2)+2.3, 6.4, 0.22, 1.2, C.stone);
-    // body
+    var W=15.0, D=10.0, H=5.2;
+    // 기단과 계단
+    addBox(lib, cx, y+0.45, cz, W+2.0, 0.9, D+1.8, C.stoneDark);
+    addBox(lib, cx, y+0.92, cz+(D/2)+2.0, 7.0, 0.30, 1.4, mixc(C.stone,C.stoneDark,0.25));
+    addBox(lib, cx, y+0.70, cz+(D/2)+2.9, 7.6, 0.22, 1.2, C.stone);
+    // 몸체
     addBox(lib, cx, y+0.9+H/2, cz, W, H, D, C.wallCream);
-    // base band
-    addBox(lib, cx, y+1.02, cz, W+0.18, 0.26, D+0.18, mixc(C.wallCream,C.stone,0.5));
-    // roof (gable along x)
-    var eave = H+0.9, ridge = H+0.9+2.4;
-    var zf = cz+D/2+0.55, zb = cz-D/2-0.55;
-    var xl = cx-W/2-0.55, xr = cx+W/2+0.55;
-    // front slope
+    addBox(lib, cx, y+1.02, cz, W+0.20, 0.30, D+0.20, mixc(C.wallCream,C.stone,0.55));
+    // 지붕 (박공)
+    var eave = H+0.95, ridge = H+0.95+2.9;
+    var zf = cz+D/2+0.7, zb = cz-D/2-0.7;
+    var xl = cx-W/2-0.7, xr = cx+W/2+0.7;
     quad(lib, [xl,y+eave,zf], [xr,y+eave,zf], [xr,y+ridge,cz], [xl,y+ridge,cz], C.roof, 0);
-    // back slope
-    quad(lib, [xr,y+eave,zb], [xl,y+eave,zb], [xl,y+ridge,cz], [xr,y+ridge,cz], C.roofDark, 0);
-    // gable ends
+    quad(lib, [xr,y+eave,zb], [xl,y+eave,zb], [xl,y+ridge,cz], [xr,y+ridge,cz],
+      mulc(C.roof,0.86), 0);
     tri(lib, [xl,y+eave,zb], [xl,y+eave,zf], [xl,y+ridge,cz], C.wallShade, 0);
     tri(lib, [xr,y+eave,zf], [xr,y+eave,zb], [xr,y+ridge,cz], C.wallShade, 0);
-    // fascia
-    addBox(lib, cx, y+eave-0.06, zf-0.05, W+1.3, 0.16, 0.16, C.roofDark);
-    // cupola
-    addCylinder(lib, [cx,y+ridge-0.1,cz], [cx,y+ridge+0.95,cz], 1.05, 0.95, 8, C.wallCream);
-    addEllipsoid(lib, cx, y+ridge+0.95, cz, 0.95, 0.75, 0.95, 10, 5,
-      function(nx,ny){ var t=clamp(ny*0.5+0.5,0,1); return mixc(C.copper, C.roof, t*0.6); }, 0);
-    addCylinder(lib, [cx,y+ridge+1.55,cz], [cx,y+ridge+2.35,cz], 0.05, 0.03, 5, C.roofDark);
-    addEllipsoid(lib, cx, y+ridge+2.4, cz, 0.10,0.10,0.10, 5,3, function(){ return C.copper; }, 0);
-
-    // portico: 4 columns + entablature
+    addBox(lib, cx, y+eave-0.05, zf-0.04, W+1.5, 0.18, 0.20, mulc(C.roof,0.8));
+    addBox(lib, cx, y+ridge+0.05, cz, W+1.5, 0.14, 0.18, mulc(C.roof,0.78));
+    // 큐폴라
+    addCylinder(lib, [cx,y+ridge-0.15,cz], [cx,y+ridge+0.9,cz], 1.15, 1.05, 8, C.wallCream);
+    addEllipsoid(lib, cx, y+ridge+0.9, cz, 1.05, 0.8, 1.05, 10, 6,
+      function(nx,ny){ var t=clamp(ny*0.5+0.5,0,1); return mixc(C.copper, C.roof, t*0.55); }, 0);
+    addCylinder(lib, [cx,y+ridge+1.55,cz], [cx,y+ridge+2.4,cz], 0.05, 0.03, 5, mulc(C.roof,0.8));
+    addEllipsoid(lib, cx, y+ridge+2.45, cz, 0.11,0.11,0.11, 5,3, function(){ return C.copper; }, 0);
+    // 포르티코
     for(var ci=0; ci<4; ci++){
-      var px = cx - 3.3 + ci*2.2;
-      addBox(lib, px, y+1.28, cz+D/2+1.5, 0.52, 0.22, 0.52, C.stone);
-      addCylinder(lib, [px,y+1.4,cz+D/2+1.5], [px,y+1.4+3.3,cz+D/2+1.5], 0.17, 0.15, 8, C.wallCream);
-      addBox(lib, px, y+1.4+3.42, cz+D/2+1.5, 0.44, 0.16, 0.44, C.stone);
+      var px = cx - 3.6 + ci*2.4;
+      addBox(lib, px, y+1.30, cz+D/2+1.9, 0.54, 0.24, 0.54, C.stone);
+      addCylinder(lib, [px,y+1.42,cz+D/2+1.9], [px,y+1.42+3.6,cz+D/2+1.9], 0.18, 0.16, 8, C.wallCream);
+      addBox(lib, px, y+1.42+3.72, cz+D/2+1.9, 0.46, 0.16, 0.46, C.stone);
     }
-    addBox(lib, cx, y+1.4+3.62, cz+D/2+1.5, 8.4, 0.34, 1.5, C.wallCream);
-    addBox(lib, cx, y+1.4+3.9, cz+D/2+1.35, 8.8, 0.26, 1.2, C.roof);
-
-    // door
-    addBox(lib, cx, y+0.9+1.15, cz+D/2+0.04, 1.9, 2.3, 0.12, C.windowDk);
-    addBox(lib, cx, y+0.9+1.15, cz+D/2+0.10, 1.6, 2.05, 0.10, [0.545,0.451,0.349]);
-    addEllipsoid(lib, cx, y+0.9+2.30, cz+D/2+0.12, 0.95, 0.5, 0.06, 10, 5,
+    addBox(lib, cx, y+1.42+3.95, cz+D/2+1.9, 9.2, 0.36, 1.7, C.wallCream);
+    addBox(lib, cx, y+1.42+4.25, cz+D/2+1.7, 9.6, 0.28, 1.4, C.roof);
+    // 박공(포르티코 위 삼각형)
+    tri(lib, [cx-4.4,y+1.42+4.4,cz+D/2+2.3], [cx+4.4,y+1.42+4.4,cz+D/2+2.3], [cx,y+1.42+5.5,cz+D/2+2.3],
+      C.wallCream, 0);
+    // 문
+    addBox(lib, cx, y+0.9+1.2, cz+D/2+0.05, 2.1, 2.4, 0.12, C.windowDk);
+    addBox(lib, cx, y+0.9+1.2, cz+D/2+0.12, 1.75, 2.15, 0.10, [0.502,0.416,0.318]);
+    addEllipsoid(lib, cx, y+0.9+2.35, cz+D/2+0.14, 1.05, 0.55, 0.06, 10, 5,
       function(){ return C.window; }, 0);
-
-    // windows (front)
-    var wx = [-4.4,-2.3,2.3,4.4];
+    // 창
+    var wx = [-4.9,-2.6,2.6,4.9];
     for(var wi=0; wi<wx.length; wi++){
-      var wxp = cx + wx[wi];
-      var wy = y+0.9+2.0;
-      addBox(lib, wxp, wy+0.55, cz+D/2+0.04, 0.95, 2.0, 0.10, C.windowDk);
-      addBox(lib, wxp, wy+0.55, cz+D/2+0.10, 0.78, 1.75, 0.08, C.window);
-      // muntin
-      addBox(lib, wxp, wy+0.55, cz+D/2+0.14, 0.06, 1.7, 0.05, C.windowDk);
-      addBox(lib, wxp, wy+0.55, cz+D/2+0.14, 0.74, 0.06, 0.05, C.windowDk);
+      var wxp = cx + wx[wi], wy = y+0.9+2.1;
+      addBox(lib, wxp, wy+0.6, cz+D/2+0.05, 1.0, 2.2, 0.10, C.windowDk);
+      addBox(lib, wxp, wy+0.6, cz+D/2+0.12, 0.82, 1.95, 0.08, C.window);
+      addBox(lib, wxp, wy+0.6, cz+D/2+0.16, 0.06, 1.9, 0.05, C.windowDk);
+      addBox(lib, wxp, wy+0.6, cz+D/2+0.16, 0.78, 0.06, 0.05, C.windowDk);
     }
-    // side windows
     for(var swi=0; swi<2; swi++){
-      var wz = cz - 1.6 + swi*3.2;
-      addBox(lib, cx-W/2-0.05, y+0.9+2.3, wz, 0.10, 1.7, 0.85, C.windowDk);
-      addBox(lib, cx-W/2-0.10, y+0.9+2.3, wz, 0.06, 1.5, 0.68, C.window);
-      addBox(lib, cx+W/2+0.05, y+0.9+2.3, wz, 0.10, 1.7, 0.85, C.windowDk);
-      addBox(lib, cx+W/2+0.10, y+0.9+2.3, wz, 0.06, 1.5, 0.68, C.window);
+      var wz = cz - 2.0 + swi*3.6;
+      addBox(lib, cx-W/2-0.05, y+0.9+2.4, wz, 0.10, 1.8, 0.9, C.windowDk);
+      addBox(lib, cx-W/2-0.10, y+0.9+2.4, wz, 0.06, 1.6, 0.72, C.window);
+      addBox(lib, cx+W/2+0.05, y+0.9+2.4, wz, 0.10, 1.8, 0.9, C.windowDk);
+      addBox(lib, cx+W/2+0.10, y+0.9+2.4, wz, 0.06, 1.6, 0.72, C.window);
     }
-
-    // stone walk from the path end to the steps
-    var pEnd = pathAt(PATH.length-0.4);
-    var steps = 16;
-    for(var si2=0; si2<steps; si2++){
-      var t2 = si2/steps;
-      var sx = lerp(pEnd.x, cx, t2);
-      var sz = lerp(pEnd.z, cz+D/2+2.6, t2);
-      var sy = terrainHeight(sx,sz)+0.03;
-      addBox(lib, sx, sy, sz, 2.0, 0.05, 1.2, jit(mixc(C.pathA,C.stone,0.4), rnd(), 0.08));
-    }
-
-    // a few cypress by the walls
-    addEllipsoid(lib, cx-7.4, y+1.6, cz+2.5, 0.75,1.9,0.75, 7,6,
-      function(nx,ny){ var t=clamp(ny*0.5+0.5,0,1); return mixc(C.leafDeep, C.leafMid, t*0.7); }, 0.05);
-    addEllipsoid(lib, cx+7.6, y+1.7, cz+2.2, 0.8,2.0,0.8, 7,6,
-      function(nx,ny){ var t=clamp(ny*0.5+0.5,0,1); return mixc(C.leafDeep, C.leafMid, t*0.7); }, 0.05);
+    // 건물 옆 사이프러스
+    addEllipsoid(lib, cx-8.6, y+2.0, cz+3.0, 0.85,2.2,0.85, 7,6,
+      leafColor(C.leafDeep, 7.1), 0.04);
+    addEllipsoid(lib, cx+8.8, y+2.1, cz+2.6, 0.9,2.3,0.9, 7,6,
+      leafColor(C.leafDeep, 11.3), 0.04);
   })();
   MESH.library = lib;
 
-  /* ---------- sign posts ---------- */
+  /* ---------- 표지판 ---------- */
   var posts = newMesh();
   var boards = [];
-  scentSpots.forEach(function(spot, si){
-    var p = spot.p;
-    var bx = spot.x, bz = spot.z;
-    var by = terrainHeight(bx,bz);
-    var faceAng = Math.atan2(-p.rx*spot.sc.side, -p.rz*spot.sc.side);
-    // move the sign a little toward the path
-    var sx = lerp(bx, p.x, 0.28), sz = lerp(bz, p.z, 0.28);
+  function addSign(sx, sz, faceAng, kicker, name2, en, wide){
     var sy = terrainHeight(sx,sz);
-    addBox(posts, sx, sy+0.56, sz, 0.085, 1.14, 0.085, jit(C.wood, rnd(), 0.12), faceAng);
-    addBox(posts, sx, sy+1.10, sz, 0.34, 0.07, 0.34, C.wood, faceAng);
-    // board frame
-    addBox(posts, sx, sy+0.92, sz, 0.70, 0.38, 0.035, mulc(C.wood,0.86), faceAng);
-
-    // textured board (both faces)
+    addBox(posts, sx, sy+0.58, sz, 0.085, 1.18, 0.085, jit(C.wood, rnd(), 0.10), faceAng);
+    addBox(posts, sx, sy+1.14, sz, 0.36, 0.07, 0.36, C.wood, faceAng);
+    var bw = wide?1.02:0.78, bh = wide?0.46:0.40;
+    addBox(posts, sx, sy+0.94, sz, bw+0.05, bh+0.05, 0.035, mulc(C.wood,0.82), faceAng);
     var bm = newMesh();
-    var hw=0.335, hh=0.175;
-    var c0=[-hw,  hh, 0], c1=[ hw,  hh, 0], c2=[ hw, -hh, 0], c3=[-hw, -hh, 0];
+    var hw=bw/2-0.02, hh=bh/2-0.02;
+    var c0=[-hw, hh,0], c1=[hw, hh,0], c2=[hw,-hh,0], c3=[-hw,-hh,0];
     var f0=[0,1], f1=[1,1], f2=[1,0], f3=[0,0];
-    var zoff=0.025;
-    // front face (+z local), rotate by faceAng around (sx,sy+0.92,sz)
-    function tp(local){ return rotY([sx+local[0], sy+0.92+local[1], sz+local[2]+zoff], sx, 0, sz, faceAng); }
-    var A=tp(c0), B=tp(c1), C2=tp(c2), D=tp(c3);
-    tri(bm, A,B,C2, C.wallCream, 0, [f0,f1,f2]);
-    tri(bm, A,C2,D, C.wallCream, 0, [f0,f2,f3]);
-    // back face
-    function tp2(local){ return rotY([sx+local[0], sy+0.92+local[1], sz-local[2]-zoff], sx, 0, sz, faceAng); }
+    var zoff = 0.028;
+    function tp(l){ return rotY([sx+l[0], sy+0.94+l[1], sz+l[2]+zoff], sx, sz, faceAng); }
+    var A=tp(c0), B=tp(c1), Cc=tp(c2), D=tp(c3);
+    tri(bm, A,B,Cc, C.wallCream, 0, [f0,f1,f2]);
+    tri(bm, A,Cc,D, C.wallCream, 0, [f0,f2,f3]);
+    function tp2(l){ return rotY([sx+l[0], sy+0.94+l[1], sz-l[2]-zoff], sx, sz, faceAng); }
     var A2=tp2(c0), B2=tp2(c1), C3=tp2(c2), D2=tp2(c3);
     tri(bm, B2,A2,D2, C.wallCream, 0, [f1,f0,f3]);
     tri(bm, B2,D2,C3, C.wallCream, 0, [f1,f3,f2]);
-    boards.push({ mesh: bm, scent: spot.sc, index: si });
+    var skull = sy+0.94;
+    boards.push({ mesh:bm, kicker:kicker, name2:name2, en:en, index:boards.length,
+      x:sx, y:skull, z:sz, scent:null, wide: !!wide });
+  }
+  scentSpots.forEach(function(spot, si){
+    var p = spot.p;
+    var sx = lerp(spot.x, p.x, 0.30), sz = lerp(spot.z, p.z, 0.30);
+    var faceAng = Math.atan2(-p.rx*spot.side, -p.rz*spot.side);
+    addSign(sx, sz, faceAng, 'NO. 0'+(si+1), spot.sc.name, spot.sc.en, false);
+    boards[boards.length-1].scent = spot.sc;
+    boards[boards.length-1].scentIndex = si;
   });
+  // 입구 표지
+  addSign(2.5, 27.4, -0.35, 'TERRA VILLAGE', '향기 정원', 'Scent Garden', true);
   MESH.posts = posts;
   MESH.boards = boards;
 
-  /* ---------- sea ---------- */
+  /* ---------- 바다 ---------- */
   var sea = newMesh();
-  var sx0=-700, sx1=700, sz0=-40, sz1=-900;
+  var sx0=-800, sx1=800, sz0=-60, sz1=-1100;
   quad(sea, [sx0,WATER_Y,sz0], [sx0,WATER_Y,sz1], [sx1,WATER_Y,sz1], [sx1,WATER_Y,sz0], [1,1,1], 0);
   MESH.sea = sea;
 
-  /* ---------- dust motes ---------- */
+  /* ---------- 먼 산 (지평선) ---------- */
+  var far = newMesh();
+  var farHills = [
+    [-260,-330,120,9],[-90,-380,150,11],[120,-340,130,8],[300,-300,160,10],
+    [-420,-260,140,7],[420,-250,150,8]
+  ];
+  farHills.forEach(function(fh){
+    addEllipsoid(far, fh[0], WATER_Y-2, fh[1], fh[2], fh[3], fh[2]*0.7, 12, 5,
+      function(nx,ny){ var t=clamp(ny*0.5+0.5,0,1); return mixc([0.451,0.529,0.545],[0.62,0.66,0.65],t); }, 0);
+  });
+  MESH.far = far;
+
+  /* ---------- 공기 중 먼지 ---------- */
   var dust = { p:[], seed:[], count:0 };
-  for(i=0;i<240;i++){
+  for(i=0;i<220;i++){
     var sD = rnd()*PATH.length;
     var pd = pathAt(sD);
     var sideD = (rnd()-0.5)*2;
-    var dD = rnd()*9;
-    dust.p.push(pd.x + pd.rx*sideD*dD, terrainHeight(pd.x,pd.z)+0.35+rnd()*2.8, pd.z + pd.rz*sideD*dD);
+    var dD = rnd()*8;
+    var dx2 = pd.x + pd.rx*sideD*dD;
+    var dz2 = pd.z + pd.rz*sideD*dD;
+    dust.p.push(dx2, terrainHeight(dx2,dz2)+0.4+rnd()*2.6, dz2);
     dust.seed.push(rnd());
     dust.count++;
   }
@@ -1137,34 +1267,31 @@ function buildWorld(){
 }
 
 /* ---------------- textures for sign boards ---------------- */
-function makeSignTexture(name, en, index){
+function makeSignTexture(kicker, name, en, wide){
   var cv = document.createElement('canvas');
-  cv.width = 256; cv.height = 128;
+  cv.width = wide ? 512 : 256;
+  cv.height = 256;
+  var W2 = cv.width, H2 = cv.height;
   var g = cv.getContext('2d');
-  g.fillStyle = '#f6efe0';
-  g.fillRect(0,0,256,128);
-  // soft paper tone
-  var grd = g.createLinearGradient(0,0,0,128);
-  grd.addColorStop(0,'rgba(255,252,244,0.9)');
-  grd.addColorStop(1,'rgba(238,229,211,0.9)');
-  g.fillStyle = grd; g.fillRect(0,0,256,128);
-  // border
-  g.strokeStyle = 'rgba(74,84,66,0.35)';
-  g.lineWidth = 2;
-  g.strokeRect(7,7,242,114);
-  // index small
-  g.fillStyle = 'rgba(163,132,84,0.9)';
-  g.font = '600 11px -apple-system,"Malgun Gothic",system-ui,sans-serif';
+  g.fillStyle = '#f7f0e1';
+  g.fillRect(0,0,W2,H2);
+  var grd = g.createLinearGradient(0,0,0,H2);
+  grd.addColorStop(0,'rgba(255,252,245,0.95)');
+  grd.addColorStop(1,'rgba(236,226,206,0.95)');
+  g.fillStyle = grd; g.fillRect(0,0,W2,H2);
+  g.strokeStyle = 'rgba(74,84,66,0.32)';
+  g.lineWidth = 3;
+  g.strokeRect(12,12,W2-24,H2-24);
   g.textAlign = 'center';
-  g.fillText('NO. 0' + (index+1), 128, 30);
-  // name
-  g.fillStyle = '#39412f';
-  g.font = '600 34px -apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
-  g.fillText(name, 128, 74);
-  // english
-  g.fillStyle = 'rgba(74,84,66,0.62)';
-  g.font = '500 12px -apple-system,system-ui,sans-serif';
-  g.fillText(en.toUpperCase().split('').join(' '), 128, 100);
+  g.fillStyle = 'rgba(160,128,80,0.95)';
+  g.font = '600 18px -apple-system,"Malgun Gothic",system-ui,sans-serif';
+  g.fillText(kicker, W2/2, 58);
+  g.fillStyle = '#38402e';
+  g.font = '600 64px -apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
+  g.fillText(name, W2/2, 148);
+  g.fillStyle = 'rgba(74,84,66,0.58)';
+  g.font = '500 19px -apple-system,system-ui,sans-serif';
+  g.fillText(en.toUpperCase().split('').join(' '), W2/2, 186);
   var tex = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, tex);
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
@@ -1214,7 +1341,7 @@ var VS_SCENE = [
   'attribute vec3 aCol;',
   'attribute float aSway;',
   'uniform mat4 uVP;',
-  'uniform vec3 uEye, uSun, uSunCol, uSkyAmb;',
+  'uniform vec3 uEye, uSun, uSunCol, uSkyAmb, uGrdAmb;',
   'uniform float uTime, uFog;',
   'varying vec3 vCol;',
   'varying float vFog;',
@@ -1222,18 +1349,20 @@ var VS_SCENE = [
   '  vec3 p = aPos;',
   '  if(aSway > 0.001){',
   '    float t = uTime;',
-  '    p.x += sin(t*1.25 + aPos.x*0.65 + aPos.z*0.45) * 0.085 * aSway;',
-  '    p.z += cos(t*1.05 + aPos.x*0.42 + aPos.z*0.71) * 0.070 * aSway;',
+  '    p.x += sin(t*1.25 + aPos.x*0.65 + aPos.z*0.45) * 0.075 * aSway;',
+  '    p.z += cos(t*1.05 + aPos.x*0.42 + aPos.z*0.71) * 0.060 * aSway;',
   '  }',
   '  gl_Position = uVP * vec4(p, 1.0);',
   '  float d = distance(p, uEye);',
   '  vFog = 1.0 - exp(-d * uFog);',
   '  vec3 n = normalize(aNor);',
+  '  float hemi = n.y * 0.5 + 0.5;',
+  '  vec3 amb = mix(uGrdAmb, uSkyAmb, hemi) * 0.62;',
   '  float ndl = dot(n, uSun) * 0.5 + 0.5;',
-  '  vec3 lit = aCol * (uSkyAmb * 0.92 + uSunCol * pow(ndl, 1.7) * 0.86);',
+  '  vec3 lit = aCol * (amb + uSunCol * pow(ndl, 1.45) * 1.02);',
   '  vec3 vd = normalize(uEye - p);',
   '  float rim = pow(1.0 - max(dot(n, vd), 0.0), 3.0);',
-  '  lit += uSunCol * rim * 0.055 * aCol;',
+  '  lit += uSunCol * rim * 0.045 * aCol;',
   '  vCol = lit;',
   '}'
 ].join('\n');
@@ -1269,19 +1398,13 @@ var FS_SKY = [
   'void main(){',
   '  vec3 d = normalize(vDir);',
   '  float h = clamp(d.y, -1.0, 1.0);',
-  '  vec3 col = mix(uHor, uTop, pow(clamp(h, 0.0, 1.0), 0.58));',
-  '  float band = exp(-abs(h) * 9.0);',
-  '  col = mix(col, uHor * 1.02, band * 0.5);',
-  '  float sd = max(dot(d, uSun), 0.0);',
-  '  col += uSunCol * (pow(sd, 6.0) * 0.16 + pow(sd, 60.0) * 0.55 + pow(sd, 900.0) * 0.7);',
-  '  float cloud = 0.0;',
-  '  if(h > 0.01){',
-  '    float n1 = sin(d.x * 5.0 + d.z * 3.1 + uTime * 0.012) * sin(d.z * 7.0 - 1.7);',
-  '    float n2 = sin(d.x * 13.0 - d.z * 9.0 + 2.1) * sin(d.z * 3.0 + 0.6);',
-  '    cloud = smoothstep(0.62, 0.98, n1 * 0.5 + 0.5) * smoothstep(0.72, 0.98, n2 * 0.5 + 0.5);',
-  '    cloud *= smoothstep(0.02, 0.18, h) * (1.0 - smoothstep(0.5, 0.95, h));',
-  '  }',
-  '  col = mix(col, vec3(1.0, 0.985, 0.952), cloud * 0.42);',
+  '  vec3 col = mix(uHor, uTop, pow(clamp(h, 0.0, 1.0), 0.42));',
+  '  col = mix(col, uHor * 1.015, exp(-max(h, 0.0) * 7.0) * 0.55);',
+  '  float sd = clamp(dot(d, uSun), 0.0, 1.0);',
+  '  col += uSunCol * (pow(sd, 24.0) * 0.22 + pow(sd, 400.0) * 0.55 + pow(sd, 3000.0) * 0.8);',
+  '  float band = smoothstep(0.05, 0.30, h) * (1.0 - smoothstep(0.62, 1.0, h));',
+  '  float n1 = sin(d.x * 3.1 + d.z * 2.2 + uTime * 0.008) * sin(d.z * 4.3 - d.x * 1.7);',
+  '  col = mix(col, vec3(1.0, 0.99, 0.965), band * smoothstep(0.35, 0.95, n1 * 0.5 + 0.5) * 0.14);',
   '  gl_FragColor = vec4(col, 1.0);',
   '}'
 ].join('\n');
@@ -1310,12 +1433,12 @@ var FS_SEA = [
   'uniform vec3 uFogCol, uDeep, uLight, uSunCol;',
   'uniform float uTime;',
   'void main(){',
-  '  float t = clamp(vDist / 260.0, 0.0, 1.0);',
-  '  vec3 col = mix(uDeep, uLight, pow(t, 0.75));',
-  '  float g1 = sin(vWorld.x * 0.09 + vWorld.z * 0.22 + uTime * 0.22) * 0.5 + 0.5;',
-  '  float g2 = sin(vWorld.x * 0.21 - vWorld.z * 0.07 - uTime * 0.16) * 0.5 + 0.5;',
-  '  float spec = pow(g1 * g2, 12.0);',
-  '  col += uSunCol * spec * 0.14 * smoothstep(1.0, 0.25, t);',
+  '  float t = clamp(vDist / 320.0, 0.0, 1.0);',
+  '  vec3 col = mix(uDeep, uLight, pow(t, 0.72));',
+  '  float g1 = sin(vWorld.x * 0.06 + vWorld.z * 0.15 + uTime * 0.18) * 0.5 + 0.5;',
+  '  float g2 = sin(vWorld.x * 0.14 - vWorld.z * 0.05 - uTime * 0.13) * 0.5 + 0.5;',
+  '  float spec = pow(g1 * g2, 14.0);',
+  '  col += uSunCol * spec * 0.18 * smoothstep(1.0, 0.15, t);',
   '  col = mix(col, uFogCol, clamp(vFog, 0.0, 1.0));',
   '  gl_FragColor = vec4(col, 1.0);',
   '}'
@@ -1415,6 +1538,7 @@ var UNI = {
     sun: gl.getUniformLocation(PROG_SCENE,'uSun'),
     sunCol: gl.getUniformLocation(PROG_SCENE,'uSunCol'),
     skyAmb: gl.getUniformLocation(PROG_SCENE,'uSkyAmb'),
+    grdAmb: gl.getUniformLocation(PROG_SCENE,'uGrdAmb'),
     time: gl.getUniformLocation(PROG_SCENE,'uTime'),
     fog: gl.getUniformLocation(PROG_SCENE,'uFog'),
     fogCol: gl.getUniformLocation(PROG_SCENE,'uFogCol')
@@ -1501,7 +1625,7 @@ function boot(){
   });
   MESH.boards.forEach(function(b){
     BUF['board'+b.index] = uploadMesh(b.mesh);
-    signTextures[b.index] = makeSignTexture(b.scent.name, b.scent.en, b.index);
+    signTextures[b.index] = makeSignTexture(b.kicker, b.name2, b.en, b.wide);
   });
   // dust buffers
   var db = gl.createBuffer();
@@ -1599,7 +1723,7 @@ function buildTrack(){
 var fovUsed = 1.0;
 function updateCamera(dt){
   var p = pathAt(state.s);
-  var targetSpeed = state.auto ? 1.15 : (state.forward > 0 ? 1.55 : (state.forward < 0 ? 0.9 : 0));
+  var targetSpeed = state.auto ? 1.28 : (state.forward > 0 ? 1.75 : (state.forward < 0 ? 0.95 : 0));
   state.speed += (targetSpeed - state.speed) * Math.min(1, dt*3.2);
   if(state.speed > 0.02 && (state.forward !== 0 || state.auto)){
     var dir = (state.forward < 0 && !state.auto) ? -1 : 1;
@@ -1686,12 +1810,14 @@ function render(camInfo){
   gl.uniform3fv(UNI.scene.sun, SUN_DIR);
   gl.uniform3fv(UNI.scene.sunCol, SUN_COL);
   gl.uniform3fv(UNI.scene.skyAmb, SKY_AMB);
+  gl.uniform3fv(UNI.scene.grdAmb, GRD_AMB);
   gl.uniform1f(UNI.scene.time, state.time);
   gl.uniform1f(UNI.scene.fog, FOG_K);
   gl.uniform3fv(UNI.scene.fogCol, FOG_COL);
 
   drawScene(BUF.terrain);
   drawScene(BUF.path);
+  drawScene(BUF.terrace);
   drawScene(BUF.stones);
   drawScene(BUF.shrubs);
   drawScene(BUF.trees);
@@ -1699,7 +1825,10 @@ function render(camInfo){
   drawScene(BUF.wild);
   drawScene(BUF.grass);
   drawScene(BUF.bench);
+  drawScene(BUF.pergola);
   drawScene(BUF.library);
+  drawScene(BUF.posts);
+  drawScene(BUF.far);
 
   /* sea */
   gl.useProgram(PROG_SEA);
@@ -2053,17 +2182,28 @@ $('enterBtn').addEventListener('click', function(){
 function setPreset(name){
   var L = PATH.length;
   var map = {
-    entrance: { s: 1.5, yaw: 0, pitch: -0.03 },
-    walk:     { s: L*0.36, yaw: 0.10, pitch: -0.02 },
-    scent:    { s: L*0.58 - 3.4, yaw: 0.30, pitch: -0.06 },
-    sea:      { s: L*0.965, yaw: 0.22, pitch: 0.01 },
-    library:  { s: L*0.80, yaw: 0.10, pitch: 0.0 }
+    entrance: { s: 1.2, yaw: 0.0, pitch: -0.04 },
+    walk:     { s: L*0.36, yaw: 0.12, pitch: -0.03 },
+    scent:    { s: L*0.57 - 3.2, scent: 3, pitch: -0.05 },
+    sea:      { s: L*0.995, yaw: -0.30, pitch: -0.01 },
+    library:  { s: L*0.80, look: LIB, pitch: 0.01 }
   };
   var cfg = map[name] || map.entrance;
   state.s = cfg.s;
-  state.yawOff = cfg.yaw;
+  state.yawOff = cfg.yaw || 0;
   state.pitch = cfg.pitch;
   state.auto = false; state.forward = 0; state.speed = 0;
+  var p = pathAt(state.s);
+  var target = null;
+  if(cfg.scent !== undefined) target = scentSpotsWorld[cfg.scent];
+  else if(cfg.look) target = { x: cfg.look.x, z: cfg.look.z };
+  if(target){
+    var ty = Math.atan2(target.x - p.x, target.z - p.z);
+    var d = ty - p.yaw;
+    while(d > Math.PI) d -= Math.PI*2;
+    while(d < -Math.PI) d += Math.PI*2;
+    state.yawOff = d*0.8;
+  }
   var intro = $('intro');
   if(intro){ intro.classList.add('gone'); setTimeout(function(){ intro.style.display='none'; }, 400); }
   hideCard();
