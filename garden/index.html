@@ -1212,9 +1212,8 @@ function buildWorld(){
     addBox(posts, sx, sy+0.58, sz, 0.085, 1.18, 0.085, jit(C.wood, rnd(), 0.10), faceAng);
     addBox(posts, sx, sy+1.14, sz, 0.36, 0.07, 0.36, C.wood, faceAng);
     var bw = wide?1.04:0.86, bh = wide?0.46:0.42;
-    addBox(posts, sx, sy+0.94, sz, bw+0.05, bh+0.05, 0.035, mulc(C.wood,0.82), faceAng);
     var bm = newMesh();
-    var hw=bw/2-0.02, hh=bh/2-0.02;
+    var hw=bw/2, hh=bh/2;
     var c0=[-hw, hh,0], c1=[hw, hh,0], c2=[hw,-hh,0], c3=[-hw,-hh,0];
     var f0=[0,1], f1=[1,1], f2=[1,0], f3=[0,0];
     var zoff = 0.028;
