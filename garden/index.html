@@ -340,8 +340,8 @@ function baseHeight(x,z){
   h += 5.0*smoothstep(38,120,-x);
   h += 4.2*smoothstep(48,135,x);
   h += 3.0*smoothstep(64,150,z);
-  h += 3.4*smoothstep(56,74,-z)*(1.0-smoothstep(96,116,-z));
-  h -= 14.0*smoothstep(98,122,-z);
+  h += 3.4*smoothstep(56,74,-z)*(1.0-smoothstep(84,102,-z));
+  h -= 15.0*smoothstep(86,112,-z);
   return h;
 }
 
@@ -456,7 +456,7 @@ function terrainHeight(x,z){
   h = lerp(pi.y + 0.015, h, smoothstep(2.2, 9.0, pi.d));
 
   // 전망대(테라스)
-  var tf = boxFactor(x, 4.5, 21.5, 3.0) * boxFactor(z, -96.0, -76.0, 3.0);
+  var tf = boxFactor(x, 5.5, 19.5, 2.5) * boxFactor(z, -87.0, -75.0, 2.5);
   h = lerp(TERRACE_Y, h, 1.0 - tf);
 
   // 도서관 마당
@@ -609,7 +609,7 @@ function buildWorld(){
     return true;
   }
   function inTerrace(x,z){
-    return (x>2 && x<24 && z>-99 && z<-73);
+    return (x>3 && x<22 && z>-90 && z<-72);
   }
 
   /* ---------- 자리 잡기: 나무 ---------- */
@@ -665,12 +665,12 @@ function buildWorld(){
     var sS = rnd()*PATH.length;
     var ps = pathAt(sS);
     var sideS = rnd()<0.5?-1:1;
-    var dS = 1.85 + Math.pow(rnd(),1.5)*6.5;
+    var dS = 2.1 + Math.pow(rnd(),1.6)*7.5;
     var shx = ps.x + ps.rx*sideS*dS + (rnd()-0.5)*1.0;
     var shz = ps.z + ps.rz*sideS*dS + (rnd()-0.5)*1.0;
     if(inTerrace(shx,shz)) continue;
     if(!farFromScents(shx,shz,1.9)) continue;
-    shrubList.push({ x:shx, z:shz, y:terrainHeight(shx,shz), r:0.34+rnd()*0.42,
+    shrubList.push({ x:shx, z:shz, y:terrainHeight(shx,shz), r:0.28+rnd()*0.34,
       col: mixc(C.leafDeep, C.leafMid, rnd()), seed: rnd()*90, flower: rnd()<0.28 });
   }
 
@@ -1122,28 +1122,28 @@ function buildWorld(){
   var terrace = newMesh();
   (function(){
     // 바닥포장 (잔돌이 섞인 밝은 돌)
-    var NX=9, NZ=9;
+    var NX=8, NZ=6;
     for(var gi=0; gi<NX; gi++){
       for(var gj=0; gj<NZ; gj++){
-        var x0=4.6 + gi*(16.8/NX), x1=x0+16.8/NX;
-        var z0=-96.2 + gj*(20.0/NZ), z1=z0+20.0/NZ;
-        var cA = mulc(mixc(C.stone, C.pathA, 0.35), 0.96 + vnoise(gi*1.7, gj*2.3)*0.10);
-        var cB = mulc(cA, 0.985);
+        var x0=6.0 + gi*(13.0/NX), x1=x0+13.0/NX;
+        var z0=-86.6 + gj*(10.4/NZ), z1=z0+10.4/NZ;
+        var cA = mulc(mixc(C.stone, C.pathWorn, 0.30), 0.93 + vnoise(gi*1.7, gj*2.3)*0.14);
+        var cB = mulc(cA, 0.972);
         quadGrad(terrace, [x0,TERRACE_Y+0.02,z1], [x1,TERRACE_Y+0.02,z1],
                           [x1,TERRACE_Y+0.02,z0], [x0,TERRACE_Y+0.02,z0],
                  cA, cA, cB, cB, 0);
       }
     }
     // 경계 돌
-    for(var bx=5; bx<21.4; bx+=1.3){
-      addBox(terrace, bx, TERRACE_Y+0.05, -76.4, 1.2, 0.10, 0.5, mulc(C.stoneDark,1.02), 0);
+    for(var bx=6; bx<19.2; bx+=1.15){
+      addBox(terrace, bx, TERRACE_Y+0.05, -76.2, 1.05, 0.10, 0.42, mulc(C.stoneDark,1.05), 0);
     }
     // 난간 (바다 쪽)
-    addBox(terrace, 12.8, TERRACE_Y+0.16, -95.6, 16.6, 0.40, 0.60, C.stoneDark);
-    addBox(terrace, 12.8, TERRACE_Y+0.52, -95.6, 17.0, 0.34, 0.44, C.stone);
-    addBox(terrace, 12.8, TERRACE_Y+0.72, -95.6, 17.2, 0.09, 0.52, mixc(C.stone,C.wallCream,0.25));
+    addBox(terrace, 12.5, TERRACE_Y+0.14, -86.9, 13.6, 0.36, 0.55, C.stoneDark);
+    addBox(terrace, 12.5, TERRACE_Y+0.47, -86.9, 13.9, 0.30, 0.42, C.stone);
+    addBox(terrace, 12.5, TERRACE_Y+0.65, -86.9, 14.1, 0.08, 0.50, mixc(C.stone,C.wallCream,0.3));
     // 도서관으로 이어지는 돌길
-    var pEnd = { x: 5.4, z: -86.0 };
+    var pEnd = { x: 6.5, z: -81.0 };
     var libDoor = { x: LIB.x + 3.0, z: LIB.z + 9.2 };
     var steps2 = 26;
     for(var si2=0; si2<steps2; si2++){
@@ -1251,7 +1251,7 @@ function buildWorld(){
   scentSpots.forEach(function(spot, si){
     var p = spot.p;
     var sx = lerp(spot.x, p.x, 0.30), sz = lerp(spot.z, p.z, 0.30);
-    var faceAng = Math.atan2(-p.rx*spot.side, -p.rz*spot.side);
+    var faceAng = Math.atan2(-p.tx*0.72 - p.rx*spot.side*0.52, -p.tz*0.72 - p.rz*spot.side*0.52);
     addSign(sx, sz, faceAng, 'NO. 0'+(si+1), spot.sc.name, spot.sc.en, false);
     boards[boards.length-1].scent = spot.sc;
     boards[boards.length-1].scentIndex = si;
