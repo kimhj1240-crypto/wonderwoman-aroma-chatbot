@@ -1459,7 +1459,7 @@ var FS_SKY = [
   '  vec2 cp = d.xz / max(0.22, h + 0.30) * 1.35 + vec2(uTime * 0.004, uTime * 0.0022);',
   '  float cl = 0.0;',
   '  float amp = 0.5; vec2 q2 = cp;',
-  '  for(int oi=0; oi<4; oi++){',
+  '  for(int oi=0; oi<3; oi++){',
   '    vec2 ip = floor(q2); vec2 fp = fract(q2); fp = fp*fp*(3.0-2.0*fp);',
   '    float a1 = fract(sin(dot(ip, vec2(127.1,311.7))) * 43758.5453);',
   '    float b1 = fract(sin(dot(ip+vec2(1.0,0.0), vec2(127.1,311.7))) * 43758.5453);',
@@ -1761,7 +1761,7 @@ function resize(){
   var r = appEl.getBoundingClientRect();
   W = Math.max(1, Math.round(r.width));
   H = Math.max(1, Math.round(r.height));
-  DPR = Math.min(window.devicePixelRatio || 1, 1.75);
+  DPR = Math.min(window.devicePixelRatio || 1, 1.5);
   canvas.width  = Math.round(W * DPR);
   canvas.height = Math.round(H * DPR);
   canvas.style.width = W + 'px';
