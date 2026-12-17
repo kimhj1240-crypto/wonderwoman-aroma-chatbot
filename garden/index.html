@@ -812,7 +812,6 @@ function buildWorld(){
     var dist = 1.0 + Math.pow(rnd(),1.5)*18;
     var gx = pp.x + pp.rx*sideG*dist + (rnd()-0.5)*2.2;
     var gz = pp.z + pp.rz*sideG*dist + (rnd()-0.5)*2.2;
-    if(inTerrace(gx,gz)) continue;
     var gy = terrainHeight(gx,gz);
     var near = 1 - clamp(dist/14,0,1);
     var base = mixc(C.grassDeep, C.grassMid, rnd()*0.75);
@@ -1436,7 +1435,7 @@ var FS_SKY = [
   '  col = mix(col, uHor * 1.015, exp(-max(h, 0.0) * 7.0) * 0.55);',
   '  float sd = clamp(dot(d, uSun), 0.0, 1.0);',
   '  vec3 sunGlow = vec3(1.0, 0.87, 0.70);',
-  '  col += sunGlow * (pow(sd, 10.0) * 0.05 + pow(sd, 300.0) * 0.09 + pow(sd, 7000.0) * 0.16);',
+  '  col += sunGlow * (pow(sd, 10.0) * 0.045 + pow(sd, 300.0) * 0.06 + pow(sd, 9000.0) * 0.10);',
   '  float band = smoothstep(0.04, 0.26, h) * (1.0 - smoothstep(0.55, 0.95, h));',
   '  vec2 cp = d.xz / max(0.22, h + 0.30) * 1.35 + vec2(uTime * 0.004, uTime * 0.0022);',
   '  float cl = 0.0;',
@@ -1466,7 +1465,7 @@ var VS_SEA = [
   'void main(){',
   '  vWorld = aPos;',
   '  vDist = distance(aPos, uEye);',
-  '  vFog = 1.0 - exp(-vDist * uFog * 0.85);',
+  '  vFog = 1.0 - exp(-vDist * uFog * 0.55);',
   '  gl_Position = uVP * vec4(aPos, 1.0);',
   '}'
 ].join('\n');
@@ -1479,7 +1478,7 @@ var FS_SEA = [
   'uniform vec3 uFogCol, uDeep, uLight, uSunCol;',
   'uniform float uTime;',
   'void main(){',
-  '  float t = clamp(vDist / 320.0, 0.0, 1.0);',
+  '  float t = clamp(vDist / 560.0, 0.0, 1.0);',
   '  vec3 col = mix(uDeep, uLight, pow(t, 0.72));',
   '  float g1 = sin(vWorld.x * 0.06 + vWorld.z * 0.15 + uTime * 0.18) * 0.5 + 0.5;',
   '  float g2 = sin(vWorld.x * 0.14 - vWorld.z * 0.05 - uTime * 0.13) * 0.5 + 0.5;',
@@ -2236,7 +2235,7 @@ function setPreset(name){
     entrance: { s: 1.2, yaw: 0.0, pitch: -0.055 },
     walk:     { s: L*0.36, yaw: 0.12, pitch: -0.03 },
     scent:    { s: L*0.09 - 3.6, scent: 0, pitch: -0.03 },
-    sea:      { s: L*0.995, look: { x: -15, z: -168 }, pitch: -0.01 },
+    sea:      { s: L*0.995, look: { x: -26, z: -150 }, pitch: -0.03 },
     library:  { s: L*0.80, look: LIB, pitch: 0.01 }
   };
   var cfg = map[name] || map.entrance;
