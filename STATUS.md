@@ -1,4 +1,9 @@
-# 배포 상태 (2026-12-17 20:30 KST)
+# 배포 상태 (2026-12-17 20:46 KST)
+
+- ✅ **한국 기준 전 카드 전수 점검** (`e35e790`) — 117장 + 오일 95종 전수, 도테라 코리아 공식 페이지·PIP 대조
+  - 수정 9건: 마이크로플렉스·에센셜 오메가 **1일 2회 2캡슐**(PIP 4캡슐/일) · 젠제스트 1정 **1,240mg** · 메타파워 블렌드 **1~2방울** · 메타파워/젠도크린/라임 OIL_USES의 '섭취 금지' 문구 정정(한국 식품첨가물) · 기침 섭취 블렌드 **티트리 제외**(화장품) · 카머 롤온 디퓨징 삭제 · 첫 3병 가격 삭제 · '이모르텔' 문구 교체
+  - 검증 `verify2.py`·`verify_oil_uses.py`·`verify_topics.py`·`verify_mobile.py` 전부 통과 · 라이브 확인 `browser/ww_audit_metapwr_card-2026-12-17-204558.png`
+  - 보고서 `work/audit_kr/AUDIT_REPORT.md` (혜정님 판단 필요: '가이드 원문' 50곳, season 320방울/15mL, 인튠 50방울/5mL, 오레가노 터치 얼굴 등)
 
 - 저장소 `kimhj1240-crypto/wonderwoman-aroma-chatbot` (Public, default branch `main`)
 - ✅ GitHub Pages **활성** — https://kimhj1240-crypto.github.io/wonderwoman-aroma-chatbot/ HTTP 200
