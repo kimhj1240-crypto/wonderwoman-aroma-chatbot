@@ -1465,7 +1465,7 @@ var VS_SEA = [
   'void main(){',
   '  vWorld = aPos;',
   '  vDist = distance(aPos, uEye);',
-  '  vFog = 1.0 - exp(-vDist * uFog * 0.55);',
+  '  vFog = 1.0 - exp(-vDist * uFog * 0.38);',
   '  gl_Position = uVP * vec4(aPos, 1.0);',
   '}'
 ].join('\n');
@@ -1885,8 +1885,8 @@ function render(camInfo){
   gl.uniform3fv(UNI.sea.eye, eye);
   gl.uniform1f(UNI.sea.fog, FOG_K);
   gl.uniform3fv(UNI.sea.fogCol, FOG_COL);
-  gl.uniform3fv(UNI.sea.deep, [0.310,0.447,0.514]);
-  gl.uniform3fv(UNI.sea.light, [0.588,0.702,0.737]);
+  gl.uniform3fv(UNI.sea.deep, [0.278,0.416,0.490]);
+  gl.uniform3fv(UNI.sea.light, [0.529,0.659,0.706]);
   gl.uniform3fv(UNI.sea.sunCol, SUN_COL);
   gl.uniform1f(UNI.sea.time, state.time);
   if(BUF.sea && BUF.sea.count){
