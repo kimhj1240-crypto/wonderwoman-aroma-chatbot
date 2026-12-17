@@ -292,8 +292,8 @@ var C = {
   window    : [0.925,0.788,0.518],
   windowDk  : [0.286,0.302,0.267],
   wood      : [0.443,0.365,0.271],
-  lavender  : [0.588,0.510,0.714],
-  lavenderLt: [0.729,0.663,0.827],
+  lavender  : [0.647,0.573,0.784],
+  lavenderLt: [0.808,0.749,0.890],
   rose      : [0.867,0.596,0.612],
   roseLight : [0.914,0.710,0.714],
   mint      : [0.510,0.702,0.518],
@@ -767,9 +767,9 @@ function buildWorld(){
     var midA1=[p0.x+p0.rx*e0, p0.y+0.032, p0.z+p0.rz*e0];
     var midB0=[p1.x-p1.rx*e1, p1.y+0.032, p1.z-p1.rz*e1];
     var midB1=[p1.x+p1.rx*e1, p1.y+0.032, p1.z+p1.rz*e1];
-    var sh = 0.97 + 0.05*vnoise(i*0.31, 2.2);
-    var cA = mulc(mixc(C.pathA, C.pathB, vnoise(i*0.37,5.1)), sh);
-    var cB = mulc(mixc(C.pathA, C.pathB, vnoise(i*0.37,9.3)), sh*0.99);
+    var sh = 0.985 + 0.022*vnoise(i*0.09, 2.2);
+    var cA = mulc(mixc(C.pathA, C.pathB, vnoise(i*0.07,5.1)), sh);
+    var cB = mulc(mixc(C.pathA, C.pathB, vnoise(i*0.07,9.3)), sh);
     var eA = mulc(cA, 0.90), eB = mulc(cB, 0.90);
     quadGrad(pathMesh, a0, midA0, midB0, b0, eA, cA, cB, eB, 0);
     quadGrad(pathMesh, midA0, midA1, midB1, midB0, cA, cA, cB, cB, 0);
