@@ -216,6 +216,36 @@
   .chips.scroll::-webkit-scrollbar{display:none}
   .tsec{margin-top:13px}
   .tsec .lab{margin-bottom:2px}
+  /* ── 📚 주제 보기 아코디언 (대주제 접기 → 누르면 소주제 펼침) ── */
+  .tacc{border-top:1px dashed #EDF2EE}
+  .tacc:first-of-type{border-top:0}
+  .tacc-h{
+    display:flex;align-items:center;gap:7px;width:100%;min-height:40px;
+    padding:7px 8px;margin:0;box-sizing:border-box;
+    background:transparent;border:0;border-radius:10px;
+    font-family:inherit;text-align:left;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .tacc-h:active{background:var(--sage2)}
+  .tacc.open > .tacc-h{background:var(--sage2)}
+  .tacc-ico{flex:0 0 auto;font-size:14px;line-height:1.1}
+  .tacc-t{
+    flex:1 1 auto;min-width:0;
+    font-size:12.8px;font-weight:700;color:#2A4438;line-height:1.35;
+    word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .tacc-n{
+    flex:0 0 auto;font-size:10.5px;font-weight:700;color:#4E8E6C;
+    background:var(--sage);border-radius:999px;padding:2px 7px;
+    line-height:1.3;font-variant-numeric:tabular-nums;
+  }
+  .tacc-ch{
+    flex:0 0 auto;width:11px;text-align:center;
+    font-size:10px;color:#93AFA1;line-height:1;
+  }
+  .tacc-b{padding:1px 2px 9px}
+  .tacc-b[hidden]{display:none}
+  .tacc-b .chips{margin-top:6px}
   /* ── 💊 건강기능식품 섹션 ── */
   .sec.sup{
     background:linear-gradient(180deg,#FCF8EF 0%,#F8F3E6 100%);
@@ -33052,14 +33082,80 @@
     ["📖 블렌딩 가이드 북 · 나", [["난소", "난소"], ["난소낭종", "난소낭종"], ["남성 관리", "남성 관리"], ["남섬 (책 표기)", "남섬"], ["남종 (책 표기)", "남종"], ["낭포(물혹)", "낭포"], ["내반족", "내반족"], ["내분비계(호르몬조절)", "내분비계 호르몬조절"], ["녹내장", "녹내장"], ["농가진", "농가진"], ["뇌건강", "뇌건강"], ["뇌손상", "뇌손상"], ["뇌염", "뇌염"], ["뇌졸중(근육마비)", "뇌졸중 근육마비"], ["뇌졸중(중풍)", "뇌졸중"], ["뇌종양", "뇌종양"], ["뇌진탕", "뇌진탕"], ["누관막힘(눈물길)", "누관막힘"], ["눈꺼풀 처짐", "눈꺼풀 처짐"], ["눈 떨림(안검연축)", "눈 떨림"], ["늑막염", "늑막염"]]]
   ];
 
+  /* 대주제 이름에서 앞의 에모지와 끝의 '· 45' 같은 개수를 분리 (배지는 따로 보여 줍니다) */
+  function splitGroupTitle(name){
+    var s = String(name || '').trim();
+    var ico = '', rest = s;
+    var cps = Array.from(s);
+    if (cps.length && !/[\w\u3131-\uD7A3]/.test(cps[0])){
+      ico = cps[0];
+      rest = s.slice(ico.length).trim();
+    }
+    rest = rest.replace(/\s*[·・]\s*\d+\s*$/, '').trim();
+    return { ico: ico, t: rest || s };
+  }
+
+  var topicSeq = 0;
   function showTopics(){
-    var h = '<p><strong>전체 주제</strong>예요. 궁금한 것을 눌러 주세요 👇</p>';
-    TOPIC_GROUPS.forEach(function(g){
-      h += '<div class="tsec"><div class="lab">' + esc(g[0]) + '</div>' + chipsHTML(g[1]) + '</div>';
+    topicSeq++;
+    var uid = 'ta' + topicSeq;
+    var h = '<p><strong>주제 보기</strong> · 큰 갈래를 누르면 주제가 펼쳐져요 👇</p>';
+    TOPIC_GROUPS.forEach(function(g, i){
+      var nm = splitGroupTitle(g[0]);
+      var n = g[1].length;
+      h += '<div class="tacc" data-tacc="' + uid + '-' + i + '">' +
+             '<button type="button" class="tacc-h" data-acc="' + uid + '-' + i + '" ' +
+               'aria-expanded="false" aria-controls="b' + uid + '-' + i + '">' +
+               '<span class="tacc-ico">' + esc(nm.ico) + '</span>' +
+               '<span class="tacc-t">' + esc(nm.t) + '</span>' +
+               '<span class="tacc-n">' + n + '개</span>' +
+               '<span class="tacc-ch">▸</span>' +
+             '</button>' +
+             '<div class="tacc-b" id="b' + uid + '-' + i + '" data-accb="' + uid + '-' + i + '" hidden>' +
+               chipsHTML(g[1]) +
+             '</div>' +
+           '</div>';
     });
     var row = addRow('bot', h);
     bindChips(row);
+    bindAccordion(row);
     scrollDown();
+  }
+
+  /* 펼친 소주제가 입력창에 가리지 않게 살짝만 내린다 (대주제 헤더는 화면에 남김) */
+  function revealAcc(head, box){
+    requestAnimationFrame(function(){
+      if (!head || !box || !box.getBoundingClientRect) return;
+      var lr = log.getBoundingClientRect();
+      var br = box.getBoundingClientRect();
+      var hr = head.getBoundingClientRect();
+      if (!br.height) return;
+      var want = br.bottom - lr.bottom + 14;
+      var keepHeader = hr.top - lr.top - 8;
+      var d = Math.min(want, Math.max(0, keepHeader));
+      if (d > 0) log.scrollTop += d;
+    });
+  }
+
+  function bindAccordion(root){
+    var heads = root.querySelectorAll('[data-acc]');
+    for (var i=0;i<heads.length;i++){
+      heads[i].addEventListener('click', function(){
+        var key = this.getAttribute('data-acc');
+        var box = root.querySelector('[data-accb="' + key + '"]');
+        if (!box) return;
+        var open = box.hasAttribute('hidden');
+        if (open){ box.removeAttribute('hidden'); } else { box.setAttribute('hidden', ''); }
+        this.setAttribute('aria-expanded', open ? 'true' : 'false');
+        var wrap = this.parentNode;
+        if (wrap && wrap.classList && typeof wrap.classList.toggle === 'function'){
+          wrap.classList.toggle('open', open);
+        }
+        var ch = this.querySelector('.tacc-ch');
+        if (ch) ch.textContent = open ? '▾' : '▸';
+        if (open) revealAcc(this, box);
+      });
+    }
   }
 
   var menuBtn = document.getElementById('menuBtn');
@@ -35072,7 +35168,7 @@
     if (!wdup) WELCOME_CHIPS.splice(1, 0, ['💛 감정 오일 6종', '감정 오일']);
   })();
 
-  window.__bot = { answerFor: answerFor, findBest: findBest, KB: KB, OILS: OILS, AGES: AGES, reply: reply, calcData: calcData, dropsText: dropsText, TOPIC_GROUPS: TOPIC_GROUPS, WELCOME_CHIPS: WELCOME_CHIPS, QUICK_BAR: QUICK_BAR };
+  window.__bot = { answerFor: answerFor, findBest: findBest, KB: KB, OILS: OILS, AGES: AGES, reply: reply, calcData: calcData, dropsText: dropsText, TOPIC_GROUPS: TOPIC_GROUPS, WELCOME_CHIPS: WELCOME_CHIPS, QUICK_BAR: QUICK_BAR, showTopics: showTopics, splitGroupTitle: splitGroupTitle };
 
   boot();
 })();
