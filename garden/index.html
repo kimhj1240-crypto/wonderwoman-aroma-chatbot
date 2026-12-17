@@ -1285,8 +1285,12 @@ function makeSignTexture(kicker, name, en, wide){
   var g = cv.getContext('2d');
   var TEST = /[?&]signtest=1/.test(location.search);
   if(TEST){
-    g.fillStyle = '#ff00ff'; g.fillRect(0,0,W2,H2);
-    g.fillStyle = '#ffffff'; g.fillRect(W2*0.2, H2*0.4, W2*0.6, H2*0.2);
+    for(var cy2=0; cy2<8; cy2++){
+      for(var cx2=0; cx2<8; cx2++){
+        g.fillStyle = ((cx2+cy2)%2) ? '#ff00ff' : '#ffffff';
+        g.fillRect(cx2*W2/8, cy2*H2/8, W2/8, H2/8);
+      }
+    }
     var tex0 = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, tex0);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
