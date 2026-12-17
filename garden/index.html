@@ -1211,7 +1211,7 @@ function buildWorld(){
     var sy = terrainHeight(sx,sz);
     addBox(posts, sx, sy+0.58, sz, 0.085, 1.18, 0.085, jit(C.wood, rnd(), 0.10), faceAng);
     addBox(posts, sx, sy+1.14, sz, 0.36, 0.07, 0.36, C.wood, faceAng);
-    var bw = wide?1.00:0.72, bh = wide?0.44:0.36;
+    var bw = wide?1.04:0.86, bh = wide?0.46:0.42;
     addBox(posts, sx, sy+0.94, sz, bw+0.05, bh+0.05, 0.035, mulc(C.wood,0.82), faceAng);
     var bm = newMesh();
     var hw=bw/2-0.02, hh=bh/2-0.02;
@@ -1283,6 +1283,20 @@ function makeSignTexture(kicker, name, en, wide){
   cv.height = 256;
   var W2 = cv.width, H2 = cv.height;
   var g = cv.getContext('2d');
+  var TEST = /[?&]signtest=1/.test(location.search);
+  if(TEST){
+    g.fillStyle = '#ff00ff'; g.fillRect(0,0,W2,H2);
+    g.fillStyle = '#ffffff'; g.fillRect(W2*0.2, H2*0.4, W2*0.6, H2*0.2);
+    var tex0 = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex0);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cv);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    return tex0;
+  }
   g.fillStyle = '#f7f0e1';
   g.fillRect(0,0,W2,H2);
   var grd = g.createLinearGradient(0,0,0,H2);
@@ -2213,7 +2227,7 @@ function setPreset(name){
   var map = {
     entrance: { s: 1.2, yaw: 0.0, pitch: -0.055 },
     walk:     { s: L*0.36, yaw: 0.12, pitch: -0.03 },
-    scent:    { s: L*0.57 - 4.2, scent: 3, pitch: -0.01 },
+    scent:    { s: L*0.25 - 4.0, scent: 1, pitch: -0.02 },
     sea:      { s: L*0.995, look: { x: -15, z: -168 }, pitch: -0.01 },
     library:  { s: L*0.80, look: LIB, pitch: 0.01 }
   };
