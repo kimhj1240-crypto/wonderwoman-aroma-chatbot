@@ -321,7 +321,7 @@ function fbm(x,y){
 /* ---------------- world constants ---------------- */
 var WATER_Y   = -2.6;
 var TERRACE_Y = 3.45;
-var LIB       = { x:-6.0, z:-97.0, y:3.45 };
+var LIB       = { x:-4.0, z:-92.0, y:3.20 };
 var EYE_H     = 1.62;
 var FOG_K     = 0.0042;
 var SUN_DIR   = norm3([-0.24, 0.255, -0.935]);
@@ -340,8 +340,8 @@ function baseHeight(x,z){
   h += 5.0*smoothstep(38,120,-x);
   h += 4.2*smoothstep(48,135,x);
   h += 3.0*smoothstep(64,150,z);
-  h += 3.4*smoothstep(56,74,-z)*(1.0-smoothstep(84,102,-z));
-  h -= 15.0*smoothstep(86,112,-z);
+  h += 3.4*smoothstep(56,72,-z)*(1.0-smoothstep(72,86,-z));
+  h -= 9.5*smoothstep(76,96,-z);
   return h;
 }
 
@@ -456,7 +456,7 @@ function terrainHeight(x,z){
   h = lerp(pi.y + 0.015, h, smoothstep(2.2, 9.0, pi.d));
 
   // 전망대(테라스)
-  var tf = boxFactor(x, 5.5, 19.5, 2.5) * boxFactor(z, -87.0, -75.0, 2.5);
+  var tf = boxFactor(x, 9.0, 16.5, 2.0) * boxFactor(z, -79.0, -73.0, 2.0);
   h = lerp(TERRACE_Y, h, 1.0 - tf);
 
   // 도서관 마당
@@ -1121,37 +1121,28 @@ function buildWorld(){
   /* ---------- 전망대(테라스) ---------- */
   var terrace = newMesh();
   (function(){
-    // 바닥포장 (잔돌이 섞인 밝은 돌)
-    var NX=8, NZ=6;
+    // 길 끝의 작은 돌마당
+    var NX=4, NZ=3;
     for(var gi=0; gi<NX; gi++){
       for(var gj=0; gj<NZ; gj++){
-        var x0=6.0 + gi*(13.0/NX), x1=x0+13.0/NX;
-        var z0=-86.6 + gj*(10.4/NZ), z1=z0+10.4/NZ;
-        var cA = mulc(mixc(C.stone, C.pathWorn, 0.30), 0.93 + vnoise(gi*1.7, gj*2.3)*0.14);
-        var cB = mulc(cA, 0.972);
+        var x0=9.4 + gi*(6.4/NX), x1=x0+6.4/NX;
+        var z0=-78.6 + gj*(5.2/NZ), z1=z0+5.2/NZ;
+        var cA = mulc(mixc(C.stone, C.pathWorn, 0.28), 0.94 + vnoise(gi*1.7, gj*2.3)*0.12);
+        var cB = mulc(cA, 0.975);
         quadGrad(terrace, [x0,TERRACE_Y+0.02,z1], [x1,TERRACE_Y+0.02,z1],
                           [x1,TERRACE_Y+0.02,z0], [x0,TERRACE_Y+0.02,z0],
                  cA, cA, cB, cB, 0);
       }
     }
-    // 경계 돌
-    for(var bx=6; bx<19.2; bx+=1.15){
-      addBox(terrace, bx, TERRACE_Y+0.05, -76.2, 1.05, 0.10, 0.42, mulc(C.stoneDark,1.05), 0);
-    }
-    // 난간 (바다 쪽)
-    addBox(terrace, 12.5, TERRACE_Y+0.14, -86.9, 13.6, 0.36, 0.55, C.stoneDark);
-    addBox(terrace, 12.5, TERRACE_Y+0.47, -86.9, 13.9, 0.30, 0.42, C.stone);
-    addBox(terrace, 12.5, TERRACE_Y+0.65, -86.9, 14.1, 0.08, 0.50, mixc(C.stone,C.wallCream,0.3));
-    // 도서관으로 이어지는 돌길
-    var pEnd = { x: 6.5, z: -81.0 };
-    var libDoor = { x: LIB.x + 3.0, z: LIB.z + 9.2 };
-    var steps2 = 26;
-    for(var si2=0; si2<steps2; si2++){
-      var t2 = si2/(steps2-1);
-      var sx = lerp(pEnd.x, libDoor.x, t2);
-      var sz = lerp(pEnd.z, libDoor.z, t2);
-      var sy = terrainHeight(sx,sz)+0.03;
-      addBox(terrace, sx, sy, sz, 1.7, 0.06, 1.05, jit(mixc(C.pathA,C.stone,0.45), rnd(), 0.08), 0.1);
+    // 바다를 향한 낮은 돌벤치
+    addBox(terrace, 12.6, TERRACE_Y+0.40, -79.6, 2.2, 0.12, 0.55, mulc(C.stone,1.02));
+    addBox(terrace, 11.7, TERRACE_Y+0.20, -79.6, 0.22, 0.40, 0.48, C.stoneDark);
+    addBox(terrace, 13.5, TERRACE_Y+0.20, -79.6, 0.22, 0.40, 0.48, C.stoneDark);
+    // 끝을 알리는 작은 돌기둥 두 개
+    for(var s2=0; s2<2; s2++){
+      var px = 9.8 + s2*5.6;
+      addBox(terrace, px, TERRACE_Y+0.32, -75.6, 0.34, 0.64, 0.34, C.stone);
+      addBox(terrace, px, TERRACE_Y+0.70, -75.6, 0.42, 0.10, 0.42, mixc(C.stone,C.wallCream,0.3));
     }
   })();
   MESH.terrace = terrace;
@@ -1880,8 +1871,8 @@ function render(camInfo){
   gl.uniform3fv(UNI.sea.eye, eye);
   gl.uniform1f(UNI.sea.fog, FOG_K);
   gl.uniform3fv(UNI.sea.fogCol, FOG_COL);
-  gl.uniform3fv(UNI.sea.deep, [0.478,0.604,0.639]);
-  gl.uniform3fv(UNI.sea.light, [0.808,0.855,0.847]);
+  gl.uniform3fv(UNI.sea.deep, [0.365,0.498,0.545]);
+  gl.uniform3fv(UNI.sea.light, [0.702,0.780,0.792]);
   gl.uniform3fv(UNI.sea.sunCol, SUN_COL);
   gl.uniform1f(UNI.sea.time, state.time);
   if(BUF.sea && BUF.sea.count){
@@ -2229,7 +2220,7 @@ function setPreset(name){
     entrance: { s: 1.2, yaw: 0.0, pitch: -0.055 },
     walk:     { s: L*0.36, yaw: 0.12, pitch: -0.03 },
     scent:    { s: L*0.57 - 5.0, scent: 3, pitch: -0.02 },
-    sea:      { s: L*0.995, look: { x: -21, z: -168 }, pitch: 0.0 },
+    sea:      { s: L*0.995, look: { x: -23, z: -165 }, pitch: -0.02 },
     library:  { s: L*0.80, look: LIB, pitch: 0.01 }
   };
   var cfg = map[name] || map.entrance;
