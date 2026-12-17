@@ -1320,6 +1320,7 @@ function makeSignTexture(kicker, name, en, wide){
   g.fillStyle = 'rgba(74,84,66,0.58)';
   g.font = '500 19px -apple-system,system-ui,sans-serif';
   g.fillText(en.toUpperCase().split('').join(' '), W2/2, 186);
+  window.__texInfo = { w: cv.width, h: cv.height, test: TEST };
   var tex = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, tex);
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
@@ -1548,7 +1549,9 @@ var FS_SIGN = [
   'varying float vFog;',
   'uniform sampler2D uTex;',
   'uniform vec3 uFogCol;',
+  'uniform float uUVMode;',
   'void main(){',
+  '  if(uUVMode > 0.5){ gl_FragColor = vec4(vUV, 0.0, 1.0); return; }',
   '  vec4 t = texture2D(uTex, vUV);',
   '  vec3 c = t.rgb * vShade;',
   '  c = mix(c, uFogCol, clamp(vFog, 0.0, 1.0));',
@@ -1620,7 +1623,8 @@ var UNI = {
     eye: gl.getUniformLocation(PROG_SIGN,'uEye'),
     fog: gl.getUniformLocation(PROG_SIGN,'uFog'),
     fogCol: gl.getUniformLocation(PROG_SIGN,'uFogCol'),
-    tex: gl.getUniformLocation(PROG_SIGN,'uTex')
+    tex: gl.getUniformLocation(PROG_SIGN,'uTex'),
+    uvMode: gl.getUniformLocation(PROG_SIGN,'uUVMode')
   }
 };
 
@@ -1905,6 +1909,7 @@ function render(camInfo){
   gl.uniform1f(UNI.sign.fog, FOG_K);
   gl.uniform3fv(UNI.sign.fogCol, FOG_COL);
   gl.uniform1i(UNI.sign.tex, 0);
+  gl.uniform1f(UNI.sign.uvMode, /[?&]uvtest=1/.test(location.search) ? 1 : 0);
   gl.activeTexture(gl.TEXTURE0);
   MESH.boards.forEach(function(b, i){
     var buf = BUF['board'+i];
