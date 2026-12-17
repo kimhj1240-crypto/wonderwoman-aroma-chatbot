@@ -341,7 +341,7 @@ function baseHeight(x,z){
   h += 4.2*smoothstep(48,135,x);
   h += 3.0*smoothstep(64,150,z);
   h += 3.4*smoothstep(56,72,-z)*(1.0-smoothstep(72,86,-z));
-  h -= 9.5*smoothstep(76,96,-z);
+  h -= 12.5*smoothstep(78,88,-z);
   return h;
 }
 
@@ -2235,7 +2235,7 @@ function setPreset(name){
     entrance: { s: 1.2, yaw: 0.0, pitch: -0.055 },
     walk:     { s: L*0.36, yaw: 0.12, pitch: -0.03 },
     scent:    { s: L*0.09 - 3.6, scent: 0, pitch: -0.03 },
-    sea:      { s: L*0.995, look: { x: -26, z: -150 }, pitch: -0.03 },
+    sea:      { s: L*0.995, look: { x: -26, z: -150 }, pitch: -0.07 },
     library:  { s: L*0.80, look: LIB, pitch: 0.01 }
   };
   var cfg = map[name] || map.entrance;
