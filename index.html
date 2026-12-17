@@ -33086,10 +33086,11 @@
   function splitGroupTitle(name){
     var s = String(name || '').trim();
     var ico = '', rest = s;
-    var cps = Array.from(s);
-    if (cps.length && !/[\w\u3131-\uD7A3]/.test(cps[0])){
-      ico = cps[0];
-      rest = s.slice(ico.length).trim();
+    // 첫 토막(공백 앞)이 글자를 포함하지 않으면 그게 에모지다 (☀️처럼 두 코드포인트인 에모지도 통째로)
+    var m = s.match(/^(\S+)\s+([\s\S]+)$/);
+    if (m && !/[\w\u3131-\uD7A3]/.test(m[1])){
+      ico = m[1];
+      rest = m[2].trim();
     }
     rest = rest.replace(/\s*[·・]\s*\d+\s*$/, '').trim();
     return { ico: ico, t: rest || s };
