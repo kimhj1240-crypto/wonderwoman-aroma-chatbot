@@ -837,6 +837,14 @@ function buildWorld(){
         mulc(colP,0.90), mulc(colP,0.90), colP, 0.8);
     }
   }
+  for(i=0;i<220;i++){
+    var ax = 4 + rnd()*18, az = -74 - rnd()*12;
+    var ay = terrainHeight(ax,az);
+    if(ay < WATER_Y + 0.4) continue;
+    var nbase = mixc(C.grassDeep, C.grassMid, rnd()*0.8);
+    var ntip = mixc(C.grassMid, C.grassLight, 0.5 + rnd()*0.5);
+    tuft(ax, ay, az, 0.6 + rnd()*0.7, nbase, ntip, 0.6);
+  }
   MESH.grass = grass;
 
   /* ---------- 들꽃 (군집) ---------- */
@@ -1465,7 +1473,7 @@ var VS_SEA = [
   'void main(){',
   '  vWorld = aPos;',
   '  vDist = distance(aPos, uEye);',
-  '  vFog = 1.0 - exp(-vDist * uFog * 0.38);',
+  '  vFog = 1.0 - exp(-vDist * uFog * 0.46);',
   '  gl_Position = uVP * vec4(aPos, 1.0);',
   '}'
 ].join('\n');
@@ -1475,7 +1483,7 @@ var FS_SEA = [
   'varying vec3 vWorld;',
   'varying float vFog;',
   'varying float vDist;',
-  'uniform vec3 uFogCol, uDeep, uLight, uSunCol;',
+  'uniform vec3 uFogCol, uDeep, uLight, uSunCol, uSeaHaze;',
   'uniform float uTime;',
   'void main(){',
   '  float t = clamp(vDist / 560.0, 0.0, 1.0);',
@@ -1484,7 +1492,7 @@ var FS_SEA = [
   '  float g2 = sin(vWorld.x * 0.14 - vWorld.z * 0.05 - uTime * 0.13) * 0.5 + 0.5;',
   '  float spec = pow(g1 * g2, 14.0);',
   '  col += uSunCol * spec * 0.18 * smoothstep(1.0, 0.15, t);',
-  '  col = mix(col, uFogCol, clamp(vFog, 0.0, 1.0));',
+  '  col = mix(col, uSeaHaze, clamp(vFog, 0.0, 1.0));',
   '  gl_FragColor = vec4(col, 1.0);',
   '}'
 ].join('\n');
@@ -1604,6 +1612,7 @@ var UNI = {
     eye: gl.getUniformLocation(PROG_SEA,'uEye'),
     fog: gl.getUniformLocation(PROG_SEA,'uFog'),
     fogCol: gl.getUniformLocation(PROG_SEA,'uFogCol'),
+    seaHaze: gl.getUniformLocation(PROG_SEA,'uSeaHaze'),
     deep: gl.getUniformLocation(PROG_SEA,'uDeep'),
     light: gl.getUniformLocation(PROG_SEA,'uLight'),
     sunCol: gl.getUniformLocation(PROG_SEA,'uSunCol'),
@@ -1885,8 +1894,9 @@ function render(camInfo){
   gl.uniform3fv(UNI.sea.eye, eye);
   gl.uniform1f(UNI.sea.fog, FOG_K);
   gl.uniform3fv(UNI.sea.fogCol, FOG_COL);
-  gl.uniform3fv(UNI.sea.deep, [0.278,0.416,0.490]);
-  gl.uniform3fv(UNI.sea.light, [0.529,0.659,0.706]);
+  gl.uniform3fv(UNI.sea.seaHaze, [0.784,0.831,0.843]);
+  gl.uniform3fv(UNI.sea.deep, [0.239,0.400,0.478]);
+  gl.uniform3fv(UNI.sea.light, [0.478,0.627,0.678]);
   gl.uniform3fv(UNI.sea.sunCol, SUN_COL);
   gl.uniform1f(UNI.sea.time, state.time);
   if(BUF.sea && BUF.sea.count){
