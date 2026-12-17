@@ -609,7 +609,7 @@ function buildWorld(){
     return true;
   }
   function inTerrace(x,z){
-    return (x>3 && x<22 && z>-90 && z<-72);
+    return (x>8 && x<18.5 && z>-79.5 && z<-71.5);
   }
 
   /* ---------- 자리 잡기: 나무 ---------- */
@@ -1122,9 +1122,9 @@ function buildWorld(){
   var terrace = newMesh();
   (function(){
     // 전망 지점의 낮은 돌벤치
-    addBox(terrace, 12.9, TERRACE_Y+0.38, -76.6, 2.1, 0.11, 0.52, mulc(C.stone,1.03));
-    addBox(terrace, 12.0, TERRACE_Y+0.18, -76.6, 0.20, 0.38, 0.46, C.stoneDark);
-    addBox(terrace, 13.8, TERRACE_Y+0.18, -76.6, 0.20, 0.38, 0.46, C.stoneDark);
+    addBox(terrace, 16.4, TERRACE_Y+0.38, -77.6, 2.0, 0.11, 0.52, mulc(C.stone,1.03), 0.25);
+    addBox(terrace, 15.6, TERRACE_Y+0.18, -77.6, 0.20, 0.38, 0.46, C.stoneDark, 0.25);
+    addBox(terrace, 17.3, TERRACE_Y+0.18, -77.6, 0.20, 0.38, 0.46, C.stoneDark, 0.25);
     // 길 끝 표시 돌 두 개
     for(var s2=0; s2<2; s2++){
       var px = 10.4 + s2*5.0;
@@ -1353,6 +1353,7 @@ var VS_SCENE = [
   'uniform vec3 uEye, uSun, uSunCol, uSkyAmb, uGrdAmb;',
   'uniform float uTime, uFog;',
   'varying vec3 vCol;',
+  'varying vec3 vW;',
   'varying float vFog;',
   'void main(){',
   '  vec3 p = aPos;',
@@ -1362,6 +1363,7 @@ var VS_SCENE = [
   '    p.z += cos(t*1.05 + aPos.x*0.42 + aPos.z*0.71) * 0.060 * aSway;',
   '  }',
   '  gl_Position = uVP * vec4(p, 1.0);',
+  '  vW = p;',
   '  float d = distance(p, uEye);',
   '  vFog = 1.0 - exp(-d * uFog);',
   '  vec3 n = normalize(aNor);',
@@ -1379,10 +1381,14 @@ var VS_SCENE = [
 var FS_SCENE = [
   'precision mediump float;',
   'varying vec3 vCol;',
+  'varying vec3 vW;',
   'varying float vFog;',
   'uniform vec3 uFogCol;',
   'void main(){',
-  '  vec3 c = mix(vCol, uFogCol, clamp(vFog, 0.0, 1.0));',
+  '  vec3 c = vCol;',
+  '  float n = sin(vW.x * 1.37 + sin(vW.z * 0.91)) * sin(vW.z * 1.61 + sin(vW.x * 0.77));',
+  '  c *= 0.955 + 0.050 * (n * 0.5 + 0.5);',
+  '  c = mix(c, uFogCol, clamp(vFog, 0.0, 1.0));',
   '  gl_FragColor = vec4(c, 1.0);',
   '}'
 ].join('\n');
