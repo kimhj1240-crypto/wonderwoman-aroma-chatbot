@@ -1228,6 +1228,10 @@ function buildWorld(){
     var A=tp(c0), B=tp(c1), Cc=tp(c2), D=tp(c3);
     tri(bm, A,B,Cc, C.wallCream, 0, [f0,f1,f2]);
     tri(bm, A,Cc,D, C.wallCream, 0, [f0,f2,f3]);
+    // 뒷면은 나무 결
+    var Ab=tp([c0[0],c0[1],-0.006]), Bb=tp([c1[0],c1[1],-0.006]), Cb=tp([c2[0],c2[1],-0.006]), Db=tp([c3[0],c3[1],-0.006]);
+    tri(bm, Bb,Ab,Db, mulc(C.wood,0.92), 0, [f1,f0,f3]);
+    tri(bm, Bb,Db,Cb, mulc(C.wood,0.92), 0, [f1,f3,f2]);
     var skull = sy+0.94;
     boards.push({ mesh:bm, kicker:kicker, name2:name2, en:en, index:boards.length,
       x:sx, y:skull, z:sz, scent:null, wide: !!wide });
@@ -1307,25 +1311,31 @@ function makeSignTexture(kicker, name, en, wide){
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     return tex0;
   }
-  g.fillStyle = '#f7f0e1';
+  g.fillStyle = '#f8f2e4';
   g.fillRect(0,0,W2,H2);
   var grd = g.createLinearGradient(0,0,0,H2);
-  grd.addColorStop(0,'rgba(255,252,245,0.95)');
-  grd.addColorStop(1,'rgba(236,226,206,0.95)');
+  grd.addColorStop(0,'rgba(255,253,247,1)');
+  grd.addColorStop(1,'rgba(236,227,208,1)');
   g.fillStyle = grd; g.fillRect(0,0,W2,H2);
-  g.strokeStyle = 'rgba(74,84,66,0.32)';
-  g.lineWidth = 3;
-  g.strokeRect(12,12,W2-24,H2-24);
+  // 상단 띠
+  g.fillStyle = '#4a5a45';
+  g.fillRect(0,0,W2,H2*0.20);
+  g.fillStyle = 'rgba(248,242,228,0.92)';
   g.textAlign = 'center';
-  g.fillStyle = 'rgba(160,128,80,0.95)';
-  g.font = '600 16px -apple-system,"Malgun Gothic",system-ui,sans-serif';
-  g.fillText(kicker, W2/2, 62);
-  g.fillStyle = '#38402e';
-  g.font = '600 52px -apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
-  g.fillText(name, W2/2, 146);
-  g.fillStyle = 'rgba(74,84,66,0.58)';
-  g.font = '500 17px -apple-system,system-ui,sans-serif';
-  g.fillText(en.toUpperCase().split('').join(' '), W2/2, 182);
+  g.font = '600 30px -apple-system,"Malgun Gothic",system-ui,sans-serif';
+  g.fillText(kicker, W2/2, H2*0.145);
+  // 테두리
+  g.strokeStyle = 'rgba(74,84,66,0.30)';
+  g.lineWidth = 4;
+  g.strokeRect(22, H2*0.20+14, W2-44, H2*0.80-30);
+  // 이름
+  g.fillStyle = '#333c2c';
+  g.font = '600 96px -apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
+  g.fillText(name, W2/2, H2*0.68);
+  // 영문
+  g.fillStyle = 'rgba(74,84,66,0.60)';
+  g.font = '500 24px -apple-system,system-ui,sans-serif';
+  g.fillText(en.toUpperCase().split('').join(' '), W2/2, H2*0.90);
   window.__texInfo = { w: cv.width, h: cv.height, test: TEST };
   var tex = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, tex);
