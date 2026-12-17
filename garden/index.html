@@ -496,6 +496,10 @@ function quad(m,a,b,c,d,col,sway,uvs){
   tri(m,a,b,c,col,sway, uvs?[uvs[0],uvs[1],uvs[2]]:null);
   tri(m,a,c,d,col,sway, uvs?[uvs[0],uvs[2],uvs[3]]:null);
 }
+function triUp(m,a,b,c,ca,cb,cc,sway){
+  var n=[0,1,0];
+  vert(m,a,n,ca,sway); vert(m,b,n,cb,sway); vert(m,c,n,cc,sway);
+}
 function quadGrad(m,a,b,c,d,ca,cb,cc,cd,sway){
   triGrad(m,a,b,c,ca,cb,cc,sway);
   triGrad(m,a,c,d,ca,cc,cd,sway);
@@ -715,9 +719,9 @@ function buildWorld(){
       var n = norm3([gn[idxa*3], gn[idxa*3+1], gn[idxa*3+2]]);
       var nz1 = fbm(x*0.045+11.3, z*0.045-4.7);
       var nz2 = fbm(x*0.16-3.1, z*0.16+8.2);
-      var col = mixc(C.grassMid, C.grassLight, clamp(nz1*1.25-0.1,0,1));
-      col = mixc(col, C.grassDeep, clamp((nz2-0.42)*1.4,0,1)*0.9);
-      col = mixc(col, C.grassDry, clamp((nz1-0.62)*1.6,0,1)*0.45);
+      var col = mixc(C.grassMid, C.grassLight, clamp(nz1*1.5-0.22,0,1));
+      col = mixc(col, C.grassDeep, clamp((nz2-0.40)*1.6,0,1)*1.0);
+      col = mixc(col, C.grassDry, clamp((nz1-0.60)*2.0,0,1)*0.55);
       var pd = nearestPathInfo(x,z).d;
       if(pd < 3.4) col = mixc(col, C.pathWorn, smoothstep(3.4,2.0,pd)*0.45);
       if(y < WATER_Y+2.0 && z < -80){
@@ -794,7 +798,7 @@ function buildWorld(){
       var ang = b*1.05 + rnd()*0.9;
       var dx = Math.cos(ang)*w, dz = Math.sin(ang)*w;
       var tipx = x + Math.cos(ang)*0.06*scale, tipz = z + Math.sin(ang)*0.06*scale;
-      triGrad(grass, [x-dx, y, z-dz], [x+dx, y, z+dz], [tipx, y+h, tipz],
+      triUp(grass, [x-dx, y, z-dz], [x+dx, y, z+dz], [tipx, y+h, tipz],
         baseC, baseC, tipC, swayAmt);
     }
   }
@@ -827,9 +831,9 @@ function buildWorld(){
     for(var b2=0;b2<3;b2++){
       var ang2 = b2*1.05 + rnd();
       var wx = Math.cos(ang2)*0.04, wz=Math.sin(ang2)*0.04;
-      triGrad(grass,
+      triUp(grass,
         [x3-wx,y3,z3-wz],[x3+wx,y3,z3+wz],[x3+Math.cos(ang2)*0.15*hh, y3+hh, z3+Math.sin(ang2)*0.15*hh],
-        mulc(colP,0.88), mulc(colP,0.88), colP, 0.8);
+        mulc(colP,0.90), mulc(colP,0.90), colP, 0.8);
     }
   }
   MESH.grass = grass;
@@ -841,7 +845,7 @@ function buildWorld(){
     var sW = rnd()*PATH.length;
     var pw = pathAt(sW);
     var sideW = rnd()<0.5?-1:1;
-    var dW = 1.6 + Math.pow(rnd(),0.9)*7;
+    var dW = 1.2 + Math.pow(rnd(),1.1)*6;
     var cx0 = pw.x + pw.rx*sideW*dW;
     var cz0 = pw.z + pw.rz*sideW*dW;
     if(inTerrace(cx0,cz0)) continue;
@@ -927,8 +931,8 @@ function buildWorld(){
     var sx = t.x - SUN_DIR[0]*1.9*t.scale;
     var sz = t.z - SUN_DIR[2]*1.9*t.scale;
     var sy = terrainHeight(sx,sz)+0.035;
-    addEllipsoid(shadows, sx, sy, sz, 2.4*t.scale, 0.025, 2.0*t.scale, 9, 3,
-      function(){ return [0.225,0.286,0.196]; }, 0);
+    addEllipsoid(shadows, sx, sy, sz, 2.7*t.scale, 0.025, 2.2*t.scale, 9, 3,
+      function(){ return [0.176,0.231,0.157]; }, 0);
   });
   MESH.shadows = shadows;
 
@@ -957,8 +961,8 @@ function buildWorld(){
     triGrad(m,[x,y,z-w],[x,y,z+w],[x+0.02,y+h,z], mulc(colBase,0.80), mulc(colBase,0.80), colTip, 0.3);
   }
   function leafCross(m,x,y,z,h,w,col,sway){
-    triGrad(m,[x-w,y,z],[x+w,y,z],[x,y+h,z], mulc(col,0.8), mulc(col,0.8), col, sway);
-    triGrad(m,[x,y,z-w],[x,y,z+w],[x,y+h,z], mulc(col,0.75), mulc(col,0.75), col, sway);
+    triUp(m,[x-w,y,z],[x+w,y,z],[x,y+h,z], mulc(col,0.82), mulc(col,0.82), col, sway);
+    triUp(m,[x,y,z-w],[x,y,z+w],[x,y+h,z], mulc(col,0.76), mulc(col,0.76), col, sway);
   }
 
   scentSpots.forEach(function(spot, si){
