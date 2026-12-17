@@ -1216,9 +1216,15 @@ function buildWorld(){
   var boards = [];
   function addSign(sx, sz, faceAng, kicker, name2, en, wide){
     var sy = terrainHeight(sx,sz);
-    addBox(posts, sx, sy+0.58, sz, 0.085, 1.18, 0.085, jit(C.wood, rnd(), 0.10), faceAng);
-    addBox(posts, sx, sy+1.20, sz, 0.36, 0.07, 0.36, C.wood, faceAng);
     var bw = wide?1.04:0.86, bh = wide?0.46:0.42;
+    // 기둥은 판의 오른쪽 바깥에 세워 글자를 가리지 않게
+    var pox = sx + Math.cos(faceAng)*(bw*0.5+0.07);
+    var poz = sz - Math.sin(faceAng)*(bw*0.5+0.07);
+    addBox(posts, pox, sy+0.58, poz, 0.075, 1.18, 0.075, jit(C.wood, rnd(), 0.10), faceAng);
+    addBox(posts, pox, sy+1.19, poz, 0.28, 0.06, 0.28, C.wood, faceAng);
+    // 판과 기둥을 잇는 짧은 받침
+    addBox(posts, sx + Math.cos(faceAng)*(bw*0.5), sy+0.90, sz - Math.sin(faceAng)*(bw*0.5),
+      0.12, 0.05, 0.05, C.wood, faceAng);
     var bm = newMesh();
     var hw=bw/2, hh=bh/2;
     var c0=[-hw, hh,0], c1=[hw, hh,0], c2=[hw,-hh,0], c3=[-hw,-hh,0];
