@@ -323,7 +323,7 @@ var WATER_Y   = -2.6;
 var TERRACE_Y = 3.45;
 var LIB       = { x:-10.0, z:-108.0, y:3.00 };
 var EYE_H     = 1.62;
-var FOG_K     = 0.0042;
+var FOG_K     = 0.0048;
 var SUN_DIR   = norm3([-0.24, 0.255, -0.935]);
 var SKY_TOP   = [0.498,0.639,0.729];
 var SKY_HOR   = [0.965,0.933,0.875];
@@ -1217,14 +1217,14 @@ function buildWorld(){
   function addSign(sx, sz, faceAng, kicker, name2, en, wide){
     var sy = terrainHeight(sx,sz);
     addBox(posts, sx, sy+0.58, sz, 0.085, 1.18, 0.085, jit(C.wood, rnd(), 0.10), faceAng);
-    addBox(posts, sx, sy+1.14, sz, 0.36, 0.07, 0.36, C.wood, faceAng);
+    addBox(posts, sx, sy+1.20, sz, 0.36, 0.07, 0.36, C.wood, faceAng);
     var bw = wide?1.04:0.86, bh = wide?0.46:0.42;
     var bm = newMesh();
     var hw=bw/2, hh=bh/2;
     var c0=[-hw, hh,0], c1=[hw, hh,0], c2=[hw,-hh,0], c3=[-hw,-hh,0];
     var f0=[0,1], f1=[1,1], f2=[1,0], f3=[0,0];
     var zoff = 0.028;
-    function tp(l){ return rotY([sx+l[0], sy+0.94+l[1], sz+l[2]+zoff], sx, sz, faceAng); }
+    function tp(l){ return rotY([sx+l[0], sy+0.90+l[1], sz+l[2]+zoff], sx, sz, faceAng); }
     var A=tp(c0), B=tp(c1), Cc=tp(c2), D=tp(c3);
     tri(bm, A,B,Cc, C.wallCream, 0, [f0,f1,f2]);
     tri(bm, A,Cc,D, C.wallCream, 0, [f0,f2,f3]);
