@@ -1229,7 +1229,8 @@ function buildWorld(){
   scentSpots.forEach(function(spot, si){
     var p = spot.p;
     var sx = lerp(spot.x, p.x, 0.30), sz = lerp(spot.z, p.z, 0.30);
-    var faceAng = Math.atan2(-p.tx*0.72 - p.rx*spot.side*0.52, -p.tz*0.72 - p.rz*spot.side*0.52);
+    var ap = pathAt(Math.max(0, spot.sc.s*PATH.length - 4.2));
+    var faceAng = Math.atan2(ap.x - sx, ap.z - sz);
     addSign(sx, sz, faceAng, 'NO. 0'+(si+1), spot.sc.name, spot.sc.en, false);
     boards[boards.length-1].scent = spot.sc;
     boards[boards.length-1].scentIndex = si;
@@ -2212,7 +2213,7 @@ function setPreset(name){
   var map = {
     entrance: { s: 1.2, yaw: 0.0, pitch: -0.055 },
     walk:     { s: L*0.36, yaw: 0.12, pitch: -0.03 },
-    scent:    { s: L*0.57 - 3.2, scent: 3, pitch: -0.03 },
+    scent:    { s: L*0.57 - 4.2, scent: 3, pitch: -0.01 },
     sea:      { s: L*0.995, look: { x: -15, z: -168 }, pitch: -0.01 },
     library:  { s: L*0.80, look: LIB, pitch: 0.01 }
   };
@@ -2234,6 +2235,7 @@ function setPreset(name){
   }
   var intro = $('intro');
   if(intro){ intro.classList.add('gone'); setTimeout(function(){ intro.style.display='none'; }, 400); }
+  $('hint').classList.add('gone'); hintShown = false;
   hideCard();
   cardKey = '';
   pinnedUntil = 0;
