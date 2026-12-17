@@ -1434,7 +1434,8 @@ var FS_SKY = [
   '  vec3 col = mix(uHor, uTop, pow(clamp(h, 0.0, 1.0), 0.42));',
   '  col = mix(col, uHor * 1.015, exp(-max(h, 0.0) * 7.0) * 0.55);',
   '  float sd = clamp(dot(d, uSun), 0.0, 1.0);',
-  '  col += uSunCol * (pow(sd, 18.0) * 0.10 + pow(sd, 700.0) * 0.30 + pow(sd, 8000.0) * 0.55);',
+  '  vec3 sunGlow = vec3(1.0, 0.87, 0.70);',
+  '  col += sunGlow * (pow(sd, 10.0) * 0.055 + pow(sd, 260.0) * 0.14 + pow(sd, 6000.0) * 0.26);',
   '  float band = smoothstep(0.04, 0.26, h) * (1.0 - smoothstep(0.55, 0.95, h));',
   '  vec2 cp = d.xz / max(0.22, h + 0.30) * 1.35 + vec2(uTime * 0.004, uTime * 0.0022);',
   '  float cl = 0.0;',
@@ -1448,7 +1449,7 @@ var FS_SKY = [
   '    cl += mix(mix(a1,b1,fp.x), mix(c1,e1,fp.x), fp.y) * amp;',
   '    amp *= 0.5; q2 *= 2.03;',
   '  }',
-  '  col = mix(col, vec3(1.0, 0.99, 0.972), band * smoothstep(0.50, 0.88, cl) * 0.13);',
+  '  col = mix(col, vec3(1.0, 0.99, 0.972), band * smoothstep(0.52, 0.90, cl) * 0.09);',
   '  gl_FragColor = vec4(col, 1.0);',
   '}'
 ].join('\n');
@@ -1504,8 +1505,8 @@ var VS_DUST = [
   '  vec4 mv = uVP * vec4(p, 1.0);',
   '  gl_Position = mv;',
   '  float d = distance(p, uEye);',
-  '  gl_PointSize = clamp(90.0 / max(d, 1.0), 1.0, 3.4);',
-  '  vA = (1.0 - clamp(d / 26.0, 0.0, 1.0)) * 0.5;',
+  '  gl_PointSize = clamp(55.0 / max(d, 1.0), 1.0, 2.1);',
+  '  vA = (1.0 - clamp(d / 20.0, 0.0, 1.0)) * 0.16;',
   '}'
 ].join('\n');
 
