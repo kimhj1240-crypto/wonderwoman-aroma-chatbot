@@ -274,7 +274,7 @@ var C = {
   grassMid  : [0.463,0.573,0.357],
   grassLight: [0.600,0.694,0.443],
   grassDry  : [0.737,0.706,0.494],
-  pathA     : [0.827,0.773,0.663],
+  pathA     : [0.808,0.753,0.639],
   pathB     : [0.745,0.682,0.553],
   pathWorn  : [0.714,0.667,0.549],
   stone     : [0.741,0.722,0.663],
@@ -785,9 +785,9 @@ function buildWorld(){
       var off = half + 0.18 + rnd()*0.16;
       var x2 = p.x + p.rx*sd*off, z2 = p.z + p.rz*sd*off;
       var y2 = terrainHeight(x2,z2);
-      var r = 0.065+rnd()*0.055;
-      addEllipsoid(stoneMesh, x2, y2+0.02, z2, r*1.7, r*0.5, r*1.2, 7, 3,
-        function(){ return jit(C.stone, rnd(), 0.12); }, 0);
+      var r = 0.05+rnd()*0.045;
+      addEllipsoid(stoneMesh, x2, y2+0.015, z2, r*1.6, r*0.38, r*1.15, 7, 3,
+        function(){ return jit(mixc(C.stoneDark, C.stone, 0.35), rnd(), 0.12); }, 0);
     }
   }
   MESH.stones = stoneMesh;
@@ -1211,7 +1211,7 @@ function buildWorld(){
     var sy = terrainHeight(sx,sz);
     addBox(posts, sx, sy+0.58, sz, 0.085, 1.18, 0.085, jit(C.wood, rnd(), 0.10), faceAng);
     addBox(posts, sx, sy+1.14, sz, 0.36, 0.07, 0.36, C.wood, faceAng);
-    var bw = wide?1.02:0.78, bh = wide?0.46:0.40;
+    var bw = wide?1.00:0.72, bh = wide?0.44:0.36;
     addBox(posts, sx, sy+0.94, sz, bw+0.05, bh+0.05, 0.035, mulc(C.wood,0.82), faceAng);
     var bm = newMesh();
     var hw=bw/2-0.02, hh=bh/2-0.02;
@@ -1278,7 +1278,7 @@ function buildWorld(){
 /* ---------------- textures for sign boards ---------------- */
 function makeSignTexture(kicker, name, en, wide){
   var cv = document.createElement('canvas');
-  cv.width = wide ? 512 : 256;
+  cv.width = 512;
   cv.height = 256;
   var W2 = cv.width, H2 = cv.height;
   var g = cv.getContext('2d');
@@ -2212,7 +2212,7 @@ function setPreset(name){
   var map = {
     entrance: { s: 1.2, yaw: 0.0, pitch: -0.055 },
     walk:     { s: L*0.36, yaw: 0.12, pitch: -0.03 },
-    scent:    { s: L*0.57 - 5.0, scent: 3, pitch: -0.02 },
+    scent:    { s: L*0.57 - 3.2, scent: 3, pitch: -0.03 },
     sea:      { s: L*0.995, look: { x: -15, z: -168 }, pitch: -0.01 },
     library:  { s: L*0.80, look: LIB, pitch: 0.01 }
   };
