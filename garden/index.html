@@ -2128,8 +2128,22 @@ canvas.addEventListener('pointercancel', function(){ drag.on = false; }, {passiv
 
 /* walk button — hold */
 var walkBtn = $('walkBtn');
-function walkStart(e){ e.preventDefault(); state.forward = 1; state.auto = false; $('autoBtn').classList.remove('on'); $('autoBtn').textContent='자동 산책'; }
-function walkEnd(e){ state.forward = 0; }
+var walkTapTimer = null, walkPressT = 0;
+function walkStart(e){
+  e.preventDefault();
+  if(walkTapTimer){ clearTimeout(walkTapTimer); walkTapTimer = null; }
+  walkPressT = Date.now();
+  state.forward = 1; state.auto = false;
+  $('autoBtn').classList.remove('on'); $('autoBtn').textContent='자동 산책';
+}
+function walkEnd(e){
+  // 짧게 톡 누르면 한 걸음(약 1.5m), 길게 누르면 계속 걷기
+  if(Date.now() - walkPressT < 240){
+    walkTapTimer = setTimeout(function(){ state.forward = 0; walkTapTimer = null; }, 1150);
+  } else {
+    state.forward = 0;
+  }
+}
 walkBtn.addEventListener('pointerdown', walkStart);
 walkBtn.addEventListener('pointerup', walkEnd);
 walkBtn.addEventListener('pointerleave', walkEnd);
