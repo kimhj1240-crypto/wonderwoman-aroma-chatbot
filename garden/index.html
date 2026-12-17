@@ -698,8 +698,8 @@ function buildWorld(){
     for(var q=0;q<treeList.length;q++){
       var t2=treeList[q];
       var d = Math.hypot(t2.x-x, t2.z-z);
-      var rad = 2.2*t2.scale;
-      if(d < rad) ao -= (1 - d/rad) * 0.20;
+      var rad = 2.6*t2.scale;
+      if(d < rad) ao -= (1 - d/rad) * 0.30;
     }
     for(var q2=0;q2<shrubList.length;q2++){
       var s2=shrubList[q2];
@@ -746,7 +746,7 @@ function buildWorld(){
 
   /* ---------- 길 ---------- */
   var pathMesh = newMesh();
-  var half = 0.98;
+  var half = 0.78;
   for(i=0;i<PATH.pts.length-1;i++){
     var p0=PATH.pts[i], p1=PATH.pts[i+1];
     var w0 = half + 0.09*Math.sin(i*0.23);
@@ -798,12 +798,12 @@ function buildWorld(){
         baseC, baseC, tipC, swayAmt);
     }
   }
-  var grassCount = 1900;
+  var grassCount = 2600;
   for(i=0;i<grassCount;i++){
     var sPos = rnd()*PATH.length;
     var pp = pathAt(sPos);
     var sideG = rnd()<0.5?-1:1;
-    var dist = 1.35 + Math.pow(rnd(),0.75)*20;
+    var dist = 1.15 + Math.pow(rnd(),0.8)*22;
     var gx = pp.x + pp.rx*sideG*dist + (rnd()-0.5)*2.2;
     var gz = pp.z + pp.rz*sideG*dist + (rnd()-0.5)*2.2;
     if(inTerrace(gx,gz)) continue;
@@ -812,7 +812,7 @@ function buildWorld(){
     var base = mixc(C.grassDeep, C.grassMid, rnd()*0.75);
     var tip = mixc(C.grassMid, C.grassLight, 0.55 + rnd()*0.45);
     if(rnd()<0.12){ base = mixc(base, C.grassDry, 0.35); tip = mixc(tip, C.grassDry, 0.55); }
-    tuft(gx, gy, gz, 0.8 + near*1.0 + rnd()*0.4, base, tip, 0.55 + near*0.45);
+    tuft(gx, gy, gz, 0.9 + near*1.3 + rnd()*0.5, base, tip, 0.55 + near*0.45);
   }
   // 길가의 키 큰 풀
   for(i=0;i<300;i++){
@@ -899,7 +899,10 @@ function buildWorld(){
         0.085*scale, 0.035*scale, 5, jit(C.trunkDark, rnd(), 0.2), 0.05, 0.12);
     }
     var baseC = kind===0 ? C.leafMid : (kind===2 ? C.leafLight : C.leafDeep);
-    if(rnd() < 0.16) baseC = mixc([0.847,0.780,0.769], C.leafMid, 0.25); // 꽃나무
+    var tr = rnd();
+    if(tr < 0.30) baseC = mixc(baseC, [0.694,0.729,0.435], 0.55);      // 연한 연둣빛
+    else if(tr < 0.50) baseC = mixc(baseC, C.leafDeep, 0.45);           // 깊은 초록
+    if(rnd() < 0.14) baseC = mixc([0.878,0.812,0.796], C.leafMid, 0.20); // 꽃나무
     var blobs = 5 + Math.floor(rnd()*3);
     for(var b2=0;b2<blobs;b2++){
       var r2 = (0.95 + rnd()*0.75)*scale;
@@ -917,6 +920,17 @@ function buildWorld(){
   }
   treeList.forEach(makeTree);
   MESH.trees = trees;
+
+  /* ---------- 나무 그늘 (바닥에 드리우는 부드러운 그늘) ---------- */
+  var shadows = newMesh();
+  treeList.forEach(function(t){
+    var sx = t.x - SUN_DIR[0]*1.9*t.scale;
+    var sz = t.z - SUN_DIR[2]*1.9*t.scale;
+    var sy = terrainHeight(sx,sz)+0.035;
+    addEllipsoid(shadows, sx, sy, sz, 2.4*t.scale, 0.025, 2.0*t.scale, 9, 3,
+      function(){ return [0.225,0.286,0.196]; }, 0);
+  });
+  MESH.shadows = shadows;
 
   /* ---------- 관목 ---------- */
   var shrubs = newMesh();
@@ -1254,12 +1268,12 @@ function buildWorld(){
   /* ---------- 먼 산 (지평선) ---------- */
   var far = newMesh();
   var farHills = [
-    [-260,-330,120,9],[-90,-380,150,11],[120,-340,130,8],[300,-300,160,10],
-    [-420,-260,140,7],[420,-250,150,8]
+    [-300,-330,130,22],[-90,-400,160,26],[150,-360,150,18],[360,-310,170,22],
+    [-470,-270,150,16],[470,-260,160,18],[20,-470,200,30]
   ];
   farHills.forEach(function(fh){
     addEllipsoid(far, fh[0], WATER_Y-2, fh[1], fh[2], fh[3], fh[2]*0.7, 12, 5,
-      function(nx,ny){ var t=clamp(ny*0.5+0.5,0,1); return mixc([0.451,0.529,0.545],[0.62,0.66,0.65],t); }, 0);
+      function(nx,ny){ var t=clamp(ny*0.5+0.5,0,1); return mixc([0.400,0.494,0.520],[0.58,0.63,0.63],t); }, 0);
   });
   MESH.far = far;
 
@@ -1417,9 +1431,20 @@ var FS_SKY = [
   '  col = mix(col, uHor * 1.015, exp(-max(h, 0.0) * 7.0) * 0.55);',
   '  float sd = clamp(dot(d, uSun), 0.0, 1.0);',
   '  col += uSunCol * (pow(sd, 18.0) * 0.10 + pow(sd, 700.0) * 0.30 + pow(sd, 8000.0) * 0.55);',
-  '  float band = smoothstep(0.05, 0.30, h) * (1.0 - smoothstep(0.62, 1.0, h));',
-  '  float n1 = sin(d.x * 3.1 + d.z * 2.2 + uTime * 0.008) * sin(d.z * 4.3 - d.x * 1.7);',
-  '  col = mix(col, vec3(1.0, 0.99, 0.965), band * smoothstep(0.35, 0.95, n1 * 0.5 + 0.5) * 0.14);',
+  '  float band = smoothstep(0.04, 0.26, h) * (1.0 - smoothstep(0.55, 0.95, h));',
+  '  vec2 cp = d.xz / max(0.22, h + 0.30) * 1.35 + vec2(uTime * 0.004, uTime * 0.0022);',
+  '  float cl = 0.0;',
+  '  float amp = 0.5; vec2 q2 = cp;',
+  '  for(int oi=0; oi<4; oi++){',
+  '    vec2 ip = floor(q2); vec2 fp = fract(q2); fp = fp*fp*(3.0-2.0*fp);',
+  '    float a1 = fract(sin(dot(ip, vec2(127.1,311.7))) * 43758.5453);',
+  '    float b1 = fract(sin(dot(ip+vec2(1.0,0.0), vec2(127.1,311.7))) * 43758.5453);',
+  '    float c1 = fract(sin(dot(ip+vec2(0.0,1.0), vec2(127.1,311.7))) * 43758.5453);',
+  '    float e1 = fract(sin(dot(ip+vec2(1.0,1.0), vec2(127.1,311.7))) * 43758.5453);',
+  '    cl += mix(mix(a1,b1,fp.x), mix(c1,e1,fp.x), fp.y) * amp;',
+  '    amp *= 0.5; q2 *= 2.03;',
+  '  }',
+  '  col = mix(col, vec3(1.0, 0.99, 0.972), band * smoothstep(0.42, 0.86, cl) * 0.32);',
   '  gl_FragColor = vec4(col, 1.0);',
   '}'
 ].join('\n');
@@ -1613,7 +1638,7 @@ var signTextures = [];
 var state = {
   s: 0,
   yawOff: 0,
-  pitch: -0.035,
+  pitch: -0.055,
   auto: false,
   forward: 0,
   speed: 0,
@@ -1831,6 +1856,7 @@ function render(camInfo){
   gl.uniform3fv(UNI.scene.fogCol, FOG_COL);
 
   drawScene(BUF.terrain);
+  drawScene(BUF.shadows);
   drawScene(BUF.path);
   drawScene(BUF.terrace);
   drawScene(BUF.stones);
@@ -2197,7 +2223,7 @@ $('enterBtn').addEventListener('click', function(){
 function setPreset(name){
   var L = PATH.length;
   var map = {
-    entrance: { s: 1.2, yaw: 0.0, pitch: -0.04 },
+    entrance: { s: 1.2, yaw: 0.0, pitch: -0.055 },
     walk:     { s: L*0.36, yaw: 0.12, pitch: -0.03 },
     scent:    { s: L*0.57 - 3.2, scent: 3, pitch: -0.05 },
     sea:      { s: L*0.995, look: { x: -21, z: -168 }, pitch: 0.0 },
