@@ -2015,7 +2015,7 @@ function paintCard(label, name, en, line){
   $('cardLine').textContent = line;
 }
 function showCard(key, label, name, en, line, chimeIdx){
-  if(key === cardKey && cardEl.classList.contains('on')) return;
+  if(key === cardKey) return;
   cardKey = key;
   clearTimeout(cardTimer);
   cardEl.classList.remove('on');
