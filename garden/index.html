@@ -274,7 +274,7 @@ var C = {
   grassMid  : [0.463,0.573,0.357],
   grassLight: [0.600,0.694,0.443],
   grassDry  : [0.737,0.706,0.494],
-  pathA     : [0.835,0.776,0.647],
+  pathA     : [0.827,0.773,0.663],
   pathB     : [0.745,0.682,0.553],
   pathWorn  : [0.714,0.667,0.549],
   stone     : [0.741,0.722,0.663],
@@ -324,7 +324,7 @@ var TERRACE_Y = 3.45;
 var LIB       = { x:-6.0, z:-97.0, y:3.45 };
 var EYE_H     = 1.62;
 var FOG_K     = 0.0042;
-var SUN_DIR   = norm3([0.52, 0.30, -0.62]);
+var SUN_DIR   = norm3([-0.24, 0.255, -0.935]);
 var SKY_TOP   = [0.498,0.639,0.729];
 var SKY_HOR   = [0.965,0.933,0.875];
 var FOG_COL   = [0.878,0.869,0.831];
@@ -777,13 +777,13 @@ function buildWorld(){
 
   /* ---------- 길가의 돌 ---------- */
   var stoneMesh = newMesh();
-  for(i=10;i<PATH.pts.length-6;i+=13){
+  for(i=10;i<PATH.pts.length-6;i+=17){
     for(var sd=-1; sd<=1; sd+=2){
       var p = PATH.pts[i];
       var off = half + 0.18 + rnd()*0.16;
       var x2 = p.x + p.rx*sd*off, z2 = p.z + p.rz*sd*off;
       var y2 = terrainHeight(x2,z2);
-      var r = 0.11+rnd()*0.09;
+      var r = 0.065+rnd()*0.055;
       addEllipsoid(stoneMesh, x2, y2+0.02, z2, r*1.7, r*0.5, r*1.2, 7, 3,
         function(){ return jit(C.stone, rnd(), 0.12); }, 0);
     }
@@ -793,7 +793,7 @@ function buildWorld(){
   /* ---------- 풀 ---------- */
   var grass = newMesh();
   function tuft(x,y,z,scale,baseC,tipC,swayAmt){
-    var h = 0.34*scale, w = 0.06*scale;
+    var h = 0.30*scale, w = 0.045*scale;
     for(var b=0;b<3;b++){
       var ang = b*1.05 + rnd()*0.9;
       var dx = Math.cos(ang)*w, dz = Math.sin(ang)*w;
@@ -816,7 +816,7 @@ function buildWorld(){
     var base = mixc(C.grassDeep, C.grassMid, rnd()*0.75);
     var tip = mixc(C.grassMid, C.grassLight, 0.55 + rnd()*0.45);
     if(rnd()<0.12){ base = mixc(base, C.grassDry, 0.35); tip = mixc(tip, C.grassDry, 0.55); }
-    tuft(gx, gy, gz, 0.9 + near*1.3 + rnd()*0.5, base, tip, 0.55 + near*0.45);
+    tuft(gx, gy, gz, 0.55 + near*0.55 + rnd()*0.35, base, tip, 0.55 + near*0.45);
   }
   // 길가의 키 큰 풀
   for(i=0;i<220;i++){
@@ -826,7 +826,7 @@ function buildWorld(){
     var off2 = half + 0.32 + rnd()*1.2;
     var x3=q.x+q.rx*side*off2, z3=q.z+q.rz*side*off2;
     var y3=terrainHeight(x3,z3);
-    var hh = 0.42 + rnd()*0.45;
+    var hh = 0.34 + rnd()*0.34;
     var colP = mixc(C.grassMid, C.grassDry, 0.25+rnd()*0.4);
     for(var b2=0;b2<3;b2++){
       var ang2 = b2*1.05 + rnd();
