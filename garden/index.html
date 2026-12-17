@@ -274,8 +274,8 @@ var C = {
   grassMid  : [0.463,0.573,0.357],
   grassLight: [0.600,0.694,0.443],
   grassDry  : [0.737,0.706,0.494],
-  pathA     : [0.847,0.792,0.667],
-  pathB     : [0.780,0.725,0.596],
+  pathA     : [0.835,0.776,0.647],
+  pathB     : [0.745,0.682,0.553],
   pathWorn  : [0.714,0.667,0.549],
   stone     : [0.741,0.722,0.663],
   stoneDark : [0.588,0.573,0.522],
@@ -325,7 +325,7 @@ var LIB       = { x:-6.0, z:-97.0, y:3.45 };
 var EYE_H     = 1.62;
 var FOG_K     = 0.0042;
 var SUN_DIR   = norm3([0.52, 0.30, -0.62]);
-var SKY_TOP   = [0.451,0.596,0.694];
+var SKY_TOP   = [0.498,0.639,0.729];
 var SKY_HOR   = [0.965,0.933,0.875];
 var FOG_COL   = [0.878,0.869,0.831];
 var SUN_COL   = [1.0,0.902,0.741];
@@ -815,21 +815,21 @@ function buildWorld(){
     tuft(gx, gy, gz, 0.9 + near*1.3 + rnd()*0.5, base, tip, 0.55 + near*0.45);
   }
   // 길가의 키 큰 풀
-  for(i=0;i<300;i++){
+  for(i=0;i<220;i++){
     var sP = rnd()*PATH.length;
     var q = pathAt(sP);
     var side = rnd()<0.5?-1:1;
     var off2 = half + 0.32 + rnd()*1.2;
     var x3=q.x+q.rx*side*off2, z3=q.z+q.rz*side*off2;
     var y3=terrainHeight(x3,z3);
-    var hh = 0.7 + rnd()*0.7;
+    var hh = 0.42 + rnd()*0.45;
     var colP = mixc(C.grassMid, C.grassDry, 0.25+rnd()*0.4);
     for(var b2=0;b2<3;b2++){
       var ang2 = b2*1.05 + rnd();
       var wx = Math.cos(ang2)*0.04, wz=Math.sin(ang2)*0.04;
       triGrad(grass,
         [x3-wx,y3,z3-wz],[x3+wx,y3,z3+wz],[x3+Math.cos(ang2)*0.15*hh, y3+hh, z3+Math.sin(ang2)*0.15*hh],
-        mulc(colP,0.72), mulc(colP,0.72), colP, 0.8);
+        mulc(colP,0.88), mulc(colP,0.88), colP, 0.8);
     }
   }
   MESH.grass = grass;
@@ -1444,7 +1444,7 @@ var FS_SKY = [
   '    cl += mix(mix(a1,b1,fp.x), mix(c1,e1,fp.x), fp.y) * amp;',
   '    amp *= 0.5; q2 *= 2.03;',
   '  }',
-  '  col = mix(col, vec3(1.0, 0.99, 0.972), band * smoothstep(0.42, 0.86, cl) * 0.32);',
+  '  col = mix(col, vec3(1.0, 0.99, 0.972), band * smoothstep(0.50, 0.88, cl) * 0.13);',
   '  gl_FragColor = vec4(col, 1.0);',
   '}'
 ].join('\n');
