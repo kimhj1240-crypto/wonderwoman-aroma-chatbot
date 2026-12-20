@@ -125,7 +125,7 @@
           <a class="cat-card" href="#/learn"><div class="cat-ico">📖</div><h3>아로마 배우기</h3><p>아로마의 이해 8편과 도테라 이야기, 오일 기초 상식</p><div class="cat-count">${counts.learn}편</div></a>
           <a class="cat-card" href="#/lessons"><div class="cat-ico">🎓</div><h3>회원 이용 교육 21편</h3><p>처음 꼭 볼 6편 + 필요할 때 찾아보는 15편 (주문·LRP·배송·디퓨저)</p><div class="cat-count">${counts.lessons}편 · FAQ ${counts.faq}</div></a>
           <a class="cat-card" href="#/resources"><div class="cat-ico">🗂️</div><h3>회원 자료실</h3><p>신규등록 패킷·가입 키트·공식 브로셔·학습 가이드 모음</p><div class="cat-count">${counts.resources}개 자료</div></a>
-          <a class="cat-card" href="#/community"><div class="cat-ico">💬</div><h3>커뮤니티</h3><p>회원 공유 레시피와 체험후기, 궁금해요, 혜택·회사 소식</p><div class="cat-count">글 ${7 + counts.media}</div></a>
+          <a class="cat-card" href="#/community"><div class="cat-ico">💬</div><h3>커뮤니티</h3><p>회원 공유 레시피와 체험후기, 궁금해요, 혜택·회사 소식</p><div class="cat-count">글 9</div></a>
           <a class="cat-card" href="#/videos"><div class="cat-ico">🎬</div><h3>영상 자료실</h3><p>도테라 공식·교육·활용 영상과 방송 속 아로마 이야기</p><div class="cat-count">영상 ${counts.videos} · 방송 ${counts.media}</div></a>
           <a class="cat-card" href="#/more"><div class="cat-ico">🧭</div><h3>비즈니스 · 더보기</h3><p>비즈니스 아카데미 13강, 자주 묻는 질문 223개, 안내</p><div class="cat-count">아카데미 ${counts.academy}강</div></a>
         </div>
@@ -256,7 +256,9 @@
           ${o.scent ? `<p><strong>향</strong> · ${esc(o.scent)}</p>` : ''}
           ${o.story ? `<p><strong>이야기</strong> · ${esc(o.story)}</p>` : ''}
           ${o.tags && o.tags.length ? `<p>${o.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</p>` : ''}
-          ${o.bodyHtml ? `<hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><h2>오일 깊이 알아보기</h2>${rewriteHtml(o.bodyHtml)}` : ''}
+          ${o.harvest && o.harvest.text ? `<div class="notice"><strong>한 병의 이야기</strong> · ${esc(o.harvest.text)}</div>` : ''}
+          ${o.bodyHtml ? `<hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><h2>식물 기본 정보</h2>${rewriteHtml(o.bodyHtml)}` : ''}
+          ${o.pips ? `<p style="font-size:14px"><a href="${esc(o.pips)}" target="_blank" rel="noopener">도테라 공식 제품 정보(PIP) 보기 ↗</a></p>` : ''}
         </div>
         ${prods.length ? `<div class="back-row">${prods.map((p) => `<a class="btn" href="#/product/${p.id}">제품 보기 · ${esc(p.name)}</a>`).join('')}</div>` : ''}
       </article>
