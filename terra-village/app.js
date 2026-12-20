@@ -17,7 +17,7 @@
 
   async function load(name) {
     if (!cache[name]) {
-      cache[name] = fetch('data/' + name + '.json').then((r) => {
+      cache[name] = fetch('data/' + name + '.json?v=20261220a').then((r) => {
         if (!r.ok) throw new Error('load failed: ' + name);
         return r.json();
       });
