@@ -91,7 +91,7 @@ a.card:hover{transform:translateY(-2px);border-color:var(--green-2)}
 .card h3{margin:0;font-size:18px;letter-spacing:-.02em;line-height:1.4}
 .card .sub{font-size:13px;color:var(--gold);font-weight:600}
 .card p{margin:0;font-size:14px;color:var(--ink-soft);line-height:1.65}
-.card .tag{display:inline-block;font-size:12px;background:var(--sage);color:var(--green);border-radius:6px;padding:2px 8px;margin:2px 4px 0 0}
+.tag{display:inline-block;font-size:12.5px;background:var(--sage);color:var(--green);border-radius:6px;padding:2px 9px;margin:2px 5px 2px 0}
 .card .ing{font-size:13px;color:var(--ink-soft)}
 
 .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}
