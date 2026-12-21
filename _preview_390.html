@@ -1,0 +1,31 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>모바일 미리보기 390</title>
+<style>html,body{margin:0;padding:0;background:#cfd8d2}iframe{display:block;width:390px;border:0;margin:0;background:#fff}</style></head>
+<body><iframe id="m" src="./index.html" title="mobile preview"></iframe>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var scale = parseFloat(q.get('scale')||'1');
+  var h = parseInt(q.get('h')||'844', 10);
+  var fr = document.getElementById('m');
+  fr.style.height = h + 'px';
+  function apply(){
+    try{
+      var w = fr.contentWindow, d = fr.contentDocument;
+      if (!w || !d || !d.body || w.__scaled) return;
+      w.__scaled = true;
+      if (scale !== 1){
+        var els = d.querySelectorAll('*'), arr = [];
+        for (var i=0;i<els.length;i++){ var fs = parseFloat(w.getComputedStyle(els[i]).fontSize); if (fs) arr.push([els[i], fs]); }
+        for (var j=0;j<arr.length;j++) arr[j][0].style.fontSize = (arr[j][1]*scale) + 'px';
+        var st = d.createElement('style');
+        var ta = d.getElementById('q');
+        var pfs = parseFloat(w.getComputedStyle(ta, '::placeholder').fontSize) || 14;
+        st.textContent = '#q::placeholder{font-size:' + (pfs*scale) + 'px !important}';
+        d.head.appendChild(st);
+      }
+    }catch(e){ document.title = 'ERR ' + e.message; }
+  }
+  fr.addEventListener('load', function(){ setTimeout(apply, 50); });
+  setTimeout(apply, 300);
+})();
+</script></body></html>
