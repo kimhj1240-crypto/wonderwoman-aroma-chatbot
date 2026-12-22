@@ -441,6 +441,18 @@
   .fopen .ft .ob{display:inline-block;margin-top:3px}
   .fdel{flex:0 0 auto;align-self:center;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid #EAD9AE;background:#FFF7E3;color:#C08A1E;font-family:inherit;font-size:14px;cursor:pointer}
   .fgo{flex:0 0 auto;align-self:center;padding-right:4px;font-size:15px;color:#A8BAB0;line-height:1}
+
+  /* ── 2026-12-22: 📚 전체 주제 보기 단일 시트(중복 아코디언 제거) + ↺ 처음 리셋 ── */
+  .sheet.open .sheet-panel{animation:sheetUp .2s ease-out}
+  .sheet.open .sheet-bg{animation:fadeIn .2s ease-out}
+  @keyframes sheetUp{from{transform:translateY(16px);opacity:.55}to{transform:translateY(0);opacity:1}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  #sheetBody .tacc-h{padding:8px 6px}
+  #sheetBody .tacc-t{font-size:13px}
+  #sheetBody .tacc-b{padding:0 2px 10px}
+  .reset-btn{flex:0 0 auto;margin-left:4px;padding:1px 8px;border-radius:999px;border:1px solid #CFE1D5;background:#fff;color:#35684E;font-family:inherit;font-size:10.5px;font-weight:700;line-height:1.55;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .reset-btn[hidden]{display:none}
+  .reset-btn:active{background:var(--sage)}
 </style>
 </head>
 <body>
@@ -457,7 +469,7 @@
     </div>
   </header>
 
-  <div class="notice">생활 케어 안내 · <b>진단·치료가 아닙니다</b></div>
+  <div class="notice">생활 케어 안내 · <b>진단·치료가 아닙니다</b><button type="button" class="reset-btn" id="resetBtn" hidden aria-label="처음 화면으로" title="처음 화면으로">↺ 처음</button></div>
 
   <!-- 2026-12-22: 검색·채팅 입력창을 화면 눈높이(상단)로 이동 -->
   <div class="topdock" id="topdock">
@@ -11969,7 +11981,9 @@
     if (typeof document === 'undefined') return;
     var sh = document.getElementById('sheet');
     if (sh){ sh.hidden = false; sh.classList.add('open'); }
-    if (mode === 'fav') renderFavSheet(); else renderOilSheet();
+    if (mode === 'fav') renderFavSheet();
+    else if (mode === 'topics') renderTopicsSheet();
+    else renderOilSheet();
   }
   function closeSheet(){
     sheetMode = null;
@@ -12094,6 +12108,38 @@
     h += '<div id="oilList">' + oilListHTML() + '</div>';
     body.innerHTML = h;
   }
+  /* ↺ 처음: 대화·대기 중 응답을 비우고 첫 인사 카드로 되돌린다 */
+  function clearLog(){
+    if (!log) return;
+    if (typeof log.removeChild === 'function' && log.firstChild !== undefined){
+      while (log.firstChild) log.removeChild(log.firstChild);
+    } else {
+      log.innerHTML = '';
+      if (log.children && log.children.length) log.children.length = 0;
+      log.lastElementChild = null;
+    }
+  }
+  function updateResetBtn(){
+    if (typeof document === 'undefined' || !log) return;
+    var rb = document.getElementById('resetBtn');
+    if (!rb) return;
+    var n = (log.children && typeof log.children.length === 'number') ? log.children.length : 0;
+    rb.hidden = n <= 1;
+  }
+  function resetChat(){
+    if (!log) return;
+    chatGen++;
+    busy = false;
+    hideSug();
+    clearLog();
+    calcSeq = 0;
+    topicSeq = 0;
+    if (input){ input.value = ''; autoGrow(); }
+    closeSheet();
+    reply({ kind:'hello' });
+    scrollDown();
+    updateResetBtn();
+  }
   function openFromKey(key){
     var p = String(key || '').split(':');
     if (p.length !== 2) return;
@@ -12109,6 +12155,10 @@
     while (el && el !== body && el.getAttribute){
       var mode = el.getAttribute('data-sheet-mode');
       if (mode){ openSheet(mode); return; }
+      var acc = el.getAttribute('data-acc');
+      if (acc){ toggleSheetAcc(acc, el, body); return; }
+      var askText = el.getAttribute('data-ask');
+      if (askText){ closeSheet(); ask(askText); return; }
       var tab = el.getAttribute('data-tab');
       if (tab){ sheetTab = tab; useShowAll = false; renderOilSheet(); return; }
       var tabuse = el.getAttribute('data-tabuse');
@@ -12174,6 +12224,8 @@
     if (sc) sc.addEventListener('click', closeSheet);
     var sb = document.getElementById('sheetBody');
     if (sb){ sb.addEventListener('click', onSheetClick); sb.addEventListener('input', onSheetInput); }
+    var rb = document.getElementById('resetBtn');
+    if (rb) rb.addEventListener('click', resetChat);
     var sh = document.getElementById('sheet');
     if (sh) sh.addEventListener('click', function(ev){
       var t = ev && ev.target;
@@ -12188,6 +12240,7 @@
   var quicks = document.getElementById('quicks');
   var calcSeq = 0;
   var busy = false;
+  var chatGen = 0;
 
   /* 2026-12-17: 위아래 중복 제거 — 환영 카드는 '전체 주제 보기' + 핵심 2개만.
      아래 퀵바(QUICK_BAR)와 겹치지 않는 항목만 둡니다. */
@@ -12257,7 +12310,7 @@
     /* 환영 카드의 '📚 전체 주제 보기' 버튼 */
     var tbs = root.querySelectorAll('[data-topics]');
     for (var j=0;j<tbs.length;j++){
-      tbs[j].addEventListener('click', function(){ showTopics(); });
+      tbs[j].addEventListener('click', function(){ openTopicsSheet(); });
     }
   }
 
@@ -12283,6 +12336,7 @@
       row.innerHTML = '<div class="av">🌿</div><div class="bwrap"><div class="bubble">' + html + '</div></div>';
     }
     log.appendChild(row);
+    updateResetBtn();
     if (role === 'me') scrollDown();
     return row;
   }
@@ -13187,7 +13241,9 @@
     showTyping();
     var result = answerFor(t);
     var delay = 260 + Math.min(360, t.length * 14);
+    var gen = chatGen;
     setTimeout(function(){
+      if (gen !== chatGen) return;
       hideTyping();
       reply(result);
       busy = false;
@@ -13645,11 +13701,13 @@
     return { ico: ico, t: rest || s };
   }
 
+  /* 📚 전체 주제 보기 — 단일 시트(#sheet) 안에만 17개 대주제 아코디언을 그린다.
+     채팅 로그(#log)에는 아무것도 추가하지 않으므로 몇 번을 눌러도 중복 0건. */
   var topicSeq = 0;
-  function showTopics(){
+  function topicsHTML(){
     topicSeq++;
     var uid = 'ta' + topicSeq;
-    var h = '<p><strong>주제 보기</strong> · 큰 갈래를 누르면 주제가 펼쳐져요 👇</p>';
+    var h = '<p class="sheet-note">큰 갈래를 누르면 주제가 펼쳐져요. 주제를 누르면 이 창이 닫히고 채팅에 바로 답을 찾아 드려요.</p>';
     TOPIC_GROUPS.forEach(function(g, i){
       var nm = splitGroupTitle(g[0]);
       var n = g[1].length;
@@ -13666,46 +13724,35 @@
              '</div>' +
            '</div>';
     });
-    var row = addRow('bot', h);
-    bindChips(row);
-    bindAccordion(row);
-    scrollDown();
+    return h;
   }
-
-  /* 펼친 소주제가 입력창에 가리지 않게 살짝만 내린다 (대주제 헤더는 화면에 남김) */
-  function revealAcc(head, box){
-    requestAnimationFrame(function(){
-      if (!head || !box || !box.getBoundingClientRect) return;
-      var lr = log.getBoundingClientRect();
-      var br = box.getBoundingClientRect();
-      var hr = head.getBoundingClientRect();
-      if (!br.height) return;
-      var want = br.bottom - lr.bottom + 14;
-      var keepHeader = hr.top - lr.top - 8;
-      var d = Math.min(want, Math.max(0, keepHeader));
-      if (d > 0) log.scrollTop += d;
-    });
+  function renderTopicsSheet(){
+    if (typeof document === 'undefined') return;
+    var title = document.getElementById('sheetTitle'), body = document.getElementById('sheetBody');
+    if (!title || !body) return;
+    title.textContent = '📚 전체 주제 보기 (' + TOPIC_GROUPS.length + '개 주제)';
+    body.innerHTML = topicsHTML();
   }
-
-  function bindAccordion(root){
-    var heads = root.querySelectorAll('[data-acc]');
-    for (var i=0;i<heads.length;i++){
-      heads[i].addEventListener('click', function(){
-        var key = this.getAttribute('data-acc');
-        var box = root.querySelector('[data-accb="' + key + '"]');
-        if (!box) return;
-        var open = box.hasAttribute('hidden');
-        if (open){ box.removeAttribute('hidden'); } else { box.setAttribute('hidden', ''); }
-        this.setAttribute('aria-expanded', open ? 'true' : 'false');
-        var wrap = this.parentNode;
-        if (wrap && wrap.classList && typeof wrap.classList.toggle === 'function'){
-          wrap.classList.toggle('open', open);
-        }
-        var ch = this.querySelector('.tacc-ch');
-        if (ch) ch.textContent = open ? '▾' : '▸';
-        if (open) revealAcc(this, box);
-      });
+  function openTopicsSheet(){
+    openSheet('topics');
+  }
+  /* 예전 이름 유지(호환) — 이제 채팅 로그에 쌓지 않고 단일 시트만 연다 */
+  function showTopics(){
+    openTopicsSheet();
+  }
+  /* 시트 안 대주제 아코디언 펼침/접힘 (이벤트 위임으로 처리) */
+  function toggleSheetAcc(acc, head, body){
+    var box = (body && body.querySelector) ? body.querySelector('[data-accb="' + acc + '"]') : null;
+    if (!box) return;
+    var open = box.hasAttribute('hidden');
+    if (open){ box.removeAttribute('hidden'); } else { box.setAttribute('hidden', ''); }
+    head.setAttribute('aria-expanded', open ? 'true' : 'false');
+    var wrap = head.parentNode;
+    if (wrap && wrap.classList && typeof wrap.classList.toggle === 'function'){
+      wrap.classList.toggle('open', open);
     }
+    var ch = (head.querySelector) ? head.querySelector('.tacc-ch') : null;
+    if (ch) ch.textContent = open ? '▾' : '▸';
   }
 
   /* 테스트용 노출 (외부 서비스 호출 없음) */
@@ -15810,7 +15857,7 @@
     "camellia": ["얼굴 마사지 오일로 카멜리아 10mL에 라벤더 3방울", "코코넛보다 가벼워 얼굴·목에 잘 맞음", "건조한 부위 마무리 오일로 단독 사용", "손톱 주변·입가에 한 방울", "모발 끝 건조한 곳에 손끝으로 소량", "아이 마사지 베이스로 사용", "에센셜 오일 희석 캐리어로 10mL 기준", "샤워 후 물기 남은 피부에 2~3방울", "향이 없어 다른 오일 향을 가리지 않음", "30mL라 몸 마사지에도 넉넉히 사용"]
   };
 
-  window.__bot = { answerFor: answerFor, findBest: findBest, KB: KB, OILS: OILS, OIL_USES: OIL_USES, AGES: AGES, reply: reply, calcData: calcData, dropsText: dropsText, TOPIC_GROUPS: TOPIC_GROUPS, WELCOME_CHIPS: WELCOME_CHIPS, QUICK_BAR: QUICK_BAR, showTopics: showTopics, splitGroupTitle: splitGroupTitle, buildQuery: buildQuery, extractConcepts: extractConcepts, koStemToken: koStemToken, suggestFor: suggestFor, fuzzyCandidates: fuzzyCandidates, lev: lev, choseong: choseong, toggleFav: toggleFav, isFav: isFav, getFavs: function(){ return favs.slice(); }, myOilIds: myOilIds, toggleMyOil: toggleMyOil, setMyOil: setMyOil, myOilUseCards: myOilUseCards, cardOilIndex: cardOilIndex, oilGroup: oilGroup, oilListHTML: oilListHTML, myOilUseHTML: myOilUseHTML, renderFavSheet: renderFavSheet, renderOilSheet: renderOilSheet, openSheet: openSheet, closeSheet: closeSheet, openFromKey: openFromKey, loadState: loadState, saveFavs: saveFavs, saveMyOils: saveMyOils, setSheetTab: function(t){ sheetTab = t; }, setOilQuery: function(q){ oilQuery = q; }, getSheetMode: function(){ return sheetMode; }, getSheetTab: function(){ return sheetTab; }, onSheetClick: onSheetClick, onSheetInput: onSheetInput, onTypeSuggest: onTypeSuggest, hideSug: hideSug, exactOil: exactOil };
+  window.__bot = { answerFor: answerFor, findBest: findBest, KB: KB, OILS: OILS, OIL_USES: OIL_USES, AGES: AGES, reply: reply, calcData: calcData, dropsText: dropsText, TOPIC_GROUPS: TOPIC_GROUPS, WELCOME_CHIPS: WELCOME_CHIPS, QUICK_BAR: QUICK_BAR, showTopics: showTopics, openTopicsSheet: openTopicsSheet, renderTopicsSheet: renderTopicsSheet, topicsHTML: topicsHTML, toggleSheetAcc: toggleSheetAcc, resetChat: resetChat, updateResetBtn: updateResetBtn, splitGroupTitle: splitGroupTitle, buildQuery: buildQuery, extractConcepts: extractConcepts, koStemToken: koStemToken, suggestFor: suggestFor, fuzzyCandidates: fuzzyCandidates, lev: lev, choseong: choseong, toggleFav: toggleFav, isFav: isFav, getFavs: function(){ return favs.slice(); }, myOilIds: myOilIds, toggleMyOil: toggleMyOil, setMyOil: setMyOil, myOilUseCards: myOilUseCards, cardOilIndex: cardOilIndex, oilGroup: oilGroup, oilListHTML: oilListHTML, myOilUseHTML: myOilUseHTML, renderFavSheet: renderFavSheet, renderOilSheet: renderOilSheet, openSheet: openSheet, closeSheet: closeSheet, openFromKey: openFromKey, loadState: loadState, saveFavs: saveFavs, saveMyOils: saveMyOils, setSheetTab: function(t){ sheetTab = t; }, setOilQuery: function(q){ oilQuery = q; }, getSheetMode: function(){ return sheetMode; }, getSheetTab: function(){ return sheetTab; }, onSheetClick: onSheetClick, onSheetInput: onSheetInput, onTypeSuggest: onTypeSuggest, hideSug: hideSug, exactOil: exactOil };
 
   boot();
 })();
