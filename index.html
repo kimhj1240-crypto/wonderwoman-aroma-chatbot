@@ -32654,11 +32654,13 @@
     for (var i = 0; i < PL_ITEMS.length; i++){
       var it = PL_ITEMS[i], q = plCart[it[6]];
       if (!q) continue;
-      L.push(it[0] + (it[1] ? ' ' + it[1] : '') + ' x' + q + ' — ' + plFmtWon(it[2] * q) + '원 / ' + plFmtPv(plRound2(it[4] * q)) + 'PV');
+      var dLine = (it[5] !== null && it[5] !== undefined) ? ' / 💧' + plFmtDrop(Number(it[5]) * q) : '';
+      L.push(it[0] + (it[1] ? ' ' + it[1] : '') + ' x' + q + ' — ' + plFmtWon(it[2] * q) + '원 / ' + plFmtPv(plRound2(it[4] * q)) + 'PV' + dLine);
       var cfg = PL_ADDONS[it[6]], sel = plAddonSel(it[6]);
       for (var ai = 0; ai < sel.length; ai++){
         var o = plAddonOpt(cfg, sel[ai]); if (!o) continue;
-        L.push('  + ' + o.name + ' — ' + plFmtWon(o.price) + '원 / ' + plFmtPv(o.pv) + 'PV');
+        var od = (o.drop !== null && o.drop !== undefined) ? ' / 💧' + plFmtDrop(o.drop) : '';
+        L.push('  + ' + o.name + ' — ' + plFmtWon(o.price) + '원 / ' + plFmtPv(o.pv) + 'PV' + od);
       }
     }
     L.push('');
