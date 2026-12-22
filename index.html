@@ -32302,19 +32302,21 @@
     return { price: price, pv: pv, normalPrice: it[2], normalPv: it[4] };
   }
   function plTotals(){
-    var count = 0, price = 0, pv = 0, price0 = 0, pv0 = 0, drops = 0;
+    var count = 0, price0 = 0, pv0 = 0, drops = 0;
     var idx = plIndexMap();
     for (var code in plCart){
       if (!plCart.hasOwnProperty(code)) continue;
       var q = plCart[code];
       if (idx[code] === undefined) continue;
-      var it = PL_ITEMS[idx[code]], u = plUnit(it);
+      var it = PL_ITEMS[idx[code]];
       count += q;
-      price += u.price * q; pv += u.pv * q;
       price0 += it[2] * q; pv0 += it[4] * q;
       if (it[5] !== null && it[5] !== undefined) drops += Number(it[5]) * q;
     }
-    return { count: count, price: price, pv: plRound2(pv), price0: price0, pv0: plRound2(pv0), drops: plRound2(drops) };
+    pv0 = plRound2(pv0);
+    var price = plIpc ? Math.round(price0 * PL_IPC_RATE) : price0;
+    var pv = plIpc ? plRound2(pv0 * PL_IPC_RATE) : pv0;
+    return { count: count, price: price, pv: pv, price0: price0, pv0: pv0, drops: plRound2(drops) };
   }
   function plLoadState(){
     plCart = {};
@@ -32340,18 +32342,10 @@
     try { lsSet(PL_CART_KEY, JSON.stringify(plCart)); lsSet(PL_IPC_KEY, plIpc ? '1' : '0'); } catch(e){}
   }
   function plPriceHTML(it){
-    var u = plUnit(it);
-    if (plIpc){
-      return '회원가 <s class="pl-strike">' + plFmtWon(u.normalPrice) + '원</s> → <b>' + plFmtWon(u.price) + '원</b> <span class="pl-retail">소비자가 ' + plFmtWon(it[3]) + '원</span>';
-    }
     return '회원가 <b>' + plFmtWon(it[2]) + '원</b> <span class="pl-retail">소비자가 ' + plFmtWon(it[3]) + '원</span>';
   }
   function plPvHTML(it){
-    var u = plUnit(it);
     var dd = (it[5] !== null && it[5] !== undefined) ? ' <span class="pl-drop">💧 골라담기 ' + plFmtDrop(it[5]) + '</span>' : '';
-    if (plIpc){
-      return 'PV <s class="pl-strike">' + plFmtPv(u.normalPv) + '</s> → <b>' + plFmtPv(u.pv) + '</b>' + dd;
-    }
     return 'PV <b>' + plFmtPv(it[4]) + '</b>' + dd;
   }
   function plActHTML(code){
@@ -32401,8 +32395,8 @@
     var s = plTotals();
     return '<div class="sec"><div class="plsum" data-plsum="1">' +
       '<label class="pl-ipc"><input type="checkbox" data-ipc="1"' + (plIpc ? ' checked' : '') + '><span>사업자 회원(IPC) 5% 할인</span></label>' +
-      '<div class="pl-sumline"><span>담은 <b data-plcnt="1">' + s.count + '개</b></span><span>총 PV <b data-plpvsum="1">' + plFmtPv(s.pv) + '</b></span><span>골라담기 <b data-pldropsum="1">' + plFmtDrop(s.drops) + '</b></span><span>총 금액 <b data-plpricesum="1">' + plFmtWon(s.price) + '원</b></span></div>' +
-      (plIpc ? '<div class="pl-ipcnote">사업자 회원(IPC) LRP 5% 할인 기준이에요. 할인 전 합계 ' + plFmtWon(s.price0) + '원 · PV ' + plFmtPv(s.pv0) + '</div>' : '') +
+      '<div class="pl-sumline"><span>담은 <b data-plcnt="1">' + s.count + '개</b></span><span>총 PV <b data-plpvsum="1">' + (plIpc ? '<s class="pl-strike">' + plFmtPv(s.pv0) + '</s> → ' : '') + plFmtPv(s.pv) + '</b></span><span>골라담기 <b data-pldropsum="1">' + plFmtDrop(s.drops) + '</b></span><span>총 금액 <b data-plpricesum="1">' + (plIpc ? '<s class="pl-strike">' + plFmtWon(s.price0) + '원</s> → ' : '') + plFmtWon(s.price) + '원</b></span></div>' +
+      (plIpc ? '<div class="pl-ipcnote">사업자 회원(IPC) LRP 5% 할인은 단품이 아닌 총 합계(PV · 금액)에 적용돼요.</div>' : '') +
       '<button type="button" class="plopen" data-plopen="1">🛒 장바구니 · 제품별 합계 보기</button>' +
     '</div></div>';
   }
@@ -32468,7 +32462,7 @@
     title.textContent = '🛒 장바구니 합계 (' + s.count + '개)';
     var h = '<p class="sheet-note">이 장바구니는 <b>도테라 톡톡</b> 안에서 합계를 계산해 보는 도구예요. 실제 주문·결제는 되지 않고, 쇼핑몰 장바구니로 넘어가지 않아요.</p>';
     h += '<button type="button" class="pl-ipcbtn' + (plIpc ? ' on' : '') + '" data-ipctoggle="1" aria-pressed="' + (plIpc ? 'true' : 'false') + '">' + (plIpc ? '✅ 사업자 회원(IPC) 5% 할인 켜짐' : '⬜ 사업자 회원(IPC) 5% 할인') + '</button>';
-    if (plIpc) h += '<p class="pl-ipcnote">사업자 회원(IPC) LRP 5% 할인 기준이에요. 각 제품의 PV와 금액을 5% 할인해 계산했어요.</p>';
+    if (plIpc) h += '<p class="pl-ipcnote">단품·소계는 원래 회원가와 PV로 표시되고, 총 합계에서만 PV와 금액이 5% 할인돼요.</p>';
     if (!s.count){
       h += '<div class="sheet-empty"><b>아직 담은 제품이 없어요.</b><br>전 제품 리스트에서 <b>＋ 담기</b>를 누르면 여기에 모여요.</div>';
       body.innerHTML = h;
@@ -32478,14 +32472,12 @@
     for (var i = 0; i < PL_ITEMS.length; i++){
       var it = PL_ITEMS[i], q = plCart[it[6]];
       if (!q) continue;
-      var u = plUnit(it);
       h += '<li class="pl-citem">' +
         '<div class="pl-cname"><b>' + esc(it[0]) + '</b>' + (it[1] ? ' <span class="pl-vol">' + esc(it[1]) + '</span>' : '') + '</div>' +
         '<div class="pl-cmeta">' +
-          (plIpc ? '회원가 <s class="pl-strike">' + plFmtWon(it[2]) + '원</s> → <b>' + plFmtWon(u.price) + '원</b>' : '회원가 <b>' + plFmtWon(it[2]) + '원</b>') +
-          ' · PV ' + (plIpc ? '<s class="pl-strike">' + plFmtPv(it[4]) + '</s> → <b>' + plFmtPv(u.pv) + '</b>' : '<b>' + plFmtPv(it[4]) + '</b>') +
+          '회원가 <b>' + plFmtWon(it[2]) + '원</b> · PV <b>' + plFmtPv(it[4]) + '</b>' +
           ((it[5] !== null && it[5] !== undefined) ? ' · <span class="pl-drop">💧' + plFmtDrop(it[5]) + '</span>' : '') +
-          '<br>소계 <b>' + plFmtWon(u.price * q) + '원</b> · PV ' + plFmtPv(plRound2(u.pv * q)) + ((it[5] !== null && it[5] !== undefined) ? ' · 골라담기 ' + plFmtDrop(Number(it[5]) * q) : '') +
+          '<br>소계 <b>' + plFmtWon(it[2] * q) + '원</b> · PV ' + plFmtPv(plRound2(it[4] * q)) + ((it[5] !== null && it[5] !== undefined) ? ' · 골라담기 ' + plFmtDrop(Number(it[5]) * q) : '') +
         '</div>' +
         '<div class="pl-cact">' +
           '<button type="button" class="pl-min" data-plminus="' + esc(it[6]) + '" aria-label="하나 빼기">−</button>' +
@@ -32530,7 +32522,7 @@
         {v: 'tx', l: '📋 도테라 전 제품 리스트', t: '도테라 코리아 2026년 12월 공식몰 기준으로 정리한 전 제품 리스트예요. 320종의 회원가 · 소비자가 · PV를 8개 카테고리로 나눠 담았어요.\n카테고리를 누르면 제품이 보이고, 제품 이름을 누르면 그 오일·제품의 상세 카드가 열려요. ‘담기’를 누르면 장바구니에 모여 화면 아래 합계 바에서 총 PV와 총 금액을 바로 볼 수 있어요.'},
         {v: 'chipsflat', tiles: 1, l: '🗂 카테고리로 보기', a: chips},
         {v: 'plsum'},
-        {v: 'tx', l: '🧾 합계 계산 안내', t: '금액 합계는 회원가 기준이에요. 사업자 회원(IPC) 5% 할인 토글을 켜면 각 제품의 회원가와 PV가 모두 5% 할인된 값으로 다시 계산되고, 총 PV와 총 금액도 할인 기준으로 바뀌어요.'},
+        {v: 'tx', l: '🧾 합계 계산 안내', t: '금액 합계는 회원가 기준이에요. 사업자 회원(IPC) 5% 할인 토글을 켜도 단품과 장바구니 소계는 원래 회원가와 PV로 보이고, 총 합계의 PV와 금액만 5% 할인돼요.'},
         {v: 'wn', l: '알아 두세요', t: '가격·PV는 2026년 12월 23일 도테라 코리아 공식몰과 2026년 9월 3일 제품 가격 안내서를 대조한 값이에요. 공식몰 가격이 바뀌면 달라질 수 있어요.\n이 장바구니는 도테라 톡톡 안에서 합계를 계산해 보는 도구예요. 실제 주문·결제는 되지 않고, 쇼핑몰 장바구니로 넘어가지 않아요.'}
       ],
       f: [['🌿 싱글 오일 가격', '싱글 오일 가격'], ['💊 건강기능식품 가격', '건강기능식품 가격'], ['🎁 키트·세트·디퓨저', '키트·세트·디퓨저 가격']]
