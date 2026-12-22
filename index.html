@@ -442,14 +442,19 @@
   .fdel{flex:0 0 auto;align-self:center;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid #EAD9AE;background:#FFF7E3;color:#C08A1E;font-family:inherit;font-size:14px;cursor:pointer}
   .fgo{flex:0 0 auto;align-self:center;padding-right:4px;font-size:15px;color:#A8BAB0;line-height:1}
 
-  /* ── 2026-12-22: 📚 전체 주제 보기 단일 시트(중복 아코디언 제거) + ↺ 처음 리셋 ── */
+  /* ── 2026-12-22: 📚 전체 주제 보기 인라인 토글(버튼 재클릭 → 닫힘) + ↺ 처음 리셋 ── */
   .sheet.open .sheet-panel{animation:sheetUp .2s ease-out}
   .sheet.open .sheet-bg{animation:fadeIn .2s ease-out}
   @keyframes sheetUp{from{transform:translateY(16px);opacity:.55}to{transform:translateY(0);opacity:1}}
   @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-  #sheetBody .tacc-h{padding:8px 6px}
-  #sheetBody .tacc-t{font-size:13px}
-  #sheetBody .tacc-b{padding:0 2px 10px}
+  .topic-cta.open{background:#1B4C2C}
+  .topics-inline{margin-top:8px;padding:8px 10px 4px;border:1px solid var(--line);border-radius:12px;background:#FBFDFB}
+  .topics-inline[hidden]{display:none}
+  .topics-note{margin:0 0 8px;font-size:12px;line-height:1.65;color:#51735F;word-break:keep-all}
+  .topics-inline .tacc-h{padding:8px 6px}
+  .topics-inline .tacc-t{font-size:13px}
+  .topics-inline .tacc-b{padding:0 2px 10px}
+  .topics-inline + .chips{margin-top:7px}
   .reset-btn{flex:0 0 auto;margin-left:4px;padding:1px 8px;border-radius:999px;border:1px solid #CFE1D5;background:#fff;color:#35684E;font-family:inherit;font-size:10.5px;font-weight:700;line-height:1.55;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .reset-btn[hidden]{display:none}
   .reset-btn:active{background:var(--sage)}
@@ -11982,7 +11987,6 @@
     var sh = document.getElementById('sheet');
     if (sh){ sh.hidden = false; sh.classList.add('open'); }
     if (mode === 'fav') renderFavSheet();
-    else if (mode === 'topics') renderTopicsSheet();
     else renderOilSheet();
   }
   function closeSheet(){
@@ -12155,10 +12159,6 @@
     while (el && el !== body && el.getAttribute){
       var mode = el.getAttribute('data-sheet-mode');
       if (mode){ openSheet(mode); return; }
-      var acc = el.getAttribute('data-acc');
-      if (acc){ toggleSheetAcc(acc, el, body); return; }
-      var askText = el.getAttribute('data-ask');
-      if (askText){ closeSheet(); ask(askText); return; }
       var tab = el.getAttribute('data-tab');
       if (tab){ sheetTab = tab; useShowAll = false; renderOilSheet(); return; }
       var tabuse = el.getAttribute('data-tabuse');
@@ -12307,23 +12307,26 @@
         ask(this.getAttribute('data-ask'));
       });
     }
-    /* 환영 카드의 '📚 전체 주제 보기' 버튼 */
+    /* 환영 카드의 '📚 전체 주제 보기' — 같은 버튼으로 열고 닫는 인라인 토글 */
     var tbs = root.querySelectorAll('[data-topics]');
     for (var j=0;j<tbs.length;j++){
-      tbs[j].addEventListener('click', function(){ openTopicsSheet(); });
+      tbs[j].addEventListener('click', function(){ toggleTopics(); });
     }
+    var tbox = (root.querySelector) ? root.querySelector('[data-topics-box]') : null;
+    if (tbox && tbox.addEventListener) tbox.addEventListener('click', onTopicsBoxClick);
   }
 
-  /* 첫 인사말 카드: 인사 + '📚 전체 주제 보기' + 핵심 2칩 */
+  /* 첫 인사말 카드: 인사 + '📚 전체 주제 보기'(토글) + 바로 아래 인라인 메뉴 1개 + 핵심 2칩 */
   function welcomeHTML(){
     var n = (TOPIC_GROUPS && TOPIC_GROUPS.length) ? TOPIC_GROUPS.length : 0;
     return '<p class="hello">' + HELLO + '</p>' +
       '<div class="welcome-cta">' +
-        '<button type="button" class="topic-cta" data-topics="1">' +
+        '<button type="button" class="topic-cta" data-topics="1" aria-expanded="false" aria-controls="topicsInline">' +
           '<span class="tc-t">📚 전체 주제 보기</span>' +
           '<span class="tc-s">' + (n ? n + '개 주제 · 눌러서 펼쳐요' : '눌러서 펼쳐요') + '</span>' +
         '</button>' +
       '</div>' +
+      '<div class="topics-inline" id="topicsInline" data-topics-box="1" hidden></div>' +
       chipsHTML(WELCOME_CHIPS);
   }
 
@@ -13701,13 +13704,14 @@
     return { ico: ico, t: rest || s };
   }
 
-  /* 📚 전체 주제 보기 — 단일 시트(#sheet) 안에만 17개 대주제 아코디언을 그린다.
-     채팅 로그(#log)에는 아무것도 추가하지 않으므로 몇 번을 눌러도 중복 0건. */
+  /* 📚 전체 주제 보기 — 환영 카드 버튼 '바로 아래' 인라인 컨테이너(#topicsInline) 1개만
+     열고 닫는다. 버튼을 다시 누르면 그 자리에서 닫히고(▲ 주제 닫기 ↔ 📚 전체 주제 보기),
+     채팅 로그에 목록이 새로 추가되지 않는다(중복 0건). */
   var topicSeq = 0;
   function topicsHTML(){
     topicSeq++;
     var uid = 'ta' + topicSeq;
-    var h = '<p class="sheet-note">큰 갈래를 누르면 주제가 펼쳐져요. 주제를 누르면 이 창이 닫히고 채팅에 바로 답을 찾아 드려요.</p>';
+    var h = '<p class="topics-note">큰 갈래를 누르면 주제가 펼쳐져요. 주제를 누르면 메뉴가 접히고 채팅에 바로 답을 찾아 드려요.</p>';
     TOPIC_GROUPS.forEach(function(g, i){
       var nm = splitGroupTitle(g[0]);
       var n = g[1].length;
@@ -13726,26 +13730,56 @@
     });
     return h;
   }
-  function renderTopicsSheet(){
+  function setTopicsButton(open){
+    if (typeof document === 'undefined' || !document.querySelectorAll) return;
+    var btns = document.querySelectorAll('#log [data-topics]');
+    var n = (TOPIC_GROUPS && TOPIC_GROUPS.length) ? TOPIC_GROUPS.length : 0;
+    for (var i = 0; i < btns.length; i++){
+      var b = btns[i];
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (b.classList && typeof b.classList.toggle === 'function') b.classList.toggle('open', open);
+      var t = (b.querySelector) ? b.querySelector('.tc-t') : null;
+      var s = (b.querySelector) ? b.querySelector('.tc-s') : null;
+      if (t) t.textContent = open ? '▲ 주제 닫기' : '📚 전체 주제 보기';
+      if (s) s.textContent = open ? (n + '개 주제 · 다시 누르면 닫혀요') : (n ? n + '개 주제 · 눌러서 펼쳐요' : '눌러서 펼쳐요');
+    }
+  }
+  function closeTopics(){
     if (typeof document === 'undefined') return;
-    var title = document.getElementById('sheetTitle'), body = document.getElementById('sheetBody');
-    if (!title || !body) return;
-    title.textContent = '📚 전체 주제 보기 (' + TOPIC_GROUPS.length + '개 주제)';
-    body.innerHTML = topicsHTML();
+    var box = document.getElementById('topicsInline');
+    if (box){ box.hidden = true; box.innerHTML = ''; }
+    setTopicsButton(false);
   }
-  function openTopicsSheet(){
-    openSheet('topics');
+  function openTopicsSheet(){ /* 이름 호환 — 시트 대신 환영 카드 안 인라인 메뉴를 연다 */
+    if (typeof document === 'undefined') return;
+    var box = document.getElementById('topicsInline');
+    if (!box) return;
+    if (box.hidden !== false){ box.innerHTML = topicsHTML(); box.hidden = false; }
+    setTopicsButton(true);
+    var btn = (document.querySelector) ? document.querySelector('#log [data-topics]') : null;
+    requestAnimationFrame(function(){
+      if (!btn || !btn.getBoundingClientRect || !log) return;
+      var lr = log.getBoundingClientRect(), br = btn.getBoundingClientRect();
+      var d = br.top - lr.top - 8;
+      if (d > 0) log.scrollTop += d;
+    });
   }
-  /* 예전 이름 유지(호환) — 이제 채팅 로그에 쌓지 않고 단일 시트만 연다 */
+  function toggleTopics(){
+    if (typeof document === 'undefined') return;
+    var box = document.getElementById('topicsInline');
+    if (!box) return;
+    if (box.hidden === false) closeTopics(); else openTopicsSheet();
+  }
+  /* 예전 이름 유지(호환) */
   function showTopics(){
     openTopicsSheet();
   }
-  /* 시트 안 대주제 아코디언 펼침/접힘 (이벤트 위임으로 처리) */
-  function toggleSheetAcc(acc, head, body){
-    var box = (body && body.querySelector) ? body.querySelector('[data-accb="' + acc + '"]') : null;
-    if (!box) return;
-    var open = box.hasAttribute('hidden');
-    if (open){ box.removeAttribute('hidden'); } else { box.setAttribute('hidden', ''); }
+  /* 인라인 메뉴 안: 대주제 아코디언 펼침/접힘 (이벤트 위임) */
+  function toggleTopicAcc(acc, head, box){
+    var b = (box && box.querySelector) ? box.querySelector('[data-accb="' + acc + '"]') : null;
+    if (!b) return;
+    var open = b.hasAttribute('hidden');
+    if (open){ b.removeAttribute('hidden'); } else { b.setAttribute('hidden', ''); }
     head.setAttribute('aria-expanded', open ? 'true' : 'false');
     var wrap = head.parentNode;
     if (wrap && wrap.classList && typeof wrap.classList.toggle === 'function'){
@@ -13753,6 +13787,17 @@
     }
     var ch = (head.querySelector) ? head.querySelector('.tacc-ch') : null;
     if (ch) ch.textContent = open ? '▾' : '▸';
+  }
+  function onTopicsBoxClick(ev){
+    var el = ev && ev.target;
+    var box = (typeof document !== 'undefined') ? document.getElementById('topicsInline') : null;
+    while (el && el !== box && el.getAttribute){
+      var acc = el.getAttribute('data-acc');
+      if (acc){ toggleTopicAcc(acc, el, box); return; }
+      var askText = el.getAttribute('data-ask');
+      if (askText){ closeTopics(); ask(askText); return; }
+      el = el.parentNode;
+    }
   }
 
   /* 테스트용 노출 (외부 서비스 호출 없음) */
@@ -15857,7 +15902,7 @@
     "camellia": ["얼굴 마사지 오일로 카멜리아 10mL에 라벤더 3방울", "코코넛보다 가벼워 얼굴·목에 잘 맞음", "건조한 부위 마무리 오일로 단독 사용", "손톱 주변·입가에 한 방울", "모발 끝 건조한 곳에 손끝으로 소량", "아이 마사지 베이스로 사용", "에센셜 오일 희석 캐리어로 10mL 기준", "샤워 후 물기 남은 피부에 2~3방울", "향이 없어 다른 오일 향을 가리지 않음", "30mL라 몸 마사지에도 넉넉히 사용"]
   };
 
-  window.__bot = { answerFor: answerFor, findBest: findBest, KB: KB, OILS: OILS, OIL_USES: OIL_USES, AGES: AGES, reply: reply, calcData: calcData, dropsText: dropsText, TOPIC_GROUPS: TOPIC_GROUPS, WELCOME_CHIPS: WELCOME_CHIPS, QUICK_BAR: QUICK_BAR, showTopics: showTopics, openTopicsSheet: openTopicsSheet, renderTopicsSheet: renderTopicsSheet, topicsHTML: topicsHTML, toggleSheetAcc: toggleSheetAcc, resetChat: resetChat, updateResetBtn: updateResetBtn, splitGroupTitle: splitGroupTitle, buildQuery: buildQuery, extractConcepts: extractConcepts, koStemToken: koStemToken, suggestFor: suggestFor, fuzzyCandidates: fuzzyCandidates, lev: lev, choseong: choseong, toggleFav: toggleFav, isFav: isFav, getFavs: function(){ return favs.slice(); }, myOilIds: myOilIds, toggleMyOil: toggleMyOil, setMyOil: setMyOil, myOilUseCards: myOilUseCards, cardOilIndex: cardOilIndex, oilGroup: oilGroup, oilListHTML: oilListHTML, myOilUseHTML: myOilUseHTML, renderFavSheet: renderFavSheet, renderOilSheet: renderOilSheet, openSheet: openSheet, closeSheet: closeSheet, openFromKey: openFromKey, loadState: loadState, saveFavs: saveFavs, saveMyOils: saveMyOils, setSheetTab: function(t){ sheetTab = t; }, setOilQuery: function(q){ oilQuery = q; }, getSheetMode: function(){ return sheetMode; }, getSheetTab: function(){ return sheetTab; }, onSheetClick: onSheetClick, onSheetInput: onSheetInput, onTypeSuggest: onTypeSuggest, hideSug: hideSug, exactOil: exactOil };
+  window.__bot = { answerFor: answerFor, findBest: findBest, KB: KB, OILS: OILS, OIL_USES: OIL_USES, AGES: AGES, reply: reply, calcData: calcData, dropsText: dropsText, TOPIC_GROUPS: TOPIC_GROUPS, WELCOME_CHIPS: WELCOME_CHIPS, QUICK_BAR: QUICK_BAR, showTopics: showTopics, openTopicsSheet: openTopicsSheet, toggleTopics: toggleTopics, closeTopics: closeTopics, topicsHTML: topicsHTML, toggleTopicAcc: toggleTopicAcc, onTopicsBoxClick: onTopicsBoxClick, resetChat: resetChat, updateResetBtn: updateResetBtn, splitGroupTitle: splitGroupTitle, buildQuery: buildQuery, extractConcepts: extractConcepts, koStemToken: koStemToken, suggestFor: suggestFor, fuzzyCandidates: fuzzyCandidates, lev: lev, choseong: choseong, toggleFav: toggleFav, isFav: isFav, getFavs: function(){ return favs.slice(); }, myOilIds: myOilIds, toggleMyOil: toggleMyOil, setMyOil: setMyOil, myOilUseCards: myOilUseCards, cardOilIndex: cardOilIndex, oilGroup: oilGroup, oilListHTML: oilListHTML, myOilUseHTML: myOilUseHTML, renderFavSheet: renderFavSheet, renderOilSheet: renderOilSheet, openSheet: openSheet, closeSheet: closeSheet, openFromKey: openFromKey, loadState: loadState, saveFavs: saveFavs, saveMyOils: saveMyOils, setSheetTab: function(t){ sheetTab = t; }, setOilQuery: function(q){ oilQuery = q; }, getSheetMode: function(){ return sheetMode; }, getSheetTab: function(){ return sheetTab; }, onSheetClick: onSheetClick, onSheetInput: onSheetInput, onTypeSuggest: onTypeSuggest, hideSug: hideSug, exactOil: exactOil };
 
   boot();
 })();
