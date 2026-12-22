@@ -492,6 +492,14 @@
   .plslug .pls-i{flex:0 0 auto;font-size:17px;line-height:1}
   .plslug .pls-t{flex:1 1 auto;min-width:0;font-size:13.5px;font-weight:800;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
   .plslug .pls-g{flex:0 0 auto;color:#5B876F;font-weight:800}
+  .pl-nav{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:6px;padding:7px 0;background:rgba(255,255,255,.97);border-bottom:1px solid #E1ECE5;margin-bottom:4px}
+  .pl-back{flex:0 0 auto;border:1.5px solid #2F7A4F;background:#F2F8F3;color:#17452D;font-family:inherit;font-size:11.5px;font-weight:800;padding:5px 9px;border-radius:999px;white-space:nowrap;cursor:pointer}
+  .pl-back:active{background:#DDEEE2}
+  .pl-pills{flex:1 1 auto;min-width:0;display:flex;gap:5px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:1px 0}
+  .pl-pills::-webkit-scrollbar{display:none}
+  .pl-pill{flex:0 0 auto;border:1px solid #C8DDD0;background:#fff;color:#2E5943;font-family:inherit;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap;cursor:pointer}
+  .pl-pill.on{background:#2F7A4F;border-color:#2F7A4F;color:#fff}
+  .pl-drop{font-size:11px;font-weight:700;color:#2A6482;white-space:nowrap}
   .pl-list{margin-top:2px}
   .pl-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;padding:9px 0;border-bottom:1px dashed #EFF4F0}
   .pl-row:last-child{border-bottom:0;padding-bottom:3px}
@@ -580,7 +588,7 @@
   <div class="cartbar" id="cartBar" hidden>
     <button type="button" class="cb-main" id="cartBarOpen" aria-label="장바구니 합계 열기">
       <span class="cb-ico" aria-hidden="true">🛒</span>
-      <span class="cb-info"><b id="cbCnt">0개</b><span class="cb-sub">총 PV <b id="cbPv">0.00</b> · <b id="cbPrice">0원</b></span></span>
+      <span class="cb-info"><b id="cbCnt">0개</b><span class="cb-sub">PV <b id="cbPv">0.00</b> · 💧<b id="cbDrop">0</b> · <b id="cbPrice">0원</b></span></span>
       <span class="cb-go">합계 보기 ›</span>
     </button>
     <label class="cb-ipc"><input type="checkbox" id="cbIpc"><span>IPC 5%</span></label>
@@ -32274,6 +32282,7 @@
     return (Math.round(x * 100 + 1e-7) / 100).toFixed(2);
   }
   function plRound2(x){ return Math.round(x * 100 + 1e-7) / 100; }
+  function plFmtDrop(v){ var x = Math.round((Number(v) || 0) * 100 + 1e-7) / 100; return String(x); }
   function plIndexMap(){
     if (PL_INDEX) return PL_INDEX;
     PL_INDEX = {};
@@ -32293,7 +32302,7 @@
     return { price: price, pv: pv, normalPrice: it[2], normalPv: it[4] };
   }
   function plTotals(){
-    var count = 0, price = 0, pv = 0, price0 = 0, pv0 = 0;
+    var count = 0, price = 0, pv = 0, price0 = 0, pv0 = 0, drops = 0;
     var idx = plIndexMap();
     for (var code in plCart){
       if (!plCart.hasOwnProperty(code)) continue;
@@ -32303,8 +32312,9 @@
       count += q;
       price += u.price * q; pv += u.pv * q;
       price0 += it[2] * q; pv0 += it[4] * q;
+      if (it[5] !== null && it[5] !== undefined) drops += Number(it[5]) * q;
     }
-    return { count: count, price: price, pv: plRound2(pv), price0: price0, pv0: plRound2(pv0) };
+    return { count: count, price: price, pv: plRound2(pv), price0: price0, pv0: plRound2(pv0), drops: plRound2(drops) };
   }
   function plLoadState(){
     plCart = {};
@@ -32338,10 +32348,10 @@
   }
   function plPvHTML(it){
     var u = plUnit(it);
+    var dd = (it[5] !== null && it[5] !== undefined) ? ' <span class="pl-drop">💧 골라담기 ' + plFmtDrop(it[5]) + '</span>' : '';
     if (plIpc){
-      return 'PV <s class="pl-strike">' + plFmtPv(u.normalPv) + '</s> → <b>' + plFmtPv(u.pv) + '</b>';
+      return 'PV <s class="pl-strike">' + plFmtPv(u.normalPv) + '</s> → <b>' + plFmtPv(u.pv) + '</b>' + dd;
     }
-    var dd = (it[5] !== null && it[5] !== undefined) ? ' <span class="pl-retail">· 골라담기 ' + it[5] + '방울</span>' : '';
     return 'PV <b>' + plFmtPv(it[4]) + '</b>' + dd;
   }
   function plActHTML(code){
@@ -32353,9 +32363,22 @@
     }
     return '<button type="button" class="pl-add" data-pladd="' + esc(code) + '">＋ 담기</button>';
   }
+  function plShortCat(t){
+    return t.replace(' 가격표', '').replace('터치 · 키즈 · 캐리어', '터치·키즈').replace('스킨케어 · 바디 · 헤어', '스킨·바디').replace('생활용품 · 기타', '생활·기타').replace('키트 · 세트 · 디퓨저', '키트·디퓨저').replace('싱글 오일', '싱글').replace('블렌드 오일', '블렌드').replace('방향 오일', '방향').replace('건강기능식품', '건기식');
+  }
+  function plNavHTML(cat){
+    var h = '<div class="pl-nav" role="navigation" aria-label="가격표 카테고리 이동">' +
+      '<button type="button" class="pl-back" data-openkey="kb:price-list-index" data-openlabel="전 제품 리스트">← 전체 목록</button>' +
+      '<div class="pl-pills">';
+    for (var i = 0; i < PL_CATS.length; i++){
+      var c = PL_CATS[i], on = (c.id === cat);
+      h += '<button type="button" class="pl-pill' + (on ? ' on' : '') + '" data-openkey="kb:' + esc(c.id) + '" data-openlabel="' + esc(c.ask) + '"' + (on ? ' aria-current="true"' : '') + '>' + esc(c.ico + ' ' + plShortCat(c.t)) + '</button>';
+    }
+    return h + '</div></div>';
+  }
   function plListHTML(cat){
     var ix = PL_BY_CAT[cat] || [];
-    var h = '<div class="sec"><div class="pl-list">';
+    var h = plNavHTML(cat) + '<div class="sec"><div class="pl-list">';
     if (!ix.length) return h + '<p class="tiny">표시할 제품이 없어요.</p></div></div>';
     for (var k = 0; k < ix.length; k++){
       var it = PL_ITEMS[ix[k]], code = it[6];
@@ -32378,7 +32401,7 @@
     var s = plTotals();
     return '<div class="sec"><div class="plsum" data-plsum="1">' +
       '<label class="pl-ipc"><input type="checkbox" data-ipc="1"' + (plIpc ? ' checked' : '') + '><span>사업자 회원(IPC) 5% 할인</span></label>' +
-      '<div class="pl-sumline"><span>담은 <b data-plcnt="1">' + s.count + '개</b></span><span>총 PV <b data-plpvsum="1">' + plFmtPv(s.pv) + '</b></span><span>총 금액 <b data-plpricesum="1">' + plFmtWon(s.price) + '원</b></span></div>' +
+      '<div class="pl-sumline"><span>담은 <b data-plcnt="1">' + s.count + '개</b></span><span>총 PV <b data-plpvsum="1">' + plFmtPv(s.pv) + '</b></span><span>골라담기 <b data-pldropsum="1">' + plFmtDrop(s.drops) + '</b></span><span>총 금액 <b data-plpricesum="1">' + plFmtWon(s.price) + '원</b></span></div>' +
       (plIpc ? '<div class="pl-ipcnote">사업자 회원(IPC) LRP 5% 할인 기준이에요. 할인 전 합계 ' + plFmtWon(s.price0) + '원 · PV ' + plFmtPv(s.pv0) + '</div>' : '') +
       '<button type="button" class="plopen" data-plopen="1">🛒 장바구니 · 제품별 합계 보기</button>' +
     '</div></div>';
@@ -32408,6 +32431,7 @@
     var bar = document.getElementById('cartBar');
     if (bar) bar.hidden = (s.count === 0);
     var bc = document.getElementById('cbCnt'); if (bc) bc.textContent = s.count + '개';
+    var bd = document.getElementById('cbDrop'); if (bd) bd.textContent = plFmtDrop(s.drops);
     var bp = document.getElementById('cbPv');
     if (bp) bp.innerHTML = plIpc ? '<s class="pl-strike">' + plFmtPv(s.pv0) + '</s> → ' + plFmtPv(s.pv) : plFmtPv(s.pv);
     var br = document.getElementById('cbPrice');
@@ -32460,7 +32484,8 @@
         '<div class="pl-cmeta">' +
           (plIpc ? '회원가 <s class="pl-strike">' + plFmtWon(it[2]) + '원</s> → <b>' + plFmtWon(u.price) + '원</b>' : '회원가 <b>' + plFmtWon(it[2]) + '원</b>') +
           ' · PV ' + (plIpc ? '<s class="pl-strike">' + plFmtPv(it[4]) + '</s> → <b>' + plFmtPv(u.pv) + '</b>' : '<b>' + plFmtPv(it[4]) + '</b>') +
-          '<br>소계 <b>' + plFmtWon(u.price * q) + '원</b> · PV ' + plFmtPv(plRound2(u.pv * q)) +
+          ((it[5] !== null && it[5] !== undefined) ? ' · <span class="pl-drop">💧' + plFmtDrop(it[5]) + '</span>' : '') +
+          '<br>소계 <b>' + plFmtWon(u.price * q) + '원</b> · PV ' + plFmtPv(plRound2(u.pv * q)) + ((it[5] !== null && it[5] !== undefined) ? ' · 골라담기 ' + plFmtDrop(Number(it[5]) * q) : '') +
         '</div>' +
         '<div class="pl-cact">' +
           '<button type="button" class="pl-min" data-plminus="' + esc(it[6]) + '" aria-label="하나 빼기">−</button>' +
@@ -32473,6 +32498,7 @@
     h += '</ul>';
     h += '<div class="pl-total">' +
       '<div class="pl-tot-row"><span>총 PV</span><b>' + (plIpc ? '<s class="pl-strike">' + plFmtPv(s.pv0) + '</s> → ' : '') + plFmtPv(s.pv) + '</b></div>' +
+      '<div class="pl-tot-row"><span>골라담기 합계</span><b>💧 ' + plFmtDrop(s.drops) + '</b></div>' +
       '<div class="pl-tot-row"><span>총 금액 (회원가 기준)</span><b>' + (plIpc ? '<s class="pl-strike">' + plFmtWon(s.price0) + '원</s> → ' : '') + plFmtWon(s.price) + '원</b></div>' +
       (plIpc ? '<div class="pl-ipcnote">사업자 회원(IPC) LRP 5% 할인 기준 · 할인 전보다 ' + plFmtWon(s.price0 - s.price) + '원 할인</div>' : '') +
       '</div>';
