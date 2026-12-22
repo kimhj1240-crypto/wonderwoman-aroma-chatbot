@@ -12867,6 +12867,7 @@
     if (!q0) return [];
     var cand = [], seen = {};
     var qCh = choseong(qs || Q.stems.join('') || raw);
+    var useCh = /[ㄱ-ㅎ]/.test(String(raw || '')) || (q0.length <= 2 && !/[a-z]/.test(q0));
     function consider(type, e, label, ask, sc){
       if (seen[ask]) return;
       seen[ask] = 1;
@@ -12883,8 +12884,10 @@
           var d = lev(q0, n);
           var lim = (q0.length >= 6 && n.length >= 6) ? 2 : 1;
           if (d <= lim && q0.length >= 3) best = Math.max(best, 90 - d * 10);
-          var nch = choseong(n);
-          if (qCh.length >= 2 && nch.indexOf(qCh) === 0) best = Math.max(best, 70 - Math.abs(n.length - qCh.length));
+          if (useCh && qCh.length >= 2){
+            var nch = choseong(n);
+            if (nch.indexOf(qCh) === 0) best = Math.max(best, 70 - Math.abs(n.length - qCh.length));
+          }
         }
       }
       if (best > 0) consider('oil', o, '🍶 ' + o.n + (myOils[o.id] ? ' ✅' : ''), o.n, best);
@@ -12901,8 +12904,10 @@
           var d2 = lev(q0, nn);
           var lim2 = (q0.length >= 6 && nn.length >= 6) ? 2 : 1;
           if (d2 <= lim2 && q0.length >= 3) best2 = Math.max(best2, 85 - d2 * 10);
-          var nch2 = choseong(nn);
-          if (qCh.length >= 2 && nch2.indexOf(qCh) === 0) best2 = Math.max(best2, 65 - Math.abs(nn.length - qCh.length));
+          if (useCh && qCh.length >= 2){
+            var nch2 = choseong(nn);
+            if (nch2.indexOf(qCh) === 0) best2 = Math.max(best2, 65 - Math.abs(nn.length - qCh.length));
+          }
         }
       }
       if (best2 > 0){
@@ -12926,6 +12931,7 @@
       cand.push({ label: label, ask: ask, s: sc });
     }
     var toks = Q.tokens.length ? Q.tokens : [Q.q0];
+    var oneTok = (toks.length === 1);
     for (var i = 0; i < OILS.length; i++){
       var o = OILS[i], terms = oilTerms(o), best = 0;
       for (var j = 0; j < terms.length; j++){
@@ -12934,6 +12940,8 @@
         for (var t = 0; t < toks.length; t++){
           var tok = toks[t];
           if (!tok) continue;
+          if (!oneTok && tok.length < 2) continue;   /* "안·와" 같은 한 글자 조각은 제외 */
+          if (tok.length === 1 && j >= 2) continue;   /* 한 글자 검색은 정식 이름 앞글자만 */
           var minLen = /[a-z]/.test(tok) ? 2 : 1;
           if (tok.length < minLen) continue;
           if (n === tok) best = Math.max(best, 60 + n.length);
@@ -12965,9 +12973,10 @@
         var nt = norm(e.t);
         for (var t2 = 0; t2 < toks.length; t2++){
           var tok2 = toks[t2];
+          if (!oneTok && tok2.length < 2) continue;   /* 한 글자 조각은 무시 */
           var minLen2 = /[a-z]/.test(tok2) ? 2 : 1;
           if (tok2.length < minLen2) continue;
-          if (tt.indexOf(tok2) === 0 || nt.indexOf(tok2) >= 0){
+          if ((oneTok ? tt.indexOf(tok2) === 0 : (tt.indexOf(tok2) === 0 || nt.indexOf(tok2) >= 0))){
             var tsc = (tt.indexOf(tok2) === 0) ? (34 + tok2.length * 2) : (20 + tok2.length);
             add(shortTitle(e), (e.q && e.q[0]) || e.t, tsc);
             break;
