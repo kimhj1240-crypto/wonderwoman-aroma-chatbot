@@ -487,7 +487,7 @@
   /* ── 2026-12-23: 📋 전 제품 리스트 · 🛒 장바구니 합계 · 사업자 회원(IPC) 5% 할인 ── */
   .htxt{padding-right:118px}
   .hutil{flex-direction:row;gap:4px}
-  .plslug{display:flex;align-items:center;gap:7px;width:100%;margin-top:9px;padding:11px 12px;border:1.5px solid #2F7A4F;border-radius:12px;background:#F2F8F3;color:#17452D;font-family:inherit;text-align:left;cursor:pointer;box-shadow:0 1px 4px rgba(35,96,56,.12);-webkit-tap-highlight-color:transparent}
+  .plslug{display:flex;align-items:center;gap:7px;width:100%;margin:0 0 9px;padding:11px 12px;border:1.5px solid #2F7A4F;border-radius:12px;background:#F2F8F3;color:#17452D;font-family:inherit;text-align:left;cursor:pointer;box-shadow:0 1px 4px rgba(35,96,56,.12);-webkit-tap-highlight-color:transparent}
   .plslug:active{background:#DDEEE2;transform:scale(.995)}
   .plslug .pls-i{flex:0 0 auto;font-size:17px;line-height:1}
   .plslug .pls-t{flex:1 1 auto;min-width:0;font-size:13.5px;font-weight:800;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
@@ -28151,7 +28151,7 @@
     if (input){ input.value = ''; autoGrow(); }
     closeSheet();
     reply({ kind:'hello' });
-    scrollDown();
+    scrollToTop();
     updateResetBtn();
   }
   function openFromKey(key){
@@ -28319,6 +28319,9 @@
   function scrollDown(){
     requestAnimationFrame(function(){ log.scrollTop = log.scrollHeight + 400; });
   }
+  function scrollToTop(){
+    requestAnimationFrame(function(){ if (log) log.scrollTop = 0; });
+  }
   /* 답변이 화면보다 길면 '방금 보낸 질문 + 답변 첫머리'가 같이 보이게, 짧으면 바닥에 맞춤 */
   function scrollToAnswer(row){
     requestAnimationFrame(function(){
@@ -28374,6 +28377,9 @@
      2026-12-23: 6 🧽 생활용품 · 9 🏢 도테라 회사 이야기 · 10 🎁 회원 혜택 추가. 모두 같은 .menu-tile 크기(wide 없음) */
   function welcomeHTML(){
     return '<p class="hello">' + HELLO + '</p>' +
+      '<button type="button" class="plslug" data-openkey="kb:price-list-index" data-openlabel="전 제품 리스트">' +
+        '<span class="pls-i" aria-hidden="true">📋</span><span class="pls-t">전 제품 리스트 · 가격 · PV 한눈에 보기</span><span class="pls-g" aria-hidden="true">›</span>' +
+      '</button>' +
       '<div class="menu-grid">' +
         '<button type="button" class="menu-tile" data-ask="증상별 레시피">' +
           '<span class="mt-i">📖</span>' +
@@ -28425,10 +28431,7 @@
           '<span class="mt-t">회원 혜택</span>' +
           '<span class="mt-s">회원 제도 · 포인트 적립</span>' +
         '</button>' +
-      '</div>' +
-      '<button type="button" class="plslug" data-openkey="kb:price-list-index" data-openlabel="전 제품 리스트">' +
-        '<span class="pls-i" aria-hidden="true">📋</span><span class="pls-t">전 제품 리스트 · 가격 · PV 한눈에 보기</span><span class="pls-g" aria-hidden="true">›</span>' +
-      '</button>';
+      '</div>';
   }
 
   function addRow(role, html, plainText){
@@ -29554,7 +29557,7 @@
   function boot(){
     initExtras();
     reply({ kind:'hello' });
-    scrollDown();
+    scrollToTop();
   }
 
   var TOPIC_GROUPS = [
