@@ -30879,18 +30879,35 @@
     openTopicsSheet();
   }
   /* 인라인 메뉴 안: 대주제 아코디언 펼침/접힘 (이벤트 위임) */
+  /* 2026-12-22(밤): 대주제는 한 번에 하나만 열림 — 다른 걸 열면 먼저 열었던 건 자동으로 닫힘 */
+  function setTopicAcc(acc, head, box, open){
+    if (!box || !box.querySelector) return;
+    var b = box.querySelector('[data-accb="' + acc + '"]');
+    if (!b) return;
+    if (open){ b.removeAttribute('hidden'); } else { b.setAttribute('hidden', ''); }
+    if (head){
+      head.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var wrap = head.parentNode;
+      if (wrap && wrap.classList && typeof wrap.classList.toggle === 'function'){
+        wrap.classList.toggle('open', open);
+      }
+      var ch = head.querySelector ? head.querySelector('.tacc-ch') : null;
+      if (ch) ch.textContent = open ? '▾' : '▸';
+    }
+  }
   function toggleTopicAcc(acc, head, box){
     var b = (box && box.querySelector) ? box.querySelector('[data-accb="' + acc + '"]') : null;
     if (!b) return;
-    var open = b.hasAttribute('hidden');
-    if (open){ b.removeAttribute('hidden'); } else { b.setAttribute('hidden', ''); }
-    head.setAttribute('aria-expanded', open ? 'true' : 'false');
-    var wrap = head.parentNode;
-    if (wrap && wrap.classList && typeof wrap.classList.toggle === 'function'){
-      wrap.classList.toggle('open', open);
+    var willOpen = b.hasAttribute('hidden');
+    if (willOpen && box.querySelectorAll){
+      var all = box.querySelectorAll('[data-acc]');
+      for (var i = 0; i < all.length; i++){
+        var oh = all[i];
+        var oacc = oh.getAttribute ? oh.getAttribute('data-acc') : '';
+        if (oacc && oacc !== acc) setTopicAcc(oacc, oh, box, false);
+      }
     }
-    var ch = (head.querySelector) ? head.querySelector('.tacc-ch') : null;
-    if (ch) ch.textContent = open ? '▾' : '▸';
+    setTopicAcc(acc, head, box, willOpen);
   }
   function onTopicsBoxClick(ev){
     var el = ev && ev.target;
