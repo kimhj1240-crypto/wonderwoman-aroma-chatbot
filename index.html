@@ -101,7 +101,7 @@
   #log{
     flex:1 1 auto;min-height:0;
     overflow-y:auto;-webkit-overflow-scrolling:touch;
-    padding:16px 14px 24px;
+    padding:12px 14px calc(28px + env(safe-area-inset-bottom));
   }
   .row{display:flex;gap:8px;margin-bottom:14px;align-items:flex-start}
   .row.me{justify-content:flex-end}
@@ -311,14 +311,15 @@
   .typing i:nth-child(3){animation-delay:.3s}
   @keyframes bounce{0%,70%,100%{transform:translateY(0);opacity:.5}35%{transform:translateY(-4px);opacity:1}}
 
-  /* ── composer ── */
-  .foot{
-    flex:0 0 auto;background:rgba(247,249,245,.97);
-    border-top:1px solid var(--line);
-    padding:7px 10px calc(7px + env(safe-area-inset-bottom));
-    backdrop-filter:saturate(120%) blur(6px);
+  /* ── 2026-12-22: 상단 검색·채팅 입력 도크 (입력창을 눈높이로) ── */
+  .topdock{
+    flex:0 0 auto;background:#fff;
+    border-bottom:1px solid var(--line);
+    padding:8px 10px 8px;
+    box-shadow:0 3px 10px rgba(30,58,44,.08);
+    position:relative;z-index:4;
   }
-  .quickbar{margin-bottom:6px}
+  .quickbar{margin-top:6px;margin-bottom:0}
   /* 많이 찾는 6개를 3×2 로 고르게 — 줄바꿈으로 전부 보이게 */
   .quickbar .quicks{
     display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0;
@@ -331,21 +332,37 @@
     overflow:hidden;text-overflow:ellipsis;
   }
   .quicks .chip:active{background:#D2E7D9}
-  form.composer{display:flex;gap:7px;align-items:flex-end}
+  form.composer{
+    display:flex;gap:6px;align-items:center;
+    background:#fff;border:2px solid #2F5D46;border-radius:14px;
+    padding:4px 5px 4px 8px;min-height:48px;
+    box-shadow:0 3px 10px rgba(47,93,70,.16);
+    transition:border-color .12s ease,box-shadow .12s ease;
+  }
+  form.composer:focus-within{
+    border-color:#1F4634;
+    box-shadow:0 0 0 3px rgba(47,93,70,.15),0 4px 12px rgba(47,93,70,.2);
+  }
+  .cico{
+    flex:0 0 auto;width:24px;height:24px;border-radius:50%;
+    background:#E4F1E8;color:#1B4A32;
+    display:flex;align-items:center;justify-content:center;
+    font-size:12px;line-height:1;
+  }
   #q{
     flex:1 1 auto;min-width:0;font-family:inherit;
     font-size:16px;line-height:1.4;color:var(--ink);
-    background:#fff;border:1px solid #D7E4DB;border-radius:13px;
-    padding:10px 12px;resize:none;max-height:96px;
+    background:transparent;border:0;border-radius:8px;
+    padding:7px 2px;resize:none;max-height:96px;
     outline:none;
   }
-  #q::placeholder{color:#7F988A;font-size:14px}
-  #q:focus{border-color:#8FB8A0;box-shadow:0 0 0 3px rgba(143,184,160,.16)}
+  #q::placeholder{color:#5F7A6C;font-size:14px;font-weight:500}
+  #q:focus{box-shadow:none}
   #send{
-    flex:0 0 auto;width:44px;height:44px;border-radius:13px;border:0;
+    flex:0 0 auto;width:40px;height:40px;border-radius:11px;border:0;
     background:linear-gradient(160deg,#3F7A5C,#2F5D46);color:#fff;
     font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;
-    box-shadow:0 2px 8px rgba(47,93,70,.26);
+    box-shadow:0 2px 8px rgba(47,93,70,.28);
   }
   #send:active{transform:scale(.95)}
 
@@ -368,7 +385,7 @@
   .hbtn .hb{min-width:14px;padding:1px 3px;border-radius:999px;background:#E4F1E8;color:#1B4A32;font-size:9.5px;font-weight:800;line-height:1.25;text-align:center;font-variant-numeric:tabular-nums}
   .hbtn.has .hb{background:#FFE29A;color:#4A3408}
 
-  .sugbar{display:flex;align-items:center;gap:6px;margin:0 0 6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .sugbar{display:flex;align-items:center;gap:6px;margin:6px 0 0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .sugbar[hidden]{display:none}
   .sugbar::-webkit-scrollbar{display:none}
   .sugbar .suglab{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#6E8478;letter-spacing:.02em}
@@ -442,18 +459,20 @@
 
   <div class="notice">생활 케어 안내 · <b>진단·치료가 아닙니다</b></div>
 
-  <main id="log" role="log" aria-live="polite" aria-label="대화"></main>
-
-  <div class="foot">
+  <!-- 2026-12-22: 검색·채팅 입력창을 화면 눈높이(상단)로 이동 -->
+  <div class="topdock" id="topdock">
+    <form class="composer" id="composer" autocomplete="off" role="search">
+      <span class="cico" aria-hidden="true">🔍</span>
+      <textarea id="q" rows="1" placeholder="예: 잠이 안 와, 코가 답답해" aria-label="질문 입력" enterkeyhint="send"></textarea>
+      <button id="send" type="submit" aria-label="보내기">➤</button>
+    </form>
     <div class="sugbar" id="sug" hidden></div>
     <div class="quickbar">
       <div class="chips quicks" id="quicks"></div>
     </div>
-    <form class="composer" id="composer" autocomplete="off">
-      <textarea id="q" rows="1" placeholder="예: 잠이 안 와, 코가 답답해" aria-label="질문 입력"></textarea>
-      <button id="send" type="submit" aria-label="보내기">➤</button>
-    </form>
   </div>
+
+  <main id="log" role="log" aria-live="polite" aria-label="대화"></main>
 
   <div class="sheet" id="sheet" hidden>
     <div class="sheet-bg" data-sheet-close="1"></div>
@@ -12200,12 +12219,20 @@
   function scrollDown(){
     requestAnimationFrame(function(){ log.scrollTop = log.scrollHeight + 400; });
   }
-  /* 답변이 화면보다 길면 답변 첫머리가 보이게, 짧으면 바닥에 맞춤 */
+  /* 답변이 화면보다 길면 '방금 보낸 질문 + 답변 첫머리'가 같이 보이게, 짧으면 바닥에 맞춤 */
   function scrollToAnswer(row){
     requestAnimationFrame(function(){
       if (!row){ log.scrollTop = log.scrollHeight; return; }
       var lr = log.getBoundingClientRect();
       var rr = row.getBoundingClientRect();
+      var prev = row.previousElementSibling;
+      if (prev && typeof prev.className === 'string' && (' ' + prev.className + ' ').indexOf(' me ') !== -1){
+        var pr = prev.getBoundingClientRect();
+        if (pr.height + rr.height > lr.height - 24){
+          log.scrollTop += (pr.top - lr.top) - 8;
+          return;
+        }
+      }
       if (rr.height > lr.height - 24){
         log.scrollTop += (rr.top - lr.top) - 8;
       } else {
@@ -13052,8 +13079,7 @@
      7. 응답
      ══════════════════════════════════════════════════════════ */
   var HELLO = '반가워요! 도테라 <strong>원더우먼 그룹 아로마 도우미</strong>예요 🌿<br>' +
-    '오일·영양제·이키세까지, 오늘 내 몸에 맞는 루틴을 바로 찾아드릴게요.<br>' +
-    '아래 버튼을 누르거나 채팅창에 물어보세요!';
+    '궁금한 건 위 검색창에 적거나, 아래 버튼을 눌러 보세요.';
 
   var THANKS = '도움이 되었다면 다행이에요 🌿<br>오늘 만든 병은 뚜껑에 날짜를 적어 두세요. ' +
     '궁금한 게 또 생기면 언제든 불러 주세요.';
