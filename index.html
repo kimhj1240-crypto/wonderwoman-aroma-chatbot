@@ -358,6 +358,72 @@
   }
 .cta-btn{display:block;margin-top:6px;padding:11px 14px;border-radius:10px;background:#2f6b4f;color:#fff !important;text-decoration:none;font-weight:700;font-size:14px;text-align:center}
 .cta-btn:active{opacity:.9}
+
+  /* ── 2026-12-22: ⭐ 즐겨찾기 · 🧴 내 오일 · 검색 추천 ── */
+  .htxt{padding-right:50px}
+  .hutil{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:3px;z-index:2}
+  .hbtn{display:flex;align-items:center;justify-content:center;gap:2px;min-width:36px;height:28px;padding:0 4px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.17);color:#fff;font-family:inherit;font-size:12px;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .hbtn:active{background:rgba(255,255,255,.3)}
+  .hbtn .hi{font-size:13px;line-height:1;display:block}
+  .hbtn .hb{min-width:14px;padding:1px 3px;border-radius:999px;background:#E4F1E8;color:#1B4A32;font-size:9.5px;font-weight:800;line-height:1.25;text-align:center;font-variant-numeric:tabular-nums}
+  .hbtn.has .hb{background:#FFE29A;color:#4A3408}
+
+  .sugbar{display:flex;align-items:center;gap:6px;margin:0 0 6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .sugbar[hidden]{display:none}
+  .sugbar::-webkit-scrollbar{display:none}
+  .sugbar .suglab{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#6E8478;letter-spacing:.02em}
+  .sugbar .chip{flex:0 0 auto;font-size:12px;padding:6px 10px}
+
+  .card{position:relative}
+  .card .card-h{padding-right:24px}
+  .fav{position:absolute;top:6px;right:6px;z-index:2;width:24px;height:24px;padding:0;border-radius:50%;border:1px solid #E1EAE3;background:#fff;color:#B9A06A;font-size:13.5px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(30,58,44,.06);-webkit-tap-highlight-color:transparent;font-family:inherit}
+  .fav.on{background:#FFF6DC;border-color:#E4C77C;color:#C08A1E}
+  .fav:active{transform:scale(.94)}
+  .obadge{display:inline-flex;align-items:center;gap:3px;margin:2px 0 5px;padding:2px 8px;border-radius:999px;background:#E4F3E8;border:1px solid #C8E4D2;color:#1F6A42;font-size:10.5px;font-weight:800;line-height:1.45;word-break:keep-all}
+  .ob{display:inline-block;margin-top:2px;padding:1px 7px;border-radius:999px;background:#E4F3E8;border:1px solid #C8E4D2;color:#1F6A42;font-size:10px;font-weight:800;line-height:1.45}
+  .mtags{display:inline-block;margin:0 0 7px;padding:3px 10px;border-radius:999px;background:#EAF4EC;color:#2F6B4F;font-size:11.5px;font-weight:800;line-height:1.45;word-break:keep-all}
+
+  .sheet{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;justify-content:flex-end}
+  .sheet[hidden]{display:none}
+  .sheet-bg{position:absolute;inset:0;background:rgba(20,40,30,.42)}
+  .sheet-panel{position:relative;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -8px 28px rgba(20,40,30,.2);max-height:86%;display:flex;flex-direction:column;overflow:hidden}
+  .sheet-h{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:12px 14px 10px;border-bottom:1px solid var(--line);background:#fff}
+  .sheet-h b{flex:1 1 auto;min-width:0;font-size:15px;font-weight:800;color:var(--ink);line-height:1.35}
+  .sheet-x{flex:0 0 auto;width:34px;height:34px;padding:0;border-radius:50%;border:1px solid var(--line);background:#F4F8F5;color:#4E6B5C;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+  .sheet-b{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 14px calc(16px + env(safe-area-inset-bottom))}
+  .sheet-note{margin:0 0 10px;font-size:12px;line-height:1.65;color:#51735F;word-break:keep-all}
+  .sheet-empty{margin:4px 0 6px;padding:14px 12px;border:1px dashed #D3E2D8;border-radius:12px;background:#F7FAF7;font-size:12.5px;line-height:1.7;color:#4E6B5C;word-break:keep-all}
+  .stabs{display:flex;gap:6px;margin:0 0 10px}
+  .stab{flex:1 1 0;min-width:0;padding:9px 6px;border-radius:11px;border:1.5px solid #CFE1D5;background:#fff;color:#35684E;font-family:inherit;font-size:12.5px;font-weight:800;line-height:1.3;text-align:center;cursor:pointer}
+  .stab.on{background:#236038;border-color:#236038;color:#fff}
+  .qlab{margin:0 0 6px;font-size:10.5px;font-weight:800;letter-spacing:.02em;color:#7EA08F}
+  .qsec{margin:0 0 10px}
+  .qchips{display:flex;flex-wrap:wrap;gap:6px}
+  .qpick{padding:7px 10px;border-radius:999px;border:1.5px solid #CFE1D5;background:#fff;color:#35684E;font-family:inherit;font-size:12px;font-weight:700;line-height:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .qpick.on{background:#E4F1E8;border-color:#3F7A5C;color:#1B4A32}
+  .oilfind{margin:0 0 8px}
+  .oilfind input{width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid #D7E4DB;border-radius:11px;background:#fff;color:var(--ink);font-family:inherit;font-size:15px;line-height:1.4;outline:none}
+  .oilfind input:focus{border-color:#8FB8A0;box-shadow:0 0 0 3px rgba(143,184,160,.16)}
+  .ogroup{margin:12px 0 2px;padding-left:2px;font-size:11px;font-weight:800;color:#4E8E6C}
+  .oilrow{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;padding:8px;border:0;border-bottom:1px dashed #EDF2EE;background:transparent;font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .oilrow:active{background:var(--sage2)}
+  .oilrow .ck{flex:0 0 auto;width:20px;height:20px;border-radius:6px;border:1.5px solid #B9D0C1;background:#fff;display:flex;align-items:center;justify-content:center;color:transparent;font-size:12px;font-weight:900;line-height:1}
+  .oilrow.on .ck{background:#236038;border-color:#236038;color:#fff}
+  .oilrow .onm{flex:1 1 auto;min-width:0;font-size:13px;font-weight:700;color:#2A4438;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+  .oilrow.on .onm{color:#1B4A32}
+  .oilrow .orl{flex:0 1 auto;max-width:44%;text-align:right;font-size:10.5px;color:#7A9486;line-height:1.3}
+  .useoil{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+  .flist{list-style:none;margin:0;padding:0}
+  .flist li{display:flex;align-items:stretch;gap:6px;border-bottom:1px dashed #EDF2EE}
+  .fopen{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px;padding:10px 4px;border:0;background:transparent;font-family:inherit;text-align:left;cursor:pointer;color:#2A4438;-webkit-tap-highlight-color:transparent}
+  .fopen:active{background:var(--sage2)}
+  .fopen .fi{flex:0 0 auto;width:24px;text-align:center;font-size:16px;line-height:1.2}
+  .fopen .ft{flex:1 1 auto;min-width:0;display:block}
+  .fopen .ft b{display:block;font-size:12.8px;font-weight:700;color:#2A4438;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+  .fopen .ft small{display:block;margin-top:1px;font-size:10.5px;color:#7A9486;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+  .fopen .ft .ob{display:inline-block;margin-top:3px}
+  .fdel{flex:0 0 auto;align-self:center;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid #EAD9AE;background:#FFF7E3;color:#C08A1E;font-family:inherit;font-size:14px;cursor:pointer}
+  .fgo{flex:0 0 auto;align-self:center;padding-right:4px;font-size:15px;color:#A8BAB0;line-height:1}
 </style>
 </head>
 <body>
@@ -368,6 +434,10 @@
       <h1>원더우먼 아로마 도우미</h1>
       <p>도테라 아로마 · 건강기능식품 · 원더우먼 그룹</p>
     </div>
+    <div class="hutil">
+      <button type="button" class="hbtn" id="favBtn" aria-label="즐겨찾기 열기" title="⭐ 즐겨찾기"><span class="hi" aria-hidden="true">⭐</span><span class="hb" id="favCnt">0</span></button>
+      <button type="button" class="hbtn" id="cabBtn" aria-label="내 오일 보관함 열기" title="🧴 내 오일"><span class="hi" aria-hidden="true">🧴</span><span class="hb" id="cabCnt">0</span></button>
+    </div>
   </header>
 
   <div class="notice">생활 케어 안내 · <b>진단·치료가 아닙니다</b></div>
@@ -375,6 +445,7 @@
   <main id="log" role="log" aria-live="polite" aria-label="대화"></main>
 
   <div class="foot">
+    <div class="sugbar" id="sug" hidden></div>
     <div class="quickbar">
       <div class="chips quicks" id="quicks"></div>
     </div>
@@ -382,6 +453,17 @@
       <textarea id="q" rows="1" placeholder="예: 잠이 안 와, 코가 답답해" aria-label="질문 입력"></textarea>
       <button id="send" type="submit" aria-label="보내기">➤</button>
     </form>
+  </div>
+
+  <div class="sheet" id="sheet" hidden>
+    <div class="sheet-bg" data-sheet-close="1"></div>
+    <section class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-h">
+        <b id="sheetTitle"></b>
+        <button type="button" class="sheet-x" id="sheetClose" aria-label="닫기">✕</button>
+      </div>
+      <div class="sheet-b" id="sheetBody"></div>
+    </section>
   </div>
 </div>
 
@@ -11582,6 +11664,505 @@
     return h + '</div>';
   }
 
+  /* ══════════════════════════════════════════════════════════
+     3-B. ⭐ 즐겨찾기 · 🧴 내 오일 보관함 상태/UI (2026-12-22)
+     - 서버 없이 localStorage만 사용. 저장이 막힌 인앱 브라우저는 메모리로 동작.
+     - 표시 명칭은 항상 한국 정식 제품명만 사용합니다.
+     ══════════════════════════════════════════════════════════ */
+  var FAV_KEY = 'ww_chatbot_favs_v1';
+  var OIL_KEY = 'ww_chatbot_myoils_v1';
+  var CARRIER_OILS = { coconut: 1, camellia: 1 };
+  var KIDS_OILS = { thinker: 1, brave: 1, stronger: 1, calmer: 1, rescue: 1, steady: 1 };
+  var GENERIC_OIL_WORDS = { '민트': 1, '오렌지': 1, '캐리어': 1, '마사지오일': 1, '에센셜오일': 1, '오일': 1, '블렌드': 1, '워터': 1 };
+  var BASIC_OILS = ['lemon', 'lavender', 'peppermint', 'teatree', 'onguard', 'frank', 'orange'];
+  var favs = [];
+  var myOils = {};
+  var sheetMode = null;
+  var sheetTab = 'sel';
+  var oilQuery = '';
+  var useShowAll = false;
+  var sugTimer = null;
+  var __oilMap = null;
+  var __cardOilMap = null;
+
+  function lsGet(k){
+    try { if (typeof localStorage !== 'undefined' && localStorage) return localStorage.getItem(k); } catch(e){}
+    return null;
+  }
+  function lsSet(k, v){
+    try { if (typeof localStorage !== 'undefined' && localStorage) localStorage.setItem(k, v); } catch(e){}
+  }
+  function oilById(id){
+    if (!__oilMap){
+      __oilMap = {};
+      for (var i = 0; i < OILS.length; i++) __oilMap[OILS[i].id] = OILS[i];
+    }
+    return __oilMap[id] || null;
+  }
+  function entryByKey(type, id){
+    if (type === 'oil') return oilById(id);
+    for (var i = 0; i < KB.length; i++) if (KB[i].id === id) return KB[i];
+    return null;
+  }
+  function oilShort(o){
+    if (!o) return '';
+    if (o.q && o.q.length && /[가-힣]/.test(o.q[0])) return o.q[0];
+    return o.n || '';
+  }
+  function oilGroup(o){
+    if (/^touch-/.test(o.id)) return '터치 롤온';
+    if (KIDS_OILS[o.id]) return '키즈 롤온';
+    if (CARRIER_OILS[o.id]) return '캐리어 오일';
+    if ((o.n || '').indexOf('블렌드') >= 0 || o.id === 'yarrowpom') return '블렌드 오일';
+    return '싱글 오일';
+  }
+  function myOilIds(){
+    var out = [];
+    for (var i = 0; i < OILS.length; i++){ if (myOils[OILS[i].id]) out.push(OILS[i].id); }
+    return out;
+  }
+  function loadState(){
+    favs = [];
+    myOils = {};
+    var rf = lsGet(FAV_KEY);
+    if (rf){
+      try {
+        var a = JSON.parse(rf);
+        if (a && a.length){
+          for (var i = 0; i < a.length; i++){
+            var key = String(a[i]), p = key.split(':');
+            if (p.length === 2 && entryByKey(p[0], p[1]) && favs.indexOf(key) < 0) favs.push(key);
+          }
+        }
+      } catch(e){}
+    }
+    var ro = lsGet(OIL_KEY);
+    if (ro){
+      try {
+        var b = JSON.parse(ro);
+        if (b && b.length){
+          for (var j = 0; j < b.length; j++){
+            var id = String(b[j]);
+            if (oilById(id)) myOils[id] = true;
+          }
+        }
+      } catch(e){}
+    }
+  }
+  function saveFavs(){ lsSet(FAV_KEY, JSON.stringify(favs)); }
+  function saveMyOils(){ lsSet(OIL_KEY, JSON.stringify(myOilIds())); }
+  function isFav(type, id){ return favs.indexOf(type + ':' + id) >= 0; }
+  function favBtnHTML(type, id){
+    var on = isFav(type, id);
+    return '<button type="button" class="fav' + (on ? ' on' : '') + '" data-fav="' + esc(type) + ':' + esc(id) + '" aria-label="' + (on ? '즐겨찾기 해제' : '즐겨찾기에 추가') + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? '★' : '☆') + '</button>';
+  }
+  function updateBadges(){
+    if (typeof document === 'undefined') return;
+    var fc = document.getElementById('favCnt');
+    if (fc){
+      fc.textContent = String(favs.length);
+      var fb = document.getElementById('favBtn');
+      if (fb){ if (favs.length) fb.classList.add('has'); else fb.classList.remove('has'); }
+    }
+    var cn = myOilIds().length;
+    var mc = document.getElementById('cabCnt');
+    if (mc){
+      mc.textContent = String(cn);
+      var cb = document.getElementById('cabBtn');
+      if (cb){ if (cn) cb.classList.add('has'); else cb.classList.remove('has'); }
+    }
+  }
+  function syncFavButtons(){
+    if (typeof document === 'undefined' || !document.querySelectorAll) return;
+    var nodes = document.querySelectorAll('#log [data-fav]');
+    for (var i = 0; i < nodes.length; i++){
+      var el = nodes[i], key = el.getAttribute('data-fav') || '';
+      var on = favs.indexOf(key) >= 0;
+      el.textContent = on ? '★' : '☆';
+      el.className = 'fav' + (on ? ' on' : '');
+      el.setAttribute('aria-pressed', on ? 'true' : 'false');
+      el.setAttribute('aria-label', on ? '즐겨찾기 해제' : '즐겨찾기에 추가');
+    }
+  }
+  function toggleFav(type, id){
+    var key = type + ':' + id;
+    var at = favs.indexOf(key);
+    if (at >= 0) favs.splice(at, 1); else favs.push(key);
+    saveFavs();
+    updateBadges();
+    syncFavButtons();
+    if (sheetMode === 'fav') renderFavSheet();
+    return at < 0;
+  }
+  function setMyOil(id, on){
+    if (!oilById(id)) return;
+    var had = myOilIds().length;
+    if (on) myOils[id] = true; else delete myOils[id];
+    saveMyOils();
+    updateBadges();
+    if (sheetMode === 'oils'){
+      var now = myOilIds().length;
+      if (now === 0){ sheetTab = 'sel'; renderOilSheet(); return; }
+      if (had === 0 && now > 0){ renderOilSheet(); return; }
+      syncOilSheetUI();
+      if (sheetTab === 'use') renderOilSheet();
+    }
+  }
+  function toggleMyOil(id){ setMyOil(id, !myOils[id]); }
+  function syncOilSheetUI(){
+    if (typeof document === 'undefined') return;
+    var ids = myOilIds();
+    var title = document.getElementById('sheetTitle');
+    if (title) title.textContent = '🧴 내 오일 보관함 (' + ids.length + ')';
+    var nodes = (document.querySelectorAll) ? document.querySelectorAll('#sheetBody [data-myoin]') : [];
+    for (var i = 0; i < nodes.length; i++){
+      var el = nodes[i], id = el.getAttribute('data-myoin') || '';
+      var on = !!myOils[id];
+      if (el.className.indexOf('oilrow') >= 0) el.className = 'oilrow' + (on ? ' on' : '');
+      else el.className = 'qpick' + (on ? ' on' : '');
+      el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    if (document.querySelectorAll){
+      var tabs = document.querySelectorAll('#sheetBody .stab');
+      for (var j = 0; j < tabs.length; j++){
+        var tb = tabs[j];
+        if (tb.getAttribute('data-tab') === 'use') tb.textContent = '✨ 활용법 보기 (' + ids.length + ')';
+        tb.className = (tb.getAttribute('data-tab') === sheetTab) ? 'stab on' : 'stab';
+      }
+    }
+  }
+
+  /* ── 카드 본문에서 오일 이름 찾기 (내 오일 활용법·보유 배지용) ── */
+  function oilTermPattern(raw){
+    var esc = String(raw).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    esc = esc.replace(/\s+/g, '\\s*');
+    return esc;
+  }
+  function oilBoundOk(text, start, end){
+    var prev = start > 0 ? text.charAt(start - 1) : '';
+    if (prev && /[가-힣a-z0-9]/.test(prev)) return false;
+    var tail = text.slice(end, end + 5);
+    if (!tail) return true;
+    var nc = tail.charAt(0);
+    if (!/[가-힣a-z0-9]/.test(nc)) return true;
+    if (/[0-9]/.test(nc)) return true;
+    return /^(은|는|이|가|을|를|에|에게|에서|으로|와|과|의|도|만|부터|까지|처럼|하고|이랑|랑|이나|나|보다|에도|에서도|에서는|엔|로는|로도|이며|이고|이란|이라|이야|처럼은|부터는|까지는)/.test(tail);
+  }
+  function oilMatchTerms(){
+    var terms = [];
+    for (var i = 0; i < OILS.length; i++){
+      var o = OILS[i];
+      if (CARRIER_OILS[o.id]) continue; /* 코코넛·카멜리아는 거의 모든 카드에 나와 매칭에서 제외 */
+      var list = [o.n, oilShort(o)].concat(o.q || []);
+      for (var j = 0; j < list.length; j++){
+        var raw = String(list[j] || '');
+        if (!raw || /[a-zA-Z]/.test(raw)) continue;
+        var n = norm(raw);
+        if (n.length < 2 || GENERIC_OIL_WORDS[n]) continue;
+        terms.push({ t: n, id: o.id, raw: raw.replace(/\s+/g, ' ').trim() });
+      }
+    }
+    var seen = {}, out = [];
+    terms.sort(function(a, b){ return b.t.length - a.t.length; });
+    for (var k = 0; k < terms.length; k++){
+      var key = terms[k].id + '|' + terms[k].t;
+      if (seen[key]) continue;
+      seen[key] = 1;
+      terms[k].re = new RegExp(oilTermPattern(terms[k].raw), 'g');
+      out.push(terms[k]);
+    }
+    return out;
+  }
+  function cardOilIndex(){
+    if (__cardOilMap) return __cardOilMap;
+    var map = {}, termList = oilMatchTerms();
+    for (var i = 0; i < KB.length; i++){
+      var e = KB[i];
+      if (e.id === 'oillist' || e.id === 'diffuser-oils'){ map[e.id] = []; continue; }
+      var text = plainText(e).toLowerCase();
+      var found = [], seen = {};
+      for (var j = 0; j < termList.length; j++){
+        var tm = termList[j], m, hit = false;
+        tm.re.lastIndex = 0;
+        while ((m = tm.re.exec(text)) !== null){
+          if (m[0].length && oilBoundOk(text, m.index, m.index + m[0].length)){
+            hit = true;
+            /* 찾은 이름은 공백으로 지워 짧은 이름(레몬⊂레몬그라스)이 또 맞지 않게 */
+            var sp = new Array(m[0].length + 1).join(' ');
+            text = text.slice(0, m.index) + sp + text.slice(m.index + m[0].length);
+            tm.re.lastIndex = m.index + m[0].length;
+            break;
+          }
+          if (!m[0].length) tm.re.lastIndex++;
+        }
+        tm.re.lastIndex = 0;
+        if (hit && !seen[tm.id]){ seen[tm.id] = 1; found.push(tm.id); }
+      }
+      map[e.id] = found;
+    }
+    __cardOilMap = map;
+    return map;
+  }
+  function cardOwnedOils(e){
+    if (!myOilIds().length) return [];
+    var m = cardOilIndex()[e.id] || [], out = [];
+    for (var i = 0; i < m.length; i++){ if (myOils[m[i]] && !CARRIER_OILS[m[i]]) out.push(m[i]); }
+    return out;
+  }
+  function ownedBadgeForCard(e){
+    var ids = cardOwnedOils(e);
+    if (!ids.length) return '';
+    var names = [];
+    for (var i = 0; i < ids.length && i < 2; i++){
+      var o = oilById(ids[i]);
+      if (o) names.push(oilShort(o));
+    }
+    var more = ids.length > 2 ? (' 외 ' + (ids.length - 2)) : '';
+    return '<div class="obadge">보유 중 ✅ ' + esc(names.join(' · ') + more) + '</div>';
+  }
+  function myOilUseCards(){
+    var idx = cardOilIndex();
+    var ids = myOilIds();
+    if (!ids.length) return [];
+    var want = {};
+    for (var i = 0; i < ids.length; i++) want[ids[i]] = 1;
+    var out = [];
+    for (var k = 0; k < KB.length; k++){
+      var e = KB[k];
+      if (e.id === 'oillist') continue;
+      var mo = idx[e.id] || [], hit = [];
+      for (var j = 0; j < mo.length; j++){ if (want[mo[j]]) hit.push(mo[j]); }
+      if (hit.length) out.push({ e: e, oils: hit });
+    }
+    out.sort(function(a, b){
+      if (b.oils.length !== a.oils.length) return b.oils.length - a.oils.length;
+      var pa = a.e.p || 9, pb = b.e.p || 9;
+      if (pa !== pb) return pa - pb;
+      return 0;
+    });
+    return out;
+  }
+
+  /* ── 시트(패널) 렌더 ── */
+  function openSheet(mode){
+    sheetMode = mode;
+    if (mode === 'oils'){ sheetTab = 'sel'; oilQuery = ''; useShowAll = false; }
+    if (typeof document === 'undefined') return;
+    var sh = document.getElementById('sheet');
+    if (sh){ sh.hidden = false; sh.classList.add('open'); }
+    if (mode === 'fav') renderFavSheet(); else renderOilSheet();
+  }
+  function closeSheet(){
+    sheetMode = null;
+    if (typeof document === 'undefined') return;
+    var sh = document.getElementById('sheet');
+    if (sh){ sh.hidden = true; sh.classList.remove('open'); }
+  }
+  function renderFavSheet(){
+    if (typeof document === 'undefined') return;
+    var title = document.getElementById('sheetTitle'), body = document.getElementById('sheetBody');
+    if (!title || !body) return;
+    title.textContent = '⭐ 즐겨찾기 (' + favs.length + ')';
+    if (!favs.length){
+      body.innerHTML = '<div class="sheet-empty"><b>아직 저장한 카드가 없어요.</b><br>카드 오른쪽 위 <b>☆</b>를 누르면 이곳에 모여요.<br>자주 보는 카드를 저장해 두고 바로 열어 보세요.</div>' +
+        '<button type="button" class="stab on" style="width:100%;margin-top:10px" data-sheet-mode="oils">🧴 내 오일 보관함 열기</button>';
+      return;
+    }
+    var h = '<p class="sheet-note">저장한 카드를 누르면 바로 열려요. 빼려면 오른쪽 ★를 누르세요.</p><ul class="flist">';
+    for (var i = 0; i < favs.length; i++){
+      var key = favs[i], p = key.split(':'), type = p[0], id = p[1];
+      var e = entryByKey(type, id);
+      if (!e) continue;
+      var ico = (type === 'oil') ? '🍶' : (e.ico || '🌿');
+      var nm = (type === 'oil') ? e.n : e.t;
+      var sub = (type === 'oil') ? ('역할 · ' + (e.role || '')) : (e.s || '');
+      var own = (type === 'oil' && myOils[id]) ? ' <span class="ob">보유 중 ✅</span>' : '';
+      h += '<li data-open="' + esc(key) + '"><button type="button" class="fopen" data-open="' + esc(key) + '"><span class="fi">' + esc(ico) + '</span><span class="ft"><b>' + esc(nm) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + own + '</span></button>' +
+           '<button type="button" class="fdel" data-unfav="' + esc(key) + '" aria-label="즐겨찾기에서 빼기">★</button></li>';
+    }
+    h += '</ul>';
+    body.innerHTML = h;
+  }
+  function oilListHTML(){
+    var qn = norm(oilQuery || '');
+    var groups = ['싱글 오일', '블렌드 오일', '터치 롤온', '키즈 롤온', '캐리어 오일'];
+    var buckets = {};
+    for (var g = 0; g < groups.length; g++) buckets[groups[g]] = [];
+    for (var i = 0; i < OILS.length; i++){
+      var o = OILS[i];
+      if (qn){
+        var terms = [o.n].concat(o.q || []);
+        var hit = false;
+        for (var j = 0; j < terms.length; j++){ if (norm(terms[j]).indexOf(qn) >= 0){ hit = true; break; } }
+        if (!hit) continue;
+      }
+      buckets[oilGroup(o)].push(o);
+    }
+    var h = '', shown = 0;
+    for (var gi = 0; gi < groups.length; gi++){
+      var arr = buckets[groups[gi]];
+      if (!arr.length) continue;
+      h += '<div class="ogroup">' + esc(groups[gi]) + ' · ' + arr.length + '</div>';
+      for (var k = 0; k < arr.length; k++){
+        var oo = arr[k], on = !!myOils[oo.id];
+        h += '<button type="button" class="oilrow' + (on ? ' on' : '') + '" data-myoin="' + esc(oo.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '"><span class="ck">✓</span><span class="onm">' + esc(oo.n) + '</span><span class="orl">' + esc(oo.role) + '</span></button>';
+        shown++;
+      }
+    }
+    if (!shown) h = '<div class="sheet-empty">검색어에 맞는 오일이 없어요. 이름을 일부만 써 보세요. (예: 라벤 · 페퍼)</div>';
+    return h;
+  }
+  function myOilUseHTML(){
+    var ids = myOilIds();
+    if (!ids.length) return '<div class="sheet-empty">먼저 <b>내 오일 고르기</b>에서 가진 오일을 체크해 주세요.</div>';
+    var cards = myOilUseCards();
+    var h = '<p class="sheet-note">가진 오일이 들어간 카드 <b>' + cards.length + '개</b>를 찾았어요. 눌러서 바로 열어 보세요.</p>';
+    h += '<div class="qlab">보유 오일 ' + ids.length + '종</div><div class="useoil">';
+    for (var i = 0; i < ids.length; i++){
+      var o = oilById(ids[i]);
+      if (!o) continue;
+      h += '<button type="button" class="qpick on" data-open="oil:' + esc(o.id) + '">' + esc(oilShort(o)) + '</button>';
+    }
+    h += '</div>';
+    if (!cards.length){
+      h += '<div class="sheet-empty">아직 이 오일들이 들어간 카드는 없어요. 다른 오일도 추가해 보세요.</div>';
+      return h;
+    }
+    h += '<div class="qlab">💡 내 오일로 바로 쓰는 활용법' + (cards.length > 20 ? (useShowAll ? ' · 전체 ' + cards.length + '개' : ' · 상위 20개') : '') + '</div><ul class="flist">';
+    var showN = useShowAll ? cards.length : Math.min(20, cards.length);
+    for (var k = 0; k < showN; k++){
+      var c = cards[k], names = [];
+      for (var n = 0; n < c.oils.length; n++){
+        var oo = oilById(c.oils[n]);
+        if (oo) names.push(oilShort(oo));
+      }
+      h += '<li data-open="kb:' + esc(c.e.id) + '"><button type="button" class="fopen" data-open="kb:' + esc(c.e.id) + '"><span class="fi">' + esc(c.e.ico || '🌿') + '</span><span class="ft"><b>' + esc(c.e.t) + '</b><small>' + esc(names.join(' · ')) + ' 포함</small></span></button><span class="fgo">›</span></li>';
+    }
+    h += '</ul>';
+    if (cards.length > showN){
+      h += '<button type="button" class="stab" style="width:100%;margin-top:10px" data-tabuse="all">남은 카드 더 보기 (' + (cards.length - showN) + '개)</button>';
+    }
+    return h;
+  }
+  function renderOilSheet(){
+    if (typeof document === 'undefined') return;
+    var title = document.getElementById('sheetTitle'), body = document.getElementById('sheetBody');
+    if (!title || !body) return;
+    var ids = myOilIds();
+    title.textContent = '🧴 내 오일 보관함 (' + ids.length + ')';
+    var h = '';
+    if (ids.length){
+      h += '<div class="stabs">' +
+        '<button type="button" class="stab' + (sheetTab === 'sel' ? ' on' : '') + '" data-tab="sel">내 오일 고르기</button>' +
+        '<button type="button" class="stab' + (sheetTab === 'use' ? ' on' : '') + '" data-tab="use">✨ 활용법 보기 (' + ids.length + ')</button>' +
+        '</div>';
+    }
+    if (sheetTab === 'use' && ids.length){
+      h += myOilUseHTML();
+      body.innerHTML = h;
+      return;
+    }
+    h += '<p class="sheet-note">가진 오일을 체크해 두면 그 오일이 들어간 카드를 먼저 보여드리고, 카드에 <b>보유 중 ✅</b> 표시를 해 드려요.</p>';
+    h += '<div class="qsec"><div class="qlab">⚡ 자주 쓰는 기본 오일 빠른 선택</div><div class="qchips">';
+    for (var q = 0; q < BASIC_OILS.length; q++){
+      var o = oilById(BASIC_OILS[q]);
+      if (!o) continue;
+      var on = !!myOils[o.id];
+      h += '<button type="button" class="qpick' + (on ? ' on' : '') + '" data-myoin="' + esc(o.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(oilShort(o)) + '</button>';
+    }
+    h += '</div></div>';
+    h += '<div class="oilfind"><input id="oilSearch" type="text" inputmode="search" autocomplete="off" placeholder="오일 이름 검색 (예: 라벤더)" value="' + esc(oilQuery) + '" aria-label="내 오일 검색"></div>';
+    h += '<div id="oilList">' + oilListHTML() + '</div>';
+    body.innerHTML = h;
+  }
+  function openFromKey(key){
+    var p = String(key || '').split(':');
+    if (p.length !== 2) return;
+    var e = entryByKey(p[0], p[1]);
+    if (!e) return;
+    closeSheet();
+    var row = reply({ kind: 'hit', type: p[0], e: e, related: [], labels: [] });
+    scrollToAnswer(row);
+  }
+  function onSheetClick(ev){
+    var el = ev && ev.target;
+    var body = (typeof document !== 'undefined') ? document.getElementById('sheetBody') : null;
+    while (el && el !== body && el.getAttribute){
+      var mode = el.getAttribute('data-sheet-mode');
+      if (mode){ openSheet(mode); return; }
+      var tab = el.getAttribute('data-tab');
+      if (tab){ sheetTab = tab; useShowAll = false; renderOilSheet(); return; }
+      var tabuse = el.getAttribute('data-tabuse');
+      if (tabuse){ useShowAll = true; renderOilSheet(); return; }
+      var my = el.getAttribute('data-myoin');
+      if (my){ toggleMyOil(my); return; }
+      var unf = el.getAttribute('data-unfav');
+      if (unf){ var p = unf.split(':'); if (p.length === 2) toggleFav(p[0], p[1]); return; }
+      var op = el.getAttribute('data-open');
+      if (op){ openFromKey(op); return; }
+      el = el.parentNode;
+    }
+  }
+  function onSheetInput(ev){
+    var t = ev && ev.target;
+    if (t && t.id === 'oilSearch'){
+      oilQuery = t.value || '';
+      var list = document.getElementById('oilList');
+      if (list) list.innerHTML = oilListHTML();
+    }
+  }
+  function hideSug(){
+    if (sugTimer){ clearTimeout(sugTimer); sugTimer = null; }
+    if (typeof document === 'undefined') return;
+    var box = document.getElementById('sug');
+    if (box){ box.hidden = true; box.innerHTML = ''; }
+  }
+  function onTypeSuggest(){
+    if (typeof document === 'undefined') return;
+    var box = document.getElementById('sug');
+    if (!box) return;
+    var raw = String(input.value || '').trim();
+    if (!raw){ if (sugTimer){ clearTimeout(sugTimer); sugTimer = null; } box.hidden = true; box.innerHTML = ''; return; }
+    if (sugTimer) clearTimeout(sugTimer);
+    sugTimer = setTimeout(function(){
+      var list = suggestFor(input.value, 5);
+      if (!list.length){ box.hidden = true; box.innerHTML = ''; return; }
+      var h = '<span class="suglab">추천</span>';
+      for (var i = 0; i < list.length; i++){
+        h += '<button type="button" class="chip" data-sug="' + esc(list[i].ask) + '">' + esc(list[i].label) + '</button>';
+      }
+      box.innerHTML = h;
+      box.hidden = false;
+      var btns = box.querySelectorAll('[data-sug]');
+      for (var j = 0; j < btns.length; j++){
+        btns[j].addEventListener('click', function(){
+          var askText = this.getAttribute('data-sug');
+          hideSug();
+          ask(askText);
+        });
+      }
+    }, 110);
+  }
+  function initExtras(){
+    loadState();
+    updateBadges();
+    if (typeof document === 'undefined') return;
+    var fb = document.getElementById('favBtn');
+    if (fb) fb.addEventListener('click', function(){ openSheet('fav'); });
+    var cb = document.getElementById('cabBtn');
+    if (cb) cb.addEventListener('click', function(){ openSheet('oils'); });
+    var sc = document.getElementById('sheetClose');
+    if (sc) sc.addEventListener('click', closeSheet);
+    var sb = document.getElementById('sheetBody');
+    if (sb){ sb.addEventListener('click', onSheetClick); sb.addEventListener('input', onSheetInput); }
+    var sh = document.getElementById('sheet');
+    if (sh) sh.addEventListener('click', function(ev){
+      var t = ev && ev.target;
+      if (t && t.getAttribute && t.getAttribute('data-sheet-close')) closeSheet();
+    });
+    if (input && input.addEventListener) input.addEventListener('input', onTypeSuggest);
+  }
+
   var log = document.getElementById('log');
   var form = document.getElementById('composer');
   var input = document.getElementById('q');
@@ -11742,7 +12323,7 @@
   }
 
   function cardHTML(e){
-    var h = '<div class="card">';
+    var h = '<div class="card">' + favBtnHTML('kb', e.id);
     var box = (e.id && PRODUCT_IMAGES[e.id] && !NO_IMG_CARDS[e.id]) ? imgBox(e.id, e.t) : '';
     if (box){
       h += '<div class="card-h al">' + box + '<div class="ch-t"><b>' + esc(e.t) + '</b>';
@@ -11754,6 +12335,7 @@
       h += '</div></div>';
     }
     if (e.id === 'ikise') h += ikiseGallery();
+    h += ownedBadgeForCard(e);
     (e.b || []).forEach(function(b){ h += blockHTML(b); });
     h += '<div class="card-foot"><button type="button" class="copy" data-copy="' + encodeURIComponent(plainText(e)) + '">📋 복사</button>';
     h += '<span class="tiny">생활 케어 안내 · 진단 아님</span></div>';
@@ -11797,13 +12379,14 @@
   }
 
   function oilHTML(o){
-    var h = '<div class="card">';
+    var h = '<div class="card">' + favBtnHTML('oil', o.id);
     var box = imgBox(o.id, '도테라 ' + o.n);
     if (box){
       h += '<div class="card-h al">' + box + '<div class="ch-t"><b>도테라 ' + esc(o.n) + '</b><span>역할 · ' + esc(o.role) + '</span></div></div>';
     } else {
       h += '<div class="card-h"><span class="ico">' + o.ico + '</span><div class="ch-t"><b>도테라 ' + esc(o.n) + '</b><span>역할 · ' + esc(o.role) + '</span></div></div>';
     }
+    if (myOils[o.id]) h += '<div class="obadge">보유 중 ✅ 내 오일 보관함에 있어요</div>';
     h += '<div class="sec"><div class="lab">🧭 쓰는 자리</div><p>' + esc(o.u) + '</p></div>';
     var us = oilUses(o);
     if (us.length){
@@ -11824,6 +12407,18 @@
     h += '<div class="card-foot"><button type="button" class="copy" data-copy="' + encodeURIComponent(cp) + '">📋 복사</button>';
     h += '<span class="tiny">생활 케어 안내 · 진단 아님</span></div></div>';
     return h;
+  }
+
+  function bindFav(root){
+    var nodes = root.querySelectorAll('[data-fav]');
+    for (var i = 0; i < nodes.length; i++){
+      nodes[i].addEventListener('click', function(ev){
+        if (ev && ev.stopPropagation) ev.stopPropagation();
+        var key = this.getAttribute('data-fav') || '';
+        var p = key.split(':');
+        if (p.length === 2) toggleFav(p[0], p[1]);
+      });
+    }
   }
 
   function bindCopy(root){
@@ -11934,12 +12529,187 @@
   }
 
   /* ══════════════════════════════════════════════════════════
-     6. 검색 엔진
+     6. 검색 엔진 (2026-12-22: 조사·어미 제거 + 유사어 + 복합 점수 + 오타 보정)
+     - 기존 정확 매칭(scoreOf/exactOil)은 그대로 두고 위에 보강합니다.
+     - 유사어 사전의 keys는 실제 카드·오일 키워드(q)·제목·역할에 있는 말만 사용.
      ══════════════════════════════════════════════════════════ */
+  var EXTRA_ALIAS = { breathe: ['브리드', '브리드 블렌드'] }; /* 검색 전용 별칭 — 화면에는 한국 정식 명칭만 표시 */
+  var KO_SUFFIX = ['때문에','땜에','때문','이랑','하고','하구','에서','에게','으로','까지','부터','보다','처럼','이라도','이라서','입니다','습니다','이에요','예요','같아요','같아','같은','아요','어요','여요','와요','워요','나요','네요','군요','지요','는데','은데','인데','지만','면서','으면','아서','어서','여서','했어요','했어','해요','해서','하니까','으니까','니까','이면','어도','아도','여도','해도','이나','라도','이든','든','은','는','이','가','을','를','에','로','와','과','의','도','만','이야','야','죠','지','네','요','아','어','해','음','함','임','됨'];
+  var KO_PROTECT = null;
+
+  function koProtect(){
+    if (KO_PROTECT) return KO_PROTECT;
+    KO_PROTECT = {};
+    var i, j;
+    for (i = 0; i < OILS.length; i++){
+      var o = OILS[i];
+      KO_PROTECT[norm(o.n)] = 1;
+      for (j = 0; j < o.q.length; j++) KO_PROTECT[norm(o.q[j])] = 1;
+    }
+    for (i = 0; i < KB.length; i++){
+      var qs = KB[i].q || [];
+      for (j = 0; j < qs.length; j++) KO_PROTECT[norm(qs[j])] = 1;
+    }
+    return KO_PROTECT;
+  }
+  function koStemToken(rawToken){
+    var w = norm(rawToken);
+    if (!w) return '';
+    var prot = koProtect();
+    if (prot[w]) return w;
+    var guard = 0, changed = true;
+    while (changed && guard < 2 && w.length > 1){
+      changed = false;
+      if (prot[w]) break;
+      for (var i = 0; i < KO_SUFFIX.length; i++){
+        var s = KO_SUFFIX[i];
+        if (w.length > s.length && w.slice(-s.length) === s){
+          var cand = w.slice(0, -s.length);
+          if (cand.length >= 1){ w = cand; changed = true; break; }
+        }
+      }
+      guard++;
+    }
+    return w;
+  }
+  function tokenizeRaw(raw){
+    return String(raw || '').split(/[\s\u00a0·.,!?~…"'“”‘’()\[\]{}:;\/\\\-_+=*&^%$#@|]+/).filter(function(x){ return !!x; });
+  }
+  function buildQuery(raw){
+    var toks = tokenizeRaw(raw), tn = [], ts = [];
+    for (var i = 0; i < toks.length; i++){
+      var n = norm(toks[i]);
+      if (!n) continue;
+      tn.push(n);
+      ts.push(koStemToken(toks[i]));
+    }
+    return { raw: raw, q0: norm(raw), qStem: ts.join(''), tokens: tn, stems: ts };
+  }
+
+  /* 일상 표현 → 실제 카드·오일 키워드(keys) 매핑 */
+  var SYN_DEFS = [
+    { label: '숙면', terms: ['잠이안와','잠이안와요','잠이안옴','잠안와','잠안와요','잠안옴','잠못','잠못잠','잠못자','잠을못','불면','불면증','수면','잠들','잠들기','잠자리','잠자리에','뒤척','뒤척임','뒤척여','새벽','새벽깸','새벽에깨','자다깨','자다가깨','얕은잠','잘안와','잘안자','잠이안','잠이부족','수면부족','자기전','잘때','잠을','잠'],
+      keys: ['숙면','불면','잠이','잠을','잠못','수면','잠들','잠자','뒤척','새벽','얕은잠','자다깨','잠자리','잠'] },
+    { label: '코·호흡', terms: ['코막힘','코막','코가막','코가답답','코답답','콧물','코물','재채기','코감기','비염','환절기','숨이차','숨차','호흡','숨이막','숨막','숨쉬','숨쉬기','코가','답답'],
+      keys: ['코가','코막','콧물','재채기','답답','숨','호흡','비염','환절기'] },
+    { label: '감기', terms: ['감기','목감기','코감기','감기몸살','오한','몸살기운','감기조심','감기걸','감기기운'],
+      keys: ['감기','목감기','코감기','감기몸살','오한','콧물','재채기','코막'] },
+    { label: '목·기침', terms: ['기침','마른기침','잔기침','콜록','콜록콜록','가래','목아','목이아','목칼칼','칼칼','목소리','쉰','인후','목간지','목뻑뻑','목이뻑뻑','목따가'],
+      keys: ['기침','가래','목이','칼칼','목소리','쉰','인후','콜록','목 간지','목 뻑뻑'] },
+    { label: '소화', terms: ['소화','소화불량','소화가','소화안','소화잘','소화됨','체함','체했','체해','체해서','더부룩','더부룩함','더부룩해','속이더부룩','속더부룩','속쓰림','속쓰','속쓰려','과식','식후','배탈','배가아','배아','명치','울렁','울렁거','메스꺼','구토','토할','가스','가스차','가스참','배가빵','빵빵','팽만','복부','식체','소화제','소화효소'],
+      keys: ['소화','더부룩','체함','복부','가스','팽만','빵빵','울렁','명치','속쓰','식후','구토','메스꺼','배 아'] },
+    { label: '어깨·관절', terms: ['어깨','어깨결림','어깨가','어깨뭉','목결림','목이결','목결','결림','결려','뻐근','뻐근함','근육통','근육','근육이','무릎','무릎이','관절','관절이','허리','허리가','허리아','허리통증','골반','엉치','꼬리뼈','디스크','담결','담이','뭉침','뭉쳤','뭉쳐','승모','거북목','팔꿈치','손목','발목','쥐남','쥐나','경련','몸살','온몸','삭신','운동','등산','러닝','헬스','스트레칭','근육뭉침'],
+      keys: ['어깨','목이','뭉침','뭉쳐','결림','근육','근육통','몸살','뻐근','관절','무릎','허리','골반','경직','굳었','딱딱','뻣뻣','종아리','거북목','힘줄','손목','발목','어깨 뭉침','관절이','근육 뭉침','허리 아래','허리 통증'] },
+    { label: '두통·머리', terms: ['두통','편두통','머리아파','머리가아파','머리아픔','머리가아픔','머리지끈','지끈','머리무거','머리무거움','숙취','머리띵','어지럼','어지러','머리어지','머리가무거'],
+      keys: ['머리','머리 맑','긴장','집중'] },
+    { label: '마음·스트레스', terms: ['스트레스','스트레스받','스트레스해','긴장','멘탈','마음','마음이','지침','예민','신경질','짜증','짜증나','화가','화남','분노','열받','열이받','불안','불안감','초조','초조함','우울','우울감','울적','슬프','슬퍼','슬픔','눈물','걱정','걱정이','근심','고민','생각이많','생각많','머리복잡','부담','압박','기분이안','기분안','기분이저','기분이처','기분이울','기분이별','마음이무거','속상','외로','위로','상처','무서','무서워','공포','놀람','깜짝','겁나','겁이','악몽','용서','원망','미움','내려놓','화해','미워','자존감','자신감없','자신없','기죽','열등감'],
+      keys: ['스트레스','긴장','불안','초조','걱정','근심','짜증','화가','분노','우울','울적','슬프','슬퍼','마음','멘탈','예민','지침','위로','감정','무기력','기분','화남','열받','눈물','공포','무섭','무서워','놀람','깜짝','겁이','겁나','악몽','용서','원망','미움','내려놓','화해','자신감','자존감','용기'] },
+    { label: '기분전환', terms: ['기분전환','기분이좋','기분좋','기분업','행복','설렘','즐거움','신남','기쁨','의욕','동기부여','자신감','활력','에너지','활기차','신나','신나는','설레'],
+      keys: ['기분 전환','기분전환','행복','설렘','즐거움','열정','신남','기쁨','기분 좋','기분 업','의욕','자신감','활력','기운'] },
+    { label: '피로·활력', terms: ['피로','피곤','피곤함','지침','지쳐','지친','무기력','기운없','기운이없','축처','늘어져','졸림','졸려','졸려요','나른','나른함','처짐','처져','오후에처','커피','에너지','활력','의욕','아침이무거','아침무거','일어나기싫','잠이부족','만성피로','체력','컨디션','힘들'],
+      keys: ['피로','피곤','지침','무기력','기운','처짐','나른','졸려','오후','커피','아침','무거','시작','활력','체력','컨디션','힘들'] },
+    { label: '집중·기억', terms: ['집중','집중력','집중이안','집중안','공부','업무','일이안','손이안','시험','기억력','기억','건망증','깜빡','까먹','잊어','암기','머리맑','총명','학습'],
+      keys: ['집중','공부','업무','시험','기억력','기억','건망증','깜빡','암기','머리 맑','학습','집중력','총명'] },
+    { label: '피부', terms: ['피부','피부트러블','트러블','여드름','뾰루지','민감','붉어','붉은','가려움','가려','가렵','가려워','가려운','긁고','긁어','각질','건조','건조함','건조해','당김','속건조','피부가건조','피부건조','두피','비듬','가려운머리','머리냄새','기름진머리','기름진두피','머리가기름','떡진','손끝','발뒤꿈치','뒤꿈치','갈라','튼살','멍든','멍이','기미','잡티','주근깨','검버섯','색소','칙칙','거친피부','거칠','건선','마른버짐','팔꿈치','정강이','다크서클','피지','모공'],
+      keys: ['피부','트러블','여드름','뾰루지','민감','붉','건조','가려','가렵','각질','두피','비듬','가려운 머리','머리 냄새','기름진 머리','기름진 두피','머리 기름','떡진','손','발뒤꿈치','갈라','기미','잡티','주근깨','검버섯','색소','칙칙','거친 피부','거칠','건선','마른버짐','팔꿈치','정강이'] },
+    { label: '눈가·피로', terms: ['눈가','눈피로','눈이뻑','뻑뻑','뻑뻑함','눈떨림','눈곱','눈이피곤','눈주변','침침','눈이침침'],
+      keys: ['눈가','뻑뻑','눈 피로','눈곱','눈 떨림','눈 주변'] },
+    { label: '입·구강', terms: ['입냄새','입냄새가','입이텁텁','텁텁','텁텁함','구강','잇몸','양치','입안','입이헐','헐었','구내염','입안따가','입병','입안염증','양치질'],
+      keys: ['입 냄새','입냄새','구강','잇몸','양치','텁텁','입안','헐었','구내염'] },
+    { label: '냄새·청소', terms: ['냄새','냄새가','냄새나','집냄새','방냄새','화장실냄새','담배냄새','음식냄새','탈취','청소','대청소','주방','욕실','곰팡','싱크대','배수구','홈케어','스프레이','환기','미세먼지','공기','실내공기','방향제','향초','빨래냄새','신발냄새','베개냄새'],
+      keys: ['냄새','청소','주방','욕실','곰팡','홈케어','스프레이','싱크대','배수구','환기','미세먼지','공기','실내 공기','방향제','향초','냄새 제거'] },
+    { label: '벌레·야외', terms: ['벌레','벌레물','모기','모기에','물렸','물린','곤충','해충','바퀴','개미','파리','벌레물림','야외','산책','벌레퇴치'],
+      keys: ['벌레','모기','물렸','물린','곤충','야외'] },
+    { label: '여성·호르몬', terms: ['생리','생리통','생리전','생리때','하복부','여성','갱년기','호르몬','안면홍조','홍조','열감','냉증','손발시','손발이차','자궁','질염','분비물','냉감'],
+      keys: ['생리','하복부','여성','갱년기','호르몬','홍조','열감','손발시','자궁','궁','분비물','냉'] },
+    { label: '아이', terms: ['아이','아이가','아기','아가','어린이','키즈','애기','학생','유치원','어린이집','소아','아들','딸','조카'],
+      keys: ['아이','어린이','아기','유아','소아','학생','키즈'] },
+    { label: '임신·수유', terms: ['임신','임산부','수유','임신중','임신했','태교','출산'],
+      keys: ['임신','임산부','수유','출산','태교'] },
+    { label: '운동', terms: ['운동','운동후','등산','산행','러닝','헬스','스트레칭','산책','자전거','수영','축구','골프','테니스'],
+      keys: ['운동','등산','산행','러닝','헬스','스트레칭','알배','운동 후'] },
+    { label: '어지럼·울렁', terms: ['어지럼','어지러','어지러움','울렁','울렁거','메스꺼','구토','토할'],
+      keys: ['어지럽','울렁','메스꺼','구토','토할'] },
+    { label: '다리·붓기', terms: ['다리','다리가','다리무거','다리붓','붓기','붓는','부기','부종','붓는다','종아리','발목','무거운다리','하지'],
+      keys: ['다리','붓','붓기','부기','부종','무거','종아리','발목','하지','다리 피로','다리 부기'] },
+    { label: '담배·금연', terms: ['금연','담배','흡연','담배가','담배땡','금단','흡연욕구','담배피고','담배끊'],
+      keys: ['금연','담배','흡연','금단'] },
+    { label: '혈당·체중', terms: ['체중','체중관리','다이어트','식후혈당','혈당','체지방','살이','살쪄','살찌','식사관리','체중이늘','체중감량'],
+      keys: ['체중','다이어트','식후','혈당','체지방','식사 관리'] },
+    { label: '장건강', terms: ['장건강','장마사지','변비','쾌변','배변','장청소','설사','장운동','배가안나와','변이'],
+      keys: ['장건강','장 건강','장마사지','장 마사지','변비','쾌변','배변','장청소','장운동','대변','변이'] },
+    { label: '손발시림', terms: ['손발시','손발이차','손발차','수족냉증','손이차','발이차'],
+      keys: ['손발시','냉','아랫배','따뜻'] }
+  ];
+
+  function extractConcepts(Q){
+    var out = [], seen = {};
+    var hay = Q.q0 + '|' + Q.qStem + '|' + Q.tokens.join('|') + '|' + Q.stems.join('|');
+    for (var i = 0; i < SYN_DEFS.length; i++){
+      var d = SYN_DEFS[i], hits = [];
+      for (var j = 0; j < d.terms.length; j++){
+        var t = norm(d.terms[j]);
+        if (!t) continue;
+        if (t.length === 1){ if (Q.tokens.indexOf(t) >= 0) hits.push(t); }
+        else if (hay.indexOf(t) >= 0) hits.push(t);
+      }
+      if (hits.length && !seen[d.label]){
+        seen[d.label] = 1;
+        var ks = [];
+        for (var k = 0; k < d.keys.length; k++) ks.push(norm(d.keys[k]));
+        out.push({ label: d.label, keys: ks, hits: hits });
+      }
+    }
+    return out;
+  }
+
+  function lev(a, b){
+    a = String(a || ''); b = String(b || '');
+    var la = a.length, lb = b.length;
+    if (!la) return lb;
+    if (!lb) return la;
+    if (Math.abs(la - lb) > 2) return 3;
+    var prev = [], cur = [], i, j;
+    for (j = 0; j <= lb; j++) prev[j] = j;
+    for (i = 1; i <= la; i++){
+      cur[0] = i;
+      for (j = 1; j <= lb; j++){
+        var cost = (a.charAt(i - 1) === b.charAt(j - 1)) ? 0 : 1;
+        var v1 = prev[j] + 1, v2 = cur[j - 1] + 1, v3 = prev[j - 1] + cost;
+        cur[j] = (v1 < v2) ? (v1 < v3 ? v1 : v3) : (v2 < v3 ? v2 : v3);
+      }
+      prev = cur.slice();
+    }
+    return prev[lb];
+  }
+  var CHOSEONG = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+  function choseong(s){
+    var out = '', str = String(s || '');
+    for (var i = 0; i < str.length; i++){
+      var c = str.charCodeAt(i);
+      if (c >= 0xAC00 && c <= 0xD7A3) out += CHOSEONG.charAt(Math.floor((c - 0xAC00) / 588));
+      else out += str.charAt(i);
+    }
+    return out;
+  }
+  function shortTitle(e){
+    var t = String((e && e.t) || '');
+    var i = t.indexOf(' · ');
+    if (i > 0) t = t.slice(0, i);
+    return t;
+  }
+  function oilTerms(o){
+    var t = [o.n].concat(o.q || []);
+    var ex = EXTRA_ALIAS[o.id];
+    if (ex) t = t.concat(ex);
+    return t;
+  }
+
+  /* ── 기존 정확 매칭 (그대로 유지) ── */
   function scoreOf(q, entry){
     var keys = entry.q || [];
     var best = 0, hits = 0;
-    for (var i=0;i<keys.length;i++){
+    for (var i = 0; i < keys.length; i++){
       var k = norm(keys[i]);
       if (!k) continue;
       var at = q.indexOf(k);
@@ -11953,43 +12723,277 @@
     return best + hits * 0.5 + (entry.p || 0) * 10;
   }
 
+  function synKeyScore(ck, k){
+    if (!ck || !k) return 0;
+    if (k === ck) return ck.length * 2 + 6;
+    if (k.length >= 2 && ck.indexOf(k) >= 0) return k.length * 2;
+    if (ck.length >= 2 && k.indexOf(ck) >= 0) return ck.length * 2;
+    return 0;
+  }
+  function queryHay(Q){
+    return Q.q0 + '|' + Q.qStem + '|' + Q.tokens.join('|') + '|' + Q.stems.join('|');
+  }
+  function termRel(con, ck){
+    var ts = con.hits || [], best = 0;
+    for (var i = 0; i < ts.length; i++){
+      var t = ts[i];
+      if (!t || !ck) continue;
+      if (t === ck || (t.length >= 2 && ck.indexOf(t) >= 0) || (ck.length >= 2 && t.indexOf(ck) >= 0)) return 1;
+      for (var j = 0; j + 1 < t.length; j++){
+        if (ck.indexOf(t.substr(j, 2)) >= 0 && best < 0.8) best = 0.8;
+      }
+      if (t.length >= 2 && ck.length >= 2 && t.charAt(0) === ck.charAt(0) && best < 0.55) best = 0.55;
+    }
+    return best;
+  }
+  function scoreConcepts(concepts, entry, type, hay){
+    if (!concepts || !concepts.length) return { add: 0, labels: [] };
+    var keys = entry.q || [], nks = [];
+    for (var i = 0; i < keys.length; i++){
+      var nk = norm(keys[i]);
+      if (nk) nks.push(nk);
+    }
+    var extra = norm(type === 'oil' ? (entry.role || '') : (entry.t || ''));
+    var add = 0, labels = [];
+    for (var c = 0; c < concepts.length; c++){
+      var con = concepts[c], best = 0;
+      for (var ci = 0; ci < con.keys.length; ci++){
+        var ck = con.keys[ci];
+        /* 사용자가 실제로 쓴 말(개념 키가 질의 안에 있음)은 1.0,
+           같은 갈래의 다른 말은 사용자가 쓴 말과의 유사도(rel)만큼, 그 밖에는 0.12 */
+        var inHay = !!(hay && hay.indexOf(ck) >= 0);
+        var rel = inHay ? 1 : termRel(con, ck);
+        var w = inHay ? 1 : (rel > 0 ? rel : 0.12);
+        for (var ki = 0; ki < nks.length; ki++){
+          var sc = synKeyScore(ck, nks[ki]);
+          if (sc > 0 && sc * w > best) best = sc * w;
+        }
+        if (inHay && ck.length >= 2 && extra && extra.indexOf(ck) >= 0){
+          var es = Math.min(ck.length, 4) + 2;
+          if (es > best) best = es;
+        }
+      }
+      if (best > 0){
+        add += best;
+        if (labels.indexOf(con.label) < 0) labels.push(con.label);
+      }
+    }
+    return { add: add, labels: labels };
+  }
+
   function exactOil(q){
-    var qq = q.replace(/^도테라/,'');
-    for (var i=0;i<OILS.length;i++){
-      var o = OILS[i];
-      if (norm(o.n) === qq) return o;
-      for (var j=0;j<o.q.length;j++){ if (norm(o.q[j]) === qq) return o; }
+    var qq = String(q || '').replace(/^도테라/, '');
+    for (var i = 0; i < OILS.length; i++){
+      var o = OILS[i], terms = oilTerms(o);
+      for (var j = 0; j < terms.length; j++){
+        if (norm(terms[j]) === qq) return o;
+      }
     }
     return null;
   }
-
-  function findBest(q){
-    var all = [], i;
-    for (i=0;i<KB.length;i++) all.push({type:'kb', e:KB[i]});
-    for (i=0;i<OILS.length;i++) all.push({type:'oil', e:OILS[i]});
-    var ranked = [];
-    for (i=0;i<all.length;i++){
-      var s = scoreOf(q, all[i].e);
-      if (s > 0) ranked.push({type:all[i].type, e:all[i].e, s:s});
+  function exactOilAny(Q){
+    var vs = [Q.q0, Q.qStem];
+    for (var i = 0; i < vs.length; i++){
+      var v = String(vs[i] || '').replace(/^도테라/, '');
+      if (!v) continue;
+      var o = exactOil(v);
+      if (o) return o;
     }
-    ranked.sort(function(a,b){ return b.s - a.s; });
+    return null;
+  }
+  function fuzzyOilExact(qv){
+    if (!qv || qv.length < 3) return null;
+    var best = null, bd = 9;
+    for (var i = 0; i < OILS.length; i++){
+      var o = OILS[i], terms = oilTerms(o);
+      for (var j = 0; j < terms.length; j++){
+        var n = norm(terms[j]);
+        if (n.length < 3) continue;
+        var d = lev(qv, n);
+        var lim = (qv.length >= 6 && n.length >= 6) ? 2 : 1;
+        if (d <= lim && d < bd){ bd = d; best = o; }
+      }
+    }
+    return best;
+  }
+
+  function findBest(qIn, conceptsArg){
+    var Q = (typeof qIn === 'string') ? buildQuery(qIn) : qIn;
+    var cs = conceptsArg || extractConcepts(Q);
+    var hay = queryHay(Q);
+    var q0 = Q.q0 || '', qS = Q.qStem || '';
+    var all = [], i;
+    for (i = 0; i < KB.length; i++) all.push({ type: 'kb', e: KB[i] });
+    for (i = 0; i < OILS.length; i++) all.push({ type: 'oil', e: OILS[i] });
+    var ranked = [];
+    for (i = 0; i < all.length; i++){
+      var e = all[i].e, pr = (e.p || 0) * 10;
+      var b1 = q0 ? scoreOf(q0, e) : 0;
+      var core = b1 > 0 ? b1 - pr : 0;
+      if (qS && qS !== q0){
+        var b2 = scoreOf(qS, e);
+        var core2 = b2 > 0 ? b2 - pr : 0;
+        if (core2 > core) core = core2;
+      }
+      /* 질의 전체가 카드 키워드와 정확히 같으면(예: 아이크림) 그 카드를 우선 */
+      if (core > 0){
+        var keks = e.q || [];
+        for (var ek = 0; ek < keks.length; ek++){
+          var ekn = norm(keks[ek]);
+          if (ekn.length >= 2 && (ekn === q0 || ekn === qS)){
+            var exb = Math.min(8, ekn.length * 1.5);
+            if (exb > core) core = exb;
+            else core += exb;
+            break;
+          }
+        }
+      }
+      var cm = scoreConcepts(cs, e, all[i].type, hay);
+      if (core > 0 || cm.add > 0){
+        /* 직접 키워드(core)가 맞은 카드는 기존 우선순위(p×10) 그대로,
+           유사어로만 걸린 카드는 합산 점수 위주 + 우선순위는 작게 */
+        var total = (core > 0) ? (core + cm.add + pr) : (cm.add * 2.2 + pr * 0.3);
+        ranked.push({ type: all[i].type, e: e, s: total, labels: cm.labels });
+      }
+    }
+    ranked.sort(function(a, b){ return b.s - a.s; });
     return ranked;
+  }
+
+  function fuzzyCandidates(raw, max){
+    max = max || 5;
+    var Q = buildQuery(raw);
+    var q0 = Q.q0, qs = Q.qStem;
+    if (!q0) return [];
+    var cand = [], seen = {};
+    var qCh = choseong(qs || Q.stems.join('') || raw);
+    function consider(type, e, label, ask, sc){
+      if (seen[ask]) return;
+      seen[ask] = 1;
+      cand.push({ type: type, e: e, label: label, ask: ask, s: sc });
+    }
+    for (var i = 0; i < OILS.length; i++){
+      var o = OILS[i], terms = oilTerms(o), best = 0;
+      for (var j = 0; j < terms.length; j++){
+        var n = norm(terms[j]);
+        if (n.length < 2) continue;
+        if (n === q0 || n === qs) best = Math.max(best, 100 + n.length);
+        else if (q0.length >= 2 && (n.indexOf(q0) >= 0 || q0.indexOf(n) >= 0)) best = Math.max(best, 60 + Math.min(n.length, q0.length));
+        else {
+          var d = lev(q0, n);
+          var lim = (q0.length >= 6 && n.length >= 6) ? 2 : 1;
+          if (d <= lim && q0.length >= 3) best = Math.max(best, 90 - d * 10);
+          var nch = choseong(n);
+          if (qCh.length >= 2 && nch.indexOf(qCh) === 0) best = Math.max(best, 70 - Math.abs(n.length - qCh.length));
+        }
+      }
+      if (best > 0) consider('oil', o, '🍶 ' + o.n + (myOils[o.id] ? ' ✅' : ''), o.n, best);
+    }
+    for (var k = 0; k < KB.length; k++){
+      var e = KB[k], best2 = 0;
+      var names = [e.t, shortTitle(e)].concat(e.q || []);
+      for (var m = 0; m < names.length; m++){
+        var nn = norm(names[m]);
+        if (nn.length < 2) continue;
+        if (nn === q0 || nn === qs) best2 = Math.max(best2, 100 + nn.length);
+        else if (q0.length >= 2 && (nn.indexOf(q0) >= 0 || q0.indexOf(nn) >= 0)) best2 = Math.max(best2, 55 + Math.min(nn.length, q0.length) + (e.p === 1 ? 4 : 0));
+        else {
+          var d2 = lev(q0, nn);
+          var lim2 = (q0.length >= 6 && nn.length >= 6) ? 2 : 1;
+          if (d2 <= lim2 && q0.length >= 3) best2 = Math.max(best2, 85 - d2 * 10);
+          var nch2 = choseong(nn);
+          if (qCh.length >= 2 && nch2.indexOf(qCh) === 0) best2 = Math.max(best2, 65 - Math.abs(nn.length - qCh.length));
+        }
+      }
+      if (best2 > 0){
+        var ask = (e.q && e.q[0]) ? e.q[0] : e.t;
+        consider('kb', e, shortTitle(e), ask, best2);
+      }
+    }
+    cand.sort(function(a, b){ return b.s - a.s; });
+    return cand.slice(0, max);
+  }
+
+  function suggestFor(raw, max){
+    max = max || 5;
+    var Q = buildQuery(raw);
+    if (!Q.q0) return [];
+    var concepts = extractConcepts(Q);
+    var cand = [], seen = {};
+    function add(label, ask, sc){
+      if (!label || !ask || seen[ask]) return;
+      seen[ask] = 1;
+      cand.push({ label: label, ask: ask, s: sc });
+    }
+    var toks = Q.tokens.length ? Q.tokens : [Q.q0];
+    for (var i = 0; i < OILS.length; i++){
+      var o = OILS[i], terms = oilTerms(o), best = 0;
+      for (var j = 0; j < terms.length; j++){
+        var n = norm(terms[j]);
+        if (!n) continue;
+        for (var t = 0; t < toks.length; t++){
+          var tok = toks[t];
+          if (!tok) continue;
+          var minLen = /[a-z]/.test(tok) ? 2 : 1;
+          if (tok.length < minLen) continue;
+          if (n === tok) best = Math.max(best, 60 + n.length);
+          else if (n.indexOf(tok) === 0) best = Math.max(best, 50 - (n.length - tok.length) * 0.1 + n.length * 0.2);
+          else if (tok.length >= 2 && n.indexOf(tok) >= 0) best = Math.max(best, 40 + n.length * 0.2);
+        }
+      }
+      if (best > 0) add('🍶 ' + o.n + (myOils[o.id] ? ' ✅' : ''), o.n, best);
+    }
+    if (concepts.length){
+      var ranked = findBest(Q, concepts);
+      for (var r = 0; r < ranked.length && r < 12; r++){
+        var it = ranked[r];
+        if (it.type !== 'kb') continue;
+        if (it.s < 12) continue;
+        if (it.e.id === 'oillist') continue;
+        add(shortTitle(it.e), (it.e.q && it.e.q[0]) || it.e.t, it.s * 0.9);
+      }
+    }
+    if (cand.length < max){
+      var fz = fuzzyCandidates(raw, max);
+      for (var fi = 0; fi < fz.length && cand.length < max + 3; fi++){
+        add(fz[fi].label, fz[fi].ask, fz[fi].s - 500);
+      }
+    }
+    if (cand.length < 3){
+      for (var k = 0; k < KB.length; k++){
+        var e = KB[k], tt = norm(shortTitle(e));
+        var nt = norm(e.t);
+        for (var t2 = 0; t2 < toks.length; t2++){
+          var tok2 = toks[t2];
+          var minLen2 = /[a-z]/.test(tok2) ? 2 : 1;
+          if (tok2.length < minLen2) continue;
+          if (tt.indexOf(tok2) === 0 || nt.indexOf(tok2) >= 0){
+            var tsc = (tt.indexOf(tok2) === 0) ? (34 + tok2.length * 2) : (20 + tok2.length);
+            add(shortTitle(e), (e.q && e.q[0]) || e.t, tsc);
+            break;
+          }
+        }
+      }
+    }
+    cand.sort(function(a, b){ return b.s - a.s; });
+    return cand.slice(0, max);
   }
 
   function answerFor(text){
     var raw = String(text || '').trim();
     if (!raw) return null;
-    var q = norm(raw);
+    var Q = buildQuery(raw);
+    var q = Q.q0;
 
     /* 인사 · 감사 · 도움말 */
     if (/^(안녕|하이|헬로|hello|hi|반가|어떻게|누구|뭐야|뭐지|시작)/.test(q) || q === ''){
-      return { kind:'hello' };
+      return { kind: 'hello' };
     }
     if (/잘자|잘자요|굿나잇|goodnight|좋은꿈/.test(q)){
-      return { kind:'goodnight' };
+      return { kind: 'goodnight' };
     }
     if (/고마|감사|땡큐|thank|최고/.test(q) || /^좋아요?$/.test(q)){
-      return { kind:'thanks' };
+      return { kind: 'thanks' };
     }
 
     /* 한 글자 ‘화’ 검색은 화가 치밀 때 카드 + 감정 오일 6종 안내 */
@@ -11999,33 +13003,40 @@
         if (KB[ai].id === 'anger') ang = KB[ai];
         if (KB[ai].id === 'emotion') emo = KB[ai];
       }
-      if (ang) return { kind:'hit', type:'kb', e:ang, related:(emo ? [{type:'kb', e:emo, s:20}] : []) };
+      if (ang) return { kind: 'hit', type: 'kb', e: ang, related: (emo ? [{ type: 'kb', e: emo, s: 20 }] : []), labels: [] };
     }
 
-    var ranked = findBest(q);
-    if (!ranked.length) return { kind:'fallback' };
+    var concepts = extractConcepts(Q);
+    var ranked = findBest(Q, concepts);
 
-    /* 오일 이름만 입력했다면 오일 카드를 먼저 */
-    var ex = exactOil(q);
+    /* 오일 이름(정확·조사 제거·별칭·가벼운 오타)만 입력했다면 오일 카드를 먼저 */
+    var ex = exactOilAny(Q);
+    if (!ex && concepts.length === 0 && Q.tokens.length <= 1){
+      var fq = fuzzyOilExact(Q.q0) || fuzzyOilExact(Q.qStem);
+      if (fq) ex = fq;
+    }
     if (ex){
       var rel0 = [];
-      for (var j=0;j<ranked.length && rel0.length<2;j++){
+      for (var j = 0; j < ranked.length && rel0.length < 2; j++){
         if (ranked[j].type === 'oil' && ranked[j].e.id === ex.id) continue;
         if (ranked[j].s < 8) continue;
         rel0.push(ranked[j]);
       }
-      return { kind:'hit', type:'oil', e:ex, related:rel0 };
+      return { kind: 'hit', type: 'oil', e: ex, related: rel0, labels: [] };
+    }
+    if (!ranked.length){
+      return { kind: 'fallback', raw: raw, cand: fuzzyCandidates(raw, 5) };
     }
 
     var top = ranked[0];
     var related = [];
-    for (var i=1;i<ranked.length && related.length<2;i++){
+    for (var i = 1; i < ranked.length && related.length < 2; i++){
       var cand = ranked[i];
       if (cand.e.id === top.e.id) continue;
       if (cand.s < top.s * 0.45) continue;
       related.push(cand);
     }
-    return { kind:'hit', type:top.type, e:top.e, related:related };
+    return { kind: 'hit', type: top.type, e: top.e, related: related, labels: top.labels || [] };
   }
 
   /* ══════════════════════════════════════════════════════════
@@ -12042,7 +13053,7 @@
     var out = [];
     for (var i=0;i<ranked.length && out.length<3;i++){
       var e = ranked[i].e;
-      var label = e.n ? ('🍶 ' + e.n) : e.t;
+      var label = e.n ? ('🍶 ' + e.n + (myOils[e.id] ? ' ✅' : '')) : e.t;
       var ask = e.n ? e.n : e.t;
       if (e.id === 'ikise') label = '✨ 이키세 7단계';
       if (e.id === 'dilution') label = '🧪 희석 계산기';
@@ -12063,27 +13074,41 @@
       addRow('bot', '<p>좋은 밤 보내세요 🌙<br>잠자리에 들기 전, 발바닥에 라벤더 2방울 + 밸런스 2방울이면 충분해요. ' +
         '오늘 하루도 수고하셨어요.</p>' + chipsHTML([['🌙 숙면 루틴 보기','숙면']]));
     } else if (result.kind === 'fallback'){
-      html = '<p>그 말은 제가 아직 잘 못 알아들었어요 😅<br>' +
-        '이렇게 물어보시면 바로 찾아 드릴 수 있어요.</p>' +
-        chipsHTML([
-          ['🌙 잠이 안 와요','숙면'],
-          ['🌬 코가 답답해요','코가 답답'],
-          ['💪 어깨가 뭉쳤어요','어깨 뭉침'],
-          ['🌀 배가 더부룩해요','소화'],
-          ['💊 건강기능식품','건강기능식품'],
-          ['💧 얼굴이 건조해요','얼굴 세럼'],
-          ['🧪 희석 비율','희석 비율'],
-          ['✨ 이키세 7단계','이키세'],
-          ['🏢 수요일 클래스','클래스']
-        ]);
+      var fchips = [];
+      var fcand = result.cand || [];
+      for (var fi = 0; fi < fcand.length && fchips.length < 5; fi++){
+        fchips.push([fcand[fi].label, fcand[fi].ask]);
+      }
+      if (fchips.length){
+        html = '<p>딱 맞는 카드를 찾지 못했어요 😅<br><strong>혹시 이걸 찾으셨나요?</strong></p>' +
+          chipsHTML(fchips) +
+          '<p class="tiny" style="margin-top:7px">오일 이름이나 증상을 한두 단어로 말해 보세요. 예: 라벤더 · 코가 답답 · 잠이 안 와요</p>';
+      } else {
+        html = '<p>그 말은 제가 아직 잘 못 알아들었어요 😅<br><strong>혹시 이걸 찾으셨나요?</strong> 이렇게 물어보시면 바로 찾아 드릴 수 있어요.</p>' +
+          chipsHTML([
+            ['🌙 잠이 안 와요','숙면'],
+            ['🌬 코가 답답해요','코가 답답'],
+            ['💪 어깨가 뭉쳤어요','어깨 뭉침'],
+            ['🌀 배가 더부룩해요','소화'],
+            ['💊 건강기능식품','건강기능식품'],
+            ['💧 얼굴이 건조해요','얼굴 세럼'],
+            ['🧪 희석 비율','희석 비율'],
+            ['✨ 이키세 7단계','이키세'],
+            ['🏢 수요일 클래스','클래스']
+          ]);
+      }
       addRow('bot', html);
     } else {
       var e = result.e;
+      var tagHtml = '';
+      if (result.labels && result.labels.length){
+        tagHtml = '<div class="mtags">🔎 ' + esc(result.labels.slice(0, 3).join(' · ')) + ' 관련</div>';
+      }
       if (result.type === 'oil'){
-        html = '<p>도테라 <strong>' + esc(e.n) + '</strong> 카드예요.</p>' + oilHTML(e);
+        html = tagHtml + '<p>도테라 <strong>' + esc(e.n) + '</strong> 카드예요.</p>' + oilHTML(e);
         plain = '도테라 ' + e.n;
       } else {
-        html = cardHTML(e);
+        html = tagHtml + cardHTML(e);
       }
       var follow = [];
       if (e.f) follow = e.f.slice();
@@ -12101,6 +13126,7 @@
       var row = addRow('bot', html);
       bindChips(row);
       bindCopy(row);
+      bindFav(row);
       initCalcs(row);
       scrollToAnswer(row);
       return row;
@@ -12122,6 +13148,7 @@
     addRow('me', t);
     input.value = '';
     autoGrow();
+    hideSug();
     showTyping();
     var result = answerFor(t);
     var delay = 260 + Math.min(360, t.length * 14);
@@ -12152,6 +13179,7 @@
 
   /* 첫 화면 */
   function boot(){
+    initExtras();
     if (quicks){
       quicks.innerHTML = QUICK_BAR.map(function(c){
         return '<button type="button" class="chip" data-ask="' + esc(c[1]) + '">' + esc(c[0]) + '</button>';
@@ -14747,7 +15775,7 @@
     "camellia": ["얼굴 마사지 오일로 카멜리아 10mL에 라벤더 3방울", "코코넛보다 가벼워 얼굴·목에 잘 맞음", "건조한 부위 마무리 오일로 단독 사용", "손톱 주변·입가에 한 방울", "모발 끝 건조한 곳에 손끝으로 소량", "아이 마사지 베이스로 사용", "에센셜 오일 희석 캐리어로 10mL 기준", "샤워 후 물기 남은 피부에 2~3방울", "향이 없어 다른 오일 향을 가리지 않음", "30mL라 몸 마사지에도 넉넉히 사용"]
   };
 
-  window.__bot = { answerFor: answerFor, findBest: findBest, KB: KB, OILS: OILS, OIL_USES: OIL_USES, AGES: AGES, reply: reply, calcData: calcData, dropsText: dropsText, TOPIC_GROUPS: TOPIC_GROUPS, WELCOME_CHIPS: WELCOME_CHIPS, QUICK_BAR: QUICK_BAR, showTopics: showTopics, splitGroupTitle: splitGroupTitle };
+  window.__bot = { answerFor: answerFor, findBest: findBest, KB: KB, OILS: OILS, OIL_USES: OIL_USES, AGES: AGES, reply: reply, calcData: calcData, dropsText: dropsText, TOPIC_GROUPS: TOPIC_GROUPS, WELCOME_CHIPS: WELCOME_CHIPS, QUICK_BAR: QUICK_BAR, showTopics: showTopics, splitGroupTitle: splitGroupTitle, buildQuery: buildQuery, extractConcepts: extractConcepts, koStemToken: koStemToken, suggestFor: suggestFor, fuzzyCandidates: fuzzyCandidates, lev: lev, choseong: choseong, toggleFav: toggleFav, isFav: isFav, getFavs: function(){ return favs.slice(); }, myOilIds: myOilIds, toggleMyOil: toggleMyOil, setMyOil: setMyOil, myOilUseCards: myOilUseCards, cardOilIndex: cardOilIndex, oilGroup: oilGroup, oilListHTML: oilListHTML, myOilUseHTML: myOilUseHTML, renderFavSheet: renderFavSheet, renderOilSheet: renderOilSheet, openSheet: openSheet, closeSheet: closeSheet, openFromKey: openFromKey, loadState: loadState, saveFavs: saveFavs, saveMyOils: saveMyOils, setSheetTab: function(t){ sheetTab = t; }, setOilQuery: function(q){ oilQuery = q; }, getSheetMode: function(){ return sheetMode; }, getSheetTab: function(){ return sheetTab; }, onSheetClick: onSheetClick, onSheetInput: onSheetInput, onTypeSuggest: onTypeSuggest, hideSug: hideSug, exactOil: exactOil };
 
   boot();
 })();
