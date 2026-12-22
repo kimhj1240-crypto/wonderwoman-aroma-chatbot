@@ -30840,9 +30840,11 @@
       var b = btns[i];
       b.setAttribute('aria-expanded', open ? 'true' : 'false');
       if (b.classList && typeof b.classList.toggle === 'function') b.classList.toggle('open', open);
-      var t = (b.querySelector) ? (b.querySelector('.mt-t') || b.querySelector('.tc-t')) : null;
-      var s = (b.querySelector) ? (b.querySelector('.mt-s') || b.querySelector('.tc-s')) : null;
-      if (t) t.textContent = open ? '▲ 주제 닫기' : '📚 전체 주제 보기';
+      var mt = (b.querySelector) ? b.querySelector('.mt-t') : null;
+      var ms = (b.querySelector) ? b.querySelector('.mt-s') : null;
+      var t = mt || ((b.querySelector) ? b.querySelector('.tc-t') : null);
+      var s = ms || ((b.querySelector) ? b.querySelector('.tc-s') : null);
+      if (t) t.textContent = open ? '▲ 주제 닫기' : (mt ? '전체 주제 보기' : '📚 전체 주제 보기');
       if (s) s.textContent = open ? (n + '개 주제 · 다시 누르면 닫혀요') : (n ? n + '개 주제 · 눌러서 펼쳐요' : '눌러서 펼쳐요');
     }
   }
