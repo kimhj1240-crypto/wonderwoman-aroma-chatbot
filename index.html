@@ -12513,7 +12513,7 @@
         out += '\n[' + b.l.replace(/^[^\w가-힣]+/,'') + ']\n' + fmtText(b.t) + '\n';
       }
     });
-    out += '\n— 원더우먼 아로마 도우미 (생활 케어 안내, 진단·치료 아님)';
+    out += '\n— 도테라 도우미 (생활 케어 안내, 진단·치료 아님)';
     return out;
   }
 
@@ -12553,7 +12553,7 @@
     var cp = '도테라 ' + o.n + '\n· 역할: ' + o.role + '\n· 쓰는 자리: ' + o.u + '\n\n· 활용법 10가지';
     for (var ci = 0; ci < us.length; ci++){ cp += '\n' + (ci + 1) + '. ' + us[ci]; }
     if (us.length) cp += '\n';
-    cp += '\n· 팁: ' + o.t + '\n· 함께: ' + o.m + '\n— 원더우먼 아로마 도우미';
+    cp += '\n· 팁: ' + o.t + '\n· 함께: ' + o.m + '\n— 도테라 도우미';
     h += '<div class="card-foot"><button type="button" class="copy" data-copy="' + encodeURIComponent(cp) + '">📋 복사</button>';
     h += '<span class="tiny">생활 케어 안내 · 진단 아님</span></div>';
     h += cardCloseFooterHTML() + '</div>';
@@ -13202,7 +13202,7 @@
   /* ══════════════════════════════════════════════════════════
      7. 응답
      ══════════════════════════════════════════════════════════ */
-  var HELLO = '반가워요! 도테라 <strong>원더우먼 그룹 아로마 도우미</strong>예요 🌿<br>' +
+  var HELLO = '반가워요! <strong>도테라 도우미</strong>예요 🌿<br>' +
     '궁금한 건 위 검색창에 적거나, 아래 버튼을 눌러 보세요.';
 
   var THANKS = '도움이 되었다면 다행이에요 🌿<br>오늘 만든 병은 뚜껑에 날짜를 적어 두세요. ' +
