@@ -30190,6 +30190,18 @@
     return out;
   }
 
+  /* 카드가 새로 열리면 앞서 열려 있던 카드·목록은 자동으로 닫는다 (2026-12-22 밤) */
+  function closeOpenCards(){
+    if (!log || !log.children) return;
+    var rows = [];
+    for (var i = 0; i < log.children.length; i++){
+      var r = log.children[i];
+      if (r && r.getAttribute && r.getAttribute('data-cardrow')) rows.push(r);
+    }
+    for (var k = 0; k < rows.length; k++){
+      if (rows[k].parentNode) rows[k].parentNode.removeChild(rows[k]);
+    }
+  }
   function reply(result){
     var html = '', plain = '';
     if (result.kind === 'hello'){
@@ -30210,7 +30222,9 @@
           '<br><span class="tiny">' + csWho + ' 이름을 누르면 바로 카드가 열려요.</span></p>' +
           chipsHTML(csItems, 'cslist');
       }
-      addRow('bot', html);
+      closeOpenCards();
+      var csrow = addRow('bot', html);
+      if (csrow && csrow.setAttribute) csrow.setAttribute('data-cardrow', '1');
     } else if (result.kind === 'fallback'){
       var fchips = [];
       var fcand = result.cand || [];
@@ -30261,7 +30275,9 @@
         }
       }
       if (follow.length) html += chipsHTML(follow);
+      closeOpenCards();
       var row = addRow('bot', html);
+      if (row && row.setAttribute) row.setAttribute('data-cardrow', '1');
       bindChips(row);
       bindCopy(row);
       bindFav(row);
