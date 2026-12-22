@@ -30199,6 +30199,8 @@
       if (r && r.getAttribute && r.getAttribute('data-cardrow')) rows.push(r);
     }
     for (var k = 0; k < rows.length; k++){
+      var prev = rows[k].previousElementSibling;
+      if (prev && hasRowClass(prev, 'me') && prev.parentNode) prev.parentNode.removeChild(prev);
       if (rows[k].parentNode) rows[k].parentNode.removeChild(rows[k]);
     }
   }
