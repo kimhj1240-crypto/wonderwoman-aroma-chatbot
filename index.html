@@ -29168,7 +29168,7 @@
         btns[j].addEventListener('click', function(){
           var askText = this.getAttribute('data-sug');
           hideSug();
-          ask(askText);
+          ask(askText, true);
         });
       }
     }, 110);
@@ -29263,7 +29263,7 @@
     var nodes = root.querySelectorAll('[data-ask]');
     for (var i=0;i<nodes.length;i++){
       nodes[i].addEventListener('click', function(){
-        ask(this.getAttribute('data-ask'));
+        ask(this.getAttribute('data-ask'), true);
       });
     }
     var knodes = root.querySelectorAll('[data-openkey]');
@@ -30296,12 +30296,12 @@
   /* ══════════════════════════════════════════════════════════
      8. 입력 처리
      ══════════════════════════════════════════════════════════ */
-  function ask(text){
+  function ask(text, quiet){
     if (busy) return;
     var t = String(text || '').trim();
     if (!t) return;
     busy = true;
-    addRow('me', t);
+    if (!quiet) addRow('me', t);
     input.value = '';
     autoGrow();
     hideSug();
@@ -30324,9 +30324,7 @@
     if (p.length !== 2) return;
     var e = entryByKey(p[0], p[1]);
     if (!e) return;
-    var t = String(label || e.t || e.n || '');
     busy = true;
-    addRow('me', t);
     input.value = '';
     autoGrow();
     hideSug();
@@ -30936,7 +30934,7 @@
       var openKey = el.getAttribute('data-openkey');
       if (openKey){ closeTopics(); askByKey(el.getAttribute('data-openlabel') || '', openKey); return; }
       var askText = el.getAttribute('data-ask');
-      if (askText){ closeTopics(); ask(askText); return; }
+      if (askText){ closeTopics(); ask(askText, true); return; }
       el = el.parentNode;
     }
   }
