@@ -86,6 +86,10 @@
   .topic-cta:active{transform:scale(.985);background:#1B4C2C}
   .topic-cta .tc-t{font-size:14.5px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
   .topic-cta .tc-s{font-size:11px;font-weight:600;color:#DCEFE1;line-height:1.3}
+  .welcome-cta + .welcome-cta{margin-top:7px}
+  .topic-cta.alt{background:#F4F9F5;color:#1B4C2C;border:1.5px solid #2D7A4E;box-shadow:0 1px 4px rgba(35,96,56,.12)}
+  .topic-cta.alt .tc-s{color:#457157}
+  .topic-cta.alt:active{background:#E3F1E7}
   .welcome-cta + .chips{margin-top:7px}
 
   /* ── notice strip ── */
@@ -29217,7 +29221,6 @@
   /* 2026-12-17: 위아래 중복 제거 — 환영 카드는 '전체 주제 보기' + 핵심 2개만.
      아래 퀵바(QUICK_BAR)와 겹치지 않는 항목만 둡니다. */
   var WELCOME_CHIPS = [
-    ['📖 증상별 레시피','증상별 레시피'],
     ['✨ 이키세 7단계','이키세'],
     ['🏥 수요일 양재 클래스','클래스']
   ];
@@ -29307,6 +29310,12 @@
         '</button>' +
       '</div>' +
       '<div class="topics-inline" id="topicsInline" data-topics-box="1" hidden></div>' +
+      '<div class="welcome-cta">' +
+        '<button type="button" class="topic-cta alt" data-ask="증상별 레시피">' +
+          '<span class="tc-t">📖 증상별 레시피 찾기</span>' +
+          '<span class="tc-s">가~하 531가지 · ㄱ·ㄴ·ㄷ 초성으로 바로 찾기</span>' +
+        '</button>' +
+      '</div>' +
       chipsHTML(WELCOME_CHIPS);
   }
 
