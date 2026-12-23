@@ -501,23 +501,24 @@
   .pl-pill.on{background:#2F7A4F;border-color:#2F7A4F;color:#fff}
   .pl-drop{font-size:11px;font-weight:700;color:#2A6482;white-space:nowrap}
   .pl-list{margin-top:2px}
-  .pl-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;padding:9px 0;border-bottom:1px dashed #EFF4F0}
+  .pl-row{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;padding:6px 0;border-bottom:1px dashed #EFF4F0}
   .pl-row:last-child{border-bottom:0;padding-bottom:3px}
-  .pl-main{flex:1 1 128px;min-width:0}
-  .pl-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 6px;min-width:0}
-  .pl-name{font-family:inherit;font-size:13.5px;font-weight:700;line-height:1.35;color:#1F4634;word-break:keep-all;overflow-wrap:anywhere;text-align:left;background:none;border:0;padding:0}
+  .pl-main{flex:1 1 auto;min-width:0}
+  .pl-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 5px;min-width:0}
+  .pl-name{font-family:inherit;font-size:13px;font-weight:700;line-height:1.3;color:#1F4634;word-break:keep-all;overflow-wrap:anywhere;text-align:left;background:none;border:0;padding:0}
   .pl-name.link{color:#1B5E3B;text-decoration:underline;text-decoration-color:#9BC4AC;text-underline-offset:2px;cursor:pointer}
   .pl-name.link:active{color:#0F4329}
   .pl-vol{font-size:11px;font-weight:600;color:#5E7C6C;white-space:nowrap}
-  .pl-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 8px;margin-top:2px;font-size:12px;color:#3E5C4C;line-height:1.45;word-break:keep-all}
+  .pl-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 5px;margin-top:1px;font-size:11.5px;color:#3E5C4C;line-height:1.35;word-break:keep-all}
+  .pl-meta .pl-price::before{content:'· ';color:#8CA396;font-weight:600}
   .pl-price b,.pl-pv b{font-weight:800;color:#1E4D35;font-variant-numeric:tabular-nums}
   .pl-pv{color:#2F6A4B;font-weight:700}
   .pl-retail{font-size:10.5px;font-weight:500;color:#82998C}
   .pl-strike{color:#98ABA0;font-weight:600;text-decoration:line-through}
-  .pl-act{flex:0 0 auto;display:flex;align-items:center;gap:5px;margin-left:auto}
+  .pl-act{flex:0 0 auto;display:flex;align-items:center;gap:4px;margin-left:auto}
   .pl-add,.pl-plus,.pl-min{border:1.5px solid #2F7A4F;background:#F2F8F3;color:#17452D;font-family:inherit;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
-  .pl-add{padding:5px 9px;border-radius:999px;font-size:11.5px;line-height:1.3;white-space:nowrap}
-  .pl-plus,.pl-min{width:28px;height:28px;padding:0;border-radius:50%;font-size:15px;line-height:1}
+  .pl-add{padding:4px 8px;border-radius:999px;font-size:11px;line-height:1.3;white-space:nowrap}
+  .pl-plus,.pl-min{width:26px;height:26px;padding:0;border-radius:50%;font-size:14px;line-height:1}
   .pl-add:active,.pl-plus:active,.pl-min:active{background:#DDEEE2}
   .pl-qn{min-width:16px;text-align:center;font-size:13px;font-weight:800;color:#1F4634;font-variant-numeric:tabular-nums}
   .plsum{margin-top:2px}
@@ -624,7 +625,7 @@
   <div class="cartbar" id="cartBar" hidden>
     <button type="button" class="cb-main" id="cartBarOpen" aria-label="장바구니 합계 열기">
       <span class="cb-ico" aria-hidden="true">🛒</span>
-      <span class="cb-info"><b id="cbCnt">0개</b><span class="cb-sub">PV <b id="cbPv">0.00</b> · 💧<b id="cbDrop">0</b> · <b id="cbPrice">0원</b></span></span>
+      <span class="cb-info"><b id="cbCnt">0개</b><span class="cb-sub">💧<b id="cbDrop">0</b> · <b id="cbPv">0.00</b>PV</span><span class="cb-sub"><b id="cbPrice">0원</b></span></span>
       <span class="cb-go">합계 보기 ›</span>
     </button>
     <label class="cb-ipc"><input type="checkbox" id="cbIpc"><span>IPC 5%</span></label>
@@ -15621,12 +15622,11 @@
     } catch(e){}
   }
   function plPriceHTML(it){
-    var ret = (it[3] !== null && it[3] !== undefined && it[3] !== '') ? ' <span class="pl-retail">소비자가 ' + plFmtWon(it[3]) + '원</span>' : '';
-    return '회원가 <b>' + plFmtWon(it[2]) + '원</b>' + ret;
+    return '<b>' + plFmtWon(it[2]) + '원</b>';
   }
   function plPvHTML(it){
-    var dd = (it[5] !== null && it[5] !== undefined) ? ' <span class="pl-drop">💧 골라담기 ' + plFmtDrop(it[5]) + '</span>' : '';
-    return 'PV <b>' + plFmtPv(it[4]) + '</b>' + dd;
+    var dd = (it[5] !== null && it[5] !== undefined) ? '<span class="pl-drop">💧' + plFmtDrop(it[5]) + '</span> · ' : '';
+    return dd + '<b>' + plFmtPv(it[4]) + '</b>PV';
   }
   function plActHTML(code){
     var q = plCart[code] || 0;
@@ -15682,8 +15682,8 @@
       h += '<div class="pl-row" data-plrow="' + esc(code) + '">' +
              '<div class="pl-main">' +
                '<div class="pl-top">' + nameHtml + (it[1] ? '<span class="pl-vol">' + esc(it[1]) + '</span>' : '') + '</div>' +
-               '<div class="pl-meta"><span class="pl-price" data-plprice="' + esc(code) + '">' + plPriceHTML(it) + '</span>' +
-                 '<span class="pl-pv" data-plpv="' + esc(code) + '">' + plPvHTML(it) + '</span></div>' +
+               '<div class="pl-meta"><span class="pl-pv" data-plpv="' + esc(code) + '">' + plPvHTML(it) + '</span>' +
+                 '<span class="pl-price" data-plprice="' + esc(code) + '">' + plPriceHTML(it) + '</span></div>' +
              '</div>' +
              '<div class="pl-act" data-plact="' + esc(code) + '">' + plActHTML(code) + '</div>' +
            '</div>';
