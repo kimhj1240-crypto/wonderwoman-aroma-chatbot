@@ -122,12 +122,14 @@
 
   /* ── notice strip ── */
   .notice{
-    flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 6px;
+    flex:0 0 auto;
     font-size:11px;color:#6E8478;background:#EFF5F0;
     border-bottom:1px solid var(--line);
     padding:5px 10px;text-align:center;
+    word-break:keep-all;overflow-wrap:anywhere;
   }
   .notice b{color:#4E6B5C;font-weight:600}
+  .notice .nt{white-space:nowrap}
 
   /* ── chat log ── */
   #log{
@@ -174,8 +176,8 @@
   }
   .card-h{display:flex;gap:9px;align-items:flex-start;margin-bottom:2px}
   .card-h .ico{font-size:18px;line-height:1.25;flex:0 0 auto}
-  .ch-t{min-width:0;flex:1 1 auto}
-  .ch-t b{display:block;font-size:14.5px;color:var(--ink);font-weight:700;line-height:1.4}
+  .ch-t{min-width:0;flex:1 1 auto;word-break:keep-all;overflow-wrap:anywhere}
+  .ch-t b{display:block;font-size:14.5px;color:var(--ink);font-weight:700;line-height:1.4;text-wrap:balance}
   .ch-t span{display:block;font-size:12px;color:var(--muted);margin-top:1px;line-height:1.45}
   .sec{margin-top:14px;padding-top:12px;border-top:1px dashed #EDF2EE}
   .sec:first-of-type{border-top:0;padding-top:7px}
@@ -241,7 +243,9 @@
     box-shadow:0 1px 3px rgba(30,58,44,.06);
   }
   .oimg img{width:100%;height:100%;object-fit:cover;display:block}
-  .card-h.al{align-items:center;gap:10px;margin-bottom:3px}
+  /* 2026-12-23: 사진 카드 헤더는 세로 배치 — 썸네일이 위, 제목·부제가 카드 전체 폭을 쓴다 */
+  .card-h.al{flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:3px}
+  .card-h.al .ch-t{width:100%}
   .gal{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:10px 0 1px}
   .gal figure{margin:0;flex:0 0 calc(25% - 4px);min-width:0}
   .gal img{
@@ -466,6 +470,7 @@
 
   .card{position:relative}
   .card .card-h{padding-right:58px}
+  .card .card-h.al{padding-right:0}
   /* 2026-12-22: 카드 상단 우측 ☆ 즐겨찾기 + ✕ 닫기 나란히(겹침 없음) */
   .card-tools{position:absolute;top:6px;right:6px;z-index:2;display:flex;align-items:center;gap:4px}
   .fav{width:24px;height:24px;padding:0;border-radius:50%;border:1px solid #E1EAE3;background:#fff;color:#B9A06A;font-size:13.5px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(30,58,44,.06);-webkit-tap-highlight-color:transparent;font-family:inherit}
@@ -534,7 +539,7 @@
   .topics-inline .tacc-t{font-size:13px}
   .topics-inline .tacc-b{padding:0 2px 10px}
   .topics-inline + .chips{margin-top:7px}
-  .reset-btn{flex:0 0 auto;margin-left:4px;padding:1px 8px;border-radius:999px;border:1px solid #CFE1D5;background:#fff;color:#35684E;font-family:inherit;font-size:10.5px;font-weight:700;line-height:1.55;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .reset-btn{flex:0 0 auto;margin-left:4px;padding:1px 8px;border-radius:999px;border:1px solid #CFE1D5;background:#fff;color:#35684E;font-family:inherit;font-size:10.5px;font-weight:700;line-height:1.55;cursor:pointer;-webkit-tap-highlight-color:transparent;vertical-align:middle;white-space:nowrap}
   .reset-btn[hidden]{display:none}
   .reset-btn:active{background:var(--sage)}
   /* ── 2026-12-22: 🔤 초성(ㄱ~ㅎ) 찾기 ── */
@@ -668,7 +673,7 @@
     </div>
   </header>
 
-  <div class="notice">상황만 말하면 <b>오일·건강기능식품 사용법</b>을 찾아 드려요<button type="button" class="reset-btn" id="resetBtn" hidden aria-label="처음 화면으로" title="처음 화면으로">↺ 처음</button></div>
+  <div class="notice">상황만 말하면 <b>오일·건강기능식품 사용법을</b> <span class="nt">찾아 드려요</span><button type="button" class="reset-btn" id="resetBtn" hidden aria-label="처음 화면으로" title="처음 화면으로">↺ 처음</button></div>
 
   <!-- 2026-12-22: 검색·채팅 입력창을 화면 눈높이(상단)로 이동 -->
   <div class="topdock" id="topdock">
