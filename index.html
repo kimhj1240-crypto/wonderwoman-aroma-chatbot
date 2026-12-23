@@ -15821,28 +15821,29 @@
     for (var i = 0; i < PL_ITEMS.length; i++){
       var it = PL_ITEMS[i], q = plCart[it[6]];
       if (!q) continue;
-      var dLine = (it[5] !== null && it[5] !== undefined) ? ' · 💧' + plFmtDrop(Number(it[5]) * q) : '';
+      var dPrefix = (it[5] !== null && it[5] !== undefined) ? '💧' + plFmtDrop(Number(it[5]) * q) + ' · ' : '';
       var lines = [
         it[0] + (it[1] ? ' ' + it[1] : '') + ' x' + q,
-        plFmtWon(it[2] * q) + '원 · ' + plFmtPv(plRound2(it[4] * q)) + 'PV' + dLine
+        dPrefix + plFmtPv(plRound2(it[4] * q)) + 'PV · ' + plFmtWon(it[2] * q) + '원'
       ];
       var cfg = PL_ADDONS[it[6]], sel = plAddonSel(it[6]);
       for (var ai = 0; ai < sel.length; ai++){
         var o = plAddonOpt(cfg, sel[ai]); if (!o) continue;
-        var od = (o.drop !== null && o.drop !== undefined) ? ' · 💧' + plFmtDrop(o.drop) : '';
+        var odPrefix = (o.drop !== null && o.drop !== undefined) ? '💧' + plFmtDrop(o.drop) + ' · ' : '';
         lines.push('  + ' + o.name);
-        lines.push('    ' + plFmtWon(o.price) + '원 · ' + plFmtPv(o.pv) + 'PV' + od);
+        lines.push('    ' + odPrefix + plFmtPv(o.pv) + 'PV · ' + plFmtWon(o.price) + '원');
       }
       blocks.push(lines.join('\n'));
     }
-    var tot = ['합계'];
+    var tot = [plIpc ? '합계 (IPC 5%)' : '합계'];
     if (plIpc){
+      if (s.drops > 0) tot.push('💧' + plFmtDrop(s.drops));
+      tot.push(plFmtPv(s.pv0) + ' → ' + plFmtPv(s.pv) + 'PV');
       tot.push(plFmtWon(s.price0) + '원 → ' + plFmtWon(s.price) + '원');
-      tot.push(plFmtPv(s.pv0) + ' → ' + plFmtPv(s.pv) + 'PV (IPC 5%)');
     } else {
-      tot.push(plFmtWon(s.price) + '원 · ' + plFmtPv(s.pv) + 'PV');
+      var tdPrefix = (s.drops > 0) ? '💧' + plFmtDrop(s.drops) + ' · ' : '';
+      tot.push(tdPrefix + plFmtPv(s.pv) + 'PV · ' + plFmtWon(s.price) + '원');
     }
-    if (s.drops > 0) tot.push('💧' + plFmtDrop(s.drops));
     return blocks.join('\n\n') + '\n\n──────────\n' + tot.join('\n');
   }
   function plToast(msg){
