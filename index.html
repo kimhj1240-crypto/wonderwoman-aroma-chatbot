@@ -11760,7 +11760,7 @@
 
   /* ══════════════════════════════════════════════════════════
      📕 회원용 레시피북 v8 (2026-12-23)
-     - 미리보기(6쪽 PDF)는 누구나 · 전체본(304쪽)은 회원 비밀번호로 잠금
+     - 미리보기(9쪽 PDF)는 누구나 · 전체본(304쪽)은 회원 비밀번호로 잠금
      - 전체본은 PDF 링크 대신 books/pages/p001~p304.webp 를 카드 안 페이지 뷰어로만 넘겨 본다
      - 뷰어: ◀ 이전 / 다음 ▶ · 쪽 표시 · 쪽 번호 입력 · 슬라이더 · 좌우 스와이프 · ✕ 닫기
      - 현재 쪽 ±2쪽만 loading="lazy" 로 미리 받아 폰 데이터를 아낀다
@@ -11991,8 +11991,8 @@
            '<img class="rb-cover" src="' + RB_COVER + '" alt="실패 없는 실전 블렌딩 레시피북 v8 표지" loading="lazy" draggable="false">' +
            '<div class="rb-meta"><b>실패 없는 실전 블렌딩 레시피북</b><span>v8 · 304쪽 · 회원 무료</span></div>' +
          '</div>';
-    h += '<div class="rb-sub">👀 미리보기 · 6쪽 — 누구나 볼 수 있어요</div>';
-    h += '<a class="rb-btn rb-prev" href="' + RB_PREVIEW + '" target="_blank" rel="noopener noreferrer">📄 미리보기 열기 (6쪽 PDF)</a>';
+    h += '<div class="rb-sub">👀 미리보기 · 9쪽 — 누구나 볼 수 있어요</div>';
+    h += '<a class="rb-btn rb-prev" href="' + RB_PREVIEW + '" target="_blank" rel="noopener noreferrer">📄 미리보기 열기 (9쪽 PDF)</a>';
     h += '<div class="rb-sub" data-rb-sublock="1">' + (unlocked ? '🔓 전체본 · 304쪽 — 잠금 해제됨' : '🔒 전체본 · 304쪽 — 회원 비밀번호') + '</div>';
     h += '<div class="rb-lock" data-rb-lock="1"' + (unlocked ? ' hidden' : '') + '>' +
            '<div class="rb-row">' +
@@ -12136,7 +12136,7 @@
       } else if (b.v === 'pllogin'){
         out += '\n' + (b.l || '도테라 코리아 로그인') + ' — https://www.doterra.com/KR/ko_KR\n';
       } else if (b.v === 'rb'){
-        out += '\n[미리보기 PDF] 6쪽 · 카드에서 열 수 있어요\n[전체본] 304쪽 · 카드에서 회원 비밀번호를 넣으면 열어 볼 수 있어요\n';
+        out += '\n[미리보기 PDF] 9쪽 · 카드에서 열 수 있어요\n[전체본] 304쪽 · 카드에서 회원 비밀번호를 넣으면 열어 볼 수 있어요\n';
       } else if (b.v === 'wn'){
         out += '\n※ ' + b.l + ': ' + b.t + '\n';
       } else {
