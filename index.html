@@ -118,7 +118,6 @@
   .ssteps.big .sp{display:block;font-size:14px;color:#3E5C4C;line-height:1.65}
   .ssteps.big .sp:before{content:''}
   .socnote{margin:0 0 6px;font-size:12px;line-height:1.6;color:#4E6E5C;word-break:keep-all}
-  .chips.soc .chip{font-size:12px;padding:6px 10px}
 
   /* ── notice strip ── */
   .notice{
@@ -542,11 +541,46 @@
   .reset-btn{flex:0 0 auto;margin-left:4px;padding:1px 8px;border-radius:999px;border:1px solid #CFE1D5;background:#fff;color:#35684E;font-family:inherit;font-size:10.5px;font-weight:700;line-height:1.55;cursor:pointer;-webkit-tap-highlight-color:transparent;vertical-align:middle;white-space:nowrap}
   .reset-btn[hidden]{display:none}
   .reset-btn:active{background:var(--sage)}
-  /* ── 2026-12-22: 🔤 초성(ㄱ~ㅎ) 찾기 ── */
-  .chips.cs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
-  .chips.cs .chip{padding:7px 0;text-align:center;font-size:12.5px;font-weight:800;white-space:nowrap;min-width:0}
-  .chips.cslist{margin-top:7px;gap:6px}
-  .chips.cslist .chip{white-space:normal;text-align:left;word-break:keep-all;overflow-wrap:anywhere;line-height:1.35;padding:7px 11px}
+  /* ── 2026-12-22: 🔤 초성(ㄱ~ㅎ) 찾기 — 2026-12-23 톤 통일: 연한 그린 카드 + 또렷한 테두리 ── */
+  .chips.cs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:7px}
+  .chips.cs .chip{
+    display:flex;align-items:center;justify-content:center;
+    min-height:36px;box-sizing:border-box;padding:5px 0;min-width:0;
+    text-align:center;white-space:nowrap;
+    font-size:12.5px;font-weight:800;line-height:1.2;
+    color:#1E5238;background:#F4F9F5;border:1.5px solid #BBDAC8;border-radius:10px;
+    box-shadow:0 1px 2px rgba(30,58,44,.05);
+  }
+  .chips.cs .chip:active{background:#E2F0E6;border-color:#7EB093;transform:scale(.96)}
+  /* ── 2026-12-23: 초성 목록·서브 메뉴·전체 주제 보기 목록을 2열 카드로 통일 ── */
+  .chips.cslist,
+  .chips.soc,
+  .tacc-b .chips{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:7px;margin-top:7px;
+  }
+  .chips.cslist .chip,
+  .chips.soc .chip,
+  .tacc-b .chips .chip{
+    display:flex;align-items:center;justify-content:space-between;gap:5px;
+    width:100%;min-width:0;min-height:44px;box-sizing:border-box;
+    padding:9px 10px;text-align:left;
+    white-space:normal;word-break:keep-all;overflow-wrap:anywhere;
+    font-size:13.5px;font-weight:700;line-height:1.3;
+    color:#1E5238;background:#F4F9F5;
+    border:1.5px solid #BBDAC8;border-radius:12px;
+    box-shadow:0 1px 2px rgba(30,58,44,.05);
+  }
+  .chips.cslist .chip::after,
+  .chips.soc .chip::after,
+  .tacc-b .chips .chip::after{
+    content:'›';color:#6F9B84;font-size:16px;font-weight:800;line-height:1;flex:0 0 auto;
+  }
+  .chips.cslist .chip:active,
+  .chips.soc .chip:active,
+  .tacc-b .chips .chip:active{
+    background:#E2F0E6;border-color:#7EB093;transform:scale(.98);
+  }
   .oilcs{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px}
   .oilcs .qpick{min-width:30px;padding:6px 8px;text-align:center}
   /* ── 2026-12-23: 📋 전 제품 리스트 · 🛒 장바구니 합계 · 사업자 회원(IPC) 5% 할인 ── */
