@@ -119,6 +119,43 @@
   .ssteps.big .sp:before{content:''}
   .socnote{margin:0 0 6px;font-size:12px;line-height:1.6;color:#4E6E5C;word-break:keep-all}
 
+  /* ── 💼 보상 플랜 8장 (2026-12-23) — 보태니컬 그린 2열 카드 · 가로 스크롤 표 ── */
+  .comp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:4px}
+  .comp-card{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;min-width:0;text-align:left;padding:10px 11px;border-radius:12px;background:#EEF6EF;border:1.5px solid #B7D6C2;box-shadow:0 1px 2px rgba(47,93,70,.06);cursor:pointer;font-family:inherit;word-break:keep-all;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+  .comp-card:active{background:#DDEEE2;transform:scale(.98)}
+  .comp-card .cc-n{font-size:10px;font-weight:800;color:#3F7A5C;line-height:1.2;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+  .comp-card .cc-t{font-size:13.5px;font-weight:800;color:#1B4A32;line-height:1.3}
+  .comp-card .cc-s{font-size:10.5px;font-weight:600;color:#51735F;line-height:1.4}
+  @media(max-width:330px){.comp-grid{grid-template-columns:1fr}}
+  .tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:2px;border:1px solid #CFE1D5;border-radius:10px;background:#fff}
+  .tbl{border-collapse:collapse;width:100%;font-size:12px;line-height:1.5;color:#2A4438}
+  .tbl th,.tbl td{padding:7px 9px;border-bottom:1px solid #E7EFEA;text-align:left;vertical-align:top;white-space:nowrap;word-break:keep-all}
+  .tbl th{background:#EAF4EC;color:#1F4634;font-weight:800;font-size:11.5px}
+  .tbl td:first-child{font-weight:800;color:#1F4634}
+  .tbl tbody tr:last-child td{border-bottom:0}
+  .tbl.stick th.st,.tbl.stick td.st{position:sticky;left:0;z-index:1;background:#fff;box-shadow:1px 0 0 #E1EAE3}
+  .tbl.stick th.st{background:#EAF4EC}
+  .sec p.tblnote{margin:6px 0 0;font-size:11.5px;line-height:1.6;color:#5F7F6C;word-break:keep-all;overflow-wrap:anywhere}
+  /* 휴대폰(≤560px): 3열 이상 표는 카드형으로 바뀐다 — 360px·글자 1.5배에서도 가로 넘침 없음 */
+  @media(max-width:560px){
+    .tbl.cards{display:block;width:100%}
+    .tbl.cards thead{display:none}
+    .tbl.cards tbody{display:block}
+    .tbl.cards tr{display:block;padding:9px 10px;border-bottom:1px solid #E7EFEA}
+    .tbl.cards tbody tr:last-child{border-bottom:0}
+    .tbl.cards td{display:flex;align-items:baseline;justify-content:space-between;gap:8px;border:0;padding:2px 0;text-align:right;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;font-weight:600;color:#2A4438}
+    .tbl.cards td.st{position:static;box-shadow:none}
+    .tbl.cards td:first-child{display:block;text-align:left;font-size:13.5px;font-weight:800;color:#1B4A32;padding:0 0 4px;margin-bottom:3px;border-bottom:1px dashed #EFF4F0}
+    .tbl.cards td:before{content:attr(data-l);flex:0 0 auto;max-width:52%;text-align:left;font-size:11px;font-weight:800;color:#5F8470;word-break:keep-all;white-space:normal}
+    .tbl.cards td:first-child:before{content:none}
+    .tblwrap:has(.tbl.cards){overflow-x:visible}
+  }
+  .defs{margin-top:2px}
+  .def{padding:8px 0;border-bottom:1px dashed #EFF4F0}
+  .def:last-child{border-bottom:0;padding-bottom:3px}
+  .def b{display:block;font-size:13.5px;font-weight:800;color:#1B4A32;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+  .def span{display:block;margin-top:2px;font-size:13px;line-height:1.72;color:#394D43;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
+
   /* ── notice strip ── */
   .notice{
     flex:0 0 auto;
@@ -11651,8 +11688,8 @@
     if (tbox && tbox.addEventListener) tbox.addEventListener('click', onTopicsBoxClick);
   }
 
-  /* 첫 인사말 카드: 짧은 인사 + 홈페이지형 2열 통일 메뉴 타일 11칸
-     2026-12-23: 6 🧽 생활용품 · 9 🏢 도테라 회사 이야기 · 10 🎁 회원 혜택 · 11 📕 레시피북 추가. 모두 같은 .menu-tile 크기(wide 없음) */
+  /* 첫 인사말 카드: 짧은 인사 + 홈페이지형 2열 통일 메뉴 타일 12칸(2열 6행)
+     2026-12-23: 6 🧽 생활용품 · 9 🏢 도테라 회사 이야기 · 10 🎁 회원 혜택 · 11 📕 레시피북 · 12 💼 보상 플랜 추가. 모두 같은 .menu-tile 크기(wide 없음) */
   function welcomeHTML(){
     return '<p class="hello">' + HELLO + '</p>' +
       '<button type="button" class="plslug" data-openkey="kb:price-list-index" data-openlabel="전 제품 리스트">' +
@@ -11713,6 +11750,11 @@
           '<span class="mt-i">📕</span>' +
           '<span class="mt-t">레시피북</span>' +
           '<span class="mt-s">304쪽 · 회원 무료</span>' +
+        '</button>' +
+        '<button type="button" class="menu-tile" data-ask="보상 플랜">' +
+          '<span class="mt-i">💼</span>' +
+          '<span class="mt-t">보상 플랜</span>' +
+          '<span class="mt-s">4대 보너스 · 직급 · 2026.7 변경</span>' +
         '</button>' +
       '</div>';
   }
@@ -12067,6 +12109,39 @@
       var flab = b.l ? '<div class="lab">' + esc(b.l) + '</div>' : '';
       return '<div class="sec">' + flab + chipsHTML(b.a || [], b.tiles ? 'tiles' : 'soc') + '</div>';
     }
+    if (b.v === 'compgrid'){
+      var cgl = b.l ? '<div class="lab">' + esc(b.l) + '</div>' : '';
+      return '<div class="sec">' + cgl +
+        '<div class="comp-grid">' + (b.a || []).map(function(x){
+          var cga = x[3] ? ('data-openkey="' + esc(x[3]) + '" data-openlabel="' + esc(x[0]) + '"') : ('data-ask="' + esc(x[0]) + '"');
+          return '<button type="button" class="comp-card" ' + cga + '>' +
+            (x[2] ? '<span class="cc-n">' + esc(x[2]) + '</span>' : '') +
+            '<span class="cc-t">' + esc(x[0]) + '</span>' +
+            (x[1] ? '<span class="cc-s">' + esc(x[1]) + '</span>' : '') + '</button>';
+        }).join('') + '</div></div>';
+    }
+    if (b.v === 'table'){
+      var tlab = b.l ? '<div class="lab">' + esc(b.l) + '</div>' : '';
+      var tcards = !!(b.h && b.h.length >= 3);
+      var tcls = 'tbl' + (b.stick ? ' stick' : '') + (tcards ? ' cards' : '');
+      var thead = (b.h && b.h.length) ? '<thead><tr>' + b.h.map(function(c, ci){
+        return '<th' + (ci === 0 && b.stick ? ' class="st"' : '') + '>' + esc(c) + '</th>';
+      }).join('') + '</tr></thead>' : '';
+      var tbody = '<tbody>' + (b.a || []).map(function(row){
+        return '<tr>' + row.map(function(c, ci){
+          var dl = (tcards && b.h[ci]) ? (' data-l="' + esc(b.h[ci]) + '"') : '';
+          return '<td' + (ci === 0 && b.stick ? ' class="st"' : '') + dl + '>' + esc(c) + '</td>';
+        }).join('') + '</tr>';
+      }).join('') + '</tbody>';
+      return '<div class="sec">' + tlab + '<div class="tblwrap"><table class="' + tcls + '">' + thead + tbody + '</table></div>' +
+        (b.n ? '<p class="tblnote">' + esc(b.n) + '</p>' : '') + '</div>';
+    }
+    if (b.v === 'defs'){
+      var dlab = b.l ? '<div class="lab">' + esc(b.l) + '</div>' : '';
+      return '<div class="sec">' + dlab + '<div class="defs">' + (b.a || []).map(function(x){
+        return '<div class="def"><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></div>';
+      }).join('') + '</div></div>';
+    }
     if (b.v === 'pllist') return plListHTML(b.cat);
     if (b.v === 'plsum') return plSumHTML();
     if (b.v === 'pllogin') return '<div class="sec"><a class="pl-loginbtn" href="https://www.doterra.com/KR/ko_KR" target="_blank" rel="noopener noreferrer">' + esc(b.l || '🔐 도테라 코리아 로그인 · 주문하러 가기') + '</a></div>';
@@ -12123,6 +12198,16 @@
         (b.a || []).forEach(function(x){
           out += x[0] + '. ' + x[1] + ' — ' + x[2] + (x[3] ? ' (' + x[3] + ')' : '') + '\n';
         });
+      } else if (b.v === 'compgrid'){
+        out += '\n[' + String(b.l || '보상 플랜').replace(/^[^\w가-힣]+/,'') + ']\n' + (b.a || []).map(function(x){ return '• ' + x[0] + (x[1] ? ' — ' + x[1] : ''); }).join('\n') + '\n';
+      } else if (b.v === 'table'){
+        out += '\n[' + String(b.l || '').replace(/^[^\w가-힣]+/,'') + ']\n';
+        if (b.h && b.h.length) out += b.h.join(' | ') + '\n';
+        (b.a || []).forEach(function(row){ out += row.join(' | ') + '\n'; });
+        if (b.n) out += '(' + b.n + ')\n';
+      } else if (b.v === 'defs'){
+        out += '\n[' + String(b.l || '').replace(/^[^\w가-힣]+/,'') + ']\n';
+        (b.a || []).forEach(function(x){ out += '• ' + x[0] + ' — ' + x[1] + '\n'; });
       } else if (b.v === 'pllist'){
         var plix = PL_BY_CAT[b.cat] || [];
         out += '\n[' + plCatName(b.cat) + ']\n';
@@ -12722,6 +12807,21 @@
       cand.sort(function(a, b){ return b.s - a.s; });
       return cand.slice(0, max);
     }
+    if (/^(보상플랜|보상|패스트스타트|패스트|파워오브쓰리|파워|부스트|유니레벨|풀보|풀보너스|직급|랭크|tgv|pgv|용어)/i.test(Q.q0)){
+      add('💼 보상 플랜', '보상 플랜', 92);
+      var compTop = ['comp-fs','comp-po3','comp-unilevel','comp-ranks','comp-pool','comp-terms','comp-202607','comp-overview'];
+      var compHit = compMatch(raw);
+      if (compHit && compHit !== 'comp-index'){
+        var compHE = entryByKey('kb', compHit);
+        if (compHE) add(compHE.t, (compHE.q && compHE.q[0]) ? compHE.q[0] : compHE.t, 96);
+      }
+      for (var ci2 = 0; ci2 < compTop.length; ci2++){
+        var compCE = entryByKey('kb', compTop[ci2]);
+        if (compCE) add(compCE.t, (compCE.q && compCE.q[0]) ? compCE.q[0] : compCE.t, 80 - ci2);
+      }
+      cand.sort(function(a, b){ return b.s - a.s; });
+      return cand.slice(0, max);
+    }
     if (/^(건강레시피|오일스마트|건강상태)/.test(Q.q0)){
       add('📒 건강 상태별 레시피', '건강 레시피', 92);
       var osmS = osmMatch(raw);
@@ -12864,6 +12964,13 @@
     if (csM){
       var csL = csFold(csM[2]);
       if (CS_ORDER.indexOf(csL) >= 0) return { kind: 'cslist', type: (csM[1] === '증상' ? 'symptom' : 'oil'), letter: csL };
+    }
+
+    /* 💼 보상 플랜: '보상 플랜' · 보너스 이름 · 직급 · TGV/PGV 등 전용 검색어 */
+    var compId = compMatch(raw);
+    if (compId){
+      var compE = entryByKey('kb', compId);
+      if (compE) return { kind: 'hit', type: 'kb', e: compE, related: [], labels: [] };
     }
 
     /* 🎼 심포니 오브 셀즈: '심포니…' 접두어 · '대체 오일' · 겹치지 않는 응용법 이름만 전용 카드로 */
@@ -13057,8 +13164,12 @@
         }
       }
       if (follow.length) html += chipsHTML(follow);
-      var isSocProto = (result.type !== 'oil' && e && typeof e.id === 'string' && e.id.indexOf('soc-') === 0 && e.id !== 'soc-index');
-      closeOpenCards(isSocProto ? 'soc-index' : null);
+      var keepCardId = null;
+      if (result.type !== 'oil' && e && typeof e.id === 'string'){
+        if (e.id.indexOf('soc-') === 0 && e.id !== 'soc-index') keepCardId = 'soc-index';
+        if (e.id.indexOf('comp-') === 0 && e.id !== 'comp-index') keepCardId = 'comp-index';
+      }
+      closeOpenCards(keepCardId);
       var row = addRow('bot', html);
       if (row && row.setAttribute){
         row.setAttribute('data-cardrow', '1');
@@ -15530,6 +15641,43 @@
   (function(){ for (var socI = 0; socI < SOC_CARDS.length; socI++) KB.push(SOC_CARDS[socI]); })();
 
   /* ══════════════════════════════════════════════════════════
+     💼 보상 플랜 8장 (2026-12-23 · 도테라 코리아 공식 PDF 전수 대조)
+     - comp-index(목록) + comp-overview · comp-terms · comp-fs · comp-po3 ·
+       comp-unilevel · comp-ranks · comp-pool · comp-202607 = 9장
+     - 근거: 2026-compensation-plan.pdf · 202607_compensation.pdf(2026-07-01 시행) ·
+       260812_Distributor-Guide-Book.pdf(제10조 보상플랜)
+     - comp-* 하위 카드를 열면 comp-index는 그대로 두고 아래에 카드가 붙는다
+     ══════════════════════════════════════════════════════════ */
+  var COMP_LABELS = {"comp-index": "보상 플랜", "comp-overview": "한눈에 보는 4대 보너스", "comp-terms": "보상 플랜 용어", "comp-fs": "패스트 스타트 보너스", "comp-po3": "파워 오브 쓰리 + 부스트", "comp-unilevel": "유니레벨 보너스", "comp-ranks": "직급 달성 조건표", "comp-pool": "풀 보너스 6종", "comp-202607": "2026년 7월 변경 안내"};
+  function compMatch(raw){
+    var s = String(raw || '').replace(/\s+/g, ' ').trim();
+    if (!s) return null;
+    var q0 = norm(s).replace(/^[^a-z0-9가-힣ㄱ-ㅎ]+/, '');
+    if (!q0) return null;
+    var base = q0.replace(/(알려줘|보여줘|열어줘|보기|열기|목록|전체|안내|설명|뭐야|뭐지|조건|방법|이란|뜻|계산)$/g, '');
+    if (!base) return null;
+    if (base.indexOf('보상플랜') === 0 || base === '보상' || base === '보너스' || base === '수당' || base === '보너스플랜'){
+      var rest0 = base.replace(/^보상플랜|^보너스플랜/, '');
+      if (!rest0 || /^(목록|전체|목차|8장|안내)$/.test(rest0)) return 'comp-index';
+      base = rest0;
+    }
+    if (/^(2026년?7월|7월변경|202607|7월1일|변경안내|재가입|자리이동|3개월엘리트|엘리트자리이동)/.test(base)) return 'comp-202607';
+    if (/패스트스타트|faststart|^fs$/.test(base)) return 'comp-fs';
+    if (/파워오브쓰리|파워오브3|파워쓰리|^po3$|부스트/.test(base)) return 'comp-po3';
+    if (/유니레벨|unilevel/.test(base)) return 'comp-unilevel';
+    if (/풀보너스|임파워먼트|리더십퍼포먼스|퍼포먼스풀|다이아몬드풀|블루다이아몬드풀|프레지덴셜다이아몬드풀/.test(base)) return 'comp-pool';
+    if (/^(직급|직급조건|직급달성|직급표|직급조건표|랭크|랭크조건)/.test(base)) return 'comp-ranks';
+    if (/^(tgv|pgv|egv|유자격레그|랭크컴프레션|유자격주문|보상플랜용어)$/.test(base) || /^용어/.test(base)) return 'comp-terms';
+    if (/^(2026년?7월|7월변경|202607|7월1일|변경안내|재가입|자리이동|3개월엘리트|엘리트자리이동)/.test(base)) return 'comp-202607';
+    if (/^(한눈에|4대보너스|보너스종류|보상플랜개요|개요)/.test(base)) return 'comp-overview';
+    if (/^보상플랜/.test(q0)) return 'comp-index';
+    return null;
+  }
+
+  var COMP_CARDS = [{"id": "comp-index", "ico": "💼", "t": "보상 플랜", "s": "4대 보너스 · 직급 · 2026.7 변경", "q": ["보상 플랜", "보상플랜", "보상 플랜 목록", "보상플랜 목록", "보너스 플랜", "보상"], "p": 1, "b": [{"v": "compgrid", "l": "💼 보상 플랜 8장", "a": [["한눈에 보는 4대 보너스", "패스트 스타트 · 파워 오브 쓰리 · 유니레벨 · 풀 보너스", "01", "kb:comp-overview"], ["용어 쉽게 보기", "PV · OV · EV · LRP · PGV · TGV", "02", "kb:comp-terms"], ["패스트 스타트 보너스", "1대 20% · 2대 10% · 3대 5% · 가입 60일", "03", "kb:comp-fs"], ["파워 오브 쓰리 + 부스트", "5만 · 25만 · 125만원 + PGV 부스트", "04", "kb:comp-po3"], ["유니레벨 보너스", "2~7대 3% · 5% · 5% · 6% · 6% · 7%", "05", "kb:comp-unilevel"], ["직급 달성 조건표", "컨설턴트 ~ 프레지덴셜 다이아몬드", "06", "kb:comp-ranks"], ["풀 보너스 6종", "임파워먼트 ~ 프레지덴셜 다이아몬드 풀", "07", "kb:comp-pool"], ["2026년 7월 변경 안내", "재가입 회원 FS · 3개월 엘리트 자리이동", "08", "kb:comp-202607"]]}, {"v": "tx", "l": "📌 기준", "t": "금액과 조건은 2026년 도테라 코리아 공식 보상플랜 기준이에요.\n2026년 7월 1일 시행 변경 내용과 2026년 8월 12일 회원수첩을 반영했어요."}], "f": []}, {"id": "comp-overview", "ico": "🗂", "t": "한눈에 보는 4대 보너스", "s": "패스트 스타트 · 파워 오브 쓰리 · 유니레벨 · 풀 보너스", "q": ["한눈에 보는 4대 보너스", "4대 보너스", "보상 플랜 한눈에", "보상플랜 개요", "보너스 종류"], "b": [{"v": "tx", "l": "🧭 한 줄 요약", "t": "보상 플랜은 내가 추천한 회원과 내 조직이 산 제품 볼륨(PV)을 기준으로 보너스를 주는 구조예요.\n직급은 매달 달성하고, 보너스는 매달 20일에 지급돼요."}, {"v": "table", "l": "📊 4대 보너스 비교", "h": ["보너스", "무엇을 받나", "발생 · 지급"], "a": [["패스트 스타트", "새로 추천한 회원이 가입 60일 안에 산 PV의 1대 20% · 2대 10% · 3대 5%", "주 1회 정산 · 익월 20일 지급"], ["파워 오브 쓰리", "1대 합산 500PV 구조를 만들면 5만 · 25만 · 125만원 (+ PGV 부스트)", "매월"], ["유니레벨", "달성 직급과 TGV에 따라 후원레그 2~7대 주문의 3~7%", "매월"], ["풀 보너스", "특정 직급 달성 시 전 세계 매출 풀을 배당으로 나눠 받음 (1.5% · 2% · 1%)", "매월"]]}, {"v": "tx", "l": "🗓 지급일", "t": "• 패스트 스타트: 1년을 53주로 나눠 매주 정산하고, 익월 20일에 지급해요.\n• 파워 오브 쓰리 · 유니레벨 · 풀 보너스: 매월 정산해 매달 20일에 지급돼요."}, {"v": "tx", "l": "💡 먼저 알면 좋은 것", "t": "• 직급은 매달 달성하고 결정돼요.\n• 우수회원(WC)을 추천한 사업자 회원(IPC)도 패스트 스타트 · 파워 오브 쓰리 · 유니레벨을 똑같이 받을 수 있어요.\n• 우수회원은 파워 오브 쓰리 1대 팀원으로 인정돼요."}], "f": [["📘 용어 쉽게 보기", "보상 플랜 용어"], ["🏅 직급 달성 조건표", "직급 달성 조건표"], ["🌐 풀 보너스 6종", "풀 보너스"]]}, {"id": "comp-terms", "ico": "📘", "t": "보상 플랜 용어", "s": "PV · CV · OV · EV · LRP · PGV · TGV", "q": ["보상 플랜 용어", "보상플랜 용어", "용어 쉽게 보기", "TGV", "PGV", "유자격 레그", "랭크 컴프레션"], "b": [{"v": "defs", "l": "📘 용어 쉽게 보기", "a": [["PV (개인 볼륨)", "내가 한 달 동안 산 제품의 볼륨이에요. 포인트로 산 제품에는 PV가 붙지 않아요."], ["CV", "풀 보너스 표에 '% of CV'로 적혀 있는 배당 기준 볼륨이에요. 풀 배당률을 계산할 때 써요."], ["OV (조직 볼륨)", "나를 포함한 내 조직 전체가 산 제품의 볼륨 합이에요."], ["EV (추천인 볼륨)", "내 추천인 그룹(나와, 내가 직접 추천한 회원 중 엘리트 미만)의 개인 볼륨 합이에요. 직급 유지 조건의 '100PV 또는 500EV'에 쓰여요.\nEGV는 내가 직접 추천한 엘리트 미만 회원의 PV 합이에요."], ["LRP", "매월 정해진 날에 자동으로 결제되는 자동구매 프로그램이에요. 사업자 회원(IPC)은 전 제품 5% 할인, 우수회원(WC)은 적립금 혜택이 있어요."], ["PGV (개인성장볼륨)", "지난 12개월 동안 내가 직접 추천한 회원들이 이번 달 산 LRP 볼륨의 합이에요. 파워 오브 쓰리 부스트에 쓰여요."], ["TGV (그룹성장볼륨)", "달성 직급 기준으로 정해진 세대 안에서, 지난 12개월 안에 새로 가입(재가입 포함)한 회원들의 개인 볼륨 합이에요.\n세대는 엘리트 1~3대 · 프리미어 1~4대 · 실버 1~5대 · 골드 1~6대 · 플래티넘 이상 1~7대예요.\n유니레벨과 풀 보너스의 차등 지급에 쓰여요."], ["유자격 레그", "직급 자격을 채우는 데 세는, 따로 떨어진 프론트 라인 조직이에요.\n골드 이하는 내가 직접 추천한 프론트 라인에서 지정 직급을 달성한 회원, 플래티넘 이상은 랭크 컴프레션으로 내 추천 라인 안의 지정 직급 달성자도 인정돼요."], ["랭크 컴프레션", "플래티넘 이상 직급을 달성할 때, 내가 직접 추천하지 않았어도 내 추천 조직 안에서 지정 직급을 달성한 회원을 유자격 레그로 인정해 주는 제도예요."], ["유자격 주문", "그 달에 산 100PV 또는 500EV 이상의 주문이에요."]]}], "f": [["🗂 4대 보너스 한눈에", "한눈에 보는 4대 보너스"], ["🏅 직급 달성 조건표", "직급 달성 조건표"]]}, {"id": "comp-fs", "ico": "⚡", "t": "패스트 스타트 보너스", "s": "1대 20% · 2대 10% · 3대 5%", "q": ["패스트 스타트 보너스", "패스트 스타트", "패스트스타트", "fast start"], "b": [{"v": "tx", "l": "⚡ 어떤 보너스인가요", "t": "새로 추천한 회원이 가입한 날부터 60일 안에 제품을 사면, 그 제품 PV를 1대·2대·3대 추천인이 나눠 받는 보너스예요."}, {"v": "table", "l": "👥 추천인 세대별 지급률", "h": ["구분", "지급률"], "a": [["1대 추천인", "20%"], ["2대 추천인", "10%"], ["3대 추천인", "5%"]]}, {"v": "tx", "l": "✅ 받으려면", "t": "• 추천인은 LRP를 100PV 이상으로 설정하고, 그 달에 LRP로 100PV 이상 구매해야 해요.\n• 그 달에 LRP 구매가 없으면, 전월 LRP 100PV 실적을 기준으로 발생해요.\n• 또는 그 주에 500EV(추천인 볼륨) 이상 실적을 채우면 받을 수 있어요. 500EV는 반드시 LRP로 발생해야 해요.\n• 신규 회원은 가입한 달에 LRP 구매가 안 되지만, 100PV LRP가 설정되어 있으면 수당이 발생해요.\n• 추천인 변경·탈퇴 등으로 정산일까지 추천권이 유지되지 않으면 지급되지 않을 수 있어요.\n• 패스트 스타트로 적용된 PV는 유니레벨에 중복 합산되지 않아요. 못 받은 보너스는 다른 추천인에게 넘어가거나 압축되지 않아요."}, {"v": "tx", "l": "🗓 정산 · 지급", "t": "1년을 53주로 나눠 매주 정산하고, 그 달에 쌓인 보너스는 익월 20일에 지급해요.\n지난주 수당 정산일은 화요일~수요일이에요."}, {"v": "tx", "l": "🆕 2026년 7월 1일부터 — 비활동 재가입 회원", "t": "1년 이상 비활동한 뒤 재가입한 회원이 재가입 후 60일 안에 산 주문에도 패스트 스타트 보너스가 발생해요(1대 20% · 2대 10% · 3대 5%).\n60일이 지난 뒤의 주문은 유니레벨 보너스가 발생해요.\n6개월 비활동 뒤 재가입한 경우는 기존처럼 유니레벨 보너스가 발생해요."}], "f": [["🔱 파워 오브 쓰리", "파워 오브 쓰리"], ["🗓 2026년 7월 변경 안내", "2026년 7월 변경 안내"]]}, {"id": "comp-po3", "ico": "🔱", "t": "파워 오브 쓰리 + 부스트", "s": "5만 · 25만 · 125만원 + 부스트", "q": ["파워 오브 쓰리", "파워오브쓰리", "파워 오브 쓰리 부스트", "파워오브쓰리부스트", "부스트", "po3"], "b": [{"v": "tx", "l": "🔱 어떤 보너스인가요", "t": "후원레그를 기준으로 정해진 1대 500PV 구조를 만들면 단계별로 보너스를 받아요. 여기에 PGV를 채우면 부스트가 더해져요."}, {"v": "steps", "big": true, "l": "🪜 3단계 보너스", "a": [["1", "1단계 · 5만원", "내 100PV LRP 주문(또는 다운라인에서 500EV 이상 LRP 구매) + 1대 합산 500PV 이상.\n500PV 중 최소 300PV는 LRP 주문이고, 나머지 200PV는 등록·일반·LRP 모두 인정돼요. 그중 100PV 이상은 내가 직접 추천한 회원에게서 나와야 해요.", ""], ["2", "2단계 · 25만원", "1대 회원 3명이 각각 1단계(500PV 그룹)를 달성하면 받아요.", ""], ["3", "3단계 · 125만원", "2단계를 받은 3명이 각각 2단계를 달성하면 받아요. (500PV 그룹 9개)", ""]]}, {"v": "tx", "l": "🚫 중복 지급 없음", "t": "모든 조건을 채워도 보너스는 중복 지급되지 않고, 가장 큰 금액 한 가지가 지급돼요."}, {"v": "steps", "big": true, "l": "🚀 파워 오브 쓰리 부스트 (추가 보너스)", "a": [["PGV 400", "5만원", "파워 오브 쓰리 1·2·3단계 달성 회원", ""], ["PGV 800", "125,000원", "파워 오브 쓰리 2·3단계 달성 회원", ""], ["PGV 1,200", "25만원", "파워 오브 쓰리 3단계 달성 회원", ""]]}, {"v": "tx", "l": "📌 참고", "t": "• 부스트는 파워 오브 쓰리 구조를 달성한 회원만 받을 수 있어요.\n• 부스트 금액은 변동될 수 있어요.\n• PGV는 지난 12개월 동안 내가 직접 추천한 회원들이 이번 달 산 LRP 볼륨의 합이에요.\n• 우수회원(WC)도 1대 팀원으로 인정되어 파워 오브 쓰리에 포함돼요."}], "f": [["📘 PGV·TGV 뜻", "보상 플랜 용어"], ["📶 유니레벨 보너스", "유니레벨 보너스"]]}, {"id": "comp-unilevel", "ico": "📶", "t": "유니레벨 보너스", "s": "2~7대 3~7% · TGV 조건", "q": ["유니레벨 보너스", "유니레벨", "unilevel"], "b": [{"v": "tx", "l": "📶 어떤 보너스인가요", "t": "매달 달성한 직급과 그룹성장볼륨(TGV)에 따라 후원레그 주문에 지급률을 적용해 받는 기본 보너스예요.\n1대는 파워 오브 쓰리 부스트로 표시되고, 유니레벨 %는 2대부터 붙어요."}, {"v": "table", "l": "📈 세대별 지급률 (이 직급부터)", "h": ["세대", "지급률", "이 직급부터"], "a": [["2대", "3%", "매니저"], ["3대", "5%", "디렉터"], ["4대", "5%", "이그제큐티브"], ["5대", "6%", "엘리트"], ["6대", "6%", "프리미어"], ["7대", "7%", "실버"]]}, {"v": "table", "l": "🏅 직급별 TGV 조건 · 받는 세대", "h": ["직급", "TGV", "스폰서 세대", "받는 유니레벨"], "a": [["엘리트", "300", "1~3대", "2~5대"], ["프리미어", "400", "1~4대", "2~6대"], ["실버", "500", "1~5대", "2~7대"], ["골드", "600", "1~6대", "2~7대"], ["플래티넘", "4,000", "1~7대", "2~7대"], ["다이아몬드", "6,000", "1~7대", "2~7대"], ["블루 다이아몬드", "12,000", "1~7대", "2~7대"], ["프레지덴셜 다이아몬드", "18,000", "1~7대", "2~7대"]], "n": "플래티넘 이상은 유니레벨 표에 TGV 조건이 없어요. TGV 4,000 · 6,000 · 12,000 · 18,000은 퍼포먼스 풀 조건이에요.", "stick": true}, {"v": "tx", "l": "📌 꼭 기억할 것", "t": "• 엘리트~골드는 TGV를 못 채우면 마지막 2단계 유니레벨을 받지 못할 수 있어요.\n• 엘리트는 TGV를 채울 때 PGV 100도 함께 있어야 최대 유니레벨을 받아요.\n• 신규 직급자는 12개월 동안 최대 유니레벨을 받을 수 있어요.\n• 스폰서 레벨은 엘리트 1~3대 · 프리미어 1~4대 · 실버 1~5대 · 골드 1~6대 · 플래티넘 이상 1~7대예요."}], "f": [["🔱 파워 오브 쓰리", "파워 오브 쓰리"], ["🏅 직급 달성 조건표", "직급 달성 조건표"]]}, {"id": "comp-ranks", "ico": "🏅", "t": "직급 달성 조건표", "s": "컨설턴트 ~ 프레지덴셜 · 12직급", "q": ["직급 달성 조건표", "직급 조건", "직급", "랭크", "컨설턴트", "매니저", "디렉터", "이그제큐티브", "엘리트", "프리미어", "실버", "골드", "플래티넘"], "b": [{"v": "table", "l": "🏅 직급 달성 조건 (매달)", "h": ["직급", "월간 PV", "월간 OV", "충족 TGV", "유자격 레그"], "a": [["컨설턴트", "50PV", "–", "–", "–"], ["매니저", "100PV", "500OV", "–", "–"], ["디렉터", "100PV", "1,000OV", "–", "–"], ["이그제큐티브", "100PV", "2,000OV", "–", "–"], ["엘리트", "100PV", "3,000OV", "300", "–"], ["프리미어", "100PV", "5,000OV", "400", "2레그 · 이그제큐티브 이상"], ["실버", "100PV", "–", "500", "3레그 · 엘리트 이상"], ["골드", "100PV", "–", "600", "3레그 · 프리미어 이상"], ["플래티넘", "100PV", "–", "–", "3레그 · 실버 이상"], ["다이아몬드", "100PV", "–", "–", "4레그 · 실버 이상"], ["블루 다이아몬드", "100PV", "–", "–", "5레그 · 골드 이상"], ["프레지덴셜 다이아몬드", "100PV", "–", "–", "6레그 · 플래티넘 이상"]], "n": "컨설턴트를 제외한 모든 직급은 100PV 또는 500EV 이상의 주문이 있어야 해요. ‘–’는 조건 없음.", "stick": true}, {"v": "tx", "l": "🧭 달성 방법", "t": "• 컨설턴트~엘리트: 유자격 레그 없이 OV 조건만 채우면 달성해요.\n• 프리미어~골드: 내가 직접 추천한 유자격 레그의 추천권을 가지고 있어야 해요.\n• 플래티넘 이상: 랭크 컴프레션이 적용돼요. 내 추천 라인 안에 지정 직급을 달성한 회원이 있으면 유자격 레그로 인정돼요."}, {"v": "tx", "l": "📌 참고", "t": "• 유자격 레그는 서로 떨어진 프론트 라인 조직이어야 해요.\n• 유자격 주문은 그 달에 산 100PV 또는 500EV 이상의 주문이에요.\n• 직급은 매달 달성하고 결정돼요."}], "f": [["📶 유니레벨 보너스", "유니레벨 보너스"], ["🌐 풀 보너스 6종", "풀 보너스"]]}, {"id": "comp-pool", "ico": "🌐", "t": "풀 보너스 6종", "s": "임파워먼트 ~ 프레지덴셜 다이아몬드", "q": ["풀 보너스", "풀보너스", "풀 보너스 6종", "임파워먼트 풀", "리더십 퍼포먼스 풀", "퍼포먼스 풀", "다이아몬드 풀", "블루 다이아몬드 풀", "프레지덴셜 다이아몬드 풀"], "b": [{"v": "tx", "l": "🌐 풀 보너스란", "t": "특정 직급을 달성하면 전 세계 매출의 일부를 배당으로 나눠 받는 보너스예요.\nTGV 조건을 채우면 '최대 배당', 못 채우면 '기본 배당'을 받아요."}, {"v": "table", "l": "1️⃣ 임파워먼트 풀 · 글로벌 매출 1.5%", "h": ["직급", "배당", "자격 조건"], "a": [["프리미어", "1", "1명"], ["실버", "1", "1명"], ["골드", "1 / 2", "1명 → 1배당 · 2명 → 최대 2배당"]], "n": "자격 조건: 매달 프리미어·실버·골드 직급 달성 + 100PV 이상 신규 추천 · 추가 배당 없음"}, {"v": "table", "l": "2️⃣ 리더십 퍼포먼스 풀 · 글로벌 매출 2%", "h": ["직급", "배당", "TGV"], "a": [["실버", "1", "없음"], ["골드", "5", "없음"], ["플래티넘", "10", "없음"]], "n": "추가 배당: 직접 추천한 신규 엘리트 명수만큼 +1배당 (무제한)"}, {"v": "table", "l": "3️⃣ 퍼포먼스 풀 · 글로벌 매출 1.5%", "h": ["직급", "배당 (기본 / 최대)", "TGV"], "a": [["플래티넘", "1 / 3", "4,000"], ["다이아몬드", "3 / 4", "6,000"], ["블루 다이아몬드", "3 / 6", "12,000"], ["프레지덴셜 다이아몬드", "3 / 8", "18,000"]], "n": "추가 배당: 직접 추천한 신규 프리미어 명수만큼 +2배당 (무제한)"}, {"v": "table", "l": "4️⃣ 다이아몬드 풀 · 글로벌 매출 1%", "h": ["직급", "배당 (기본 / 최대)", "TGV"], "a": [["다이아몬드", "2 / 4", "6,000"]], "n": "추가 배당: 직접 추천한 신규 프리미어 명수만큼 +1배당 (무제한)"}, {"v": "table", "l": "5️⃣ 블루 다이아몬드 풀 · 글로벌 매출 1%", "h": ["직급", "배당 (기본 / 최대)", "TGV"], "a": [["블루 다이아몬드", "2 / 4", "12,000"]], "n": "추가 배당: 직접 추천한 신규 프리미어 명수만큼 +1배당 (무제한)"}, {"v": "table", "l": "6️⃣ 프레지덴셜 다이아몬드 풀 · 글로벌 매출 1%", "h": ["직급", "배당 (기본 / 최대)", "TGV"], "a": [["프레지덴셜 다이아몬드", "2 / 4", "18,000"]], "n": "추가 배당: 직접 추천한 신규 실버 명수만큼 +1배당 (무제한)"}, {"v": "tx", "l": "📌 참고", "t": "• TGV 조건을 채워야 오른쪽의 최대 배당을 받고, 못 채우면 왼쪽의 기본 배당을 받아요.\n• 다이아몬드 이상은 TGV를 못 채우면 개인성장볼륨(PGV) 1,200으로 대체할 수 있어요. (2026년 1월부터 적용)\n• 배당금은 그 달의 매출 실적에 따라 달라질 수 있고, 다음 직급으로 쌓이지 않아요."}], "f": [["🏅 직급 달성 조건표", "직급 달성 조건표"], ["🗂 4대 보너스 한눈에", "한눈에 보는 4대 보너스"]]}, {"id": "comp-202607", "ico": "🗓", "t": "2026년 7월 변경 안내", "s": "7월 1일 시행 · 재가입 FS · 자리이동", "q": ["2026년 7월 보상 플랜 변경", "2026년 7월 변경 안내", "7월 변경", "202607", "재가입 회원 패스트 스타트", "3개월 엘리트 자리이동"], "b": [{"v": "tx", "l": "🗓 시행일", "t": "2026년 7월 1일부터 시행된 '플레이스먼트 & 보상플랜 변경 안내'예요. 큰 변경은 두 가지예요."}, {"v": "tx", "l": "1️⃣ 재가입 회원 패스트 스타트 보너스 발생", "t": "• 변경 전: 1년 이상 비활동한 회원이 재가입 후 발생시킨 주문 → 유니레벨 보너스\n• 변경 후: 1년 이상 비활동한 회원이 재가입 후 60일 안에 발생시킨 주문 → 패스트 스타트 보너스 (1대 20% · 2대 10% · 3대 5%)\n• 재가입 후 60일이 지난 주문 → 유니레벨 보너스\n• 6개월 비활동 뒤 재가입한 경우 → 기존 규정대로 유니레벨 보너스"}, {"v": "tx", "l": "2️⃣ 3개월 엘리트 자리이동", "t": "• 변경 전: 다이아몬드 이상 리더가 직접 추천한 회원이 누군가를 후원한 날짜부터 90일 안에 프리미어 직급을 달성하면 업라인으로 이동 가능\n• 변경 후: 플래티넘 이상 리더가 직접 추천한 회원이 등록월(또는 재가입월) 기준 3개월 안에 엘리트 직급을 달성하면 후원인 이동 가능"}, {"v": "tx", "l": "✅ 자리이동 조건", "t": "• 추천인은 플래티넘 이상(최근 6개월 안에 1회 이상 플래티넘 이상 달성)이고, 추천인 이동을 한 이력이 없어야 해요.\n• 신규 엘리트 회원은 엘리트 달성 월에 최소 1,500PV가 직접 추천한 최소 5명의 회원에게서 발생해야 해요.\n• 추천인은 신규 엘리트가 첫 달성한 뒤 2주 안에 엘리트 이동 양식을 담당 AM 또는 플레이스먼트 팀에 제출해야 해요.\n• 건전하지 않은 방식으로 직급을 달성한 경우 거절될 수 있어요.\n• 이동하는 엘리트는 추천인이 지정하는 자리 어디든 이동할 수 있어요. (굳이 업라인일 필요는 없어요)"}], "f": [["⚡ 패스트 스타트 보너스", "패스트 스타트 보너스"], ["🏅 직급 달성 조건표", "직급 달성 조건표"]]}];
+  (function(){ for (var compI = 0; compI < COMP_CARDS.length; compI++) KB.push(COMP_CARDS[compI]); })();
+
+  /* ══════════════════════════════════════════════════════════
      📒 건강 상태별 레시피 (2026-12-23 오일 스마트 312가지)
      - '건강 레시피 …' · '오일스마트 …' 접두어와 초성 목록만 전용 카드로 받고
        기존 검색 결과는 그대로 둡니다.
@@ -16429,7 +16577,7 @@
   })();
   (function(){ for (var plI = 0; plI < PL_CARDS.length; plI++) KB.push(PL_CARDS[plI]); })();
 
-  window.__bot = { osmMatch: osmMatch, OSM_ALIAS: OSM_ALIAS, osmListData: osmListData, socMatch: socMatch, SOC_ALIAS: SOC_ALIAS, SOC_SAFE: SOC_SAFE, SOC_LABELS: SOC_LABELS, answerFor: answerFor, findBest: findBest, KB: KB, OILS: OILS, OIL_USES: OIL_USES, AGES: AGES, reply: reply, closeBtnHTML: closeBtnHTML, cardCloseFooterHTML: cardCloseFooterHTML, closeCardRow: closeCardRow, calcData: calcData, dropsText: dropsText, TOPIC_GROUPS: TOPIC_GROUPS, WELCOME_CHIPS: WELCOME_CHIPS, QUICK_BAR: QUICK_BAR, showTopics: showTopics, openTopicsSheet: openTopicsSheet, toggleTopics: toggleTopics, closeTopics: closeTopics, topicsHTML: topicsHTML, toggleTopicAcc: toggleTopicAcc, onTopicsBoxClick: onTopicsBoxClick, resetChat: resetChat, updateResetBtn: updateResetBtn, splitGroupTitle: splitGroupTitle, buildQuery: buildQuery, extractConcepts: extractConcepts, koStemToken: koStemToken, suggestFor: suggestFor, fuzzyCandidates: fuzzyCandidates, lev: lev, choseong: choseong, toggleFav: toggleFav, isFav: isFav, getFavs: function(){ return favs.slice(); }, myOilIds: myOilIds, toggleMyOil: toggleMyOil, setMyOil: setMyOil, myOilUseCards: myOilUseCards, cardOilIndex: cardOilIndex, oilGroup: oilGroup, oilListHTML: oilListHTML, myOilUseHTML: myOilUseHTML, renderFavSheet: renderFavSheet, renderOilSheet: renderOilSheet, openSheet: openSheet, closeSheet: closeSheet, openFromKey: openFromKey, loadState: loadState, saveFavs: saveFavs, saveMyOils: saveMyOils, setSheetTab: function(t){ sheetTab = t; }, setOilQuery: function(q){ oilQuery = q; }, getSheetMode: function(){ return sheetMode; }, getSheetTab: function(){ return sheetTab; }, onSheetClick: onSheetClick, onSheetInput: onSheetInput, onTypeSuggest: onTypeSuggest, hideSug: hideSug, exactOil: exactOil, askByKey: askByKey, csListData: csListData, csKey: csKey, csFold: csFold, bookIndexLabel: bookIndexLabel, CS_ORDER: CS_ORDER, BOOK_RECIPE_CARDS: BOOK_RECIPE_CARDS, setOilCs: function(v){ oilCs = v; }, getOilCs: function(){ return oilCs; }, PL_ITEMS: PL_ITEMS, PL_CATS: PL_CATS, PL_BY_CAT: PL_BY_CAT, PL_Q: PL_Q, PL_IPC_RATE: PL_IPC_RATE, PL_ADDONS: PL_ADDONS, PL_KIT_INFO: PL_KIT_INFO, plTotals: plTotals, plChange: plChange, plRemove: plRemove, plClear: plClear, plCfgToggle: plCfgToggle, plCfgToggleOpen: plCfgToggleOpen, plCfgRemove: plCfgRemove, plCfgHTML: plCfgHTML, plCartText: plCartText, plCopyCart: plCopyCart, plAddonsState: function(){ return plAddons; }, plCartState: function(){ return plCart; }, plToggleIpc: plToggleIpc, plSetIpc: plSetIpc, plIsIpc: function(){ return plIpc; }, plUnit: plUnit, plFmtWon: plFmtWon, plFmtPv: plFmtPv, plListHTML: plListHTML, plSumHTML: plSumHTML, renderCartSheet: renderCartSheet, plUpdate: plUpdate };
+  window.__bot = { osmMatch: osmMatch, OSM_ALIAS: OSM_ALIAS, osmListData: osmListData, socMatch: socMatch, compMatch: compMatch, COMP_LABELS: COMP_LABELS, COMP_CARDS: COMP_CARDS, SOC_ALIAS: SOC_ALIAS, SOC_SAFE: SOC_SAFE, SOC_LABELS: SOC_LABELS, answerFor: answerFor, findBest: findBest, KB: KB, OILS: OILS, OIL_USES: OIL_USES, AGES: AGES, reply: reply, closeBtnHTML: closeBtnHTML, cardCloseFooterHTML: cardCloseFooterHTML, closeCardRow: closeCardRow, calcData: calcData, dropsText: dropsText, TOPIC_GROUPS: TOPIC_GROUPS, WELCOME_CHIPS: WELCOME_CHIPS, QUICK_BAR: QUICK_BAR, showTopics: showTopics, openTopicsSheet: openTopicsSheet, toggleTopics: toggleTopics, closeTopics: closeTopics, topicsHTML: topicsHTML, toggleTopicAcc: toggleTopicAcc, onTopicsBoxClick: onTopicsBoxClick, resetChat: resetChat, updateResetBtn: updateResetBtn, splitGroupTitle: splitGroupTitle, buildQuery: buildQuery, extractConcepts: extractConcepts, koStemToken: koStemToken, suggestFor: suggestFor, fuzzyCandidates: fuzzyCandidates, lev: lev, choseong: choseong, toggleFav: toggleFav, isFav: isFav, getFavs: function(){ return favs.slice(); }, myOilIds: myOilIds, toggleMyOil: toggleMyOil, setMyOil: setMyOil, myOilUseCards: myOilUseCards, cardOilIndex: cardOilIndex, oilGroup: oilGroup, oilListHTML: oilListHTML, myOilUseHTML: myOilUseHTML, renderFavSheet: renderFavSheet, renderOilSheet: renderOilSheet, openSheet: openSheet, closeSheet: closeSheet, openFromKey: openFromKey, loadState: loadState, saveFavs: saveFavs, saveMyOils: saveMyOils, setSheetTab: function(t){ sheetTab = t; }, setOilQuery: function(q){ oilQuery = q; }, getSheetMode: function(){ return sheetMode; }, getSheetTab: function(){ return sheetTab; }, onSheetClick: onSheetClick, onSheetInput: onSheetInput, onTypeSuggest: onTypeSuggest, hideSug: hideSug, exactOil: exactOil, askByKey: askByKey, csListData: csListData, csKey: csKey, csFold: csFold, bookIndexLabel: bookIndexLabel, CS_ORDER: CS_ORDER, BOOK_RECIPE_CARDS: BOOK_RECIPE_CARDS, setOilCs: function(v){ oilCs = v; }, getOilCs: function(){ return oilCs; }, PL_ITEMS: PL_ITEMS, PL_CATS: PL_CATS, PL_BY_CAT: PL_BY_CAT, PL_Q: PL_Q, PL_IPC_RATE: PL_IPC_RATE, PL_ADDONS: PL_ADDONS, PL_KIT_INFO: PL_KIT_INFO, plTotals: plTotals, plChange: plChange, plRemove: plRemove, plClear: plClear, plCfgToggle: plCfgToggle, plCfgToggleOpen: plCfgToggleOpen, plCfgRemove: plCfgRemove, plCfgHTML: plCfgHTML, plCartText: plCartText, plCopyCart: plCopyCart, plAddonsState: function(){ return plAddons; }, plCartState: function(){ return plCart; }, plToggleIpc: plToggleIpc, plSetIpc: plSetIpc, plIsIpc: function(){ return plIpc; }, plUnit: plUnit, plFmtWon: plFmtWon, plFmtPv: plFmtPv, plListHTML: plListHTML, plSumHTML: plSumHTML, renderCartSheet: renderCartSheet, plUpdate: plUpdate };
 
   boot();
 })();
