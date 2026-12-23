@@ -17,7 +17,7 @@
 
   async function load(name) {
     if (!cache[name]) {
-      cache[name] = fetch('data/' + name + '.json?v=20261220a').then((r) => {
+      cache[name] = fetch('data/' + name + '.json?v=20261223b').then((r) => {
         if (!r.ok) throw new Error('load failed: ' + name);
         return r.json();
       });
@@ -99,59 +99,53 @@
   async function viewHome() {
     const counts = await meta();
     const q = sessionStorage.getItem('tv:q') || '';
+    const menu = [
+      { href: '#/oils', ico: '🌿', title: '오일 찾기', sub: `싱글 ${counts.oils} · 블렌드 ${counts.blends}` },
+      { href: '#/products', ico: '🧴', title: '제품 찾기', sub: `제품 ${counts.products}개` },
+      { href: '#/recipes', ico: '🧪', title: '블렌드 레시피', sub: `레시피 ${counts.recipes}개` },
+      { href: '#/learn', ico: '📖', title: '아로마 배우기', sub: `기초 ${counts.learn}편` },
+      { href: '#/lessons', ico: '🎓', title: '회원 교육', sub: `${counts.lessons}편 · FAQ ${counts.faq}` },
+      { href: '#/resources', ico: '🗂️', title: '회원 자료실', sub: `자료 ${counts.resources}개` },
+      { href: '#/community', ico: '💬', title: '커뮤니티', sub: '공유 레시피 · 후기' },
+      { href: '#/videos', ico: '🎬', title: '영상 자료실', sub: `영상 ${counts.videos}편` },
+    ];
     app.innerHTML = `
-      <section class="hero">
-        <h1>무엇을 찾고 계신가요?</h1>
-        <p>오일 이름, 증상, 상황, 레시피, 회원 교육까지 — 한 번에 검색해 보세요.</p>
-        <div class="search-wrap">
-          <div class="search-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
-            <input id="q" type="search" placeholder="예: 라벤더, 수면, 두통, 디퓨저, LRP" autocomplete="off" aria-label="통합 검색" value="${esc(q)}">
-            <button type="button" id="q-go">검색</button>
+      <section class="hero" aria-label="테라빌리지 소개">
+        <div class="hero-inner">
+          <p class="hero-eyebrow">도테라 원더우먼 그룹 · 회원 포털</p>
+          <h1>테라빌리지</h1>
+          <p class="hero-lead">도테라 오일·제품·블렌드 레시피·회원 교육을 한 곳에서 찾는 <strong>원더우먼 그룹 회원 자료실</strong>입니다.</p>
+          <div class="search-wrap">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+              <input id="q" type="search" placeholder="오일·증상·제품·레시피 검색" autocomplete="off" aria-label="통합 검색" value="${esc(q)}">
+              <button type="button" id="q-go">검색</button>
+            </div>
+            <div class="search-results" id="sr" hidden></div>
           </div>
-          <div class="search-results" id="sr" hidden></div>
-        </div>
-        <div class="chips" aria-label="추천 검색어">
-          ${['라벤더', '수면', '두통', '소화', '디퓨저', '비염', 'LRP', '첫 주문'].map((t) => `<button class="chip" data-kw="${esc(t)}">${esc(t)}</button>`).join('')}
-        </div>
-      </section>
-
-      <section aria-labelledby="cats">
-        <div class="section-title"><h2 id="cats">바로가기</h2><span>찾는 항목을 누르면 1~2번 안에 도착합니다</span></div>
-        <div class="cat-grid">
-          <a class="cat-card" href="#/oils"><div class="cat-ico">🌿</div><h3>오일 찾기</h3><p>라벤더·페퍼민트 등 싱글 오일과 블렌딩 오일의 향·이야기·쓰임새</p><div class="cat-count">싱글 ${counts.oils} · 블렌드 ${counts.blends}</div></a>
-          <a class="cat-card" href="#/products"><div class="cat-ico">🧴</div><h3>제품 찾기</h3><p>도테라 코리아 정식 제품명으로 카테고리별 제품과 사용 안내</p><div class="cat-count">${counts.products}개 제품</div></a>
-          <a class="cat-card" href="#/recipes"><div class="cat-ico">🧪</div><h3>블렌드 레시피</h3><p>상황별 활용법, 생활 가이드, 공식 레시피, 회원 공유 레시피</p><div class="cat-count">${counts.recipes}개</div></a>
-          <a class="cat-card" href="#/learn"><div class="cat-ico">📖</div><h3>아로마 배우기</h3><p>아로마의 이해 8편과 도테라 이야기, 오일 기초 상식</p><div class="cat-count">${counts.learn}편</div></a>
-          <a class="cat-card" href="#/lessons"><div class="cat-ico">🎓</div><h3>회원 이용 교육 21편</h3><p>처음 꼭 볼 6편 + 필요할 때 찾아보는 15편 (주문·LRP·배송·디퓨저)</p><div class="cat-count">${counts.lessons}편 · FAQ ${counts.faq}</div></a>
-          <a class="cat-card" href="#/resources"><div class="cat-ico">🗂️</div><h3>회원 자료실</h3><p>신규등록 패킷·가입 키트·공식 브로셔·학습 가이드 모음</p><div class="cat-count">${counts.resources}개 자료</div></a>
-          <a class="cat-card" href="#/community"><div class="cat-ico">💬</div><h3>커뮤니티</h3><p>회원 공유 레시피와 체험후기, 궁금해요, 혜택·회사 소식</p><div class="cat-count">글 9</div></a>
-          <a class="cat-card" href="#/videos"><div class="cat-ico">🎬</div><h3>영상 자료실</h3><p>도테라 공식·교육·활용 영상과 방송 속 아로마 이야기</p><div class="cat-count">영상 ${counts.videos} · 방송 ${counts.media}</div></a>
-          <a class="cat-card" href="#/more"><div class="cat-ico">🧭</div><h3>비즈니스 · 더보기</h3><p>비즈니스 아카데미 13강, 자주 묻는 질문 223개, 안내</p><div class="cat-count">아카데미 ${counts.academy}강</div></a>
+          <div class="chips" aria-label="추천 검색어">
+            ${['라벤더', '수면', '두통', '소화', '디퓨저', 'LRP'].map((t) => `<button class="chip" data-kw="${esc(t)}">${esc(t)}</button>`).join('')}
+          </div>
         </div>
       </section>
 
-      <section class="chatbot-banner" aria-label="아로마 챗봇">
+      <section class="home-section" aria-labelledby="menu-title">
+        <div class="section-title"><h2 id="menu-title">메뉴</h2><span>원하는 곳을 바로 눌러 보세요</span></div>
+        <div class="menu-grid">
+          ${menu.map((m) => `<a class="menu-card" href="${m.href}"><span class="menu-ico" aria-hidden="true">${m.ico}</span><span class="menu-body"><strong>${esc(m.title)}</strong><small>${esc(m.sub)}</small></span></a>`).join('')}
+        </div>
+      </section>
+
+      <section class="talk-banner" aria-label="도테라 톡톡">
         <div>
-          <h3>💬 원더우먼 아로마 챗봇</h3>
-          <p>오일 활용법과 제품 이야기를 대화로 물어보고 싶다면 챗봇에서 이어서 찾아보세요.</p>
+          <p class="talk-eyebrow">도테라 톡톡</p>
+          <h2>상황만 말하면 오일 활용법을 찾아 드려요</h2>
+          <p>증상별 레시피 · 심포니 오브 셀즈 · 오일 도감 95종 · DIY · 펫 테라피 · 회원 레시피북 v8(304쪽)</p>
         </div>
-        <a href="${CHATBOT_URL}" target="_blank" rel="noopener">아로마 챗봇 열기 ↗</a>
+        <a class="talk-btn" href="${CHATBOT_URL}" target="_blank" rel="noopener">도테라 톡톡 열기 ↗</a>
       </section>
 
-      <section aria-labelledby="quick">
-        <div class="section-title"><h2 id="quick">자주 찾는 바로가기</h2></div>
-        <div class="quick-links">
-          <a class="quick-link" href="#/lessons">처음 꼭 볼 회원 교육 6편 <span>시작하기 →</span></a>
-          <a class="quick-link" href="#/faq">자주 묻는 질문 223개 <span>찾아보기 →</span></a>
-          <a class="quick-link" href="#/recipes?src=활용법">상황별 활용법 119개 <span>보기 →</span></a>
-          <a class="quick-link" href="#/oils">오일 깊이 알아보기 <span>보기 →</span></a>
-          <a class="quick-link" href="#/products">제품 카테고리별 찾기 <span>보기 →</span></a>
-          <a class="quick-link" href="#/resources">제품리스트 · 가격표 <span>자료실 →</span></a>
-        </div>
-      </section>
-
-      <p class="notice" style="margin-top:26px">이 페이지의 제품명은 도테라 코리아 정식 명칭을 기준으로 정리했습니다. 제품 사용 전에는 실제 제품의 표시사항과 사용 기준을 꼭 확인해 주세요.</p>
+      <p class="home-note">제품명은 도테라 코리아 정식 제품명을 기준으로 정리했습니다.</p>
     `;
 
     const input = $('#q'), sr = $('#sr');
@@ -210,11 +204,11 @@
     const data = await load('oils');
     app.innerHTML = `
       ${crumbs([{ label: '홈', href: '#/' }, { label: '오일 찾기' }])}
-      ${pageHead({ eyebrow: 'OILS', title: '오일 찾기', desc: '싱글 오일 51종과 블렌딩 오일을 향과 이름으로 찾아보세요.' })}
+      ${pageHead({ eyebrow: 'OILS', title: '오일 찾기', desc: `싱글 ${data.oils.length}종과 블렌드 ${data.blends.length}종을 향과 이름으로 찾아보세요.` })}
       <div class="toolbar"><input id="of" type="search" placeholder="오일 이름·영문명·향으로 찾기" aria-label="오일 검색"></div>
       <div class="filter-row" id="otabs">
-        <button class="chip active" data-tab="single">싱글 오일 ${data.oils.length}</button>
-        <button class="chip" data-tab="blend">블렌딩 오일 ${data.blends.length}</button>
+        <button class="chip active" data-tab="single">싱글 ${data.oils.length}</button>
+        <button class="chip" data-tab="blend">블렌드 ${data.blends.length}</button>
       </div>
       <div id="olist" class="grid"></div>
       ${data.notes && data.notes.length ? `<h2 class="res-group">더 읽어보기</h2><div id="notes" class="grid"></div>` : ''}
@@ -225,10 +219,10 @@
       const q = norm($('#of').value);
       if (tab === 'single') {
         const items = data.oils.filter((o) => !q || norm(o.name + ' ' + o.english + ' ' + o.latin + ' ' + o.part + ' ' + o.scent + ' ' + (o.tags || []).join(' ')).includes(q));
-        listEl.innerHTML = items.length ? items.map((o) => `<a class="card" href="#/oil/${o.id}"><span class="sub">${esc(o.part || '싱글 오일')}</span><h3>${esc(o.name)}</h3><p>${esc(o.tagline || o.scent || '')}</p></a>`).join('') : '<div class="empty">해당하는 오일이 없습니다.</div>';
+        listEl.innerHTML = items.length ? items.map((o) => `<a class="card" href="#/oil/${o.id}"><span class="sub">${esc(o.part || '싱글')}</span><h3>${esc(o.name)}</h3><p>${esc(o.tagline || o.scent || '')}</p></a>`).join('') : '<div class="empty">해당하는 오일이 없습니다.</div>';
       } else {
         const items = data.blends.filter((b) => !q || norm(b.name + ' ' + (b.descriptor || '') + ' ' + (b.ingredients || []).join(' ')).includes(q));
-        listEl.innerHTML = items.length ? items.map((b) => `<a class="card" href="#/blend/${b.id}"><span class="sub">블렌딩 오일</span><h3>${esc(b.name)}</h3><p>${esc(b.descriptor || '')}</p>${b.ingredients && b.ingredients.length ? `<div class="ing">${esc(b.ingredients.join(' · '))}</div>` : ''}</a>`).join('') : '<div class="empty">해당하는 오일이 없습니다.</div>';
+        listEl.innerHTML = items.length ? items.map((b) => `<a class="card" href="#/blend/${b.id}"><span class="sub">블렌드</span><h3>${esc(b.name)}</h3><p>${esc(b.descriptor || '')}</p>${b.ingredients && b.ingredients.length ? `<div class="ing">${esc(b.ingredients.join(' · '))}</div>` : ''}</a>`).join('') : '<div class="empty">해당하는 오일이 없습니다.</div>';
       }
     };
     document.querySelectorAll('#otabs .chip').forEach((b) => b.addEventListener('click', () => { tab = b.dataset.tab; document.querySelectorAll('#otabs .chip').forEach((x) => x.classList.toggle('active', x === b)); render(); }));
@@ -248,7 +242,7 @@
     app.innerHTML = `
       ${crumbs([{ label: '홈', href: '#/' }, { label: '오일 찾기', href: '#/oils' }, { label: o.name }])}
       <article class="detail">
-        <p class="eyebrow">오일 · ${esc(o.part || '에센셜 오일')}</p>
+        <p class="eyebrow">오일${o.part ? ' · ' + esc(o.part) : ''}</p>
         <h1>${esc(o.name)}</h1>
         <p class="meta">${esc(o.english || '')}${o.latin ? ' · ' + esc(o.latin) : ''}</p>
         ${o.tagline ? `<p class="lead">${esc(o.tagline)}</p>` : ''}
@@ -274,7 +268,7 @@
     app.innerHTML = `
       ${crumbs([{ label: '홈', href: '#/' }, { label: '오일 찾기', href: '#/oils' }, { label: b.name }])}
       <article class="detail">
-        <p class="eyebrow">블렌딩 오일</p>
+        <p class="eyebrow">블렌드</p>
         <h1>${esc(b.name)}</h1>
         ${b.descriptor ? `<p class="lead">${esc(b.descriptor)}</p>` : ''}
         ${b.ingredients && b.ingredients.length ? `<div class="article"><h2>블렌드 구성</h2><p>${b.ingredients.map((x) => `<span class="chip" style="cursor:default">${esc(x)}</span>`).join(' ')}</p></div>` : ''}
@@ -297,15 +291,15 @@
       <div class="filter-row" id="pcats"></div>
       <div id="plist" class="grid"></div>
     `;
+    const labels = { all: '전체', single: '싱글', blend: '블렌드', supplement: '건강·영양', skin: '스킨케어', household: '생활·세정', other: '키트·기타' };
     const renderTabs = () => {
-      const labels = { all: '전체', single: '싱글 오일', blend: '블렌딩 오일', supplement: '건강·영양 제품', skin: '스킨케어', household: '생활·세정 제품', other: '키트·기타' };
       $('#pcats').innerHTML = ['all', ...cats].map((c) => `<button class="chip${active === c ? ' active' : ''}" data-cat="${c}">${esc(labels[c] || c)}</button>`).join('');
       document.querySelectorAll('#pcats .chip').forEach((b) => b.addEventListener('click', () => { active = b.dataset.cat; renderTabs(); render(); }));
     };
     const render = () => {
       const q = norm($('#pf').value);
       const items = products.filter((p) => (active === 'all' || p.category === active) && (!q || norm(p.name + ' ' + p.lead + ' ' + p.ingredients + ' ' + (p.uses || []).join(' ')).includes(q)));
-      $('#plist').innerHTML = items.length ? items.map((p) => `<a class="card" href="#/product/${p.id}"><span class="sub">${esc(p.categoryLabel)}</span><h3>${esc(p.name)}</h3><p>${esc(p.lead || p.ingredients || '')}</p></a>`).join('') : '<div class="empty">해당하는 제품이 없습니다.</div>';
+      $('#plist').innerHTML = items.length ? items.map((p) => `<a class="card" href="#/product/${p.id}"><span class="sub">${esc(labels[p.category] || p.categoryLabel)}</span><h3>${esc(p.name)}</h3><p>${esc(p.lead || p.ingredients || '')}</p></a>`).join('') : '<div class="empty">해당하는 제품이 없습니다.</div>';
     };
     $('#pf').addEventListener('input', render);
     renderTabs(); render();
@@ -397,10 +391,11 @@
   }
 
   /* =========================================================== LEARN */
-  async function viewLearn() {
+  async function viewLearn(params) {
     const data = await load('learn');
     const kinds = ['전체', ...new Set(data.map((l) => l.kind))];
-    let active = params0('k') || '전체';
+    let active = (params && params.get('k')) || '전체';
+    if (!kinds.includes(active)) active = '전체';
     app.innerHTML = `
       ${crumbs([{ label: '홈', href: '#/' }, { label: '아로마 배우기' }])}
       ${pageHead({ eyebrow: 'LEARN', title: '아로마 배우기', desc: '처음 접하는 분을 위한 아로마의 이해와 도테라 이야기입니다.' })}
@@ -408,20 +403,12 @@
       <div id="llist" class="grid two"></div>
     `;
     const render = () => {
+      $('#lk').innerHTML = kinds.map((k) => `<button class="chip${active === k ? ' active' : ''}" data-k="${esc(k)}">${esc(k)}</button>`).join('');
+      document.querySelectorAll('#lk .chip').forEach((b) => b.addEventListener('click', () => { active = b.dataset.k; render(); }));
       const items = data.filter((l) => active === '전체' || l.kind === active);
       $('#llist').innerHTML = items.map((l) => `<a class="card" href="#/learn/${l.id}"><span class="sub">${esc(l.kind)}</span><h3>${esc(l.title)}</h3><p>${esc(l.summary || '')}</p></a>`).join('');
     };
-    $('#lk').innerHTML = kinds.map((k) => `<button class="chip${active === k ? ' active' : ''}" data-k="${esc(k)}">${esc(k)}</button>`).join('');
-    document.querySelectorAll('#lk .chip').forEach((b) => b.addEventListener('click', () => { active = b.dataset.k; viewLearn2(active); }));
     render();
-  }
-  async function viewLearn2(active) {
-    const data = await load('learn');
-    const kinds = ['전체', ...new Set(data.map((l) => l.kind))];
-    $('#lk').innerHTML = kinds.map((k) => `<button class="chip${active === k ? ' active' : ''}" data-k="${esc(k)}">${esc(k)}</button>`).join('');
-    document.querySelectorAll('#lk .chip').forEach((b) => b.addEventListener('click', () => viewLearn2(b.dataset.k)));
-    const items = data.filter((l) => active === '전체' || l.kind === active);
-    $('#llist').innerHTML = items.map((l) => `<a class="card" href="#/learn/${l.id}"><span class="sub">${esc(l.kind)}</span><h3>${esc(l.title)}</h3><p>${esc(l.summary || '')}</p></a>`).join('');
   }
   async function viewLearnDetail(id) {
     const data = await load('learn');
@@ -510,6 +497,7 @@
     app.innerHTML = `
       ${crumbs([{ label: '홈', href: '#/' }, { label: '회원 자료실' }])}
       ${pageHead({ eyebrow: 'MEMBER RESOURCES', title: '회원 자료실', desc: '신규등록 패킷, 공식 브로셔, 학습 가이드 등 회원 안내 자료를 모았습니다.' })}
+      <div class="notice">회원용 <strong>레시피북 v8</strong>(304쪽)은 <a href="${CHATBOT_URL}" target="_blank" rel="noopener">도테라 톡톡</a>에서 열람할 수 있습니다.</div>
       <div class="filter-row" id="rg"></div>
       <div class="toolbar"><input id="rsearch" type="search" placeholder="자료명 검색" aria-label="자료 검색"></div>
       <div id="rbody"></div>
@@ -576,25 +564,26 @@
   async function viewMedia() {
     const media = await load('media');
     app.innerHTML = `
-      ${crumbs([{ label: '홈', href: '#/' }, { label: '방송·SNS 속 에센셜 오일' }])}
-      ${pageHead({ eyebrow: 'MEDIA', title: '방송·SNS 속 에센셜 오일', desc: '방송과 SNS에서 소개된 아로마 오일 이야기입니다.' })}
+      ${crumbs([{ label: '홈', href: '#/' }, { label: '방송·SNS 속 아로마' }])}
+      ${pageHead({ eyebrow: 'MEDIA', title: '방송·SNS 속 아로마', desc: '방송과 SNS에서 소개된 아로마 오일 이야기입니다.' })}
       <div class="grid two">${media.map((m) => `<a class="card" href="${esc(m.url)}" target="_blank" rel="noopener"><span class="sub">${esc(m.source)}</span><h3>${esc(m.title)}</h3><p>YouTube에서 보기 ↗</p></a>`).join('')}</div>
     `;
   }
 
   /* =========================================================== MORE / ACADEMY */
   async function viewMore() {
+    const counts = await meta();
     app.innerHTML = `
       ${crumbs([{ label: '홈', href: '#/' }, { label: '더보기' }])}
-      ${pageHead({ eyebrow: 'MORE', title: '더보기', desc: '비즈니스 아카데미와 방송 영상, 자주 묻는 질문을 모았습니다.' })}
-      <div class="cat-grid">
-        <a class="cat-card" href="#/academy"><div class="cat-ico">🧭</div><h3>비즈니스 아카데미</h3><p>원더우먼 그룹 비즈니스 아카데미 입문 13강 목록</p></a>
-        <a class="cat-card" href="#/videos"><div class="cat-ico">🎬</div><h3>영상 자료실</h3><p>도테라 공식·교육·활용 영상 365편</p></a>
-        <a class="cat-card" href="#/media"><div class="cat-ico">📺</div><h3>방송·SNS 속 오일</h3><p>방송과 SNS에서 소개된 아로마 이야기 11편</p></a>
-        <a class="cat-card" href="#/faq"><div class="cat-ico">❓</div><h3>자주 묻는 질문</h3><p>회원이 궁금해하는 질문 223개</p></a>
-        <a class="cat-card" href="${CHATBOT_URL}" target="_blank" rel="noopener"><div class="cat-ico">💬</div><h3>원더우먼 아로마 챗봇</h3><p>오일 활용법을 대화로 물어보는 아로마 챗봇 열기 ↗</p></a>
-        <a class="cat-card" href="https://www.doterra.com/KR/ko_KR/" target="_blank" rel="noopener"><div class="cat-ico">🌐</div><h3>도테라 공식 홈페이지</h3><p>도테라 코리아 공식 안내 ↗</p></a>
+      ${pageHead({ eyebrow: 'MORE', title: '더보기', desc: '자주 묻는 질문, 비즈니스 아카데미, 도테라 톡톡을 모았습니다.' })}
+      <div class="menu-grid">
+        <a class="menu-card" href="#/faq"><span class="menu-ico" aria-hidden="true">❓</span><span class="menu-body"><strong>자주 묻는 질문</strong><small>질문 ${counts.faq}개</small></span></a>
+        <a class="menu-card" href="#/academy"><span class="menu-ico" aria-hidden="true">🧭</span><span class="menu-body"><strong>비즈니스 아카데미</strong><small>입문 ${counts.academy}강</small></span></a>
+        <a class="menu-card" href="#/media"><span class="menu-ico" aria-hidden="true">📺</span><span class="menu-body"><strong>방송·SNS 속 아로마</strong><small>이야기 ${counts.media}편</small></span></a>
+        <a class="menu-card" href="${CHATBOT_URL}" target="_blank" rel="noopener"><span class="menu-ico" aria-hidden="true">💬</span><span class="menu-body"><strong>도테라 톡톡</strong><small>증상별 레시피 · 심포니 오브 셀즈 ↗</small></span></a>
+        <a class="menu-card" href="https://www.doterra.com/KR/ko_KR/" target="_blank" rel="noopener"><span class="menu-ico" aria-hidden="true">🌐</span><span class="menu-body"><strong>도테라 공식 홈페이지</strong><small>도테라 코리아 ↗</small></span></a>
       </div>
+      <div class="notice">회원용 <strong>레시피북 v8</strong>(304쪽)과 증상별 레시피, 심포니 오브 셀즈, 오일 도감 95종, DIY, 펫 테라피는 <a href="${CHATBOT_URL}" target="_blank" rel="noopener">도테라 톡톡</a>에서 만나 볼 수 있습니다.</div>
     `;
   }
 
@@ -606,11 +595,6 @@
       <div class="grid two">${list.map((a) => `<div class="card"><span class="sub">${esc(a.id)}</span><h3>${esc(a.title)}</h3><p>${esc(a.desc)}</p></div>`).join('')}</div>
       <p class="notice">아카데미 강의 본문은 회원 교육 자료로 별도 보관되어 있습니다. 강의를 이어서 들으려면 원래 회원 공간의 비즈니스 아카데미를 이용해 주세요.</p>
     `;
-  }
-
-  function params0(key) {
-    const h = location.hash.split('?')[1] || '';
-    return new URLSearchParams(h).get(key);
   }
 
   async function notFound() {
@@ -633,11 +617,11 @@
     const token = ++routeToken;
     const { segs, params } = parseHash();
     const view = segs[0] || 'home';
-    closeNav();
     window.scrollTo(0, 0);
+    const navMap = { oil: 'oils', blend: 'oils', product: 'products', recipe: 'recipes', lesson: 'lessons', faq: 'more', academy: 'more', media: 'more' };
+    const activeView = navMap[view] || view;
     document.querySelectorAll('.main-nav a').forEach((a) => {
-      const href = a.getAttribute('href') || '';
-      a.classList.toggle('active', href !== '#/more' && (href === '#/home' ? view === 'home' : href === '#/' + view));
+      a.classList.toggle('active', a.getAttribute('href') === '#/' + activeView);
     });
     try {
       if (view === 'home' || view === '') await viewHome();
@@ -649,7 +633,7 @@
       else if (view === 'product') await viewProduct(segs[1]);
       else if (view === 'recipes') await viewRecipes(params);
       else if (view === 'recipe') await viewRecipe(segs[1]);
-      else if (view === 'learn') await viewLearn();
+      else if (view === 'learn') { if (segs[1]) await viewLearnDetail(segs[1]); else await viewLearn(params); }
       else if (view === 'lesson') await viewLesson(segs[1]);
       else if (view === 'lessons') await viewLessons();
       else if (view === 'faq') await viewFaq();
@@ -673,15 +657,6 @@
       app.innerHTML = `<div class="empty"><h1>자료를 불러오지 못했습니다</h1><p>잠시 후 다시 시도해 주세요.</p></div>`;
     }
   }
-
-  /* ---------- mobile nav ---------- */
-  const navToggle = document.getElementById('nav-toggle');
-  const nav = document.getElementById('main-nav');
-  function closeNav() { if (nav) nav.classList.remove('open'); if (navToggle) navToggle.setAttribute('aria-expanded', 'false'); }
-  if (navToggle) navToggle.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
 
   window.addEventListener('hashchange', route);
   route();
