@@ -11700,6 +11700,8 @@
     if (!wrap) return;
     var lock = wrap.querySelector('[data-rb-lock]');
     var open = wrap.querySelector('[data-rb-open]');
+    var subl = wrap.querySelector('[data-rb-sublock]');
+    if (subl) subl.textContent = '🔓 전체본 · 304쪽 — 잠금 해제됨';
     if (lock) lock.hidden = true;
     if (!open) return;
     if (!open.getAttribute('data-rb-ready')){
@@ -11745,7 +11747,7 @@
          '</div>';
     h += '<div class="rb-sub">👀 미리보기 · 6쪽 — 누구나 볼 수 있어요</div>';
     h += '<a class="rb-btn rb-prev" href="' + RB_PREVIEW + '" target="_blank" rel="noopener noreferrer">📄 미리보기 열기 (6쪽 PDF)</a>';
-    h += '<div class="rb-sub">🔒 전체본 · 304쪽 — 회원 비밀번호</div>';
+    h += '<div class="rb-sub" data-rb-sublock="1">' + (unlocked ? '🔓 전체본 · 304쪽 — 잠금 해제됨' : '🔒 전체본 · 304쪽 — 회원 비밀번호') + '</div>';
     h += '<div class="rb-lock" data-rb-lock="1"' + (unlocked ? ' hidden' : '') + '>' +
            '<div class="rb-row">' +
              '<input type="text" class="rb-in" data-rb-in="1" placeholder="비밀번호" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="레시피북 비밀번호">' +
