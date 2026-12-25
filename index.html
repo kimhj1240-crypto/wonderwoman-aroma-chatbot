@@ -28,7 +28,10 @@
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{height:100%}
-  html{color-scheme:light;-webkit-text-size-adjust:100%}
+  html{color-scheme:light;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  .kakao-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;background:#FEE500;color:#1F1B00;font-size:12.5px;font-weight:700;line-height:1.3;flex:0 0 auto;border-bottom:1px solid rgba(0,0,0,.08)}
+  .kakao-bar-link{flex:0 0 auto;padding:5px 10px;border-radius:8px;background:#1F1B00;color:#FEE500;text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap}
+  .kakao-bar-close{flex:0 0 auto;border:none;background:transparent;color:#1F1B00;font-size:17px;font-weight:800;line-height:1;padding:2px 4px;cursor:pointer}
   body{
     margin:0;
     background:var(--paper);
@@ -16712,6 +16715,25 @@
   window.__bot = { osmMatch: osmMatch, OSM_ALIAS: OSM_ALIAS, osmListData: osmListData, socMatch: socMatch, compMatch: compMatch, COMP_LABELS: COMP_LABELS, COMP_CARDS: COMP_CARDS, SOC_ALIAS: SOC_ALIAS, SOC_SAFE: SOC_SAFE, SOC_LABELS: SOC_LABELS, answerFor: answerFor, findBest: findBest, KB: KB, OILS: OILS, OIL_USES: OIL_USES, AGES: AGES, reply: reply, closeBtnHTML: closeBtnHTML, cardCloseFooterHTML: cardCloseFooterHTML, closeCardRow: closeCardRow, calcData: calcData, dropsText: dropsText, TOPIC_GROUPS: TOPIC_GROUPS, WELCOME_CHIPS: WELCOME_CHIPS, QUICK_BAR: QUICK_BAR, showTopics: showTopics, openTopicsSheet: openTopicsSheet, toggleTopics: toggleTopics, closeTopics: closeTopics, topicsHTML: topicsHTML, toggleTopicAcc: toggleTopicAcc, onTopicsBoxClick: onTopicsBoxClick, resetChat: resetChat, updateResetBtn: updateResetBtn, splitGroupTitle: splitGroupTitle, buildQuery: buildQuery, extractConcepts: extractConcepts, koStemToken: koStemToken, suggestFor: suggestFor, fuzzyCandidates: fuzzyCandidates, lev: lev, choseong: choseong, toggleFav: toggleFav, isFav: isFav, getFavs: function(){ return favs.slice(); }, myOilIds: myOilIds, toggleMyOil: toggleMyOil, setMyOil: setMyOil, myOilUseCards: myOilUseCards, cardOilIndex: cardOilIndex, oilGroup: oilGroup, oilListHTML: oilListHTML, myOilUseHTML: myOilUseHTML, renderFavSheet: renderFavSheet, renderOilSheet: renderOilSheet, openSheet: openSheet, closeSheet: closeSheet, openFromKey: openFromKey, loadState: loadState, saveFavs: saveFavs, saveMyOils: saveMyOils, setSheetTab: function(t){ sheetTab = t; }, setOilQuery: function(q){ oilQuery = q; }, getSheetMode: function(){ return sheetMode; }, getSheetTab: function(){ return sheetTab; }, onSheetClick: onSheetClick, onSheetInput: onSheetInput, onTypeSuggest: onTypeSuggest, hideSug: hideSug, exactOil: exactOil, askByKey: askByKey, csListData: csListData, csKey: csKey, csFold: csFold, bookIndexLabel: bookIndexLabel, CS_ORDER: CS_ORDER, BOOK_RECIPE_CARDS: BOOK_RECIPE_CARDS, setOilCs: function(v){ oilCs = v; }, getOilCs: function(){ return oilCs; }, PL_ITEMS: PL_ITEMS, PL_CATS: PL_CATS, PL_BY_CAT: PL_BY_CAT, PL_Q: PL_Q, PL_IPC_RATE: PL_IPC_RATE, PL_ADDONS: PL_ADDONS, PL_KIT_INFO: PL_KIT_INFO, plTotals: plTotals, plChange: plChange, plRemove: plRemove, plClear: plClear, plCfgToggle: plCfgToggle, plCfgToggleOpen: plCfgToggleOpen, plCfgRemove: plCfgRemove, plCfgHTML: plCfgHTML, plCartText: plCartText, plCopyCart: plCopyCart, plAddonsState: function(){ return plAddons; }, plCartState: function(){ return plCart; }, plToggleIpc: plToggleIpc, plSetIpc: plSetIpc, plIsIpc: function(){ return plIpc; }, plUnit: plUnit, plFmtWon: plFmtWon, plFmtPv: plFmtPv, plListHTML: plListHTML, plSumHTML: plSumHTML, renderCartSheet: renderCartSheet, plUpdate: plUpdate };
 
   boot();
+
+  // 카카오톡 인앱 브라우저에서만 '기본 브라우저로 열기' 배너 표시
+  (function () {
+    var ua = navigator.userAgent || "";
+    if (!/KAKAOTALK/i.test(ua)) return;
+    var app = document.getElementById("app");
+    if (!app) return;
+    var isIOS = /iPhone|iPad|iPod/i.test(ua);
+    var bar = document.createElement("div");
+    bar.className = "kakao-bar";
+    if (isIOS) {
+      bar.innerHTML = '<span>글씨가 크게 보이면 우측 하단 ⋯ → Safari로 열기</span><button type="button" class="kakao-bar-close" aria-label="닫기">×</button>';
+    } else {
+      var ext = "kakaotalk://web/openExternal?url=" + encodeURIComponent(location.href);
+      bar.innerHTML = '<span>글씨가 크게 보이면 기본 브라우저로 열어요</span><a class="kakao-bar-link" href="' + ext + '">열기</a><button type="button" class="kakao-bar-close" aria-label="닫기">×</button>';
+    }
+    bar.querySelector(".kakao-bar-close").onclick = function () { bar.remove(); };
+    app.insertBefore(bar, app.firstChild);
+  })();
 })();
 </script>
 </body>
