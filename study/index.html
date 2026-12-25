@@ -94,8 +94,11 @@
 
     .brand {
       font-family: "Jua", "Pretendard", sans-serif;
-      font-size: 21px;
+      font-size: clamp(16px, 4.6vw, 21px);
+      line-height: 1.25;
+      word-break: keep-all;
       color: var(--accent);
+      min-width: 0;
     }
 
     .sound-btn {
@@ -524,12 +527,21 @@
     }
     .study-search:focus { outline: none; border-color: var(--amber); }
     .study-filters {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      display: flex;
+      flex-wrap: wrap;
       gap: 6px;
       margin-bottom: 12px;
     }
-    .study-filters .pill { padding: 0 4px; font-size: 12.5px; }
+    .study-filters .pill {
+      flex: 0 0 auto;
+      width: auto;
+      min-height: 36px;
+      height: auto;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
     .study-list {
       display: flex;
       flex-direction: column;
@@ -547,9 +559,23 @@
     }
     .study-head {
       display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+    }
+    .study-row1 {
+      display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      min-width: 0;
+    }
+    .study-row2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-width: 0;
     }
     .study-name {
       font-size: 15.5px;
@@ -557,6 +583,11 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      flex: 1 1 auto;
+      min-width: 0;
+      line-height: 1.25;
+      word-break: keep-all;
+      white-space: normal;
     }
     .study-role {
       font-size: 12px;
@@ -604,15 +635,12 @@
     @media (prefers-color-scheme: dark) {
     }
   
-.study-name{white-space:nowrap;flex-shrink:0;}
-.study-top-right{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;justify-content:flex-end;min-width:0;}
 .use-badge{font-size:11px;font-weight:800;padding:3px 7px;border-radius:999px;white-space:nowrap;flex-shrink:0;}
 .use-eat{background:#e4f4e8;color:#1f6f3f;border:1px solid #b8e0c2;}
 .use-top{background:#fbeee4;color:#8a4f26;border:1px solid #edd0b9;}
 .use-air{background:#e6f0fb;color:#275a94;border:1px solid #bed7f3;}
 .use-dilute{background:#fff3cd;color:#8a5a00;border:1px solid #f0d58a;}
-.study-filters .pill{white-space:nowrap;flex-shrink:0;}
-.study-role{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px;}
+.study-role{white-space:normal;word-break:keep-all;max-width:100%;}
 
 </style>
 </head>
@@ -1036,12 +1064,15 @@
       box.innerHTML = filtered.map(it => `
         <div class="study-card${it.img ? " has-thumb" : ""}">
           <div class="study-head">
-            ${it.img ? `<img class="study-thumb" src="${escapeHTML(it.img)}" alt="${escapeHTML(it.n)}" width="36" height="36" loading="lazy" decoding="async" onerror="this.style.display='none'">` : ""}
-            <div class="study-name"><span>${it.ico}</span><span>${escapeHTML(it.n)}</span></div>
-            <div class="study-top-right">
-              <div class="study-role">${escapeHTML(it.r)}</div>
-              ${it.useLabel ? `<span class="use-badge use-${it.useCls}">${escapeHTML(it.useLabel)}</span>` : ""}${it.diluteTag ? `<span class="use-badge use-dilute">${escapeHTML(it.diluteTag)}</span>` : ""}
+            <div class="study-row1">
+              ${it.img ? `<img class="study-thumb" src="${escapeHTML(it.img)}" alt="${escapeHTML(it.n)}" width="36" height="36" loading="lazy" decoding="async" onerror="this.style.display='none'">` : ""}
+              <div class="study-name"><span>${it.ico}</span><span>${escapeHTML(it.n)}</span></div>
+              ${it.useLabel ? `<span class="use-badge use-${it.useCls}">${escapeHTML(it.useLabel)}</span>` : ""}
             </div>
+            ${(it.r || it.diluteTag) ? `<div class="study-row2">
+              ${it.r ? `<div class="study-role">${escapeHTML(it.r)}</div>` : ""}
+              ${it.diluteTag ? `<span class="use-badge use-dilute">${escapeHTML(it.diluteTag)}</span>` : ""}
+            </div>` : ""}
           </div>
           <div class="study-body">
             ${it.img ? `<div class="study-photo-wrap"><img class="study-photo" src="${escapeHTML(it.img)}" alt="${escapeHTML(it.n)}" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none'"></div>` : ""}
