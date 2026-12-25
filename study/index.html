@@ -725,7 +725,7 @@
       </div>
 
       <div id="wrongSection" class="hidden">
-        <div class="sec-title"><span>틀린 문제 한 줄 복습</span><span id="wrongCount" style="color:var(--bad);"></span></div>
+        <div class="sec-title"><span>📝 틀린 문제 복습</span><span id="wrongCount" style="color:var(--bad);"></span></div>
         <div id="wrongList"></div>
       </div>
 
@@ -1072,7 +1072,7 @@
         $("pCombo").textContent = "0";
         $("pCombo").classList.remove("hot");
         btn.classList.add("wrong");
-        wrongs.push({ q: item.q, a: item.a });
+        wrongs.push({ q: item.q, a: item.a, p: picked });
         Array.from(box.children).forEach(c => {
           if (c.textContent === item.a) c.classList.add("correct");
         });
@@ -1102,9 +1102,10 @@
       if (wrongs.length) {
         $("wrongSection").classList.remove("hidden");
         $("wrongCount").textContent = `${wrongs.length}문제`;
-        $("wrongList").innerHTML = wrongs.slice(0, 6).map(w => `
+        $("wrongList").innerHTML = wrongs.map((w, i) => `
           <div class="review-item">
-            <div class="review-q">${escapeHTML(w.q)}</div>
+            <div class="review-q">${i + 1}. ${escapeHTML(w.q)}</div>
+            ${w.p ? `<div class="review-p" style="font-size:12.5px;color:var(--bad);margin-top:3px;text-decoration:line-through;">내 답: ${escapeHTML(w.p)}</div>` : ""}
             <div class="review-a">정답: ${escapeHTML(w.a)}</div>
           </div>
         `).join("");
