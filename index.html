@@ -67,6 +67,8 @@
     font-size:16px;
     border:1px solid rgba(255,255,255,.18);
   }
+  .hhome{display:flex;align-items:center;gap:8px;border:0;background:transparent;color:#fff;font-family:inherit;padding:0;margin:0;cursor:pointer;text-align:left;min-width:0;-webkit-tap-highlight-color:transparent}
+  .hhome:active{opacity:.8}
   .htxt{min-width:0;flex:1 1 auto;display:flex;align-items:center;gap:6px}
   .htxt h1{
     margin:0;font-size:15px;font-weight:700;letter-spacing:-.01em;
@@ -741,9 +743,11 @@
 <body>
 <div id="app">
   <header>
-    <div class="mark">🌿</div>
     <div class="htxt">
-      <h1>도테라 톡톡</h1>
+      <button type="button" class="hhome" id="homeBtn" aria-label="메인 화면으로" title="메인 화면으로">
+        <span class="mark" aria-hidden="true">🌿</span>
+        <h1>도테라 톡톡</h1>
+      </button>
       <button type="button" class="reset-btn" id="resetBtn" hidden aria-label="처음 화면으로" title="처음 화면으로">↺ 처음</button>
     </div>
     <div class="hutil">
@@ -11585,6 +11589,8 @@
     if (sb){ sb.addEventListener('click', onSheetClick); sb.addEventListener('input', onSheetInput); }
     var rb = document.getElementById('resetBtn');
     if (rb) rb.addEventListener('click', resetChat);
+    var hb = document.getElementById('homeBtn');
+    if (hb) hb.addEventListener('click', function(){ closeSheet(); resetChat(); });
     var sh = document.getElementById('sheet');
     if (sh) sh.addEventListener('click', function(ev){
       var t = ev && ev.target;
