@@ -624,7 +624,7 @@
         <button class="pill" data-lvl="매니아">🔥 매니아</button>
       </div>
 
-      <div class="chip-label">제한 시간 (맞추면 +3초 · 3연속부터 +5초!)</div>
+      <div class="chip-label">제한 시간 (맞추면 +1초!)</div>
       <div class="pill-row two" id="timePills">
         <button class="pill active" data-sec="60">⏱️ 60초</button>
         <button class="pill" data-sec="90">😌 90초 (여유)</button>
@@ -923,7 +923,7 @@
         combo++;
         if (combo > maxCombo) maxCombo = combo;
         const pts = 100 + Math.min(combo - 1, 6) * 50;
-        const bonusSec = combo >= 3 ? 5 : 3;
+        const bonusSec = 1;
         score += pts;
         timeLeft = Math.min(selSec + 30, timeLeft + bonusSec);
         $("pTime").textContent = `${timeLeft}s`;
