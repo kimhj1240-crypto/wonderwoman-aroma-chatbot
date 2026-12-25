@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>도테라 공부방 & 퀴즈</title>
+  <style>
+    /*
+      Design notes (own-look):
+      Three possible metaphors:
+        1. Botanical apothecary quiz show (warm cream-sage, forest ink, amber gold timer & badges)
+        2. Sterile exam sheet
+        3. Dark neon trivia bar
+      Chosen: #1 Botanical apothecary quiz show — fast, high-contrast, thumb-friendly 2x2 grid
+      that opens straight into the action with zero clutter.
+    */
+    :root {
+      --bg: #f3efe4;
+      --bg-2: #e5ddc9;
+      --card: #fffdf8;
+      --ink: #1f3329;
+      --ink-soft: #4e6357;
+      --accent: #3d6b52;
+      --accent-dark: #284937;
+      --amber: #b87333;
+      --gold: #d9a14a;
+      --amber-soft: #f5e6d3;
+      --good: #2d7a4f;
+      --good-bg: #dff2e6;
+      --bad: #b94238;
+      --bad-bg: #fae2df;
+      --line: rgba(31, 51, 41, 0.13);
+      --shadow: 0 10px 28px rgba(31, 51, 41, 0.10);
+      --radius: 22px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #151e19;
+        --bg-2: #1f2c25;
+        --card: #212f28;
+        --ink: #f0eadb;
+        --ink-soft: #b3c1b7;
+        --accent: #6da384;
+        --accent-dark: #88bda0;
+        --amber: #d99a5b;
+        --gold: #e6b86a;
+        --amber-soft: #362a1d;
+        --good: #6ed198;
+        --good-bg: #1e3b2b;
+        --bad: #f08980;
+        --bad-bg: #3d2220;
+        --line: rgba(240, 234, 219, 0.13);
+        --shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+      }
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(184, 115, 51, 0.13), transparent 36%),
+        radial-gradient(circle at 88% 92%, rgba(61, 107, 82, 0.15), transparent 40%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      line-height: 1.44;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      padding: 14px 14px calc(38px + env(safe-area-inset-bottom));
+    }
+
+    .app {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 2px;
+    }
+
+    .brand {
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-size: 21px;
+      color: var(--accent);
+    }
+
+    .sound-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 15px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Name bar */
+    .name-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .name-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .name-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 46px;
+      border-radius: 13px;
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 700;
+      padding: 0 12px;
+    }
+
+    .name-input:focus {
+      outline: none;
+      border-color: var(--amber);
+    }
+
+    /* Filter chips */
+    .chip-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink-soft);
+      margin: 8px 0 6px;
+    }
+
+    .pill-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .pill-row.two {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .pill-row.scroll {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      min-height: 44px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0 12px;
+      transition: all 0.14s ease;
+    }
+
+    .pill.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fffdf8;
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      min-height: 54px;
+      border: none;
+      border-radius: 16px;
+      font-family: inherit;
+      font-size: 16.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn:active { transform: scale(0.975); }
+    .btn-primary { background: var(--accent); color: #fffdf8; }
+    .btn-amber { background: var(--amber); color: #fffdf8; box-shadow: 0 6px 18px rgba(184, 115, 51, 0.28); }
+    .btn-soft { background: var(--bg); color: var(--ink); border: 1px solid var(--line); }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* HUD */
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .stat {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 7px 4px;
+      text-align: center;
+    }
+
+    .stat-label { font-size: 10.5px; font-weight: 700; color: var(--ink-soft); }
+    .stat-val { font-size: 18px; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .stat-val.hot { color: var(--amber); }
+    .stat-val.bad { color: var(--bad); }
+
+    .timer-track {
+      height: 10px;
+      background: var(--bg-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--amber));
+      transition: width 0.25s linear;
+    }
+
+    .timer-fill.danger { background: var(--bad); }
+
+    /* Question */
+    .q-box {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      padding: 20px 15px;
+      text-align: center;
+      margin-bottom: 12px;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .cat-tag {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .q-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .q-text {
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-size: 21px;
+      line-height: 1.32;
+      word-break: keep-all;
+    }
+
+    .opts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .opt-btn {
+      min-height: 66px;
+      padding: 10px 8px;
+      border-radius: 15px;
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      word-break: keep-all;
+      line-height: 1.25;
+      transition: transform 0.09s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .opt-btn:active { transform: scale(0.97); }
+    .opt-btn.correct { background: var(--good-bg); border-color: var(--good); color: var(--good); }
+    .opt-btn.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+
+    /* Feedback pop */
+    .combo-pop {
+      position: fixed;
+      top: 15%;
+      left: 50%;
+      transform: translateX(-50%) scale(0.7);
+      background: var(--amber);
+      color: #fffdf8;
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-size: 22px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 26px rgba(184, 115, 51, 0.4);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 60;
+    }
+
+    .combo-pop.show {
+      animation: comboBurst 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes comboBurst {
+      0% { opacity: 0; transform: translateX(-50%) translateY(10px) scale(0.7); }
+      25% { opacity: 1; transform: translateX(-50%) translateY(-4px) scale(1.08); }
+      100% { opacity: 0; transform: translateX(-50%) translateY(-26px) scale(0.95); }
+    }
+
+    /* Result & Review */
+    .win-box {
+      text-align: center;
+      padding: 16px 13px;
+      border-radius: 18px;
+      background: var(--amber-soft);
+      border: 1.5px solid rgba(184, 115, 51, 0.35);
+      margin-bottom: 12px;
+    }
+
+    .win-stars { font-size: 32px; letter-spacing: 3px; margin-bottom: 4px; }
+    .win-title { font-family: "Jua", "Pretendard", sans-serif; font-size: 26px; margin: 0 0 4px; }
+    .win-meta { font-size: 14px; font-weight: 700; color: var(--ink-soft); }
+
+    .sec-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 12px 0 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .review-item {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 11px;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+
+    .review-q { font-weight: 700; margin-bottom: 3px; }
+    .review-a { color: var(--good); font-weight: 800; }
+
+    .share-text {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 11px;
+      font-size: 13px;
+      white-space: pre-line;
+      user-select: text;
+      -webkit-user-select: text;
+      margin-bottom: 12px;
+    }
+
+    /* Leaderboard */
+    .lb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .lb-row {
+      display: grid;
+      grid-template-columns: 28px 1fr auto;
+      gap: 8px;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 8px 11px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .lb-rank { text-align: center; font-weight: 900; color: var(--amber); }
+    .lb-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .lb-score { font-variant-numeric: tabular-nums; color: var(--accent); }
+    .lb-sub { font-size: 11px; color: var(--ink-soft); font-weight: 600; margin-left: 4px; }
+    .lb-empty { font-size: 13px; color: var(--ink-soft); text-align: center; padding: 10px 0; }
+
+    .confetti-piece {
+      position: fixed;
+      top: -12px;
+      width: 9px;
+      height: 14px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 60;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(105vh) rotate(540deg); opacity: 0.2; }
+    }
+
+    .foot-note { text-align: center; font-size: 11.5px; color: var(--ink-soft); margin: 0; }
+
+    /* 도테라 톡톡으로 돌아가기 (상단·하단) */
+    .tt-back {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 44px; padding: 9px 14px; border-radius: 14px;
+      background: var(--card); border: 1.5px solid var(--accent);
+      color: var(--accent-dark); text-decoration: none;
+      font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(31, 51, 41, 0.08);
+    }
+    .tt-back:active { transform: scale(0.985); background: var(--bg-2); }
+    .tt-back.bottom { margin-top: 2px; }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-2);
+      padding: 5px;
+      border-radius: 16px;
+    }
+    .tab-btn {
+      min-height: 44px;
+      border: none;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 3px 10px rgba(31, 51, 41, 0.08);
+    }
+    .study-search {
+      width: 100%;
+      min-height: 46px;
+      border-radius: 13px;
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 15px;
+      padding: 0 13px;
+      margin-bottom: 9px;
+    }
+    .study-search:focus { outline: none; border-color: var(--amber); }
+    .study-filters {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .study-filters .pill { padding: 0 4px; font-size: 12.5px; }
+    .study-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 64vh;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .study-card {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 15px;
+      padding: 12px 13px;
+      cursor: pointer;
+    }
+    .study-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .study-name {
+      font-size: 15.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .study-role {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--amber);
+      background: var(--amber-soft);
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .study-body {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line);
+      font-size: 13.5px;
+      color: var(--ink);
+      display: none;
+      line-height: 1.48;
+    }
+    .study-card.open .study-body { display: block; }
+    .study-tip { color: var(--ink-soft); font-size: 12.5px; margin-top: 4px; }
+
+    .s-sec { margin-top: 9px; }
+    .s-sec-label { font-size: 11.5px; font-weight: 800; color: var(--accent); margin-bottom: 4px; }
+    .s-ul { margin: 0; padding-left: 16px; font-size: 13px; line-height: 1.5; }
+    .s-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .s-chip {
+      font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--line); color: var(--ink);
+    }
+    .s-chip.blend {
+      background: var(--amber-soft); border-color: rgba(184, 115, 51, 0.25); color: var(--amber);
+    }
+
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 10px; padding: 7px 10px; border-radius: 11px;
+      background: #fff6e5; border: 1px solid #ecd2a0;
+      color: #6f4500; font-size: 13px; font-weight: 800;
+    }
+      background: #f2cf8a; color: #543300;
+      font-size: 11.5px; font-weight: 900;
+      padding: 2px 7px; border-radius: 6px;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    @media (prefers-color-scheme: dark) {
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <a class="tt-back top" href="../">← 도테라 톡톡으로 돌아가기</a>
+
+    <div class="topbar">
+      <div class="brand">⚡ 도테라 공부방 & 퀴즈</div>
+      <button class="sound-btn" id="soundToggle" aria-label="효과음">🔊</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tabStudy">📚 공부방</button>
+      <button class="tab-btn" id="tabQuiz">⚡ 스피드 퀴즈</button>
+    </div>
+
+    <!-- INTRO / LOBBY -->
+    <section class="panel hidden" id="lobbyView">
+      <div class="name-row">
+        <span class="name-label">이름</span>
+        <input type="text" id="playerName" class="name-input" maxlength="10" placeholder="순위표에 올릴 이름 (예: 혜정)" />
+      </div>
+
+      <div class="chip-label">내 레벨 고르기</div>
+      <div class="pill-row" id="lvlPills">
+        <button class="pill active" data-lvl="입문">🌱 입문</button>
+        <button class="pill" data-lvl="중급">🌿 중급</button>
+        <button class="pill" data-lvl="매니아">🔥 매니아</button>
+      </div>
+
+      <div class="chip-label">제한 시간 (맞추면 +3초 · 3연속부터 +5초!)</div>
+      <div class="pill-row two" id="timePills">
+        <button class="pill active" data-sec="60">⏱️ 60초</button>
+        <button class="pill" data-sec="90">😌 90초 (여유)</button>
+      </div>
+
+      <button class="btn btn-amber" id="startBtn" style="margin-top:6px;">도전 시작!</button>
+
+      <div class="sec-title" style="margin-top:18px;">
+        <span>🏆 TOP 10 순위표</span>
+        <span style="font-size:11.5px;color:var(--ink-soft);">내 폰 기록</span>
+      </div>
+      <div class="lb-list" id="lbLobby"></div>
+    </section>
+
+    <!-- PLAY VIEW -->
+    <section class="panel hidden" id="playView">
+      <div class="hud">
+        <div class="stat"><div class="stat-label">시간</div><div class="stat-val" id="pTime">30s</div></div>
+        <div class="stat"><div class="stat-label">점수</div><div class="stat-val" id="pScore">0</div></div>
+        <div class="stat"><div class="stat-label">연속</div><div class="stat-val" id="pCombo">0</div></div>
+        <div class="stat"><div class="stat-label">정답</div><div class="stat-val" id="pRight">0</div></div>
+      </div>
+
+      <div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
+
+      <div class="q-box">
+        <div class="q-meta">
+          <span class="cat-tag" id="qCat">싱글</span>
+          <span class="q-num" id="qNum">1 / 50</span>
+        </div>
+        <div class="q-text" id="qText"></div>
+      </div>
+
+      <div class="opts-grid" id="optsGrid"></div>
+
+      <div style="text-align:center;margin-top:10px;">
+        <button id="quitBtn" style="background:none;border:none;color:var(--ink-soft);font-size:13px;font-weight:700;min-height:44px;cursor:pointer;">← 그만하고 나가기</button>
+      </div>
+    </section>
+
+    <!-- RESULT VIEW -->
+    <section class="panel hidden" id="resultView">
+      <div class="win-box">
+        <div class="win-stars" id="rStars">⭐⭐⭐</div>
+        <h2 class="win-title" id="rTitle">타임 오버!</h2>
+        <div class="win-meta" id="rMeta"></div>
+      </div>
+
+      <div id="wrongSection" class="hidden">
+        <div class="sec-title"><span>틀린 문제 한 줄 복습</span><span id="wrongCount" style="color:var(--bad);"></span></div>
+        <div id="wrongList"></div>
+      </div>
+
+      <div class="btn-row" style="margin-top:10px;">
+        <button class="btn btn-amber" id="retryBtn">바로 한 판 더!</button>
+        <button class="btn btn-soft" id="homeBtn">레벨·순위 보기</button>
+      </div>
+
+      <div class="sec-title" style="margin-top:16px;"><span>🏆 TOP 10 순위표</span></div>
+      <div class="lb-list" id="lbResult"></div>
+    </section>
+
+    <!-- STUDY ROOM VIEW -->
+    <section class="panel" id="studyView">
+      <input type="search" id="studySearch" class="study-search" placeholder="전 제품 329종·LRP·효능 검색 (예: 오레가노, LRP, 샴푸)" />
+      <div class="study-filters" id="studyFilters" style="overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px;">
+        <button class="pill active" data-g="전체">전체</button>
+        <button class="pill" data-g="회원가이드">💡 회원가이드</button>
+        <button class="pill" data-g="기본">기본오일</button>
+        <button class="pill" data-g="싱글">싱글</button>
+        <button class="pill" data-g="블렌드">블렌드</button>
+        <button class="pill" data-g="방향용 오일">방향용 오일</button>
+        <button class="pill" data-g="터치·키즈">터치·키즈</button>
+        <button class="pill" data-g="건기식">건기식</button>
+        <button class="pill" data-g="스킨·바디">스킨·바디</button>
+        <button class="pill" data-g="키트·디퓨저">키트·디퓨저</button>
+        <button class="pill" data-g="홈·기타">홈·기타</button>
+      </div>
+      <div class="study-list" id="studyList"></div>
+      <button class="btn btn-amber" id="goQuizFromStudy" style="margin-top:12px;">공부 끝! 퀴즈 도전하기 →</button>
+    </section>
+
+    <p class="foot-note">도테라 코리아 2026 공식 전 제품 329종 · 회원 가이드 · 퀴즈 226문제</p>
+    <a class="tt-back bottom" href="../">← 도테라 톡톡으로 돌아가기</a>
+  </main>
+
+  <div class="combo-pop" id="comboPop"></div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+
+    // 50 diverse official doTERRA Korea quiz questions (strictly no dilution %, no external book names, no scare warnings)
+    const BANK = [{"cat": "싱글", "q": "오일계의 만능 에센스! 다른 오일이랑 섞어 쓰면 좋은 대표 오일은?", "a": "프랑킨센스", "o": ["프랑킨센스", "시나몬 바크", "클로브", "윈터그린"], "lvl": "입문"}, {"cat": "싱글", "q": "운전 중 졸리고 멍할 때 코끝에 슥 대면 확 깨는 오일은?", "a": "페퍼민트", "o": ["페퍼민트", "라벤더", "미르", "시더우드"], "lvl": "입문"}, {"cat": "싱글", "q": "피부에 바를 때 특히 코코넛 오일에 충분히 희석해야 하는 뜨거운 오일은?", "a": "시나몬 바크", "o": ["시나몬 바크", "라벤더", "프랑킨센스", "오렌지"], "lvl": "중급"}, {"cat": "싱글", "q": "딥블루와 같이 레이어링하면 훨씬 부드럽고 든든한 짝꿍 오일은?", "a": "코파이바", "o": ["코파이바", "레몬", "자몽", "스피어민트"], "lvl": "중급"}, {"cat": "싱글", "q": "잠들기 전 베개나 손목에 가장 편하게 쓰는 대표 꽃 향 오일은?", "a": "라벤더", "o": ["라벤더", "오레가노", "블랙 페퍼", "타임"], "lvl": "입문"}, {"cat": "싱글", "q": "물 한 잔이나 청소 스프레이에 산뜻하게 더하는 노란 시트러스는?", "a": "레몬", "o": ["레몬", "시더우드", "베티버", "파촐리"], "lvl": "입문"}, {"cat": "싱글", "q": "피부 트러블·청정 케어에 빼놓을 수 없는 대표 기본 오일은?", "a": "티트리", "o": ["티트리", "바닐라", "진저", "클리어리파이"], "lvl": "입문"}, {"cat": "싱글", "q": "얼그레이 홍차 향과 닮아 기분이 차분하고 상큼해지는 시트러스는?", "a": "베르가못", "o": ["베르가못", "페퍼민트", "유칼립투스", "타임"], "lvl": "중급"}, {"cat": "싱글", "q": "여성들의 생애 주기·감정 케어에 사랑받는 대표 허브 오일은?", "a": "클래리 세이지", "o": ["클래리 세이지", "윈터그린", "블랙 페퍼", "시나몬 바크"], "lvl": "중급"}, {"cat": "싱글", "q": "페퍼민트보다 더 부드럽고 달콤한 민트 향 오일은?", "a": "스피어민트", "o": ["스피어민트", "클로브", "오레가노", "타임"], "lvl": "중급"}, {"cat": "블렌드", "q": "잠 못 자고 뒤척일 때 베개·디퓨저에 가장 먼저 켜는 블렌드는?", "a": "세레니티", "o": ["세레니티", "딥블루", "온가드", "다이제스트젠"], "lvl": "입문"}, {"cat": "블렌드", "q": "등산·운동·운전 뒤 뭉친 어깨·종아리에 대표로 쓰는 블렌드는?", "a": "딥블루", "o": ["딥블루", "레몬", "밸런스", "치어"], "lvl": "입문"}, {"cat": "블렌드", "q": "환절기에 집안 디퓨저로 제일 먼저 켜는 따뜻한 보호 블렌드는?", "a": "온가드", "o": ["온가드", "다이제스트젠", "패션", "콘솔"], "lvl": "입문"}, {"cat": "블렌드", "q": "코와 목이 답답할 때 숨결을 시원하게 열어 주는 블렌드는?", "a": "이지에어", "o": ["이지에어", "세레니티", "코파이바", "오렌지"], "lvl": "입문"}, {"cat": "블렌드", "q": "식사 뒤 답답한 배를 시계 방향으로 쓸어 줄 때 쓰는 블렌드는?", "a": "다이제스트젠", "o": ["다이제스트젠", "아로마터치", "엘리베이트 에센스", "밸런스"], "lvl": "입문"}, {"cat": "블렌드", "q": "들뜬 기분이나 복잡한 하루를 차분하게 잡아 주는 숲 향 블렌드는?", "a": "밸런스", "o": ["밸런스", "온가드", "모티베이트", "퓨리파이"], "lvl": "중급"}, {"cat": "블렌드", "q": "마음이 불안하고 긴장되는 날, 편안한 균형을 돕는 블렌드는?", "a": "어댑티브", "o": ["어댑티브", "딥블루", "다이제스트젠", "테라쉴드"], "lvl": "중급"}, {"cat": "블렌드", "q": "목·어깨·종아리 마사지할 때 부드럽게 감싸 주는 블렌드는?", "a": "아로마터치", "o": ["아로마터치", "이지에어", "메타파워", "패스트탠스"], "lvl": "중급"}, {"cat": "블렌드", "q": "대사·식단 루틴에 활기를 더하는 상큼한 블렌드는?", "a": "메타파워", "o": ["메타파워", "세레니티", "콘솔", "앵커"], "lvl": "중급"}, {"cat": "블렌드", "q": "캠핑·해루질·야외 활동 갈 때 꼭 챙기는 아웃도어 블렌드는?", "a": "테라쉴드", "o": ["테라쉴드", "포기브", "얼라인", "딥블루"], "lvl": "중급"}, {"cat": "블렌드", "q": "집안 공기·주방·신발장 잡내를 상쾌하게 정리해 주는 블렌드는?", "a": "퓨리파이", "o": ["퓨리파이", "밸런스", "세레니티", "패션"], "lvl": "중급"}, {"cat": "블렌드", "q": "아침에 기분을 확 환하게 띄우고 긍정 에너지를 채우는 블렌드는?", "a": "엘리베이트 에센스", "o": ["엘리베이트 에센스", "딥블루", "젠도크린", "다이제스트젠"], "lvl": "중급"}, {"cat": "건기식", "q": "식사 후 속이 더부룩할 때 챙기는 도테라 소화 효소는?", "a": "테라지", "o": ["테라지", "이지에어 목캔디", "트라이즈", "딥블루 액티브"], "lvl": "중급"}, {"cat": "건기식", "q": "비타민·미네랄·오메가·항산화가 다 든 도테라 기본 3종 팩은?", "a": "평생활력 LLV 팩", "o": ["평생활력 LLV 팩", "테라지", "온가드 소프트젤", "젠제스트 타블렛"], "lvl": "중급"}, {"cat": "건기식", "q": "장 환경을 든든하게 채워 주는 도테라 유산균은?", "a": "피비 어시스트", "o": ["피비 어시스트", "테라지", "메타파워 어시스트", "세레니티 소프트젤"], "lvl": "중급"}, {"cat": "건기식", "q": "편안한 밤 시간을 위해 저녁에 챙기는 전용 소프트젤은?", "a": "세레니티 레스트풀 소프트젤", "o": ["세레니티 레스트풀 소프트젤", "온가드 소프트젤", "에센셜 오메가", "딥블루 액티브"], "lvl": "중급"}, {"cat": "건기식", "q": "탄수화물 많은 식사 전, 대사·식단 관리에 챙기는 건기식은?", "a": "메타파워 어시스트", "o": ["메타파워 어시스트", "이지에어 목캔디", "트루 메모리 듀오", "테라지"], "lvl": "중급"}, {"cat": "건기식", "q": "활력과 탄력을 함께 챙기는 메타파워 라인 핵심 파우더는?", "a": "메타파워 어드밴티지", "o": ["메타파워 어드밴티지", "지엑스 어시스트", "트라이즈", "젠 컴플렉스"], "lvl": "중급"}, {"cat": "건기식", "q": "강의·외출·등산 때 목이 칼칼하면 쏙 꺼내 먹는 캔디는?", "a": "이지에어 목캔디", "o": ["이지에어 목캔디", "메타파워 비들렛", "피비 어시스트", "테라지"], "lvl": "중급"}, {"cat": "건기식", "q": "환절기에 간편하게 삼켜 챙기는 든든한 보호 소프트젤은?", "a": "온가드 소프트젤", "o": ["온가드 소프트젤", "딥블루 액티브", "에센셜 오메가", "트라이즈"], "lvl": "중급"}, {"cat": "건기식", "q": "운동·등산 등 활동 많은 날 속부터 챙기는 딥블루 라인 캡슐은?", "a": "딥블루 액티브", "o": ["딥블루 액티브", "테라지", "젠제스트 타블렛", "메타파워 어시스트"], "lvl": "중급"}, {"cat": "건기식", "q": "계절 바뀔 때 코·컨디션이 예민할 때 챙기는 시즈널 건기식은?", "a": "트라이즈", "o": ["트라이즈", "이지에어 목캔디", "피비 어시스트", "메타파워 어드밴티지"], "lvl": "중급"}, {"cat": "건기식", "q": "갱년기·여성 건강 관리에 맞춘 도테라 여성 전용 건기식은?", "a": "우먼 에센셜 에스트로지 컴플렉스", "o": ["우먼 에센셜 에스트로지 컴플렉스", "테라지", "지엑스 어시스트", "딥블루 액티브"], "lvl": "중급"}, {"cat": "건기식", "q": "피비 어시스트 먹기 전에 장을 깔끔하게 비워 주는 짝꿍은?", "a": "지엑스 어시스트", "o": ["지엑스 어시스트", "트루 메모리 듀오", "이지에어 목캔디", "에센셜 오메가"], "lvl": "중급"}, {"cat": "생활", "q": "연말 주방·욕실 천연 청소할 때 제일 잘 맞는 2종 조합은?", "a": "레몬 + 온가드", "o": ["레몬 + 온가드", "딥블루 + 라벤더", "코파이바 + 미르", "밸런스 + 치어"], "lvl": "입문"}, {"cat": "생활", "q": "오일 피부에 바를 때 기본으로 함께 섞어 쓰는 캐리어 오일은?", "a": "코코넛 오일", "o": ["코코넛 오일", "올리브유", "식용유", "참기름"], "lvl": "중급"}, {"cat": "생활", "q": "감정 오일 중 용서·마음 비우기를 돕는 블렌드 이름은?", "a": "포기브", "o": ["포기브", "치어", "모티베이트", "패션"], "lvl": "중급"}, {"cat": "생활", "q": "외식 많이 하고 가방에 쏙 넣어 다니기 좋은 씹어 먹는 소화 타블렛은?", "a": "젠제스트 타블렛", "o": ["젠제스트 타블렛", "테라지", "온가드 소프트젤", "트라이즈"], "lvl": "중급"}, {"cat": "생활", "q": "입 안을 상쾌하게 깨우며 간식 생각 줄일 때 톡 터뜨리는 건?", "a": "메타파워 비들렛", "o": ["메타파워 비들렛", "피비 어시스트", "딥블루 액티브", "트루 메모리 듀오"], "lvl": "중급"}, {"cat": "생활", "q": "장거리 운전·공부할 때 집중력 확 올려 주는 대표 상쾌 조합은?", "a": "페퍼민트 + 로즈마리", "o": ["페퍼민트 + 로즈마리", "라벤더 + 세레니티", "미르 + 베티버", "딥블루 + 아로마터치"], "lvl": "입문"}, {"cat": "생활", "q": "도테라가 원료 순도와 품질을 검사하는 자체 기준 약자는?", "a": "CPTG", "o": ["CPTG", "GMP", "FDA", "USDA"], "lvl": "중급"}, {"cat": "생활", "q": "도테라에서 제품마다 붙는 보너스·직급 계산용 포인트 단위는?", "a": "PV", "o": ["PV", "KB", "VIP", "MP"], "lvl": "중급"}, {"cat": "생활", "q": "매달 꾸준히 주문하며 적립 포인트를 쌓는 도테라 정기구매 제도는?", "a": "LRP", "o": ["LRP", "VIP", "SNS", "OEM"], "lvl": "중급"}, {"cat": "생활", "q": "한국 공식몰 기준으로 '브리드' 대신 쓰는 정식 제품 이름은?", "a": "이지에어", "o": ["이지에어", "온가드", "딥블루", "다이제스트젠"], "lvl": "중급"}, {"cat": "건강상식", "q": "우리 몸이 밤사이 세포를 정리하고 기억을 저장하려면 성인 기준 하루 몇 시간 숙면이 좋을까요?", "a": "7~8시간", "o": ["7~8시간", "3~4시간", "11~12시간", "5시간 이하"], "lvl": "중급"}, {"cat": "건강상식", "q": "식사 직후 혈당 스파이크를 확 낮추는 가장 쉬운 습관은?", "a": "10~15분 가볍게 걷기", "o": ["10~15분 가볍게 걷기", "바로 누워 쉬기", "단 음료 마시기", "아무것도 안 먹기"], "lvl": "중급"}, {"cat": "건강상식", "q": "체내 수분 유지를 위해 성인 하루 권장 물 섭취량은 대략 얼마일까요?", "a": "1.5~2L", "o": ["1.5~2L", "300mL", "5L 이상", "한 잔이면 충분"], "lvl": "중급"}, {"cat": "건강상식", "q": "기초대사량을 지키고 근손실을 막으려면 식단에서 꼭 챙겨야 할 영양소는?", "a": "단백질", "o": ["단백질", "설탕", "트랜스지방", "탄산음료"], "lvl": "중급"}, {"cat": "건강상식", "q": "아침에 일어나자마자 10~15분 쬐면 생체리듬과 수면 호르몬에 도움 되는 건?", "a": "자연 햇빛", "o": ["자연 햇빛", "블루라이트", "형광등", "선풍기 바람"], "lvl": "중급"}, {"cat": "건강상식", "q": "우리 몸에서 면역 세포의 약 가 모여 있는 곳은?", "a": "장(소장·대장)", "o": ["장(소장·대장)", "손톱", "머리카락", "귀"], "lvl": "중급"}, {"cat": "건강상식", "q": "야간 수면 호르몬인 멜라토닌 분비를 가장 크게 방해하는 습관은?", "a": "자기 전 스마트폰 화면", "o": ["자기 전 스마트폰 화면", "미지근한 물 한 잔", "가벼운 스트레칭", "따뜻한 족욕"], "lvl": "중급"}, {"cat": "건강상식", "q": "식사할 때 혈당을 완만하게 올리는 '거꾸로 식사법'의 첫 번째 순서는?", "a": "채소·식이섬유 먼저", "o": ["채소·식이섬유 먼저", "밥·면 먼저", "디저트 먼저", "과일주스 먼저"], "lvl": "중급"}, {"cat": "건강상식", "q": "장내 유익균의 먹이 역할을 해 주는 성분 이름은?", "a": "프리바이오틱스", "o": ["프리바이오틱스", "카페인", "나트륨", "인공감미료"], "lvl": "중급"}, {"cat": "건강상식", "q": "체지방 감량 시 흔히 '제2의 심장'이라 불리며 걷기 운동으로 활성화되는 근육은?", "a": "종아리 근육", "o": ["종아리 근육", "눈썹 근육", "귀 근육", "턱 근육"], "lvl": "중급"}, {"cat": "건강상식", "q": "체내 수분이 부족할 때 가장 흔히 나타나는 초기 신호는?", "a": "피로·두통·입 마름", "o": ["피로·두통·입 마름", "키가 갑자기 큼", "시력이 2배 좋아짐", "잠이 전혀 안 옴"], "lvl": "중급"}, {"cat": "건강상식", "q": "혈관 건강에 도움을 주고 등푸른생선에 풍부한 대표 불포화지방산은?", "a": "오메가-3", "o": ["오메가-3", "트랜스지방", "포화지방", "인공향료"], "lvl": "중급"}, {"cat": "건강상식", "q": "국내 기준 여성 복부비만 판단 기준 허리둘레는 몇 cm 이상일까요?", "a": "85cm 이상", "o": ["85cm 이상", "65cm 이상", "105cm 이상", "55cm 이상"], "lvl": "중급"}, {"cat": "건강상식", "q": "근육 회복과 숙면·신경 안정에 자주 챙기는 대표 미네랄은?", "a": "마그네슘", "o": ["마그네슘", "납", "수은", "카드뮴"], "lvl": "중급"}, {"cat": "건강상식", "q": "가벼운 운동 후 몸속 에너지원인 지방이 잘 타기 시작하는 대표 유산소 습관은?", "a": "꾸준한 중강도 걷기", "o": ["꾸준한 중강도 걷기", "숨도 안 쉬고 10초 뛰기", "의자에 5시간 앉기", "엘리베이터만 타기"], "lvl": "중급"}, {"cat": "건강상식", "q": "햇빛을 쬘 때 피부에서 합성돼 뼈와 면역에 도움 되는 비타민은?", "a": "비타민 D", "o": ["비타민 D", "비타민 Z", "비타민 Q", "비타민 M"], "lvl": "중급"}, {"cat": "건강상식", "q": "소화가 잘 되도록 한 입을 권장 기준으로 보통 몇 번 정도 씹는 게 좋을까요?", "a": "20~30번", "o": ["20~30번", "1~2번", "5번", "씹지 않고 삼키기"], "lvl": "중급"}, {"cat": "건강상식", "q": "오랫동안 앉아 일할 때 1시간마다 권장되는 간단한 건강 습관은?", "a": "일어나서 2~3분 스트레칭", "o": ["일어나서 2~3분 스트레칭", "물 한 모금도 안 마시기", "목 더 깊게 숙이기", "숨 참기"], "lvl": "중급"}, {"cat": "건강상식", "q": "스트레스가 길어지면 많이 분비돼 뱃살 축적에 영향을 주는 호르몬은?", "a": "코르티솔", "o": ["코르티솔", "엔도르핀", "옥시토신", "도파민"], "lvl": "중급"}, {"cat": "건강상식", "q": "야식을 피하고 밤 공복을 12~14시간 유지하면 몸에 좋은 이유는?", "a": "소화·회복 시간 확보", "o": ["소화·회복 시간 확보", "배고파서 근육만 커짐", "물이 안 마셔짐", "체온이 40도 됨"], "lvl": "중급"}, {"cat": "건강상식", "q": "눈의 피로를 줄이는 '20-20-20 법칙'에서 20분마다 보는 거리는?", "a": "약 6m(20피트) 먼 곳", "o": ["약 6m(20피트) 먼 곳", "코앞 1cm", "휴대폰 화면", "손바닥"], "lvl": "중급"}, {"cat": "건강상식", "q": "과도한 정제 탄수화물 섭취가 반복될 때 피곤해지기 쉬운 원인은?", "a": "혈당 급등락(스파이크)", "o": ["혈당 급등락(스파이크)", "수분 과잉", "비타민 과잉", "산소 과잉"], "lvl": "중급"}, {"cat": "건강상식", "q": "가슴 대신 배를 부풀리며 천천히 내쉬는 호흡법 이름은?", "a": "복식호흡", "o": ["복식호흡", "급식호흡", "역호흡", "단식호흡"], "lvl": "중급"}, {"cat": "건강상식", "q": "성인의 건강한 체질량지수(BMI) 정상 범위 상한(대한비만학회)은?", "a": "22.9 이하", "o": ["22.9 이하", "35 이하", "15 이하", "40 이하"], "lvl": "중급"}, {"cat": "건강상식", "q": "면역·피부·항산화 대표 수용성 비타민으로 과일·채소에 많은 건?", "a": "비타민 C", "o": ["비타민 C", "비타민 X", "비타민 W", "비타민 K9"], "lvl": "중급"}, {"cat": "싱글", "q": "'라벤더'의 대표 키워드로 알맞은 건?", "a": "잠 · 진정", "o": ["잠 · 진정", "진정 · 회복", "밸런스 · 피부", "따뜻함 · 소화"], "lvl": "입문"}, {"cat": "싱글", "q": "'페퍼민트'의 대표 키워드로 알맞은 건?", "a": "집중 · 상쾌", "o": ["집중 · 상쾌", "상쾌함 · 기분 전환", "코 · 공기", "기분 전환 · 밝음"], "lvl": "입문"}, {"cat": "싱글", "q": "'레몬'의 대표 키워드로 알맞은 건?", "a": "아침 · 정리", "o": ["아침 · 정리", "뿌리내림 · 상쾌", "상쾌 · 호흡", "집중 · 상쾌"], "lvl": "입문"}, {"cat": "싱글", "q": "'티트리'의 대표 키워드로 알맞은 건?", "a": "청결 · 두피", "o": ["청결 · 두피", "순한 진정 · 잠자리", "맑음 · 두피", "긴장 이완 · 집중"], "lvl": "입문"}, {"cat": "싱글", "q": "'프랑킨센스'의 대표 키워드로 알맞은 건?", "a": "피부 · 호흡", "o": ["피부 · 호흡", "잠자리", "기분 상승 · 활력", "기분 전환 · 차분함"], "lvl": "입문"}, {"cat": "싱글", "q": "'와일드 오렌지'의 대표 키워드로 알맞은 건?", "a": "기분 전환 · 디퓨징", "o": ["기분 전환 · 디퓨징", "환절기 · 외출 후", "코 · 공기", "정화 · 붓기"], "lvl": "입문"}, {"cat": "블렌드", "q": "'이지에어 블렌드'의 대표 키워드로 알맞은 건?", "a": "코 · 공기", "o": ["코 · 공기", "중심 잡기 · 차분함", "강한 보습 · 계절 케어", "상쾌함 · 기분 전환"], "lvl": "입문"}, {"cat": "블렌드", "q": "'온가드 블렌드'의 대표 키워드로 알맞은 건?", "a": "환절기 · 외출 후", "o": ["환절기 · 외출 후", "기분 전환 · 활력", "다리 · 순환", "차분함 · 명상"], "lvl": "입문"}, {"cat": "블렌드", "q": "'딥블루 블렌드'의 대표 키워드로 알맞은 건?", "a": "근육 · 어깨", "o": ["근육 · 어깨", "균형 · 내면 정리", "마음 녹임 · 잠자리", "기분 전환 · 디퓨징"], "lvl": "입문"}, {"cat": "블렌드", "q": "'다이제스트젠 블렌드'의 대표 키워드로 알맞은 건?", "a": "식후 · 배", "o": ["식후 · 배", "다리 · 순환", "잠자리", "안정 · 피부"], "lvl": "입문"}, {"cat": "블렌드", "q": "'밸런스 블렌드'의 대표 키워드로 알맞은 건?", "a": "저녁 · 균형", "o": ["저녁 · 균형", "피부 · 호흡", "상쾌 · 호흡", "용서 · 내려놓기"], "lvl": "매니아"}, {"cat": "블렌드", "q": "'세레니티 블렌드'의 대표 키워드로 알맞은 건?", "a": "잠자리", "o": ["잠자리", "정화 · 붓기", "밸런스 · 피부", "용서 · 내려놓기"], "lvl": "입문"}, {"cat": "생활", "q": "'코코넛'의 대표 키워드로 알맞은 건?", "a": "희석 기본", "o": ["희석 기본", "균형 · 내면 정리", "청결 · 두피", "맑음 · 두피"], "lvl": "매니아"}, {"cat": "싱글", "q": "'코파이바'의 대표 키워드로 알맞은 건?", "a": "진정 · 마무리", "o": ["진정 · 마무리", "호흡 · 상쾌", "차분함 · 명상", "평온 · 안정"], "lvl": "매니아"}, {"cat": "싱글", "q": "'유칼립투스'의 대표 키워드로 알맞은 건?", "a": "호흡 · 상쾌", "o": ["호흡 · 상쾌", "강한 보습 · 계절 케어", "식후 · 배", "피부 진정 · 구강"], "lvl": "매니아"}, {"cat": "싱글", "q": "'로즈마리'의 대표 키워드로 알맞은 건?", "a": "맑음 · 두피", "o": ["맑음 · 두피", "진정 · 회복", "기분 전환 · 밝음", "기분 전환 · 차분함"], "lvl": "매니아"}, {"cat": "싱글", "q": "'진저'의 대표 키워드로 알맞은 건?", "a": "따뜻함 · 소화", "o": ["따뜻함 · 소화", "진정 · 피부", "기분 전환 · 디퓨징", "차분함 · 안정"], "lvl": "매니아"}, {"cat": "싱글", "q": "'미르'의 대표 키워드로 알맞은 건?", "a": "피부 진정 · 구강", "o": ["피부 진정 · 구강", "열정 · 설렘", "기분 전환 · 차분함", "상쾌 · 호흡"], "lvl": "매니아"}, {"cat": "싱글", "q": "'로즈제라늄'의 대표 키워드로 알맞은 건?", "a": "밸런스 · 피부", "o": ["밸런스 · 피부", "안정 · 균형", "잠 · 진정", "열정 · 설렘"], "lvl": "매니아"}, {"cat": "싱글", "q": "'일랑일랑'의 대표 키워드로 알맞은 건?", "a": "마음 녹임 · 잠자리", "o": ["마음 녹임 · 잠자리", "균형 · 내면 정리", "기분 전환 · 행복", "긴장 이완"], "lvl": "매니아"}, {"cat": "싱글", "q": "'마조람'의 대표 키워드로 알맞은 건?", "a": "이완 · 근육", "o": ["이완 · 근육", "중심 잡기 · 차분함", "따뜻함 · 소화", "뿌리내림 · 상쾌"], "lvl": "매니아"}, {"cat": "블렌드", "q": "'클래리캄'의 대표 키워드로 알맞은 건?", "a": "여성 밸런스", "o": ["여성 밸런스", "용서 · 내려놓기", "뿌리내림 · 상쾌", "상쾌 · 호흡"], "lvl": "매니아"}, {"cat": "블렌드", "q": "'어댑티브 블렌드'의 대표 키워드로 알맞은 건?", "a": "긴장 이완", "o": ["긴장 이완", "균형 · 내면 정리", "깊은 안정 · 피부", "잠 · 진정"], "lvl": "매니아"}, {"cat": "싱글", "q": "'시더우드'의 대표 키워드로 알맞은 건?", "a": "안정 · 피부", "o": ["안정 · 피부", "마음 녹임 · 잠자리", "맑음 · 두피", "청결 · 두피"], "lvl": "매니아"}, {"cat": "싱글", "q": "'사이프레스'의 대표 키워드로 알맞은 건?", "a": "다리 · 순환", "o": ["다리 · 순환", "피부 · 호흡", "차분함 · 안정", "상쾌함 · 기분 전환"], "lvl": "매니아"}, {"cat": "싱글", "q": "'주니퍼 베리'의 대표 키워드로 알맞은 건?", "a": "정화 · 붓기", "o": ["정화 · 붓기", "따뜻함 · 소화", "깊은 안정 · 피부", "상쾌 · 호흡"], "lvl": "매니아"}, {"cat": "싱글", "q": "'레몬그라스'의 대표 키워드로 알맞은 건?", "a": "상쾌 · 힘줄", "o": ["상쾌 · 힘줄", "희석 기본", "평온 · 안정", "마음 녹임 · 잠자리"], "lvl": "입문"}, {"cat": "싱글", "q": "'로만 캐모마일'의 대표 키워드로 알맞은 건?", "a": "순한 진정 · 잠자리", "o": ["순한 진정 · 잠자리", "긴장 이완 · 집중", "환절기 · 외출 후", "맑음 · 두피"], "lvl": "매니아"}, {"cat": "싱글", "q": "'베르가못'의 대표 키워드로 알맞은 건?", "a": "기분 전환 · 차분함", "o": ["기분 전환 · 차분함", "호흡 · 상쾌", "기분 전환 · 밝음", "잠 · 진정"], "lvl": "매니아"}, {"cat": "싱글", "q": "'바질'의 대표 키워드로 알맞은 건?", "a": "긴장 이완 · 집중", "o": ["긴장 이완 · 집중", "아침 · 정리", "여성 밸런스", "피부 · 호흡"], "lvl": "매니아"}, {"cat": "싱글", "q": "'타임'의 대표 키워드로 알맞은 건?", "a": "강한 보습 · 계절 케어", "o": ["강한 보습 · 계절 케어", "상쾌함 · 기분 전환", "근육 · 어깨", "중심 잡기 · 차분함"], "lvl": "매니아"}, {"cat": "싱글", "q": "'윈터그린'의 대표 키워드로 알맞은 건?", "a": "시원함 · 근육", "o": ["시원함 · 근육", "상쾌 · 힘줄", "희석 기본", "코 · 공기"], "lvl": "매니아"}, {"cat": "싱글", "q": "'헬리크리섬'의 대표 키워드로 알맞은 건?", "a": "진정 · 피부", "o": ["진정 · 피부", "긴장 이완 · 집중", "중심 잡기 · 차분함", "청결 · 두피"], "lvl": "매니아"}, {"cat": "싱글", "q": "'아버비테'의 대표 키워드로 알맞은 건?", "a": "뿌리내림 · 상쾌", "o": ["뿌리내림 · 상쾌", "여성 밸런스", "코 · 공기", "맑음 · 두피"], "lvl": "매니아"}, {"cat": "싱글", "q": "'파촐리'의 대표 키워드로 알맞은 건?", "a": "깊은 안정 · 피부", "o": ["깊은 안정 · 피부", "피부 진정 · 구강", "긴장 이완 · 집중", "맑음 · 두피"], "lvl": "매니아"}, {"cat": "싱글", "q": "'라임'의 대표 키워드로 알맞은 건?", "a": "상쾌함 · 기분 전환", "o": ["상쾌함 · 기분 전환", "기분 전환 · 행복", "깊은 안정 · 피부", "잠 · 진정"], "lvl": "매니아"}, {"cat": "싱글", "q": "'블랙페퍼'의 대표 키워드로 알맞은 건?", "a": "따뜻함 · 소화", "o": ["따뜻함 · 소화", "시원함 · 근육", "진정 · 마무리", "상쾌 · 힘줄"], "lvl": "매니아"}, {"cat": "싱글", "q": "'시베리안 퍼'의 대표 키워드로 알맞은 건?", "a": "안정 · 균형", "o": ["안정 · 균형", "정화 · 상쾌", "긴장 이완 · 집중", "밸런스 · 피부"], "lvl": "매니아"}, {"cat": "싱글", "q": "'하와이안 샌달우드'의 대표 키워드로 알맞은 건?", "a": "차분함 · 명상", "o": ["차분함 · 명상", "평온 · 안정", "시원함 · 근육", "식후 · 배"], "lvl": "매니아"}, {"cat": "싱글", "q": "'그린만다린'의 대표 키워드로 알맞은 건?", "a": "기분 전환 · 밝음", "o": ["기분 전환 · 밝음", "깊은 안정 · 피부", "청결 · 두피", "진정 · 회복"], "lvl": "매니아"}, {"cat": "싱글", "q": "'레몬 유칼립투스'의 대표 키워드로 알맞은 건?", "a": "상쾌 · 호흡", "o": ["상쾌 · 호흡", "저녁 · 균형", "청결 · 두피", "진정 · 피부"], "lvl": "입문"}, {"cat": "블렌드", "q": "'시트러스블리스'의 대표 키워드로 알맞은 건?", "a": "기분 전환 · 활력", "o": ["기분 전환 · 활력", "맑음 · 두피", "정화 · 붓기", "환절기 · 외출 후"], "lvl": "매니아"}, {"cat": "블렌드", "q": "'포기브'의 대표 키워드로 알맞은 건?", "a": "용서 · 내려놓기", "o": ["용서 · 내려놓기", "기분 전환 · 디퓨징", "상쾌 · 힘줄", "의욕 · 자신감"], "lvl": "매니아"}, {"cat": "블렌드", "q": "'치어'의 대표 키워드로 알맞은 건?", "a": "기분 전환 · 행복", "o": ["기분 전환 · 행복", "의욕 · 자신감", "평온 · 안정", "이완 · 근육"], "lvl": "매니아"}, {"cat": "블렌드", "q": "'모티베이트'의 대표 키워드로 알맞은 건?", "a": "의욕 · 자신감", "o": ["의욕 · 자신감", "마음 녹임 · 잠자리", "긴장 이완 · 집중", "이완 · 근육"], "lvl": "매니아"}, {"cat": "블렌드", "q": "'패션'의 대표 키워드로 알맞은 건?", "a": "열정 · 설렘", "o": ["열정 · 설렘", "코 · 공기", "피부 · 호흡", "깊은 안정 · 피부"], "lvl": "매니아"}, {"cat": "블렌드", "q": "'엘리베이션'의 대표 키워드로 알맞은 건?", "a": "기분 상승 · 활력", "o": ["기분 상승 · 활력", "맑음 · 두피", "안정 · 피부", "밸런스 · 피부"], "lvl": "매니아"}, {"cat": "블렌드", "q": "'피스 필'의 대표 키워드로 알맞은 건?", "a": "평온 · 안정", "o": ["평온 · 안정", "용서 · 내려놓기", "뿌리내림 · 상쾌", "잠 · 진정"], "lvl": "매니아"}, {"cat": "블렌드", "q": "'스테디'의 대표 키워드로 알맞은 건?", "a": "중심 잡기 · 차분함", "o": ["중심 잡기 · 차분함", "따뜻함 · 소화", "환절기 · 외출 후", "코 · 공기"], "lvl": "매니아"}, {"cat": "블렌드", "q": "'레스큐어'의 대표 키워드로 알맞은 건?", "a": "진정 · 회복", "o": ["진정 · 회복", "진정 · 마무리", "기분 상승 · 활력", "여성 밸런스"], "lvl": "매니아"}, {"cat": "블렌드", "q": "'카머'의 대표 키워드로 알맞은 건?", "a": "차분함 · 안정", "o": ["차분함 · 안정", "따뜻함 · 소화", "청결 · 두피", "기분 전환 · 디퓨징"], "lvl": "매니아"}, {"cat": "블렌드", "q": "'얼라인'의 대표 키워드로 알맞은 건?", "a": "균형 · 내면 정리", "o": ["균형 · 내면 정리", "차분함 · 안정", "근육 · 어깨", "기분 전환 · 활력"], "lvl": "매니아"}, {"cat": "블렌드", "q": "'퓨리파이'의 대표 키워드로 알맞은 건?", "a": "정화 · 상쾌", "o": ["정화 · 상쾌", "순한 진정 · 잠자리", "상쾌함 · 기분 전환", "잠 · 진정"], "lvl": "매니아"}, {"cat": "건기식", "q": "'평생활력 LLV 팩'은(는) 도테라에서 어느 분류일까요?", "a": "건기식", "o": ["건기식", "싱글", "블렌드", "스킨케어"], "lvl": "중급"}, {"cat": "건기식", "q": "'메타파워 5종 시스템'은(는) 도테라에서 어느 분류일까요?", "a": "건기식", "o": ["건기식", "싱글", "블렌드", "스킨케어"], "lvl": "중급"}, {"cat": "건기식", "q": "'피비 어시스트 3팩'은(는) 도테라에서 어느 분류일까요?", "a": "건기식", "o": ["건기식", "싱글", "블렌드", "스킨케어"], "lvl": "중급"}, {"cat": "건기식", "q": "'테라지 더블팩'은(는) 도테라에서 어느 분류일까요?", "a": "건기식", "o": ["건기식", "싱글", "블렌드", "스킨케어"], "lvl": "중급"}, {"cat": "건기식", "q": "'딥블루 액티브 60캡슐'은(는) 도테라에서 어느 분류일까요?", "a": "건기식", "o": ["건기식", "싱글", "블렌드", "스킨케어"], "lvl": "중급"}, {"cat": "블렌드", "q": "'딥블루'은(는) 도테라에서 어느 분류일까요?", "a": "블렌드", "o": ["블렌드", "싱글", "건기식", "스킨케어"], "lvl": "중급"}, {"cat": "블렌드", "q": "'다이제스트젠'은(는) 도테라에서 어느 분류일까요?", "a": "블렌드", "o": ["블렌드", "싱글", "건기식", "스킨케어"], "lvl": "중급"}, {"cat": "건기식", "q": "'지엑스 어시스트'은(는) 도테라에서 어느 분류일까요?", "a": "건기식", "o": ["건기식", "싱글", "블렌드", "스킨케어"], "lvl": "중급"}, {"cat": "건기식", "q": "'피비 어시스트'은(는) 도테라에서 어느 분류일까요?", "a": "건기식", "o": ["건기식", "싱글", "블렌드", "스킨케어"], "lvl": "중급"}, {"cat": "건기식", "q": "'테라지'은(는) 도테라에서 어느 분류일까요?", "a": "건기식", "o": ["건기식", "싱글", "블렌드", "스킨케어"], "lvl": "중급"}, {"cat": "건기식", "q": "'젠 컴플렉스'은(는) 도테라에서 어느 분류일까요?", "a": "건기식", "o": ["건기식", "싱글", "블렌드", "스킨케어"], "lvl": "중급"}, {"cat": "건기식", "q": "'젠제스트 타블렛'은(는) 도테라에서 어느 분류일까요?", "a": "건기식", "o": ["건기식", "싱글", "블렌드", "스킨케어"], "lvl": "중급"}, {"cat": "건기식", "q": "'이지에어 목캔디'은(는) 도테라에서 어느 분류일까요?", "a": "건기식", "o": ["건기식", "싱글", "블렌드", "스킨케어"], "lvl": "중급"}, {"cat": "블렌드", "q": "'이지에어'은(는) 도테라에서 어느 분류일까요?", "a": "블렌드", "o": ["블렌드", "싱글", "건기식", "스킨케어"], "lvl": "중급"}, {"cat": "건기식", "q": "'메타파워 어드밴티지'은(는) 도테라에서 어느 분류일까요?", "a": "건기식", "o": ["건기식", "싱글", "블렌드", "스킨케어"], "lvl": "중급"}, {"cat": "건기식", "q": "'메타파워 어시스트'은(는) 도테라에서 어느 분류일까요?", "a": "건기식", "o": ["건기식", "싱글", "블렌드", "스킨케어"], "lvl": "중급"}, {"cat": "건기식", "q": "'메타파워 비들렛 125캡슐'은(는) 도테라에서 어느 분류일까요?", "a": "건기식", "o": ["건기식", "싱글", "블렌드", "스킨케어"], "lvl": "중급"}, {"cat": "건기식", "q": "'메타파워 다이어트'은(는) 도테라에서 어느 분류일까요?", "a": "건기식", "o": ["건기식", "싱글", "블렌드", "스킨케어"], "lvl": "중급"}, {"cat": "블렌드", "q": "'메타파워'은(는) 도테라에서 어느 분류일까요?", "a": "블렌드", "o": ["블렌드", "싱글", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "건기식", "q": "'온가드 소프트젤'은(는) 도테라에서 어느 분류일까요?", "a": "건기식", "o": ["건기식", "싱글", "블렌드", "스킨케어"], "lvl": "중급"}, {"cat": "블렌드", "q": "'온가드'은(는) 도테라에서 어느 분류일까요?", "a": "블렌드", "o": ["블렌드", "싱글", "건기식", "스킨케어"], "lvl": "중급"}, {"cat": "블렌드", "q": "'어댑티브'은(는) 도테라에서 어느 분류일까요?", "a": "블렌드", "o": ["블렌드", "싱글", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "블렌드", "q": "'얼라인'은(는) 도테라에서 어느 분류일까요?", "a": "블렌드", "o": ["블렌드", "싱글", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "블렌드", "q": "'앵커'은(는) 도테라에서 어느 분류일까요?", "a": "블렌드", "o": ["블렌드", "싱글", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "블렌드", "q": "'어센드'은(는) 도테라에서 어느 분류일까요?", "a": "블렌드", "o": ["블렌드", "싱글", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "블렌드", "q": "'시트러스 블리스'은(는) 도테라에서 어느 분류일까요?", "a": "블렌드", "o": ["블렌드", "싱글", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "블렌드", "q": "'클리어리파이'은(는) 도테라에서 어느 분류일까요?", "a": "블렌드", "o": ["블렌드", "싱글", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "블렌드", "q": "'콘솔'은(는) 도테라에서 어느 분류일까요?", "a": "블렌드", "o": ["블렌드", "싱글", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "블렌드", "q": "'엘리베이트 에센스'은(는) 도테라에서 어느 분류일까요?", "a": "블렌드", "o": ["블렌드", "싱글", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "블렌드", "q": "'포기브'은(는) 도테라에서 어느 분류일까요?", "a": "블렌드", "o": ["블렌드", "싱글", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "블렌드", "q": "'패션'은(는) 도테라에서 어느 분류일까요?", "a": "블렌드", "o": ["블렌드", "싱글", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "블렌드", "q": "'패스트탠스'은(는) 도테라에서 어느 분류일까요?", "a": "블렌드", "o": ["블렌드", "싱글", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "블렌드", "q": "'피스 필'은(는) 도테라에서 어느 분류일까요?", "a": "블렌드", "o": ["블렌드", "싱글", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "블렌드", "q": "'살루벨 오일'은(는) 도테라에서 어느 분류일까요?", "a": "블렌드", "o": ["블렌드", "싱글", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "블렌드", "q": "'수퍼민트'은(는) 도테라에서 어느 분류일까요?", "a": "블렌드", "o": ["블렌드", "싱글", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "블렌드", "q": "'테라쉴드'은(는) 도테라에서 어느 분류일까요?", "a": "블렌드", "o": ["블렌드", "싱글", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "블렌드", "q": "'야로우 폼'은(는) 도테라에서 어느 분류일까요?", "a": "블렌드", "o": ["블렌드", "싱글", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "블렌드", "q": "'젠도크린'은(는) 도테라에서 어느 분류일까요?", "a": "블렌드", "o": ["블렌드", "싱글", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "블렌드", "q": "'아로마터치'은(는) 도테라에서 어느 분류일까요?", "a": "블렌드", "o": ["블렌드", "싱글", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "블렌드", "q": "'밸런스'은(는) 도테라에서 어느 분류일까요?", "a": "블렌드", "o": ["블렌드", "싱글", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "블렌드", "q": "'치어'은(는) 도테라에서 어느 분류일까요?", "a": "블렌드", "o": ["블렌드", "싱글", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "블렌드", "q": "'모티베이트'은(는) 도테라에서 어느 분류일까요?", "a": "블렌드", "o": ["블렌드", "싱글", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "블렌드", "q": "'퓨리파이'은(는) 도테라에서 어느 분류일까요?", "a": "블렌드", "o": ["블렌드", "싱글", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "블렌드", "q": "'세레니티'은(는) 도테라에서 어느 분류일까요?", "a": "블렌드", "o": ["블렌드", "싱글", "건기식", "스킨케어"], "lvl": "중급"}, {"cat": "싱글", "q": "'로즈 페탈'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "싱글", "q": "'아버비테'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "싱글", "q": "'바질'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "싱글", "q": "'베르가못'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "싱글", "q": "'블랙 페퍼'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "싱글", "q": "'블랙 스프루스'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "싱글", "q": "'시더우드'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "싱글", "q": "'시나몬 바크'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "싱글", "q": "'클래리 세이지'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "싱글", "q": "'클로브'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "싱글", "q": "'코파이바'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "싱글", "q": "'사이프레스'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "싱글", "q": "'유칼립투스'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "싱글", "q": "'프랑킨센스'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "중급"}, {"cat": "싱글", "q": "'로즈 제라늄'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "싱글", "q": "'진저'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "싱글", "q": "'자몽'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "싱글", "q": "'그린만다린'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "싱글", "q": "'하와이안 샌달우드'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "싱글", "q": "'헬리크리섬'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "싱글", "q": "'주니퍼 베리'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "싱글", "q": "'타임'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "싱글", "q": "'히노키'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "싱글", "q": "'라벤더'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "중급"}, {"cat": "싱글", "q": "'레몬'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "중급"}, {"cat": "싱글", "q": "'레몬 유칼립투스'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "중급"}, {"cat": "싱글", "q": "'레몬그라스'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "중급"}, {"cat": "싱글", "q": "'라임'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "싱글", "q": "'마다가스카르 바닐라'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "싱글", "q": "'마조람'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "싱글", "q": "'멜리사'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "싱글", "q": "'미르'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "싱글", "q": "'오레가노'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "중급"}, {"cat": "싱글", "q": "'파촐리'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "싱글", "q": "'페퍼민트'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "중급"}, {"cat": "싱글", "q": "'로만 캐모마일 오일'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "싱글", "q": "'로즈마리 오일'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "싱글", "q": "'시베리안 퍼 오일'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "싱글", "q": "'스피어민트 오일'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "싱글", "q": "'티트리'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "중급"}, {"cat": "싱글", "q": "'투메릭 오일'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "싱글", "q": "'베티버 오일'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "싱글", "q": "'오렌지 오일'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "중급"}, {"cat": "싱글", "q": "'윈터그린 오일'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "싱글", "q": "'일랑일랑 오일'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "싱글", "q": "'버치'은(는) 도테라에서 어느 분류일까요?", "a": "싱글", "o": ["싱글", "블렌드", "건기식", "스킨케어"], "lvl": "매니아"}, {"cat": "건기식", "q": "'알파 씨알에스 플러스'은(는) 도테라에서 어느 분류일까요?", "a": "건기식", "o": ["건기식", "싱글", "블렌드", "스킨케어"], "lvl": "중급"}, {"cat": "건기식", "q": "'씨피 소프트캡슐'은(는) 도테라에서 어느 분류일까요?", "a": "건기식", "o": ["건기식", "싱글", "블렌드", "스킨케어"], "lvl": "중급"}, {"cat": "건기식", "q": "'DDR Prime 소프트젤'은(는) 도테라에서 어느 분류일까요?", "a": "건기식", "o": ["건기식", "싱글", "블렌드", "스킨케어"], "lvl": "중급"}, {"cat": "건기식", "q": "'이오 메가 리퀴드'은(는) 도테라에서 어느 분류일까요?", "a": "건기식", "o": ["건기식", "싱글", "블렌드", "스킨케어"], "lvl": "중급"}, {"cat": "건기식", "q": "'마이크로플렉스 MVp 120 캡슐'은(는) 도테라에서 어느 분류일까요?", "a": "건기식", "o": ["건기식", "싱글", "블렌드", "스킨케어"], "lvl": "중급"}, {"cat": "건기식", "q": "'포스티엠 카시스'은(는) 도테라에서 어느 분류일까요?", "a": "건기식", "o": ["건기식", "싱글", "블렌드", "스킨케어"], "lvl": "중급"}, {"cat": "건기식", "q": "'프로테라 쉐이크 초콜릿맛'은(는) 도테라에서 어느 분류일까요?", "a": "건기식", "o": ["건기식", "싱글", "블렌드", "스킨케어"], "lvl": "중급"}, {"cat": "건기식", "q": "'프로테라 쉐이크'은(는) 도테라에서 어느 분류일까요?", "a": "건기식", "o": ["건기식", "싱글", "블렌드", "스킨케어"], "lvl": "중급"}, {"cat": "건기식", "q": "'세레니티 레스트풀 소프트젤'은(는) 도테라에서 어느 분류일까요?", "a": "건기식", "o": ["건기식", "싱글", "블렌드", "스킨케어"], "lvl": "중급"}, {"cat": "건기식", "q": "'트루 메모리 듀오'은(는) 도테라에서 어느 분류일까요?", "a": "건기식", "o": ["건기식", "싱글", "블렌드", "스킨케어"], "lvl": "중급"}, {"cat": "건기식", "q": "'트라이즈 60캡슐'은(는) 도테라에서 어느 분류일까요?", "a": "건기식", "o": ["건기식", "싱글", "블렌드", "스킨케어"], "lvl": "중급"}, {"cat": "건기식", "q": "'브이엠브이플러스'은(는) 도테라에서 어느 분류일까요?", "a": "건기식", "o": ["건기식", "싱글", "블렌드", "스킨케어"], "lvl": "중급"}, {"cat": "건기식", "q": "'우먼 에센셜 에스트로지 컴플렉스'은(는) 도테라에서 어느 분류일까요?", "a": "건기식", "o": ["건기식", "싱글", "블렌드", "스킨케어"], "lvl": "중급"}, {"cat": "건기식", "q": "'에센셜 오메가 120 캡슐'은(는) 도테라에서 어느 분류일까요?", "a": "건기식", "o": ["건기식", "싱글", "블렌드", "스킨케어"], "lvl": "중급"}];
+
+    const LS_NAME = "aroma_player_name";
+    const LS_LB = "aroma_speed50_lb";
+
+    let selCat = "전체";
+    let selLvl = "입문";
+    let selSec = 60;
+    let soundOn = true;
+    let audioCtx = null;
+
+    let timer = null, timeLeft = 30, score = 0, combo = 0, maxCombo = 0, right = 0, total = 0;
+    let queue = [], idx = 0, lock = false, wrongs = [];
+
+    // Sound helper
+    function tone(freq, dur = 0.08, type = "sine", vol = 0.075) {
+      if (!soundOn) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = type; o.frequency.value = freq;
+        g.gain.setValueAtTime(vol, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+    function sfxGood(c) { tone(520 + Math.min(c, 8) * 52, 0.08, "sine", 0.085); }
+    function sfxBad() { tone(185, 0.17, "sawtooth", 0.06); }
+    function sfxWin() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => tone(f, 0.15, "triangle", 0.09), i * 80)); }
+
+    $("soundToggle").onclick = () => {
+      soundOn = !soundOn;
+      $("soundToggle").textContent = soundOn ? "🔊" : "🔇";
+    };
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function escapeHTML(s) {
+      return String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function showPop(txt) {
+      const el = $("comboPop");
+      el.textContent = txt;
+      el.classList.remove("show");
+      void el.offsetWidth;
+      el.classList.add("show");
+    }
+
+    function launchConfetti() {
+      const colors = ["#3d6b52", "#b87333", "#d9a14a", "#6da384", "#e07a5f"];
+      for (let i = 0; i < 34; i++) {
+        const p = document.createElement("div");
+        p.className = "confetti-piece";
+        p.style.left = `${Math.random() * 100}vw`;
+        p.style.background = colors[i % colors.length];
+        p.style.animationDuration = `${1.3 + Math.random() * 1.2}s`;
+        p.style.animationDelay = `${Math.random() * 0.2}s`;
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 3000);
+      }
+    }
+
+    // Name persistence
+    $("playerName").value = localStorage.getItem(LS_NAME) || "";
+    $("playerName").addEventListener("input", () => {
+      localStorage.setItem(LS_NAME, $("playerName").value.trim().slice(0, 10));
+    });
+    function getName() {
+      return $("playerName").value.trim() || "익명 테라";
+    }
+
+    // Leaderboard
+    function loadLB() {
+      try {
+        const a = JSON.parse(localStorage.getItem(LS_LB) || "[]");
+        return Array.isArray(a) ? a : [];
+      } catch (e) { return []; }
+    }
+    function saveLB(entry) {
+      const arr = loadLB();
+      arr.push(entry);
+      arr.sort((a, b) => b.score - a.score || b.right - a.right);
+      const top10 = arr.slice(0, 10);
+      localStorage.setItem(LS_LB, JSON.stringify(top10));
+      return top10;
+    }
+    function renderLB(id) {
+      const arr = loadLB();
+      const el = $(id);
+      if (!arr.length) {
+        el.innerHTML = `<div class="lb-empty">아직 기록이 없어요! 첫 1등 주인공이 돼 봐 🏆</div>`;
+        return;
+      }
+      const medals = ["🥇", "🥈", "🥉"];
+      el.innerHTML = arr.map((r, i) => `
+        <div class="lb-row">
+          <div class="lb-rank">${medals[i] || i + 1}</div>
+          <div class="lb-name">${escapeHTML(r.name)}<span class="lb-sub">${r.cat} · ${r.sec}s</span></div>
+          <div class="lb-score">${r.score.toLocaleString()}점</div>
+        </div>
+      `).join("");
+    }
+
+    // Pills
+    $("lvlPills").querySelectorAll(".pill").forEach(btn => {
+      btn.onclick = () => {
+        $("lvlPills").querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selLvl = btn.dataset.lvl;
+      };
+    });
+    $("timePills").querySelectorAll(".pill").forEach(btn => {
+      btn.onclick = () => {
+        $("timePills").querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selSec = parseInt(btn.dataset.sec, 10);
+      };
+    });
+
+    function showView(v) {
+      ["lobbyView", "playView", "resultView"].forEach(id => $(id).classList.toggle("hidden", id !== v));
+    }
+
+    function stopTimer() {
+      if (timer) { clearInterval(timer); timer = null; }
+    }
+
+    function getPool() {
+      if (selLvl === "입문") return BANK.filter(q => q.lvl === "입문");
+      if (selLvl === "중급") return BANK.filter(q => q.lvl === "입문" || q.lvl === "중급");
+      return BANK;
+    }
+
+    function startGame() {
+      stopTimer();
+      const pool = getPool();
+      queue = shuffle(pool);
+      idx = 0; lock = false; wrongs = [];
+      timeLeft = selSec; score = 0; combo = 0; maxCombo = 0; right = 0; total = 0;
+
+      $("pTime").textContent = `${timeLeft}s`;
+      $("pTime").classList.remove("bad");
+      $("pScore").textContent = "0";
+      $("pCombo").textContent = "0";
+      $("pCombo").classList.remove("hot");
+      $("pRight").textContent = "0";
+      $("timerFill").style.width = "100%";
+      $("timerFill").classList.remove("danger");
+
+      showView("playView");
+      renderQ();
+
+      timer = setInterval(() => {
+        timeLeft--;
+        $("pTime").textContent = `${timeLeft}s`;
+        $("timerFill").style.width = `${Math.max(0, (timeLeft / selSec) * 100)}%`;
+        if (timeLeft <= 7) {
+          $("pTime").classList.add("bad");
+          $("timerFill").classList.add("danger");
+        }
+        if (timeLeft <= 0) finishGame();
+      }, 1000);
+    }
+
+    function renderQ() {
+      if (idx >= queue.length) {
+        queue = shuffle(getPool());
+        idx = 0;
+      }
+      const item = queue[idx++];
+      $("qCat").textContent = `${item.lvl} · ${item.cat}`;
+      $("qNum").textContent = `${total + 1}번 문제`;
+      $("qText").textContent = item.q;
+
+      const box = $("optsGrid");
+      box.innerHTML = "";
+      shuffle(item.o).forEach(opt => {
+        const b = document.createElement("button");
+        b.className = "opt-btn";
+        b.textContent = opt;
+        b.onclick = () => pick(b, opt, item, box);
+        box.appendChild(b);
+      });
+    }
+
+    function pick(btn, picked, item, box) {
+      if (lock || timeLeft <= 0) return;
+      lock = true;
+      total++;
+
+      if (picked === item.a) {
+        right++;
+        combo++;
+        if (combo > maxCombo) maxCombo = combo;
+        const pts = 100 + Math.min(combo - 1, 6) * 50;
+        const bonusSec = combo >= 3 ? 5 : 3;
+        score += pts;
+        timeLeft = Math.min(selSec + 30, timeLeft + bonusSec);
+        $("pTime").textContent = `${timeLeft}s`;
+        $("pTime").classList.toggle("bad", timeLeft <= 7);
+        $("timerFill").style.width = `${Math.min(100, Math.max(0, (timeLeft / selSec) * 100))}%`;
+        $("timerFill").classList.toggle("danger", timeLeft <= 7);
+        $("pScore").textContent = score.toLocaleString();
+        $("pCombo").textContent = String(combo);
+        $("pCombo").classList.toggle("hot", combo >= 2);
+        $("pRight").textContent = String(right);
+        btn.classList.add("correct");
+        sfxGood(combo);
+        showPop(combo >= 3 ? `🔥 +${pts}점 · +${bonusSec}초 (${combo}연속!)` : `+${pts}점 · +${bonusSec}초!`);
+        setTimeout(() => { lock = false; if (timeLeft > 0) renderQ(); }, 250);
+      } else {
+        combo = 0;
+        $("pCombo").textContent = "0";
+        $("pCombo").classList.remove("hot");
+        btn.classList.add("wrong");
+        wrongs.push({ q: item.q, a: item.a });
+        Array.from(box.children).forEach(c => {
+          if (c.textContent === item.a) c.classList.add("correct");
+        });
+        sfxBad();
+        setTimeout(() => { lock = false; if (timeLeft > 0) renderQ(); }, 560);
+      }
+    }
+
+    function finishGame() {
+      stopTimer();
+      const name = getName();
+      const top10 = saveLB({ name, score, right, total, cat: selLvl, sec: selSec });
+      const isNo1 = top10[0] && top10[0].name === name && top10[0].score === score && score > 0;
+      if (isNo1) launchConfetti();
+      sfxWin();
+
+      const target3 = selSec === 90 ? 2800 : 1800;
+      const target2 = selSec === 90 ? 1500 : 900;
+      const stars = score >= target3 ? "⭐⭐⭐" : score >= target2 ? "⭐⭐" : "⭐";
+
+      $("rStars").textContent = isNo1 ? "👑" : stars;
+      $("rTitle").textContent = isNo1 ? `${name} 1등 신기록!!` : "타임 오버!";
+      $("rMeta").textContent = `${name} · ${score.toLocaleString()}점 · ${right}/${total} 정답 · 최고 ${maxCombo}콤보`;
+
+      if (wrongs.length) {
+        $("wrongSection").classList.remove("hidden");
+        $("wrongCount").textContent = `${wrongs.length}문제`;
+        $("wrongList").innerHTML = wrongs.slice(0, 6).map(w => `
+          <div class="review-item">
+            <div class="review-q">${escapeHTML(w.q)}</div>
+            <div class="review-a">정답: ${escapeHTML(w.a)}</div>
+          </div>
+        `).join("");
+      } else {
+        $("wrongSection").classList.add("hidden");
+      }
+
+      renderLB("lbResult");
+      renderLB("lbLobby");
+      showView("resultView");
+    }
+
+    $("startBtn").onclick = startGame;
+    $("retryBtn").onclick = startGame;
+    $("homeBtn").onclick = () => { renderLB("lbLobby"); showView("lobbyView"); };
+    $("quitBtn").onclick = () => { stopTimer(); renderLB("lbLobby"); showView("lobbyView"); };
+
+    renderLB("lbLobby");
+
+    // ---------- STUDY ROOM ----------
+    const STUDY_DATA = [{"g": "기본", "ico": "💜", "n": "라벤더", "r": "수면 · 진정", "u": "자기 전 발바닥, 베개 옆 화장솜, 얼굴 세럼의 진정 성분, 두피 마사지", "t": "다른 오일 향이 강할 때 1방울 더하면 전체 향이 부드럽게 어우러져요.", "situations": ["숙면·불면: 잠들기 전 베개·발바닥·손목에 발라 편안하게 잠자리 준비", "화상·벌레 물린 곳: 살짝 데이거나 가려운 부위에 톡톡 발라 빠른 진정", "피부 트러블: 건조하고 예민한 피부나 면도·제모 뒤 로션에 섞어 진정", "두통·긴장: 관자놀이·뒷목에 부드럽게 문지르며 깊은 호흡", "입욕·세탁: 반신욕 소금이나 건조기 볼에 더해 은은하고 포근한 향기"], "pair": ["밸런스", "프랑킨센스", "티트리", "시더우드"], "blends_label": "라벤더가 들어간 블렌드", "blends": ["세레니티", "어댑티브", "아로마터치", "패스트탠스"], "papers": ["Complementary Therapies in Medicine (2021, 이중맹검 RCT, PMID 33905827): 불면증 폐경기 여성 35명 29일 흡입 → 입면 시간 단축·수면 효율 향상·열감 개선", "PubMed 파일럿 RCT (2025, PMID 41177368): 중년 성인 58명 하루 15분 7일 흡입 → 불안·피로·수면질 개선", "PubMed RCT (2018, PMID 29547610): 70명 비교 연구에서 라벤더군 특성 불안·수면질(PSQI) 유의한 개선"], "spec": "15mL · 31.5PV", "code": "30111409", "url": "https://shop.doterra.com/KR/ko_KR/shop/lavender-oil/", "cat2": "싱글"}, {"g": "기본", "ico": "🍋", "n": "레몬", "r": "해독 · 정화", "u": "아침 물 한 잔 루틴, 주방·욕실 홈케어, 집중 롤온의 보조, 디퓨징", "t": "향이 오래 남지 않아요. 블렌드의 마지막 한 방울로 넣으면 전체 향이 밝아집니다. 피부에 바른 날은 12시간 햇빛을 피하세요.", "situations": ["아침 물 한 잔: 기상 직후 미지근한 물에 1~2방울 떨어뜨려 상쾌한 해독 루틴", "기름때·주방 청소: 가스레인지·싱크대·도마·냉장고 냄새와 찌든 때 깔끔 정리", "스티커·끈끈이: 잘 안 떼어지는 라벨 자국에 묻혀 문지르면 쏙 지워져요", "공기 정화·집중: 오전 업무·공부할 때 디퓨저에 켜 두면 머리가 맑아져요", "과일·채소 세척: 헹굴 때 한 방울 더해 잔여물·냄새 없이 산뜻하게", "옷·텀블러: 얼룩이나 컵 속 물때·냄새 제거에 톡톡 활용"], "pair": ["페퍼민트", "온가드", "티트리", "로즈마리"], "blends_label": "레몬이 들어간 블렌드", "blends": ["이지에어", "퓨리파이", "메타파워", "시트러스 블리스"], "spec": "15mL · 15.75PV", "code": "30121409", "url": "https://shop.doterra.com/KR/ko_KR/shop/lemon-oil/", "cat2": "싱글"}, {"g": "기본", "ico": "🌿", "n": "페퍼민트", "r": "각성 · 쿨링 · 소화", "u": "오후 집중 루틴, 목덜미·관자 도포, 무거운 다리 마사지, 구강 상쾌 케어", "t": "향이 위로 올라가는 오일이에요. 다리에는 아래에서 위로, 머리에는 소량만.", "situations": ["운전·졸음: 손바닥에 한 방울 떨어뜨려 비빈 뒤 코끝에 대면 눈이 번쩍 떠져요", "두통·편두통: 관자놀이·뒷목에 살짝 발라 시원하게 긴장 풀기 (눈가 주의)", "열감·땀·더위: 더운 날 목 뒤·등에 적당량의 코코넛 오일과 발라 쿨링 케어", "입냄새·소화: 식후 물 한 모금에 살짝 가글하거나 속 답답할 때 배에 바르기", "운동·집중: 로즈마리·레몬과 디퓨징해 공부·업무 효율 확 끌어올리기"], "pair": ["레몬", "로즈마리", "이지에어", "딥블루"], "blends_label": "페퍼민트가 들어간 블렌드", "blends": ["이지에어", "다이제스트젠", "딥블루", "아로마터치", "패스트탠스", "메타파워"], "papers": ["EUMINZ® RCT (Zeitschrift für Phytotherapie, 2017, 211명): 긴장형 두통 국소 도포 시 전체 에피소드 통증 강도 유의한 감소(p=0.0088)", "Gastroenterology (2019, 이중맹검 RCT 190명, PMID 31470006): 장용성 페퍼민트 오일 8주 → 복통·불편감·과민성장증후군 중증도 개선"], "spec": "15mL · 28.5PV", "code": "30191409", "url": "https://shop.doterra.com/KR/ko_KR/shop/peppermint-oil/", "cat2": "싱글"}, {"g": "기본", "ico": "🌱", "n": "티트리", "r": "염증", "u": "두피 디톡스, 손발 상쾌 케어, 홈케어 스프레이, 구강 케어 블렌드", "t": "섞는 순간 향이 튀어 올라요. 라벤더나 레몬과 1:1로 두면 훨씬 부드러워집니다.", "situations": ["여드름·트러블: 뾰루지 난 부위에 면봉으로 톡 찍어 깔끔하게 진정", "무좀·발 냄새: 발가락 사이·발바닥·신발 속에 오레가노와 함께 케어", "비듬·두피 가려움: 쓰는 샴푸에 한 방울 섞어 마사지하며 두피 청정", "상처·가려움: 긁히거나 벌레 물린 곳에 라벤더와 레이어링해 빠르게 진정", "귀·목 컨디션: 환절기 예민할 때 귓바퀴 바깥·목선에 부드럽게 바르기", "빨래·청소: 욕실 곰팡이 신경 쓰이는 곳이나 행주 소독 스프레이로 활용"], "pair": ["라벤더", "레몬", "유칼립투스", "온가드"], "blends_label": "티트리가 들어간 블렌드", "blends": ["이지에어", "퓨리파이", "클리어리파이"], "papers": ["Indian J Dermatol Venereol Leprol (2007, 이중맹검 RCT, PMID 17314442): 경증~중등도 여드름 60명 45일 → 총 병변 수 3.55배·중증도 5.75배 개선", "PubMed 무좀 이중맹검 RCT (1992, PMID 1303075): 무좀 104명 → 가려움·각질·염증 증상 개선은 1% 톨나프테이트와 유사(균 자체 완전 제균은 위약과 큰 차이 없음)"], "spec": "15mL · 27.75PV", "code": "60209476", "url": "https://shop.doterra.com/KR/ko_KR/shop/tea-tree-melaleuca-oil/", "cat2": "싱글"}, {"g": "기본", "ico": "🌲", "n": "프랑킨센스", "r": "세포 재생", "u": "얼굴 세럼, 민감 부위 케어, 목·가슴 케어, 구강 케어, 마음이 무거울 때", "t": "적을수록 좋은 오일이에요. 15mL 병에 2방울이면 충분한 자리가 많습니다.", "situations": ["에너지 보호·명상: 하루 시작·마무리 때 정수리·손목·가슴에 발라 중심 잡기", "피부 재생·탄력: 매일 쓰는 크림·세럼에 한 방울 섞어 윤기·주름 케어", "오일 시너지: 다른 어떤 오일이든 먼저 바르거나 섞으면 흡수·효과가 깊어져요", "피로·컨디션: 지치는 날 혀 밑 한 방울이나 발바닥 마사지로 활력 보충", "두통·감정: 마음이 무겁고 복잡한 날 손바닥 향 흡입하며 천천히 호흡"], "pair": ["라벤더", "코파이바", "미르", "밸런스"], "blends_label": "프랑킨센스가 들어간 블렌드", "blends": ["밸런스", "패스트탠스", "살루벨 오일", "엘리베이트 에센스"], "papers": ["Biochimie Open (2017, PMID 29450138): 인간 피부 섬유아세포 실험(도테라 연구진 참여) → 염증·조직 재형성 지표(Collagen III·IP-10·ICAM-1) 조절 확인", "Pharmaceuticals 스코핑 리뷰 (2024, PMID 38794141): 임상 연구 29편 종합 → 건선·습진 등 피부 고민에서 프랑킨센스 기반 크림의 긍정적 결과 보고"], "spec": "15mL · 84.5PV", "code": "30071409", "url": "https://shop.doterra.com/KR/ko_KR/shop/frankincense-oil/", "cat2": "싱글"}, {"g": "기본", "ico": "🌿", "n": "오레가노", "r": "항균 · 정화", "u": "컨디션 저하: 발바닥에 적당량의 코코넛 오일에 충분히 희석해 바르기", "t": "", "situations": ["무좀 · 발톱: 티트리·적당량의 코코넛 오일에 충분히 희석해 발가락 사이·발톱 주변에 꼼꼼히 바르기", "장염 · 속 불편: 컨디션 확 떨어질 때 배와 발바닥에 코코넛 오일에 충분히 희석해 마사지 (지엑스 어시스트 함께 챙기기)", "티눈 · 사마귀: 주변 피부를 보호하면서 면봉 끝에 살짝 묻혀 해당 부위에만 콕 찍기", "환절기 면역: 오한·목 칼칼함 올 때 발바닥에 충분히 희석해 바르고 따뜻하게 쉬기", "요리 풍미: 파스타·토마토소스·고기 양념에 이쑤시개 끝으로 살짝만 더해 깊은 허브 향", "주방·신발장 정화: 물과 함께 정화 스프레이로 만들어 냄새·곰팡이 신경 쓰이는 곳에 칙칙", "주의: 자극이 강한 뜨거운 오일이라 피부엔 꼭 충분히 희석해서 사용해요"], "pair": ["온가드", "티트리", "레몬", "프랑킨센스"], "blends_label": "오레가노가 들어간 제품", "blends": ["지엑스 어시스트 (건기식)"], "papers": ["Frontiers in Cellular and Infection Microbiology (2020, PMID 33178620): 오일 65종 무좀균(Trichophyton·Microsporum) 실험에서 오레가노·시나몬 바크·타임·실란트로·DDR Prime이 1회 노출로 21일 완전 억제", "Nippon Ishinkin Gakkai Zasshi (2007, PMID 17287720): 42℃ 따뜻한 족욕과 오레가노 병행 시 무좀균 억제 농도가 8배 낮아짐", "Pharmaceuticals 리뷰 (2025, PMID 40006079): 주성분 카르바크롤·티몰의 항균·항진균 및 바이오필름 억제 작용 종합"], "spec": "15mL · 32.5PV", "code": "30181409", "url": "https://shop.doterra.com/KR/ko_KR/shop/oregano-oil/", "cat2": "싱글"}, {"g": "기본", "ico": "🛡️", "n": "온가드", "r": "면역", "u": "디퓨징: 계절 바뀔 때 거실·사무실에 하루 종일 켜 두기", "t": "", "situations": ["환절기 면역: 계절 바뀔 때 거실·사무실 디퓨저에 하루 종일 켜 두고 공간 케어", "외출 전·후: 발바닥에 적당량의 코코넛 오일에 충분히 희석해 바르거나 손에 문질러 보호", "구강 · 목: 미지근한 물에 한 방울 떨어뜨려 가글하면 목이 칼칼할 때 개운해요", "주방·욕실 청소: 레몬과 함께 물에 타 식탁·문손잡이·도마 다용도 스프레이", "세탁·건조: 젖은 빨래 헹굼이나 건조기 볼에 떨어뜨려 꿉꿉한 냄새 잡기", "주의: 시나몬 바크·클로브가 들어 피부엔 충분히 희석해서 사용해요"], "pair": ["레몬", "이지에어", "티트리", "오렌지"], "blends_label": "온가드에 들어간 오일", "blends": ["오렌지", "클로브", "시나몬 바크", "유칼립투스", "로즈마리"], "spec": "15mL · 36.9PV", "code": "31101409", "url": "https://shop.doterra.com/KR/ko_KR/shop/on-guard-oil/", "cat2": "블렌드"}, {"g": "기본", "ico": "🌬️", "n": "이지에어", "r": "호흡기", "u": "답답한 날: 가슴·목 쪽에 적당량의 코코넛 오일에 희석해 바르기", "t": "", "situations": ["코막힘·비염: 가슴·목·코 옆에 적당량의 코코넛 오일에 희석해 쓸어 주기", "밤새 디퓨징: 건조한 밤 침실 디퓨저에 켜 두고 편안하고 시원한 숨결", "마스크·손수건: 미세먼지·환절기 외출할 때 한 방울 떨어뜨려 개운하게 호흡", "스팀 아로마: 샤워할 때 욕실 바닥 구석에 1~2방울 떨어뜨려 사우나 느낌", "등산·러닝: 출발 전 가슴에 살짝 바르고 오르면 숨쉬기가 훨씬 시원해요"], "pair": ["온가드", "페퍼민트", "라벤더", "레몬"], "blends_label": "이지에어에 들어간 오일", "blends": ["월계수잎", "유칼립투스", "페퍼민트", "티트리", "레몬", "카다멈"], "spec": "15mL · 30.75PV", "code": "60200212", "url": "https://shop.doterra.com/KR/ko_KR/shop/easy-air-oil/", "cat2": "블렌드"}, {"g": "기본", "ico": "🍃", "n": "다이제스트젠", "r": "소화", "u": "식후·과식: 적당량의 코코넛 오일에 희석해 배를 시계 방향으로 쓸기", "t": "", "situations": ["과식·더부룩함: 식사 뒤 적당량의 코코넛 오일에 희석해 배를 시계 방향으로 쓸어 주기", "장염·배탈: 속이 불편하고 가스 찰 때 아랫배·발바닥에 부드럽게 마사지", "멀미·울렁거림: 차·배 타기 전 손목·배에 바르고 뚜껑 열어 향 맡기", "물 한 잔: 속이 무거운 날 따뜻한 물에 소량 더해 가볍게 마시기", "야식·회식 뒤: 테라지·젠제스트 타블렛과 같이 챙기면 다음 날이 편해요"], "pair": ["페퍼민트", "레몬", "진저"], "blends_label": "다이제스트젠에 들어간 오일", "blends": ["진저", "페퍼민트", "캐러웨이", "코리앤더", "아니스", "펜넬"], "spec": "15mL · 42.75PV", "code": "60215096", "url": "https://shop.doterra.com/KR/ko_KR/shop/digestzen-oil/", "cat2": "블렌드"}, {"g": "기본", "ico": "💪", "n": "딥블루", "r": "통증", "u": "등산·운동 뒤: 종아리·허벅지·어깨에 듬뿍 마사지", "t": "", "situations": ["등산·운동 뒤: 종아리·허벅지·무릎·어깨에 듬뿍 발라 뻐근함 풀기", "담·어깨 결림: 장시간 운전·컴퓨터 뒤 뭉친 뒷목과 승모근에 시원하게 도포", "손목·발바닥: 오래 걷거나 손 많이 쓴 날 자기 전 발바닥·허리에 톡톡", "깊은 케어: 코파이바를 먼저 바르고 딥블루를 덧바르면 한결 깊고 오래 가요", "발열·열감: 지친 날 발목·무릎 뒤쪽에 얇게 발라 쿨링감 느끼기"], "pair": ["코파이바", "아로마터치", "페퍼민트", "라벤더"], "blends_label": "딥블루에 들어간 오일", "blends": ["윈터그린", "캠퍼", "페퍼민트", "일랑일랑", "헬리크리섬", "블루탄지"], "spec": "5mL · 43.5PV", "code": "31051309", "url": "https://shop.doterra.com/KR/ko_KR/shop/deep-blue-oil/", "cat2": "블렌드"}, {"g": "기본", "ico": "🌙", "n": "세레니티", "r": "숙면", "u": "취침 전: 침실 디퓨저에 켜 두고 편안하게 눈 붙이기", "t": "", "situations": ["꿀잠 디퓨징: 잠들기 30분 전부터 침실에 켜 두고 포근한 밤 분위기", "뒤척임·스트레스: 목 뒤·손목·발바닥에 발라 긴장 풀고 차분하게 마무리", "예민한 밤: 세레니티 레스트풀 소프트젤과 함께 챙기면 숙면 루틴 완성", "반신욕·족욕: 따뜻한 물에 소금과 섞어 하루 피로를 부드럽게 녹이기", "아이·가족 밤 루틴: 발바닥 가볍게 마사지해 편안한 수면 습관 만들기"], "pair": ["밸런스", "라벤더", "프랑킨센스"], "blends_label": "세레니티에 들어간 오일", "blends": ["라벤더", "시더우드", "호우드", "일랑일랑", "마조람", "베티버", "바닐라"], "spec": "15mL · 44.25PV", "code": "60220993", "url": "https://shop.doterra.com/KR/ko_KR/shop/serenity-oil/", "cat2": "블렌드"}, {"g": "기본", "ico": "🍊", "n": "와일드 오렌지", "r": "기분 전환 · 활력", "u": "디퓨징, 두피 마사지, 아침 롤온, 레몬 대체용", "t": "레몬의 순한 대체재예요. 아이 방 디퓨징은 이쪽이 낫습니다.", "situations": ["아침 기분 전환: 일어나자마자 디퓨저에 켜서 집안을 밝고 상큼하게", "오후 무기력: 페퍼민트와 손바닥에 섞어 향 흡입하면 에너지가 확 살아요", "물·음료 풍미: 차가운 물이나 탄산수에 한 방울 더해 상큼한 오렌지 워터", "주방 탈취: 음식 냄새·쓰레기통 주변에 레몬과 함께 스프레이로 정리", "따뜻한 분위기: 손님 오는 날 시나몬·온가드와 디퓨징해 카페 같은 향"], "pair": ["시나몬 바크", "페퍼민트", "프랑킨센스", "밸런스"], "blends_label": "오렌지가 들어간 블렌드", "blends": ["온가드", "어댑티브", "시트러스 블리스", "엘리베이트 에센스", "메타파워"], "cat2": "싱글", "code": "30171409", "url": "https://shop.doterra.com/KR/ko_KR/shop/wild-orange-oil/", "spec": "15mL · 13.5PV"}, {"g": "오일", "ico": "🌳", "n": "밸런스", "r": "스트레스", "u": "자기 전 발바닥, 저녁 롤온, 마음이 분주한 날", "t": "라벤더보다 아래로 가라앉는 향이에요. 잠들기 30분 전이 가장 잘 맞습니다.", "mix": "밸런스 2 + 라벤더 2 + 코코넛 5방울 → 발바닥 숙면 루틴", "situations": ["일상 활용: 자기 전 발바닥", "일상 활용: 저녁 롤온", "일상 활용: 마음이 분주한 날", "자주 찾는 고민: 두통 · 긴장·편두통·생리 두통, 등이 결리고 뻐근할 때, 멍 들었을 때 · 가볍게 순환", "이런 때도 활용: 다한증 · 땀이 지나치게 많을 때, 담이 결릴 때 · 옆구리가 뻐근, 등 통증 · 등이 아플 때", "실전 팁: 라벤더보다 아래로 가라앉는 향이에요. 잠들기 30분 전이 가장 잘 맞습니다."], "spec": "15mL · 27.0PV", "code": "31011309", "url": "https://shop.doterra.com/KR/ko_KR/shop/balance-oil/", "cat2": "블렌드"}, {"g": "오일", "ico": "🥥", "n": "코코넛", "r": "희석 · 보습", "u": "모든 오일을 바르기 직전, 손바닥·발바닥·얼굴", "t": "500원 동전 크기가 오일 1~2방울을 희석하는 기준이에요. 겨울엔 손바닥 온기로 녹여 쓰세요.", "mix": "코코넛 오일 먼저, 에센셜 오일은 그 위에 → 이것이 도포 순서의 전부입니다", "situations": ["일상 활용: 모든 오일을 바르기 직전", "일상 활용: 손바닥·발바닥·얼굴", "자주 찾는 고민: 두통 · 긴장·편두통·생리 두통, 부종 · 붓기와 무거운 다리, 부신 · 만성 피로의 뿌리 돌보기", "이런 때도 활용: 슬림 마사지 · 셀룰라이트 오일, 다한증 · 땀이 지나치게 많을 때, 딸기코 · 코가 붉게, 딸꾹질 · 멈추지 않을 때", "실전 팁: 500원 동전 크기가 오일 1~2방울을 희석하는 기준이에요. 겨울엔 손바닥 온기로 녹여 쓰세요."], "spec": "115ml · 12.25PV", "code": "31641309", "url": "https://shop.doterra.com/KR/ko_KR/shop/fractionated-coconut-oil-115ml/", "cat2": "터치·키즈"}, {"g": "오일", "ico": "🫗", "n": "코파이바", "r": "염증 · 통증 · 진정", "u": "관절·근육 도포, 민감한 피부, 마음이 무거울 때", "t": "리셋 오일이에요. 블렌드의 마무리 한 방울로 자주 들어갑니다.", "mix": "코파이바 3 + 딥블루 5 + 코코넛 10mL → 관절·어깨 도포", "situations": ["일상 활용: 관절·근육 도포", "일상 활용: 민감한 피부", "일상 활용: 마음이 무거울 때", "자주 찾는 고민: 다리 떨림 · 저림 · 경련, 두통 · 긴장·편두통·생리 두통, 목구멍이 아플 때 · 따끔한 목", "이런 때도 활용: 다한증 · 땀이 지나치게 많을 때, 도장밥 · 화폐상 습진", "실전 팁: 리셋 오일이에요. 블렌드의 마무리 한 방울로 자주 들어갑니다."], "spec": "15mL · 45.75PV", "code": "60204619", "url": "https://shop.doterra.com/KR/ko_KR/shop/copaiba-oil/", "cat2": "싱글"}, {"g": "오일", "ico": "🌿", "n": "유칼립투스", "r": "호흡기 · 맑음", "u": "스팀 타월, 목·가슴 도포, 가래·기침 케어", "t": "", "mix": "유칼립투스 3 + 이지에어 3 + 코코넛 5mL → 목·가슴 도포", "situations": ["일상 활용: 스팀 타월", "일상 활용: 목·가슴 도포", "일상 활용: 가래·기침 케어", "이런 때도 활용: 동물에게 물렸을 때, 등 통증 · 등이 아플 때"], "spec": "15mL · 24.0PV", "code": "30061409", "url": "https://shop.doterra.com/KR/ko_KR/shop/eucalyptus-oil/", "cat2": "싱글"}, {"g": "오일", "ico": "🌱", "n": "로즈마리", "r": "집중 · 두피 · 모발", "u": "기억력·집중 도포, 기름진 두피 샴푸, 다리·목 마사지", "t": "머리와 두피의 오일이에요. 로즈마리·티트리·레몬 1:1:1은 상쾌 샴푸로 좋아요.", "mix": "로즈마리 2 + 페퍼민트 2 + 레몬 1 + 코코넛 5mL → 학습 도포", "situations": ["일상 활용: 기억력·집중 도포", "일상 활용: 기름진 두피 샴푸", "일상 활용: 다리·목 마사지", "자주 찾는 고민: 무좀 · 발가락 사이 케어, 무기력 · 아무것도 하기 싫을 때, 부신 · 만성 피로의 뿌리 돌보기", "이런 때도 활용: 다한증 · 땀이 지나치게 많을 때, 등 통증 · 등이 아플 때, 라임병 · 진드기 물림 후", "실전 팁: 머리와 두피의 오일이에요. 로즈마리·티트리·레몬 1:1:1은 상쾌 샴푸로 좋아요."], "spec": "15mL · 23.0PV", "code": "30201409", "url": "https://shop.doterra.com/KR/ko_KR/shop/rosemary-oil/", "cat2": "싱글"}, {"g": "오일", "ico": "🫚", "n": "진저", "r": "소화 · 순환", "u": "아랫배·명치 도포, 관절·골반 케어, 울렁거림 케어", "t": "따뜻한 오일이에요. 꼭 희석하고 바른 뒤 30분은 찬 곳에 있지 마세요.", "mix": "진저 2 + 다이제스트젠 5 + 코코넛 5mL → 배·손목 안쪽 도포", "situations": ["일상 활용: 아랫배·명치 도포", "일상 활용: 관절·골반 케어", "일상 활용: 울렁거림 케어", "자주 찾는 고민: 두통 · 긴장·편두통·생리 두통, 슬림 마사지 · 셀룰라이트 오일, 동상 · 살이 얼었을 때, 등 통증 · 등이 아플 때", "이런 때도 활용: 딸기코 · 코가 붉게, 딸꾹질 · 멈추지 않을 때, 레이노병 · 손가락이 하얗게, 멀미 · 메스꺼움", "실전 팁: 따뜻한 오일이에요. 꼭 희석하고 바른 뒤 30분은 찬 곳에 있지 마세요."], "spec": "15mL · 56.0PV", "code": "60216262", "url": "https://shop.doterra.com/KR/ko_KR/shop/ginger-oil/", "cat2": "싱글"}, {"g": "오일", "ico": "🫧", "n": "미르", "r": "구강 · 피부 재생", "u": "거친 피부 보디 버터, 가글 블렌드, 가래·목 케어", "t": "끈적이고 진한 오일이라 한두 방울이면 충분해요. 얼굴보다 구강·로션에 잘 맞습니다.", "mix": "미르 10 + 티트리 10 + 프랑킨센스 10 → 가글 원액 (1~2방울 희석)", "situations": ["일상 활용: 거친 피부 보디 버터", "일상 활용: 가글 블렌드", "일상 활용: 가래·목 케어", "자주 찾는 고민: 다리궤양 · 다리 상처 케어, 두드러기 · 발진 진정, 다이어트 · 체중 관리 루틴, 다한증 · 땀이 지나치게 많을 때", "이런 때도 활용: 단순포진 · 입가에 물집, 도장밥 · 화폐상 습진, 라임병 · 진드기 물림 후", "실전 팁: 끈적이고 진한 오일이라 한두 방울이면 충분해요. 얼굴보다 구강·로션에 잘 맞습니다."], "spec": "15mL · 68.25PV", "code": "30161409", "url": "https://shop.doterra.com/KR/ko_KR/shop/myrrh-oil/", "cat2": "싱글"}, {"g": "오일", "ico": "🌺", "n": "로즈제라늄", "r": "호르몬 · 피부", "u": "건조한 몸 보디 버터, 여성 하복부·척추 도포, 걱정 정리 발향", "t": "꽃향이 부드러워 여성 케어와 저녁 루틴에 자주 씁니다.", "mix": "로즈제라늄 3 + 라벤더 3 + 마조람 3 → 걱정 정리 발향", "situations": ["일상 활용: 건조한 몸 보디 버터", "일상 활용: 여성 하복부·척추 도포", "일상 활용: 걱정 정리 발향", "자주 찾는 고민: 슬림 마사지 · 셀룰라이트 오일, 도장밥 · 화폐상 습진", "이런 때도 활용: 등드름 · 등에 트러블, 림프 · 기능 증진과 순환, 모기 퇴치 스프레이, 모발 · 건성·손상·지성 케어", "실전 팁: 꽃향이 부드러워 여성 케어와 저녁 루틴에 자주 씁니다."], "spec": "15mL · 45.75PV", "code": "30091409", "url": "https://shop.doterra.com/KR/ko_KR/shop/geranium-oil/", "cat2": "싱글"}, {"g": "오일", "ico": "🌼", "n": "일랑일랑", "r": "호르몬 · 마음 안정", "u": "공포·놀람 인헤일러, 화가 치밀 때 도포, 저녁 하복부 도포", "t": "향이 풍성해요. 1~2방울만으로도 공간이 부드러워집니다.", "mix": "일랑일랑 5 + 와일드 오렌지 7 → 인헤일러·발향", "situations": ["일상 활용: 공포·놀람 인헤일러", "일상 활용: 화가 치밀 때 도포", "일상 활용: 저녁 하복부 도포", "자주 찾는 고민: 딸기코 · 코가 붉게, 모발 · 건성·손상·지성 케어, 모발 성장 · 성장세럼", "이런 때도 활용: 지루성 두피·비듬·가려움, 발기부전 · 남성 활력, 변비 · 배변이 힘들 때, 복부 경련 · 배가 쥐어짤 때", "실전 팁: 향이 풍성해요. 1~2방울만으로도 공간이 부드러워집니다."], "spec": "15mL · 49.75PV", "code": "30241409", "url": "https://shop.doterra.com/KR/ko_KR/shop/ylang-ylang-oil/", "cat2": "싱글"}, {"g": "오일", "ico": "🍃", "n": "마조람", "r": "근육 이완 · 수면", "u": "어깨·목 경직 도포, 쥐 나는 부위, 걱정 정리 발향", "t": "긴장된 근육을 녹여 주는 오일이에요. 마사지 전에 발라 주세요.", "mix": "마조람 3 + 아로마터치 4 + 와일드 오렌지 3 + 코코넛 5mL → 경직 도포", "situations": ["일상 활용: 어깨·목 경직 도포", "일상 활용: 쥐 나는 부위", "일상 활용: 걱정 정리 발향", "자주 찾는 고민: 다리 떨림 · 저림 · 경련, 등이 결리고 뻐근할 때", "이런 때도 활용: 부신 · 만성 피로의 뿌리 돌보기, 담이 결릴 때 · 옆구리가 뻐근", "실전 팁: 긴장된 근육을 녹여 주는 오일이에요. 마사지 전에 발라 주세요."], "spec": "15mL · 27.75PV", "code": "30141409", "url": "https://shop.doterra.com/KR/ko_KR/shop/marjoram-oil/", "cat2": "싱글"}, {"g": "오일", "ico": "🌙", "n": "클래리캄", "r": "여성 호르몬", "u": "여성 하복부·꼬리뼈 도포, 40대 이후 보조", "t": "여성 호르몬 밸런스를 위한 블렌드예요. 저녁 자기 전이 가장 잘 맞습니다.", "mix": "클래리캄 5 + 일랑일랑 2 + 로즈 터치 3 + 코코넛 5mL → 하복부 도포", "situations": ["일상 활용: 여성 하복부·꼬리뼈 도포", "일상 활용: 40대 이후 보조", "자주 찾는 고민: 두통 · 긴장·편두통·생리 두통, 목구멍이 아플 때 · 따끔한 목, 다이어트 · 체중 관리 루틴, 등 통증 · 등이 아플 때", "이런 때도 활용: 딸기코 · 코가 붉게, 발기부전 · 남성 활력, 뱃살(똥배) · 배만 볼록할 때, 뼈 통증 · 시린 뼈", "실전 팁: 여성 호르몬 밸런스를 위한 블렌드예요. 저녁 자기 전이 가장 잘 맞습니다."], "spec": "10mL · 36.25PV", "code": "60200379", "url": "https://shop.doterra.com/KR/ko_KR/shop/clarycalm-oil-roll-on/", "cat2": "터치·키즈"}, {"g": "오일", "ico": "🧘", "n": "어댑티브", "r": "스트레스 · 긴장 완화", "u": "발표·시험 전 긴장 도포, 불안·초조 인헤일러, 어깨 경직 케어", "t": "새로운 시작과 긴장을 다독이는 블렌드예요. 목 뒤·손목에 발라 주세요.", "mix": "어댑티브 4 + 밸런스 3 + 세레니티 2 + 라벤더 2 + 코코넛 5mL → 긴장 도포", "situations": ["일상 활용: 발표·시험 전 긴장 도포", "일상 활용: 불안·초조 인헤일러", "일상 활용: 어깨 경직 케어", "자주 찾는 고민: 다리 떨림 · 저림 · 경련, 두드러기 · 발진 진정, 두통 · 긴장·편두통·생리 두통", "이런 때도 활용: 섬망증 · 갑자기 헛갈릴 때, 수면(불면) · 잠이 안 올 때, 수험생 · 시험 전 집중과 긴장, 약물중독 · 약에 기대는 습관", "실전 팁: 새로운 시작과 긴장을 다독이는 블렌드예요. 목 뒤·손목에 발라 주세요."], "spec": "15mL · 50.5PV", "code": "60210190", "url": "https://shop.doterra.com/KR/ko_KR/shop/adaptiv-oil/", "cat2": "블렌드"}, {"g": "오일", "ico": "🌲", "n": "시더우드", "r": "숙면 · 두피 · 안정", "u": "자신감 도포, 거친 피부 보디 버터, 밤 베개·발바닥", "t": "나무 향으로 마음을 가라앉혀 줘요. 기침·수면 루틴에도 좋습니다.", "mix": "시더우드 5 + 주니퍼 베리 1 + 진저 2 + 라벤더 2 + 코코넛 5mL → 자신감 도포", "situations": ["일상 활용: 자신감 도포", "일상 활용: 거친 피부 보디 버터", "일상 활용: 밤 베개·발바닥", "자주 찾는 고민: 다한증 · 땀이 지나치게 많을 때, 딸기코 · 코가 붉게, 림프 · 기능 증진과 순환", "이런 때도 활용: 메니에르 증후군 · 어지럼과 이명, 모발 · 건성·손상·지성 케어, 모발 성장 · 성장세럼, 목이 쉬었을 때 · 목소리", "실전 팁: 나무 향으로 마음을 가라앉혀 줘요. 기침·수면 루틴에도 좋습니다."], "spec": "15mL · 19.0PV", "code": "49301309", "url": "https://shop.doterra.com/KR/ko_KR/shop/cedarwood-oil/", "cat2": "싱글"}, {"g": "오일", "ico": "🌳", "n": "사이프레스", "r": "순환 · 붓기", "u": "종아리·다리 도포, 손목·발목 힘줄 주변, 다리 마사지", "t": "아래로 흐르는 오일이에요. 다리에는 꼭 아래에서 위로 쓸어 올려요.", "mix": "사이프레스 3 + 페퍼민트 5 + 와일드 오렌지 5 + 코코넛 10mL → 다리 도포", "situations": ["일상 활용: 종아리·다리 도포", "일상 활용: 손목·발목 힘줄 주변", "일상 활용: 다리 마사지", "자주 찾는 고민: 다리 떨림 · 저림 · 경련, 부종 · 붓기와 무거운 다리, 비립종 · 눈가 작은 알갱이, 슬림 마사지 · 셀룰라이트 오일", "이런 때도 활용: 다한증 · 땀이 지나치게 많을 때, 담이 결릴 때 · 옆구리가 뻐근", "실전 팁: 아래로 흐르는 오일이에요. 다리에는 꼭 아래에서 위로 쓸어 올려요."], "spec": "15mL · 23.0PV", "code": "60210902", "url": "https://shop.doterra.com/KR/ko_KR/shop/cypress-oil/", "cat2": "싱글"}, {"g": "오일", "ico": "🫐", "n": "주니퍼 베리", "r": "해독 · 붓기 · 정화", "u": "관절·골반 도포, 자신감 도포, 붓는 느낌 보조", "t": "강한 오일이라 1~5방울만 써요. 꼭 희석하고 2주 이상 매일 쓰지 마세요.", "mix": "주니퍼 베리 1 + 시더우드 5 + 진저 2 + 라벤더 2 + 코코넛 5mL → 자신감 도포", "situations": ["일상 활용: 관절·골반 도포", "일상 활용: 자신감 도포", "일상 활용: 붓는 느낌 보조", "자주 찾는 고민: 부종 · 붓기와 무거운 다리, 비립종 · 눈가 작은 알갱이, 다이어트 · 체중 관리 루틴, 슬림 마사지 · 셀룰라이트 오일", "이런 때도 활용: 림프 · 기능 증진과 순환, 메니에르 증후군 · 어지럼과 이명", "실전 팁: 강한 오일이라 1~5방울만 써요. 꼭 희석하고 2주 이상 매일 쓰지 마세요."], "spec": "5mL · 25.25PV", "code": "49291409", "url": "https://shop.doterra.com/KR/ko_KR/shop/juniper-berry-oil/", "cat2": "싱글"}, {"g": "오일", "ico": "🌾", "n": "레몬그라스", "r": "근육 · 인대 · 순환", "u": "손목·발목 힘줄 주변, 콧물 케어, 공간 정리", "t": "레몬처럼 밝지만 조금 더 풀 향이에요. 피부에 바른 날은 햇빛을 피하세요.", "mix": "레몬그라스 1 + 마조람 1 + 사이프레스 1 + 아로마터치 2 + 코코넛 5mL → 힘줄 주변 도포", "situations": ["일상 활용: 손목·발목 힘줄 주변", "일상 활용: 콧물 케어", "일상 활용: 공간 정리", "자주 찾는 고민: 부종 · 붓기와 무거운 다리, 슬림 마사지 · 셀룰라이트 오일, 레이노병 · 손가락이 하얗게", "이런 때도 활용: 림프 · 기능 증진과 순환, 모기 퇴치 스프레이, 모발 · 건성·손상·지성 케어", "실전 팁: 레몬처럼 밝지만 조금 더 풀 향이에요. 피부에 바른 날은 햇빛을 피하세요."], "spec": "15mL · 15.75PV", "code": "30131409", "url": "https://shop.doterra.com/KR/ko_KR/shop/lemongrass-oil/", "cat2": "싱글"}, {"g": "오일", "ico": "🌼", "n": "로만 캐모마일", "r": "숙면 · 예민 진정", "u": "아이·예민한 피부 도포, 숙면 발향·베개, 예민한 마음 진정", "t": "사과처럼 달콤한 꽃향이에요. 아이와 예민한 피부에 특히 순하게 쓸 수 있습니다.", "mix": "로만 캐모마일 1 + 라벤더 2 + 코코넛 10mL → 아이·예민한 피부 도포", "situations": ["일상 활용: 아이·예민한 피부 도포", "일상 활용: 숙면 발향·베개", "일상 활용: 예민한 마음 진정", "자주 찾는 고민: 다리 떨림 · 저림 · 경련, 두드러기 · 발진 진정, 딸기코 · 코가 붉게", "이런 때도 활용: 루푸스(낭창) · 온몸이 아플 때, 섬망증 · 갑자기 헛갈릴 때", "실전 팁: 사과처럼 달콤한 꽃향이에요. 아이와 예민한 피부에 특히 순하게 쓸 수 있습니다."], "spec": "5mL · 57.0PV", "code": "30801409", "url": "https://shop.doterra.com/KR/ko_KR/shop/roman-chamomile-oil/", "cat2": "싱글"}, {"g": "오일", "ico": "🍊", "n": "베르가못", "r": "우울 · 스트레스 완화", "u": "걱정 정리 흉선 도포, 금연 인헤일러, 행복·발향", "t": "시트러스 중에서도 차분함을 함께 주는 오일이에요. 피부에 바른 날은 12시간 햇빛을 피하세요.", "mix": "베르가못 5 + 와일드 오렌지 5 → 기분 전환 발향", "situations": ["일상 활용: 걱정 정리 흉선 도포", "일상 활용: 금연 인헤일러", "일상 활용: 행복·발향", "자주 찾는 고민: 림프 · 기능 증진과 순환", "이런 때도 활용: 면역계 · 면역력 올리기, 모발 · 건성·손상·지성 케어, 목이 쉬었을 때 · 목소리, 발달장애 · 아이 발달이 느릴 때", "실전 팁: 시트러스 중에서도 차분함을 함께 주는 오일이에요. 피부에 바른 날은 12시간 햇빛을 피하세요."], "spec": "15mL · 42.75PV", "code": "60206403", "url": "https://shop.doterra.com/KR/ko_KR/shop/bergamot-oil/", "cat2": "싱글"}, {"g": "오일", "ico": "🌿", "n": "바질", "r": "집중 · 피로 회복", "u": "학습·기억 도포, 어깨·목 경직, 소화 루틴", "t": "머리를 맑게 하면서 긴장을 풀어 주는 오일이에요. 공부·집중 루틴에 잘 맞습니다.", "mix": "바질 2 + 로즈마리 2 + 페퍼민트 2 + 코코넛 5mL → 학습 도포", "situations": ["일상 활용: 학습·기억 도포", "일상 활용: 어깨·목 경직", "일상 활용: 소화 루틴", "자주 찾는 고민: 다리 떨림 · 저림 · 경련, 두통 · 긴장·편두통·생리 두통, 무좀 · 발가락 사이 케어", "이런 때도 활용: 부신 · 만성 피로의 뿌리 돌보기, 등 통증 · 등이 아플 때, 레이노병 · 손가락이 하얗게, 말라리아 · 모기 매개 열병", "실전 팁: 머리를 맑게 하면서 긴장을 풀어 주는 오일이에요. 공부·집중 루틴에 잘 맞습니다."], "spec": "15mL · 34.0PV", "code": "60206498", "url": "https://shop.doterra.com/KR/ko_KR/shop/basil-oil/", "cat2": "싱글"}, {"g": "오일", "ico": "🌱", "n": "타임", "r": "항균 · 면역 · 호흡", "u": "기침·가래 발향, 관절·근육 도포, 자신감 롤온", "t": "강한 오일이에요. 반드시 희석하고 2주 이상 매일 쓰지 마세요.", "mix": "타임 1 + 로즈마리 2 + 바질 2 + 페퍼민트 2 + 레몬 1 + 프랑킨센스 2 + 코코넛 5mL → 학습 도포", "situations": ["일상 활용: 기침·가래 발향", "일상 활용: 관절·근육 도포", "일상 활용: 자신감 롤온", "자주 찾는 고민: 두드러기 · 발진 진정, 부신 · 만성 피로의 뿌리 돌보기, 다한증 · 땀이 지나치게 많을 때", "이런 때도 활용: 동물에게 물렸을 때, 딸기코 · 코가 붉게, 라임병 · 진드기 물림 후", "실전 팁: 강한 오일이에요. 반드시 희석하고 2주 이상 매일 쓰지 마세요.", "주의: 자극이 강한 오일이라 피부엔 적당량의 코코넛 오일에 충분히 희석해요"], "spec": "15mL · 41.0PV", "code": "60223118", "url": "https://shop.doterra.com/KR/ko_KR/shop/thyme-oil/", "cat2": "싱글"}, {"g": "오일", "ico": "❄️", "n": "윈터그린", "r": "통증 · 근육 이완", "u": "관절·골반·근육 도포, 운동 후 케어", "t": "시원한 강한 오일이에요. 꼭 희석하고 상처·어린이에게는 쓰지 마세요.", "mix": "윈터그린 3 + 딥블루 3 + 투메릭 3 + 코코넛 5mL → 관절 도포", "situations": ["일상 활용: 관절·골반·근육 도포", "일상 활용: 운동 후 케어", "자주 찾는 고민: 등 통증 · 등이 아플 때, 지루성 두피·비듬·가려움", "이런 때도 활용: 발기부전 · 남성 활력, 뼈 재생 · 회복을 도울 때, 뼈 통증 · 시린 뼈, 뼈 부러짐 · 골절 부위 케어", "실전 팁: 시원한 강한 오일이에요. 꼭 희석하고 상처·어린이에게는 쓰지 마세요."], "spec": "15mL · 27.75PV", "code": "60206145", "url": "https://shop.doterra.com/KR/ko_KR/shop/wintergreen-oil/", "cat2": "싱글"}, {"g": "오일", "ico": "🌟", "n": "헬리크리섬", "r": "재생 · 멍 · 지혈", "u": "건조·거친 피부 보디 버터, 콧물·붉은기 진정, 관절 주변", "t": "피부 진정의 오일이에요. 비싼 만큼 한두 방울이면 충분합니다.", "mix": "헬리크리섬 2 + 라벤더 2 + 코코넛 5mL → 붉어지고 진정이 필요할 때", "situations": ["일상 활용: 건조·거친 피부 보디 버터", "일상 활용: 콧물·붉은기 진정", "일상 활용: 관절 주변", "자주 찾는 고민: 부종 · 붓기와 무거운 다리, 도장밥 · 화폐상 습진", "이런 때도 활용: 림프 · 기능 증진과 순환, 지루성 두피·비듬·가려움", "실전 팁: 피부 진정의 오일이에요. 비싼 만큼 한두 방울이면 충분합니다."], "spec": "5mL · 82.25PV", "code": "60204513", "url": "https://shop.doterra.com/KR/ko_KR/shop/helichrysum-oil/", "cat2": "싱글"}, {"g": "오일", "ico": "🌲", "n": "아버비테", "r": "정화 · 방충 · 면역", "u": "용서·내려놓기, 피부 진정, 공간 정리", "t": "상쾌한 나무 향으로 마음의 균형을 잡아 줘요. 피부가 예민하면 희석해 주세요.", "mix": "아버비테 2 + 라벤더 2 + 코코넛 5mL → 뿌리내림 도포", "situations": ["일상 활용: 용서·내려놓기", "일상 활용: 피부 진정", "일상 활용: 공간 정리", "실전 팁: 상쾌한 나무 향으로 마음의 균형을 잡아 줘요. 피부가 예민하면 희석해 주세요."], "spec": "5mL · 27.0PV", "code": "49361309", "url": "https://shop.doterra.com/KR/ko_KR/shop/arborvitae-oil/", "cat2": "싱글"}, {"g": "오일", "ico": "🪵", "n": "파촐리", "r": "피부 탄력 · 안정", "u": "건조한 몸 보디 버터, 걱정·불안 루틴, 골반·허리 도포", "t": "깊고 earthy한 향이에요. 한두 방울이면 오래 머뭅니다.", "mix": "파촐리 2 + 베티버 2 + 코코넛 10mL → 깊은 저녁 도포", "situations": ["일상 활용: 건조한 몸 보디 버터", "일상 활용: 걱정·불안 루틴", "일상 활용: 골반·허리 도포", "자주 찾는 고민: 다이어트 · 체중 관리 루틴, 슬림 마사지 · 셀룰라이트 오일, 다한증 · 땀이 지나치게 많을 때, 림프 · 기능 증진과 순환", "이런 때도 활용: 모기 퇴치 스프레이, 뱃살(똥배) · 배만 볼록할 때, 유혹·최음 향기 · 분위기 만들기, 셀룰라이트 · 피하지방·울퉁불퉁", "실전 팁: 깊고 earthy한 향이에요. 한두 방울이면 오래 머뭅니다."], "spec": "15mL · 38.75PV", "code": "60206460", "url": "https://shop.doterra.com/KR/ko_KR/shop/patchouli-oil/", "cat2": "싱글"}, {"g": "오일", "ico": "🟢", "n": "라임", "r": "정화 · 활력", "u": "기침 연고, 기분 전환 발향, 금연 인헤일러", "t": "레몬보다 톡 쏘는 시트러스예요. 피부에 바른 날은 햇빛을 피하세요.", "mix": "라임 1 + 레몬 1 + 로즈마리 1 + 프랑킨센스 8 + 마조람 8 + 핸드앤바디로션 30mL → 기침 연고", "situations": ["일상 활용: 기침 연고", "일상 활용: 기분 전환 발향", "일상 활용: 금연 인헤일러", "자주 찾는 고민: 다리 떨림 · 저림 · 경련, 부신 · 만성 피로의 뿌리 돌보기", "이런 때도 활용: 라임병 · 진드기 물림 후, 레이노병 · 손가락이 하얗게", "실전 팁: 레몬보다 톡 쏘는 시트러스예요. 피부에 바른 날은 햇빛을 피하세요."], "spec": "15mL · 19.0PV", "code": "60202177", "url": "https://shop.doterra.com/KR/ko_KR/shop/lime-oil/", "cat2": "싱글"}, {"g": "오일", "ico": "⚫", "n": "블랙페퍼", "r": "순환 · 소화", "u": "가스·복부 도포, 담배 땡길 때, 근육·관절 도포", "t": "따뜻한 향신료 오일이에요. 꼭 희석하고 소량만 사용하세요.", "mix": "블랙페퍼 1 + 마조람 3 + 페퍼민트 5 + 시나몬 바크 2 + 코코넛 5mL → 복부 도포", "situations": ["일상 활용: 가스·복부 도포", "일상 활용: 담배 땡길 때", "일상 활용: 근육·관절 도포", "자주 찾는 고민: 동상 · 살이 얼었을 때, 말라리아 · 모기 매개 열병, 면역계 · 면역력 올리기", "이런 때도 활용: 변비 · 배변이 힘들 때, 빈혈 · 어지럽고 핏기 없을 때, 뼈 부러짐 · 골절 부위 케어, 수족냉증 · 아랫배가 찰 때", "실전 팁: 따뜻한 향신료 오일이에요. 꼭 희석하고 소량만 사용하세요."], "spec": "5mL · 27.75PV", "code": "60202021", "url": "https://shop.doterra.com/KR/ko_KR/shop/black-pepper-oil/", "cat2": "싱글"}, {"g": "오일", "ico": "🌲", "n": "시베리안 퍼", "r": "호흡 · 안정", "u": "감정 균형 도포, 목·어깨 이완, 공간 정리", "t": "상쾌한 침엽수 향으로 감정의 균형을 도와줘요. 피부가 예민하면 희석해 주세요.", "mix": "시베리안 퍼 2 + 라벤더 2 + 코코넛 5mL → 목·어깨 이완 도포", "situations": ["일상 활용: 감정 균형 도포", "일상 활용: 목·어깨 이완", "일상 활용: 공간 정리", "자주 찾는 고민: 석회화 · 단단하게 뭉친 부위, 연골 재생 · 무릎이 시릴 때, 턱관절 염증 · 턱이 아플 때", "이런 때도 활용: 화병 · 쌓인 화가 몸으로, 발향 레시피 · 상황별 디퓨저, 인체 시스템별 오일·제품, 강박증 · 같은 생각이 반복될 때", "실전 팁: 상쾌한 침엽수 향으로 감정의 균형을 도와줘요. 피부가 예민하면 희석해 주세요."], "spec": "15mL · 25.25PV", "code": "60206400", "url": "https://shop.doterra.com/KR/ko_KR/shop/siberian-fir-oil/", "cat2": "싱글"}, {"g": "오일", "ico": "🪵", "n": "하와이안 샌달우드", "r": "피부 보습 · 명상", "u": "기억·집중 루틴, 목·호흡 케어, 밤 명상", "t": "깊고 차분한 나무 향이에요. 한두 방울이면 충분합니다.", "mix": "하와이안 샌달우드 2 + 라벤더 2 + 코코넛 10mL → 저녁 명상 도포", "situations": ["일상 활용: 기억·집중 루틴", "일상 활용: 목·호흡 케어", "일상 활용: 밤 명상", "실전 팁: 깊고 차분한 나무 향이에요. 한두 방울이면 충분합니다."], "spec": "5mL · 76.75PV", "code": "60202624", "url": "https://shop.doterra.com/KR/ko_KR/shop/hawaiian-sandalwood-oil/", "cat2": "싱글"}, {"g": "오일", "ico": "🍈", "n": "그린만다린", "r": "기분 전환 · 순한 시트러스", "u": "걱정 정리 흉선 도포, 행복·발향, 공간 청소", "t": "어린 감귤처럼 달콤하고 밝은 향이에요. 피부에 바른 날은 햇빛을 피하세요.", "mix": "그린만다린 4 + 레몬 3 + 베르가못 3 + 자몽 5 + 코코넛 5mL → 걱정 정리 도포", "situations": ["일상 활용: 걱정 정리 흉선 도포", "일상 활용: 행복·발향", "일상 활용: 공간 청소", "자주 찾는 고민: 두드러기 · 발진 진정, 여드름 · 트러블 케어, 음료 레시피 · 차·라떼·에이드, 발향 레시피 · 상황별 디퓨저", "이런 때도 활용: 싱글 오일 활용 목록, 감정 · 걱정이 많을 때, 감정 · 행복과 즐거움 충전", "실전 팁: 어린 감귤처럼 달콤하고 밝은 향이에요. 피부에 바른 날은 햇빛을 피하세요."], "spec": "15mL · 36.25PV", "code": "60207784", "url": "https://shop.doterra.com/KR/ko_KR/shop/green-mandarin-oil/", "cat2": "싱글"}, {"g": "오일", "ico": "🍋", "n": "레몬 유칼립투스", "r": "정화 · 방충 · 호흡", "u": "코·호흡 스팀, 상쾌한 공간 발향, 가렵고 예민한 피부 진정", "t": "유칼립투스보다 레몬처럼 밝고 순해요. 아이 방에는 너무 강하게 발향하지 마세요.", "mix": "레몬 유칼립투스 2 + 페퍼민트 1 + 코코넛 5mL → 가슴 상쾌 도포", "situations": ["일상 활용: 코·호흡 스팀", "일상 활용: 상쾌한 공간 발향", "일상 활용: 가렵고 예민한 피부 진정", "자주 찾는 고민: 다리 떨림 · 저림 · 경련, 두통 · 긴장·편두통·생리 두통", "이런 때도 활용: 무좀 · 발가락 사이 케어, 부종 · 붓기와 무거운 다리, 다이어트 · 체중 관리 루틴", "실전 팁: 유칼립투스보다 레몬처럼 밝고 순해요. 아이 방에는 너무 강하게 발향하지 마세요."], "spec": "15mL · 16.5PV", "code": "60210158", "url": "https://shop.doterra.com/KR/ko_KR/shop/lemon-eucalyptus-oil/", "cat2": "싱글"}, {"g": "오일", "ico": "🍹", "n": "시트러스블리스", "r": "활력", "u": "행복·설렘 발향, 남성 케어 도포, 집 청소 발향", "t": "여섯 가지 시트러스가 어우러진 밝은 블렌드예요. 바른 날은 12시간 햇빛을 피하세요.", "mix": "시트러스블리스 3 + 레몬 3 + 진저 5 + 자몽 5 + 와일드 오렌지 4 + 코코넛 10mL → 시트러스 도포", "situations": ["일상 활용: 행복·설렘 발향", "일상 활용: 남성 케어 도포", "일상 활용: 집 청소 발향", "자주 찾는 고민: 무기력 · 아무것도 하기 싫을 때, 식이장애 · 거식증·폭식증, 생리통 · 생리전 증후군", "이런 때도 활용: 난임 · 부부가 함께 돌보기, 신체적 피로 · 몸이 무거울 때, 발향 레시피 · 상황별 디퓨저, 블렌딩 오일 목록", "실전 팁: 여섯 가지 시트러스가 어우러진 밝은 블렌드예요. 바른 날은 12시간 햇빛을 피하세요."], "spec": "15mL · 25.25PV", "code": "60220991", "url": "https://shop.doterra.com/KR/ko_KR/shop/citrus-bliss-oil/", "cat2": "블렌드"}, {"g": "오일", "ico": "🕊", "n": "포기브", "r": "용서", "u": "화가 치밀 때 도포, 용서·내려놓기, 마음 정리", "t": "용서를 주제로 한 감정 블렌드예요. 콘솔·와일드 오렌지와 함께 쓰면 좋아요.", "mix": "포기브 5 + 콘솔 5 + 와일드 오렌지 5 + 코코넛 10mL → 가슴 중앙 도포", "situations": ["일상 활용: 화가 치밀 때 도포", "일상 활용: 용서·내려놓기", "일상 활용: 마음 정리", "자주 찾는 고민: 루푸스(낭창) · 온몸이 아플 때, 섬유근육통 · 온몸이 쑤실 때, 유혹·최음 향기 · 분위기 만들기, 식이장애 · 거식증·폭식증", "이런 때도 활용: 신경질 · 짜증이 올라올 때, 지루함 · 부부 관계의 권태, 통증 · 아픈 곳이 있을 때, 블렌딩 오일 목록", "실전 팁: 용서를 주제로 한 감정 블렌드예요. 콘솔·와일드 오렌지와 함께 쓰면 좋아요."], "spec": "5mL · 27.0PV", "code": "31751309", "url": "https://shop.doterra.com/KR/ko_KR/shop/doterra-forgive-oil/", "cat2": "블렌드"}, {"g": "오일", "ico": "🎉", "n": "치어", "r": "격려", "u": "슬프고 울적할 때 인헤일러, 행복 충전", "t": "상쾌하고 따뜻한 향으로 기분을 밝혀 주는 감정 블렌드예요.", "mix": "치어 7 + 콘솔 7 → 인헤일러·발향", "situations": ["일상 활용: 슬프고 울적할 때 인헤일러", "일상 활용: 행복 충전", "자주 찾는 고민: 루푸스(낭창) · 온몸이 아플 때, 섬유근육통 · 온몸이 쑤실 때, 유혹·최음 향기 · 분위기 만들기, 약물중독 · 약에 기대는 습관", "이런 때도 활용: 우울증 · 마음이 무거울 때, 조루 · 부부 관계 고민, 지루함 · 부부 관계의 권태, 통증 · 아픈 곳이 있을 때", "실전 팁: 상쾌하고 따뜻한 향으로 기분을 밝혀 주는 감정 블렌드예요."], "spec": "5mL · 30.75PV", "code": "60220995", "url": "https://shop.doterra.com/KR/ko_KR/shop/doterra-cheer-oil/", "cat2": "블렌드"}, {"g": "오일", "ico": "🔥", "n": "모티베이트", "r": "동기부여", "u": "자신감 충전, 아침 시작 루틴, 발표 전 기운", "t": "페퍼민트·바질·로즈마리 계열의 상쾌한 감정 블렌드예요.", "mix": "모티베이트 2 + 시더우드 2 + 코코넛 5mL → 자신감 도포", "situations": ["일상 활용: 자신감 충전", "일상 활용: 아침 시작 루틴", "일상 활용: 발표 전 기운", "자주 찾는 고민: 약물중독 · 약에 기대는 습관, 블렌딩 오일 목록, 감정 · 변화를 모색할 때", "실전 팁: 페퍼민트·바질·로즈마리 계열의 상쾌한 감정 블렌드예요."], "spec": "5mL · 27.75PV", "code": "60220997", "url": "https://shop.doterra.com/KR/ko_KR/shop/doterra-motivate-oil/", "cat2": "블렌드"}, {"g": "오일", "ico": "💫", "n": "패션", "r": "열정", "u": "행복·설렘 충전, 아침 기운, 설레는 날 발향", "t": "따뜻한 향신료 계열의 감정 블렌드예요. 한두 방울이면 충분합니다.", "mix": "패션 2 + 와일드 오렌지 2 + 코코넛 5mL → 손목·가슴 도포", "situations": ["일상 활용: 행복·설렘 충전", "일상 활용: 아침 기운", "일상 활용: 설레는 날 발향", "자주 찾는 고민: 유혹·최음 향기 · 분위기 만들기, 약물중독 · 약에 기대는 습관, 블렌딩 오일 목록, 감정 · 열정과 즐거움 충전", "실전 팁: 따뜻한 향신료 계열의 감정 블렌드예요. 한두 방울이면 충분합니다."], "spec": "5mL · 51.5PV", "code": "60220999", "url": "https://shop.doterra.com/KR/ko_KR/shop/doterra-passion-oil/", "cat2": "블렌드"}, {"g": "오일", "ico": "🌅", "n": "엘리베이트 에센스", "r": "기분 상승", "u": "행복·설렘 발향, 우울·울적할 때 기분 전환", "t": "밝고 활기찬 꽃·시트러스 블렌드예요. 아침에 발향하면 좋아요.", "mix": "엘리베이션 3 + 와일드 오렌지 3 → 기분 전환 발향", "situations": ["일상 활용: 행복·설렘 발향", "일상 활용: 우울·울적할 때 기분 전환", "실전 팁: 밝고 활기찬 꽃·시트러스 블렌드예요. 아침에 발향하면 좋아요.", "공간·마음: 디퓨저에 하루 종일 켜 두고 편안하게 향 맡기"], "spec": "15mL · 57.75PV", "code": "60224997", "url": "https://shop.doterra.com/KR/ko_KR/shop/elevate-essence-oil/", "cat2": "블렌드"}, {"g": "오일", "ico": "🕊", "n": "피스", "r": "평온", "u": "불안·걱정·두근거림, 발표 전 긴장, 잠자리 안정", "t": "베티버·라벤더·일랑일랑·프랑킨센스·마조람이 담긴 평온 블렌드예요.", "mix": "피스 필 5 + 밸런스 2 + 코코넛 5mL → 목·가슴 도포", "situations": ["일상 활용: 불안·걱정·두근거림", "일상 활용: 발표 전 긴장", "일상 활용: 잠자리 안정", "자주 찾는 고민: 발기부전 · 남성 활력, 비행기 불안 · 이륙 전 긴장, 수험생 · 시험 전 집중과 긴장, 트라우마 · 충격과 학대", "이런 때도 활용: 편타성 손상 · 목이 삐끗했을 때, 혼란 · 정신이 몽롱할 때, 화가 날 때 · 분노 조절, 발향 레시피 · 상황별 디퓨저", "실전 팁: 베티버·라벤더·일랑일랑·프랑킨센스·마조람이 담긴 평온 블렌드예요."], "cat2": "블렌드", "code": "31711309", "url": "https://shop.doterra.com/KR/ko_KR/shop/peacefeel-oil/", "spec": "5mL · 41.0PV"}, {"g": "오일", "ico": "⚓", "n": "스테디", "r": "중심 · 안정", "u": "불안·초조 인헤일러, 아이 마음 안정, 무대 전 긴장", "t": "흔들리는 마음을 가라앉히는 블렌드예요. 아이는 꼬리뼈와 목 뒤에 발라 주세요.", "mix": "스테디 5 + 어댑티브 5 + 세레니티 5 + 와일드 오렌지 5 + 스피어민트 5 → 인헤일러", "situations": ["일상 활용: 불안·초조 인헤일러", "일상 활용: 아이 마음 안정", "일상 활용: 무대 전 긴장", "자주 찾는 고민: 시차 피로 · 여행 후 시차 적응, 주의력결핍 · ADHD·ADD, 블렌딩 오일 목록, 감정 · 예민해졌을 때", "이런 때도 활용: 감정 · 평화와 불안", "실전 팁: 흔들리는 마음을 가라앉히는 블렌드예요. 아이는 꼬리뼈와 목 뒤에 발라 주세요."], "spec": "10mL · 21.25PV", "code": "60208747", "url": "https://shop.doterra.com/KR/ko_KR/shop/steady-roll-on-oil/", "cat2": "터치·키즈"}, {"g": "오일", "ico": "🆘", "n": "레스큐어", "r": "성장통 · 근육 진정", "u": "강한 긴장·불안, 아이 근육 경련·놀랐을 때", "t": "강한 긴장과 놀람을 다독이는 블렌드예요. 희석해 소량만 사용하세요.", "mix": "레스큐어 1~2방울 + 코코넛 5mL → 손목·가슴 도포", "situations": ["일상 활용: 강한 긴장·불안", "일상 활용: 아이 근육 경련·놀랐을 때", "자주 찾는 고민: 등이 결리고 뻐근할 때, 멍 들었을 때 · 가볍게 순환, 성장통 · 아이 다리가 아플 때, 블렌딩 오일 목록", "이런 때도 활용: 근육경련 · 자다가 쥐가 날 때", "실전 팁: 강한 긴장과 놀람을 다독이는 블렌드예요. 희석해 소량만 사용하세요."], "spec": "10mL · 21.25PV", "code": "60208746", "url": "https://shop.doterra.com/KR/ko_KR/shop/rescuer-roll-on-oil/", "cat2": "터치·키즈"}, {"g": "오일", "ico": "🌙", "n": "카머", "r": "어린이 수면 · 진정", "u": "걱정·긴장 인헤일러, 저녁 진정 루틴", "t": "부드러운 플로럴·허브향으로 마음을 진정시켜 주는 블렌드예요.", "mix": "카머 2 + 라벤더 2 + 코코넛 5mL → 손목·목 뒤 도포", "situations": ["일상 활용: 걱정·긴장 인헤일러", "일상 활용: 저녁 진정 루틴", "자주 찾는 고민: 블렌딩 오일 목록, 도테라 건강식품 라인업", "실전 팁: 부드러운 플로럴·허브향으로 마음을 진정시켜 주는 블렌드예요."], "spec": "10mL · 24.5PV", "code": "60208744", "url": "https://shop.doterra.com/KR/ko_KR/shop/calmer-roll-on-oil/", "cat2": "터치·키즈"}, {"g": "오일", "ico": "🧘", "n": "얼라인", "r": "집중 · 균형", "u": "마음 정리 루틴, 배·척추 도포, 명상", "t": "몸과 마음의 균형을 위한 블렌드예요. 배와 척추에 부드럽게 발라요.", "mix": "얼라인 2 + 베티버 1 + 코코넛 5mL → 아랫배 도포", "situations": ["일상 활용: 마음 정리 루틴", "일상 활용: 배·척추 도포", "자주 찾는 고민: 발향 레시피 · 상황별 디퓨저, 강박증 · 같은 생각이 반복될 때, 구순 고착증 · 입술이 붙는 느낌, 기억력 상실 · 기억이 사라질 때", "이런 때도 활용: 뇌염 · 뇌에 염증이 생겼을 때", "실전 팁: 몸과 마음의 균형을 위한 블렌드예요. 배와 척추에 부드럽게 발라요."], "spec": "5mL · 24.5PV", "code": "60207024", "url": "https://shop.doterra.com/KR/ko_KR/shop/align-oil/", "cat2": "블렌드"}, {"g": "오일", "ico": "🧽", "n": "퓨리파이", "r": "탈취 · 공간 정화", "u": "공기 정화 발향, 주방·욕실 청소, 상쾌한 룸 스프레이", "t": "레몬·라임·티트리 계열의 상쾌한 블렌드예요. 디퓨징과 청소에 잘 맞습니다.", "mix": "퓨리파이 3 + 레몬 3 + 물 200mL → 룸 스프레이", "situations": ["일상 활용: 공기 정화 발향", "일상 활용: 주방·욕실 청소", "일상 활용: 상쾌한 룸 스프레이", "실전 팁: 레몬·라임·티트리 계열의 상쾌한 블렌드예요. 디퓨징과 청소에 잘 맞습니다."], "spec": "15mL · 27.0PV", "code": "31061309", "url": "https://shop.doterra.com/KR/ko_KR/shop/purify-oil/", "cat2": "블렌드"}, {"g": "건기식", "ico": "📦", "n": "평생활력 LLV 팩", "r": "기초 영양 3종", "situations": ["구성: 알파 씨알에스 플러스 + 마이크로플렉스 MVp + 에센셜 오메가 3종 세트", "이런 분께: 피곤하고 기초 영양 밸런스를 한 번에 챙기고 싶은 분", "타이밍: 아침·저녁 식사 후 물과 함께 나눠 챙기면 속이 편안해요"], "pair": ["프랑킨센스", "레몬", "테라지"], "blends_label": "구성 3종", "blends": ["알파 씨알에스 플러스", "마이크로플렉스 MVp", "에센셜 오메가"], "spec": "86.0PV", "code": "60205388", "url": "https://shop.doterra.com/KR/ko_KR/shop/lifelong-vitality-pack/", "cat2": "건기식"}, {"g": "건기식", "ico": "⚡", "n": "알파 씨알에스 플러스", "r": "항산화 · 활력", "situations": ["핵심: LLV 3종 중 세포 활력·항산화를 담당하는 대표 캡슐", "이런 분께: 오후만 되면 방전되거나 체력이 예전 같지 않다고 느끼는 분", "타이밍: 아침·점심·저녁 식사와 함께 챙겨요"], "pair": ["프랑킨센스", "DDR Prime 소프트젤"], "blends_label": "함께 구성", "blends": ["평생활력 LLV 팩"], "spec": "89.25PV", "code": "60225421", "url": "https://shop.doterra.com/KR/ko_KR/shop/alpha-crs-plus/", "cat2": "건기식"}, {"g": "건기식", "ico": "🥦", "n": "마이크로플렉스 MVp 120 캡슐", "r": "비타민 · 미네랄", "situations": ["핵심: LLV 3종 중 일상 식단에서 놓치기 쉬운 비타민·미네랄 보충", "이런 분께: 바쁜 일상·외식 위주로 균형 잡힌 식사가 어려운 분", "타이밍: 식사 후 충분한 물과 함께"], "pair": ["에센셜 오메가 120 캡슐", "테라지"], "blends_label": "함께 구성", "blends": ["평생활력 LLV 팩"], "spec": "50.5PV", "code": "34321409", "url": "https://shop.doterra.com/KR/ko_KR/shop/microplex-mvp/", "cat2": "건기식"}, {"g": "건기식", "ico": "🐟", "n": "에센셜 오메가 120 캡슐", "r": "오메가-3 · 혈행", "situations": ["핵심: LLV 3종 중 혈행·눈·두뇌 건강을 돕는 오메가-3 복합", "이런 분께: 생선 섭취가 적거나 컴퓨터·폰 사용이 많은 분", "타이밍: 식사 직후 섭취하면 흡수·목넘김이 편해요"], "pair": ["프랑킨센스", "레몬"], "blends_label": "함께 구성", "blends": ["평생활력 LLV 팩"], "spec": "65.75PV", "code": "34311409", "url": "https://shop.doterra.com/KR/ko_KR/shop/xeo-mega/", "cat2": "건기식"}, {"g": "건기식", "ico": "🧬", "n": "DDR Prime 소프트젤", "r": "세포 건강 · 항산화", "situations": ["핵심: 프랑킨센스·와일드 오렌지·타임·클로브·서머 세이보리 등 블렌드 소프트젤", "이런 분께: 몸의 전반적인 컨디션과 세포 건강을 챙기고 싶은 분", "타이밍: 아침·저녁 식사와 함께 꾸준히"], "pair": ["프랑킨센스", "평생활력 LLV 팩"], "blends_label": "주요 오일", "blends": ["프랑킨센스", "와일드 오렌지", "레몬그라스", "타임", "클로브"], "spec": "61.0PV", "code": "60230404", "url": "https://shop.doterra.com/KR/ko_KR/shop/ddr-prime-softgels/", "cat2": "건기식"}, {"g": "건기식", "ico": "🫶", "n": "씨피 소프트캡슐", "r": "진정 · 일상 안정", "situations": ["핵심: 코파이바 에센셜 오일을 간편하게 삼켜 챙기는 소프트캡슐", "이런 분께: 긴장·피곤·불편감이 잦아 속부터 차분하게 챙기고 싶은 분", "타이밍: 필요할 때 물과 함께 간편하게"], "pair": ["코파이바", "딥블루", "프랑킨센스"], "blends_label": "함께 쓰면 좋은 오일", "blends": ["딥블루", "세레니티", "라벤더"], "spec": "39.0PV", "code": "60209328", "url": "https://shop.doterra.com/KR/ko_KR/shop/cp-soft-capsule/", "cat2": "건기식"}, {"g": "건기식", "ico": "🥗", "n": "테라지", "r": "소화 효소", "situations": ["핵심: 음식물 분해를 돕는 소화 효소 복합 건기식", "이런 분께: 식사 뒤 더부룩하고 가스가 차거나 속이 무거운 분", "타이밍: 식사 직전이나 식사 중·직후 물과 함께"], "pair": ["다이제스트젠", "피비 어시스트"], "blends_label": "소화 3종 루틴", "blends": ["다이제스트젠", "테라지", "피비 어시스트"], "spec": "35.0PV", "code": "60206793", "url": "https://shop.doterra.com/KR/ko_KR/shop/terrazaim/", "cat2": "건기식"}, {"g": "건기식", "ico": "😋", "n": "젠제스트 타블렛", "r": "식후 간편 소화", "situations": ["핵심: 다이제스트젠 오일을 씹어 먹는 츄어블 타블렛 형태", "이런 분께: 외식·여행·모임 뒤 물 없이 바로 속을 달래고 싶은 분", "타이밍: 식사 후나 속이 불편할 때 천천히 씹어서"], "pair": ["다이제스트젠", "페퍼민트"], "blends_label": "휴대 짝꿍", "blends": ["테라지", "다이제스트젠"], "spec": "100정 · 13.75PV", "code": "60219698", "url": "https://shop.doterra.com/KR/ko_KR/shop/zengest-tablets/", "cat2": "건기식"}, {"g": "건기식", "ico": "🦠", "n": "피비 어시스트", "r": "유산균 · 장 건강", "situations": ["핵심: 장내 환경을 든든하게 채워 주는 유산균", "이런 분께: 장 컨디션·배변 리듬을 꾸준히 관리하고 싶은 분", "타이밍: 지엑스 어시스트로 정리한 뒤 이어서 챙기면 더욱 깔끔해요"], "pair": ["지엑스 어시스트", "테라지"], "blends_label": "장 관리 2단계", "blends": ["지엑스 어시스트", "피비 어시스트"], "spec": "60g · 32.0PV", "code": "60203506", "url": "https://shop.doterra.com/KR/ko_KR/shop/pb-assist/", "cat2": "건기식"}, {"g": "건기식", "ico": "🧹", "n": "지엑스 어시스트", "r": "장 클렌즈", "situations": ["핵심: 오레가노·티트리·레몬·레몬그라스·페퍼민트·타임이 담긴 클렌즈 소프트젤", "이런 분께: 유산균 먹기 전에 장 환경을 먼저 깔끔하게 비우고 싶은 분", "타이밍: 짧은 집중 기간 동안 식사와 함께"], "pair": ["피비 어시스트", "테라지"], "blends_label": "장 관리 2단계", "blends": ["지엑스 어시스트", "피비 어시스트"], "spec": "27.25PV", "code": "60222879", "url": "https://shop.doterra.com/KR/ko_KR/shop/gx-assist-softgels/", "cat2": "건기식"}, {"g": "건기식", "ico": "🌙", "n": "세레니티 레스트풀 소프트젤", "r": "숙면", "situations": ["핵심: 라벤더와 식물 성분을 담아 편안한 밤을 돕는 소프트젤", "이런 분께: 뒤척이거나 자고 일어나도 개운하지 않은 분", "타이밍: 취침 전 물과 함께 챙기고 세레니티 디퓨징 곁들이기"], "pair": ["세레니티", "라벤더", "밸런스"], "blends_label": "꿀잠 짝꿍", "blends": ["세레니티", "밸런스"], "spec": "21.0PV", "code": "60202953", "url": "https://shop.doterra.com/KR/ko_KR/shop/serenity-restful-softgels/", "cat2": "건기식"}, {"g": "건기식", "ico": "🛡️", "n": "온가드 소프트젤", "r": "면역", "situations": ["핵심: 온가드 오일에 블랙페퍼·오레가노·멜리사까지 더한 보호 소프트젤", "이런 분께: 환절기·출장·사람 많은 곳 갈 때 든든하게 챙기고 싶은 분", "타이밍: 컨디션 챙길 때나 계절 바뀔 때 물과 함께"], "pair": ["온가드", "이지에어 목캔디"], "blends_label": "함께 쓰면 좋아요", "blends": ["온가드", "이지에어"], "spec": "25.0PV", "code": "60203830", "url": "https://shop.doterra.com/KR/ko_KR/shop/onguard-softgels/", "cat2": "건기식"}, {"g": "건기식", "ico": "🍬", "n": "이지에어 목캔디", "r": "목 · 호흡기", "situations": ["핵심: 레몬·페퍼민트·유칼립투스·타임·카다멈 등 시원한 허브 캔디", "이런 분께: 강의·운전·등산·환절기에 목이 칼칼하고 답답할 때", "타이밍: 차·가방·주머니에 두고 필요할 때 쏙"], "pair": ["이지에어", "페퍼민트"], "blends_label": "호흡기 짝꿍", "blends": ["이지에어", "온가드 소프트젤"], "spec": "12.0PV", "code": "35461409", "url": "https://shop.doterra.com/KR/ko_KR/shop/easy-air-drops/", "cat2": "건기식"}, {"g": "건기식", "ico": "🔥", "n": "메타파워 어드밴티지", "r": "활력 · 콜라겐", "situations": ["핵심: 콜라겐과 메타파워 블렌드가 담긴 파우더 타입 건기식", "이런 분께: 대사·활력·피부 탄력을 한 번에 챙기고 싶은 분", "타이밍: 찬물이나 미지근한 물에 타서 아침에 한 포"], "pair": ["메타파워 어시스트", "레몬"], "blends_label": "메타파워 라인", "blends": ["메타파워 어시스트", "메타파워 비들렛 125캡슐"], "spec": "83.75PV", "code": "60224138", "url": "https://shop.doterra.com/KR/ko_KR/shop/metapwr-advantage/", "cat2": "건기식"}, {"g": "건기식", "ico": "⚖️", "n": "메타파워 어시스트", "r": "혈당 · 대사", "situations": ["핵심: 뽕나무 잎 추출물·메타파워 블렌드 조합으로 식후 혈당 관리", "이런 분께: 밥·빵·면 등 탄수화물 식사가 잦은 분", "타이밍: 가장 든든하게 먹는 식사 직전(점심·저녁) 물과 함께"], "pair": ["메타파워 어드밴티지", "테라지"], "blends_label": "메타파워 라인", "blends": ["메타파워 어드밴티지", "메타파워 다이어트"], "spec": "32.75PV", "code": "60224010", "url": "https://shop.doterra.com/KR/ko_KR/shop/metapwr-assist/", "cat2": "건기식"}, {"g": "건기식", "ico": "🏃‍♀️", "n": "메타파워 다이어트", "r": "체지방 · 대사", "situations": ["핵심: 메타파워 라인 중 체지방 관리에 초점을 맞춘 제품", "이런 분께: 뱃살·체중 관리와 식습관 루틴을 같이 잡고 싶은 분", "타이밍: 저녁 식단 조절·걷기 루틴과 함께 꾸준히"], "pair": ["메타파워 어시스트", "메타파워 어드밴티지"], "blends_label": "메타파워 라인", "blends": ["메타파워 어시스트", "메타파워 어드밴티지"], "spec": "33.75PV", "code": "60232275", "url": "https://shop.doterra.com/KR/ko_KR/shop/metapower-diet/", "cat2": "건기식"}, {"g": "건기식", "ico": "✨", "n": "메타파워 비들렛 125캡슐", "r": "휴대용 · 입가심", "situations": ["핵심: 메타파워 오일을 한 알 크기로 톡 터뜨려 먹는 초미니 비들렛", "이런 분께: 오후 간식 생각날 때·운전 중 상쾌함이 필요할 때", "타이밍: 파우치에 쏙 넣어 두고 수시로 1알"], "pair": ["페퍼민트", "레몬"], "blends_label": "메타파워 라인", "blends": ["메타파워 어드밴티지", "메타파워 어시스트"], "spec": "19.0PV", "code": "60221069", "url": "https://shop.doterra.com/KR/ko_KR/shop/metapwr-beadlets/", "cat2": "건기식"}, {"g": "건기식", "ico": "💪", "n": "딥블루 액티브 60캡슐", "r": "관절 · 통증", "situations": ["핵심: 활동 많은 날 속부터 관절·불편감을 챙기는 전용 캡슐", "이런 분께: 등산·운동·오래 서 있는 일로 무릎·어깨가 자주 뻐근한 분", "타이밍: 식사와 함께 챙기고 바르는 딥블루를 겉에 더하기"], "pair": ["딥블루", "코파이바", "씨피 소프트캡슐"], "blends_label": "통증 짝꿍", "blends": ["딥블루", "씨피 소프트캡슐"], "spec": "63.0PV", "code": "34361409", "url": "https://shop.doterra.com/KR/ko_KR/shop/deep-blue-active/", "cat2": "건기식"}, {"g": "건기식", "ico": "🌸", "n": "우먼 에센셜 에스트로지 컴플렉스", "r": "여성 갱년기 · 밸런스", "situations": ["핵심: 백수오·속단·당귀 등 에스트로지 기반 여성 건강 전용 건기식", "이런 분께: 40~50대 갱년기·컨디션 변화가 고민인 분", "타이밍: 매일 일정한 시간에 꾸준히 챙겨요"], "pair": ["클래리캄", "로즈제라늄", "세레니티"], "blends_label": "여성 짝꿍", "blends": ["클래리캄", "평생활력 LLV 팩"], "spec": "40.0PV", "code": "60223951", "url": "https://shop.doterra.com/KR/ko_KR/shop/women-essential-estrog-complex/", "cat2": "건기식"}, {"g": "건기식", "ico": "🤧", "n": "트라이즈 60캡슐", "r": "환절기 · 코", "situations": ["핵심: 레몬·라벤더·페퍼민트 조합으로 계절 변화에 예민할 때 챙기는 소프트젤", "이런 분께: 꽃가루·환절기만 되면 코·목이 불편해지는 분", "타이밍: 계절 바뀌기 전부터 미리 하루 루틴으로"], "pair": ["이지에어", "라벤더", "레몬", "페퍼민트"], "blends_label": "함께 쓰면 좋아요", "blends": ["이지에어", "이지에어 목캔디"], "spec": "25.0PV", "code": "60207910", "url": "https://shop.doterra.com/KR/ko_KR/shop/triease-softgel/", "cat2": "건기식"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "스포이드 공병 10mL (10개입)", "r": "홈케어 · 부자재", "spec": "10mL · 0.0PV", "code": "60233755", "situations": ["분류: 홈케어 · 부자재 (10mL · 0.0PV)", "제품번호: 60233755", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/10ml-amber-glass-dropper-bottle/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "4 캡 스티커", "r": "홈케어 · 부자재", "spec": "0.0PV", "code": "43261309", "situations": ["분류: 홈케어 · 부자재 (0.0PV)", "제품번호: 43261309", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/4-oil-cap-sticker/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "스포이드 공병 5mL (10개입)", "r": "홈케어 · 부자재", "spec": "0.0PV", "code": "60233756", "situations": ["분류: 홈케어 · 부자재 (0.0PV)", "제품번호: 60233756", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/5ml-amber-glass-dropper-bottle/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "롤볼 10ml 6팩", "r": "홈케어 · 부자재", "spec": "0.0PV", "code": "60212192", "situations": ["분류: 홈케어 · 부자재 (0.0PV)", "제품번호: 60212192", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/amber-roll-on-10ml-bottles-6pk/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "캡스티커 — 영어", "r": "홈케어 · 부자재", "spec": "1개 · 0.0PV", "code": "47030009", "situations": ["분류: 홈케어 · 부자재 (1개 · 0.0PV)", "제품번호: 47030009", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/english-cap-stickers/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "캡스티커 — 한국어", "r": "홈케어 · 부자재", "spec": "1개 · 0.0PV", "code": "60201339", "situations": ["분류: 홈케어 · 부자재 (1개 · 0.0PV)", "제품번호: 60201339", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/korean-cap-stickers/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "클램쉘 멀티백", "r": "홈케어 · 부자재", "spec": "0.0PV", "code": "60224518", "situations": ["분류: 홈케어 · 부자재 (0.0PV)", "제품번호: 60224518", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/clamshell-multi-bag/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "커팅 엣지(Cutting Edge) 오일 스탠드", "r": "홈케어 · 부자재", "spec": "0.0PV", "code": "60222846", "situations": ["분류: 홈케어 · 부자재 (0.0PV)", "제품번호: 60222846", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/cutting-edge-oil-stand/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "2027 도테라 데스크 캘린더", "r": "홈케어 · 부자재", "spec": "0.0PV", "code": "60203641", "situations": ["분류: 홈케어 · 부자재 (0.0PV)", "제품번호: 60203641", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/doterra-calendar/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "이지 캐리 오일 캐리어", "r": "홈케어 · 부자재", "spec": "0.0PV", "code": "60227523", "situations": ["분류: 홈케어 · 부자재 (0.0PV)", "제품번호: 60227523", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/essential-oil-carrying-case/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "유리병 스프레이", "r": "홈케어 · 부자재", "spec": "50mL · 0.0PV", "code": "41221309", "situations": ["분류: 홈케어 · 부자재 (50mL · 0.0PV)", "제품번호: 41221309", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/spray-bottle-3pk/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "이모르텔 듀얼 포 페이스 앤 헤어", "r": "홈케어 · 부자재", "spec": "0.0PV", "code": "60227613", "situations": ["분류: 홈케어 · 부자재 (0.0PV)", "제품번호: 60227613", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/face-scalp-beauty-massager/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "코지 하이드레이션 키트", "r": "홈케어 · 부자재", "spec": "500mL · 8.0PV", "code": "60233302", "situations": ["분류: 홈케어 · 부자재 (500mL · 8.0PV)", "제품번호: 60233302", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/family-diffuserplusmist/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "포밍핸드워시 전용 디스펜서", "r": "홈케어 · 부자재", "spec": "0.0PV", "code": "60219655", "situations": ["분류: 홈케어 · 부자재 (0.0PV)", "제품번호: 60219655", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/foaming-hand-wash-dispenser/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "폴딩 토트백", "r": "홈케어 · 부자재", "spec": "0.0PV", "code": "60224515", "situations": ["분류: 홈케어 · 부자재 (0.0PV)", "제품번호: 60224515", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/folding-tote-bag/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "그레이 키 체인", "r": "홈케어 · 부자재", "spec": "0.0PV", "code": "60217359", "situations": ["분류: 홈케어 · 부자재 (0.0PV)", "제품번호: 60217359", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/gray-key-chain/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "가샤 스톤", "r": "홈케어 · 부자재", "spec": "0.0PV", "code": "60214356", "situations": ["분류: 홈케어 · 부자재 (0.0PV)", "제품번호: 60214356", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/guasha-stone/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "쉐이크잇 블렌더", "r": "홈케어 · 부자재", "spec": "0.0PV", "code": "60230837", "situations": ["분류: 홈케어 · 부자재 (0.0PV)", "제품번호: 60230837", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/shake-it-blender/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "맥스 하이드레이션 텀블러", "r": "홈케어 · 부자재", "spec": "0.0PV", "code": "60233914", "situations": ["분류: 홈케어 · 부자재 (0.0PV)", "제품번호: 60233914", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/kr-max-hydration-tumbler/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "키체인", "r": "홈케어 · 부자재", "spec": "0.0PV", "code": "60200620", "situations": ["분류: 홈케어 · 부자재 (0.0PV)", "제품번호: 60200620", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/keychain/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "미니 유리병 1mL (12개입)", "r": "홈케어 · 부자재", "spec": "0.0PV", "code": "60215451", "situations": ["분류: 홈케어 · 부자재 (0.0PV)", "제품번호: 60215451", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/mini-dram-vials/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "오일 캐리어", "r": "홈케어 · 부자재", "spec": "0.0PV", "code": "60204194", "situations": ["분류: 홈케어 · 부자재 (0.0PV)", "제품번호: 60204194", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/doterra-oil-carrier/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "오일 마그넷 3종", "r": "홈케어 · 부자재", "spec": "0.0PV", "code": "60222782", "situations": ["분류: 홈케어 · 부자재 (0.0PV)", "제품번호: 60222782", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/oil-magnet-3pk/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "오일 이너 캡 오프너 1개", "r": "홈케어 · 부자재", "spec": "0.0PV", "code": "60220728", "situations": ["분류: 홈케어 · 부자재 (0.0PV)", "제품번호: 60220728", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/orifice-remover/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "오일 이너 캡 오프너 (5개/ 1세트)", "r": "홈케어 · 부자재", "spec": "0.0PV", "code": "60222034", "situations": ["분류: 홈케어 · 부자재 (0.0PV)", "제품번호: 60222034", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/doterra-orifice-remover-5pk/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "휴대용 필박스", "r": "홈케어 · 부자재", "spec": "0.0PV", "code": "38171309", "situations": ["분류: 홈케어 · 부자재 (0.0PV)", "제품번호: 38171309", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/pill-box/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "피펫 (50pk)", "r": "홈케어 · 부자재", "spec": "0.0PV", "code": "60220729", "situations": ["분류: 홈케어 · 부자재 (0.0PV)", "제품번호: 60220729", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/pipettes-50-pack/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "뾰족캡 (10개입)", "r": "홈케어 · 부자재", "spec": "0.0PV", "code": "60233757", "situations": ["분류: 홈케어 · 부자재 (0.0PV)", "제품번호: 60233757", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/pointed-tip-cap/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "휴대용 뱀부 칫솔 & 케이스", "r": "홈케어 · 부자재", "spec": "26g · 0.0PV", "code": "60224389", "situations": ["분류: 홈케어 · 부자재 (26g · 0.0PV)", "제품번호: 60224389", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/portable-bamboo-toothbrush-and-case/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "종이 쇼핑백 (대)", "r": "홈케어 · 부자재", "spec": "0.0PV", "code": "44350009", "situations": ["분류: 홈케어 · 부자재 (0.0PV)", "제품번호: 44350009", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/shopping-bag/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "종이 쇼핑백(소)", "r": "홈케어 · 부자재", "spec": "0.0PV", "code": "P000509", "situations": ["분류: 홈케어 · 부자재 (0.0PV)", "제품번호: P000509", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/shopping-bag-small/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "친환경 비닐 쇼핑백 - M", "r": "홈케어 · 부자재", "spec": "0.0PV", "code": "60204959", "situations": ["분류: 홈케어 · 부자재 (0.0PV)", "제품번호: 60204959", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/shopping-bag-eco-friendly-medium-10pk/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "친환경 비닐 쇼핑백 - S", "r": "홈케어 · 부자재", "spec": "0.0PV", "code": "60204958", "situations": ["분류: 홈케어 · 부자재 (0.0PV)", "제품번호: 60204958", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/shopping-bag-eco-friendly-small-10pk/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "도테라 그립톡", "r": "홈케어 · 부자재", "spec": "0.0PV", "code": "60229077", "situations": ["분류: 홈케어 · 부자재 (0.0PV)", "제품번호: 60229077", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/silicone-phone-holder/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "심플 데일리 영양제 케이스", "r": "홈케어 · 부자재", "spec": "0.0PV", "code": "60222864", "situations": ["분류: 홈케어 · 부자재 (0.0PV)", "제품번호: 60222864", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/simple-daily-supplement-case/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "비누 트레이", "r": "홈케어 · 부자재", "spec": "0.0PV", "code": "60223323", "situations": ["분류: 홈케어 · 부자재 (0.0PV)", "제품번호: 60223323", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/soap-tray/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "심플 트래블 튜브 세트", "r": "홈케어 · 부자재", "spec": "0.0PV", "code": "60227587", "situations": ["분류: 홈케어 · 부자재 (0.0PV)", "제품번호: 60227587", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/travel-tube-set/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "베지캡스", "r": "홈케어 · 부자재", "spec": "0.0PV", "code": "60225497", "situations": ["분류: 홈케어 · 부자재 (0.0PV)", "제품번호: 60225497", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/veggie-caps/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "도테라 2026 석세스 플래너", "r": "홈케어 · 부자재", "spec": "0.0PV", "code": "60203640", "situations": ["분류: 홈케어 · 부자재 (0.0PV)", "제품번호: 60203640", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/doterra-diary/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "우든박스", "r": "홈케어 · 부자재", "spec": "0.0PV", "code": "32120009", "situations": ["분류: 홈케어 · 부자재 (0.0PV)", "제품번호: 32120009", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/doterra-logo-wooden-box/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "베스트 셀러 트리오 키트", "r": "키트 · 디퓨저", "spec": "5mL · 16.0PV", "code": "60227567", "situations": ["분류: 키트 · 디퓨저 (5mL · 16.0PV)", "제품번호: 60227567", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/best-selling-trio-kit/"}, {"g": "방향용 오일", "cat2": "방향용 오일", "ico": "💨", "n": "맑은 숲 유칼립투스", "r": "방향용 오일", "spec": "15mL · 24.0PV", "code": "60226595", "situations": ["분류: 디퓨저 오일 (15mL · 24.0PV)", "제품번호: 60226595", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/eucalyptus-forest/"}, {"g": "방향용 오일", "cat2": "방향용 오일", "ico": "💨", "n": "포레스트 배싱", "r": "방향용 오일", "spec": "15mL · 40.0PV", "code": "60228071", "situations": ["분류: 디퓨저 오일 (15mL · 40.0PV)", "제품번호: 60228071", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/forest-bathing/"}, {"g": "방향용 오일", "cat2": "방향용 오일", "ico": "💨", "n": "편한 숨 브래스", "r": "방향용 오일", "spec": "15mL · 30.75PV", "code": "60226596", "situations": ["분류: 디퓨저 오일 (15mL · 30.75PV)", "제품번호: 60226596", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/breath-easyair/"}, {"g": "방향용 오일", "cat2": "방향용 오일", "ico": "💨", "n": "에어 리페어", "r": "방향용 오일", "spec": "15mL · 37.25PV", "code": "60222703", "situations": ["분류: 디퓨저 오일 (15mL · 37.25PV)", "제품번호: 60222703", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/air-repair-oil/"}, {"g": "방향용 오일", "cat2": "방향용 오일", "ico": "💨", "n": "라벤더 피스", "r": "방향용 오일", "spec": "15mL · 31.5PV", "code": "60226594", "situations": ["분류: 디퓨저 오일 (15mL · 31.5PV)", "제품번호: 60226594", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/lavender-peace-oil/"}, {"g": "방향용 오일", "cat2": "방향용 오일", "ico": "💨", "n": "레몬 디톡스", "r": "방향용 오일", "spec": "15mL · 15.75PV", "code": "60227202", "situations": ["분류: 디퓨저 오일 (15mL · 15.75PV)", "제품번호: 60227202", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/lemon-detox-oil/"}, {"g": "방향용 오일", "cat2": "방향용 오일", "ico": "💨", "n": "온가드 프로텍트", "r": "방향용 오일", "spec": "15mL · 41.0PV", "code": "60227201", "situations": ["분류: 디퓨저 오일 (15mL · 41.0PV)", "제품번호: 60227201", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/on-guard-protect-oil/"}, {"g": "방향용 오일", "cat2": "방향용 오일", "ico": "💨", "n": "오렌지 해피", "r": "방향용 오일", "spec": "15mL · 13.5PV", "code": "60226597", "situations": ["분류: 디퓨저 오일 (15mL · 13.5PV)", "제품번호: 60226597", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/orange-happy-oil/"}, {"g": "방향용 오일", "cat2": "방향용 오일", "ico": "💨", "n": "페퍼민트 쿨링", "r": "방향용 오일", "spec": "15mL · 28.5PV", "code": "60226593", "situations": ["분류: 디퓨저 오일 (15mL · 28.5PV)", "제품번호: 60226593", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/peppermint-cooling/"}, {"g": "방향용 오일", "cat2": "방향용 오일", "ico": "💨", "n": "좋은 꿈 세레니티", "r": "방향용 오일", "spec": "15mL · 44.25PV", "code": "60227287", "situations": ["분류: 디퓨저 오일 (15mL · 44.25PV)", "제품번호: 60227287", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/serenity-dream-oil/"}, {"g": "방향용 오일", "cat2": "방향용 오일", "ico": "💨", "n": "스피어민트 프레시", "r": "방향용 오일", "spec": "15mL · 35.5PV", "code": "60227200", "situations": ["분류: 디퓨저 오일 (15mL · 35.5PV)", "제품번호: 60227200", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/spearmint-fresh-oil/"}, {"g": "방향용 오일", "cat2": "방향용 오일", "ico": "💨", "n": "테라쉴드 아웃도어", "r": "방향용 오일", "spec": "15mL · 15.0PV", "code": "60227159", "situations": ["분류: 디퓨저 오일 (15mL · 15.0PV)", "제품번호: 60227159", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/terrashield-outdoor-oil/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "시트러스 블리스 핸드로션", "r": "스킨 · 바디", "spec": "75mL · 6.0PV", "code": "60200311", "situations": ["분류: 스킨 · 바디 (75mL · 6.0PV)", "제품번호: 60200311", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/citrus-bliss-hand-lotion/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "엑스폴리에이팅 바디 스크럽", "r": "스킨 · 바디", "spec": "226g · 17.0PV", "code": "60200816", "situations": ["분류: 스킨 · 바디 (226g · 17.0PV)", "제품번호: 60200816", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/exfoliating-body-scrub/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "프랑킨센스 스틱 + 나이오 우드", "r": "스킨 · 바디", "spec": "30g · 50.0PV", "code": "60228940", "situations": ["분류: 스킨 · 바디 (30g · 50.0PV)", "제품번호: 60228940", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/frankincense-plus-naio-wood-stick/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "핸드&바디로션", "r": "스킨 · 바디", "spec": "200mL · 10.0PV", "code": "60200550", "situations": ["분류: 스킨 · 바디 (200mL · 10.0PV)", "제품번호: 60200550", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/hand-and-body-lotion/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "뷰티풀 바디미스트", "r": "스킨 · 바디", "spec": "125mL · 27.75PV", "code": "60207889", "situations": ["분류: 스킨 · 바디 (125mL · 27.75PV)", "제품번호: 60207889", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/hydrating-body-mist-beautiful/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "도테라 스파 립밤", "r": "스킨 · 바디", "spec": "4.5g · 5.0PV", "code": "60208679", "situations": ["분류: 스킨 · 바디 (4.5g · 5.0PV)", "제품번호: 60208679", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/doterra-spa-lip-balm/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "모이스처라이징 배쓰바", "r": "스킨 · 바디", "spec": "5.75PV", "code": "60221955", "situations": ["분류: 스킨 · 바디 (5.75PV)", "제품번호: 60221955", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/bath-bar/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "모이스처라이징 배쓰바 3개", "r": "스킨 · 바디", "spec": "12.0PV", "code": "60202957", "situations": ["분류: 스킨 · 바디 (12.0PV)", "제품번호: 60202957", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/bath-bar-3pk/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "리프레싱 바디 워시", "r": "스킨 · 바디", "spec": "250mL · 7.0PV", "code": "60200291", "situations": ["분류: 스킨 · 바디 (250mL · 7.0PV)", "제품번호: 60200291", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/body-wash/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "리플레니싱 바디버터", "r": "스킨 · 바디", "spec": "17.5PV", "code": "60200953", "situations": ["분류: 스킨 · 바디 (17.5PV)", "제품번호: 60200953", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/replenishing-body-butter/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "포스티엠 카시스 특별 더블 키트", "r": "키트 · 디퓨저", "spec": "67.0PV", "code": "60232237", "situations": ["분류: 키트 · 디퓨저 (67.0PV)", "제품번호: 60232237", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/2pk-phostm-kof/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "안티링클 타이트닝 마스크 6pk", "r": "키트 · 디퓨저", "spec": "72.0PV", "code": "60217099", "situations": ["분류: 키트 · 디퓨저 (72.0PV)", "제품번호: 60217099", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/anti-wrinkle-mask-6pack/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "아로마 8종 5mL 키트", "r": "키트 · 디퓨저", "spec": "148.5PV", "code": "60205876", "situations": ["분류: 키트 · 디퓨저 (148.5PV)", "제품번호: 60205876", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/aroma-8-essental-oils-5ml-kit/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "도테라 베이비 컬렉션", "r": "스킨 · 바디", "spec": "18.0PV", "code": "60209969", "situations": ["분류: 스킨 · 바디 (18.0PV)", "제품번호: 60209969", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/baby-collection/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "베이비 워시 & 스파 바디 로션 키트", "r": "스킨 · 바디", "spec": "31.0PV", "code": "60211278", "situations": ["분류: 스킨 · 바디 (31.0PV)", "제품번호: 60211278", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/baby-set/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "스파 베이직 키트", "r": "키트 · 디퓨저", "spec": "5.0PV", "code": "60234176", "situations": ["분류: 키트 · 디퓨저 (5.0PV)", "제품번호: 60234176", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/basic-spa-kit/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "배쓰 바 & 치약 칫솔 선물 세트", "r": "키트 · 디퓨저", "spec": "8.0PV", "code": "60230115", "situations": ["분류: 키트 · 디퓨저 (8.0PV)", "제품번호: 60230115", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/bathbar-toothpaste-giftset/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "바디 워시 & 치약 칫솔 선물 세트", "r": "키트 · 디퓨저", "spec": "13.0PV", "code": "60230116", "situations": ["분류: 키트 · 디퓨저 (13.0PV)", "제품번호: 60230116", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/bodywash-toothpaste-giftset/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "딥블루 스틱 & 럽 선물세트", "r": "키트 · 디퓨저", "spec": "44.0PV", "code": "60230106", "situations": ["분류: 키트 · 디퓨저 (44.0PV)", "제품번호: 60230106", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/deepblue-stick-rub-giftset/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "8종 닥터힐 에센셜 오일 15mL 키트", "r": "키트 · 디퓨저", "spec": "236.25PV", "code": "60226290", "situations": ["분류: 키트 · 디퓨저 (236.25PV)", "제품번호: 60226290", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/dr-hills-8-essential-oils-15ml-kit/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "피부활력 ESC팩", "r": "키트 · 디퓨저", "spec": "104.0PV", "code": "60208000", "situations": ["분류: 키트 · 디퓨저 (104.0PV)", "제품번호: 60208000", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/skin-rejuventation-pack/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "이모셔널 아로마 테라피 시스템", "r": "키트 · 디퓨저", "spec": "203.75PV", "code": "21141309", "situations": ["분류: 키트 · 디퓨저 (203.75PV)", "제품번호: 21141309", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/emotional-aromatherapy-system/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "패밀리 에센셜 키트", "r": "키트 · 디퓨저", "spec": "139.0PV", "code": "60205782", "situations": ["분류: 키트 · 디퓨저 (139.0PV)", "제품번호: 60205782", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/family-essentials-kit/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "지엑스 어시스트 트리플 키트", "r": "키트 · 디퓨저", "spec": "62.0PV", "code": "60224739", "situations": ["분류: 키트 · 디퓨저 (62.0PV)", "제품번호: 60224739", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/gx-assist-3pack/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "헤어케어 선물 세트", "r": "키트 · 디퓨저", "spec": "62.0PV", "code": "60230114", "situations": ["분류: 키트 · 디퓨저 (62.0PV)", "제품번호: 60230114", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/hair-care-gift-set/"}, {"g": "건기식", "cat2": "건기식", "ico": "💊", "n": "면역 및 항산화 키트", "r": "건강기능식품", "spec": "38.0PV", "code": "60214185", "situations": ["분류: 건강기능식품 (38.0PV)", "제품번호: 60214185", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/immune-and-antioxidant-kit/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "인트로 키트", "r": "키트 · 디퓨저", "spec": "18.0PV", "code": "60205625", "situations": ["분류: 키트 · 디퓨저 (18.0PV)", "제품번호: 60205625", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/introductory-kit/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "인트로 키트 6팩", "r": "키트 · 디퓨저", "spec": "109.0PV", "code": "60206176", "situations": ["분류: 키트 · 디퓨저 (109.0PV)", "제품번호: 60206176", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/introductory-kit-6-pack/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "이키세 컴플리트 키트", "r": "키트 · 디퓨저", "spec": "215.0PV", "code": "60235249", "situations": ["분류: 키트 · 디퓨저 (215.0PV)", "제품번호: 60235249", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/ikise-full-kit/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "라이프 스타일 체인지 파운데이셔널 키트 (초콜릿맛)", "r": "키트 · 디퓨저", "spec": "215.0PV", "code": "60233635", "situations": ["분류: 키트 · 디퓨저 (215.0PV)", "제품번호: 60233635", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/kr-lifestyle-chng-foundation-kit-chocolt/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "라이프 스타일 체인지 파운데이셔널 키트 (바닐라맛)", "r": "키트 · 디퓨저", "spec": "215.0PV", "code": "60233634", "situations": ["분류: 키트 · 디퓨저 (215.0PV)", "제품번호: 60233634", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/kr-lifestyle-chng-foundation-kit-vanilla/"}, {"g": "건기식", "cat2": "건기식", "ico": "💊", "n": "메타파워 어드밴티지 더블 키트", "r": "건강기능식품", "spec": "126.0PV", "code": "60228111", "situations": ["분류: 건강기능식품 (126.0PV)", "제품번호: 60228111", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/metapwr-advantage-2pk/"}, {"g": "건기식", "cat2": "건기식", "ico": "💊", "n": "메타파워 5종 시스템", "r": "건강기능식품", "spec": "165.0PV", "code": "60229385", "situations": ["분류: 건강기능식품 (165.0PV)", "제품번호: 60229385", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/metapwr-system/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "모닝 리프레시 키트", "r": "키트 · 디퓨저", "spec": "112.0PV", "code": "60234695", "situations": ["분류: 키트 · 디퓨저 (112.0PV)", "제품번호: 60234695", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/morning-refresh-kit/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "뉴 디앤피(DNP) 팩", "r": "키트 · 디퓨저", "spec": "51.0PV", "code": "20651409", "situations": ["분류: 키트 · 디퓨저 (51.0PV)", "제품번호: 20651409", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/new-dnp-kit/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "온가드&수퍼쿨링 치약&칫솔 선물 세트", "r": "키트 · 디퓨저", "spec": "11.0PV", "code": "60228431", "situations": ["분류: 키트 · 디퓨저 (11.0PV)", "제품번호: 60228431", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/onguard-supercooling-toothpaste-brush-kit/"}, {"g": "건기식", "cat2": "건기식", "ico": "💊", "n": "피비 어시스트 3팩", "r": "건강기능식품", "spec": "180g · 72.0PV", "code": "60203662", "situations": ["분류: 건강기능식품 (180g · 72.0PV)", "제품번호: 60203662", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/pb-assist-3-pack/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "도테라 프리미엄 뷰티 킷", "r": "키트 · 디퓨저", "spec": "49.0PV", "code": "60216079", "situations": ["분류: 키트 · 디퓨저 (49.0PV)", "제품번호: 60216079", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/premium-beauty-kit/"}, {"g": "건기식", "cat2": "건기식", "ico": "💊", "n": "프로테라 쉐이크 키트 (초콜릿맛)", "r": "건강기능식품", "spec": "56.0PV", "code": "60205440", "situations": ["분류: 건강기능식품 (56.0PV)", "제품번호: 60205440", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/proterra-shake-chocolate-2pk/"}, {"g": "건기식", "cat2": "건기식", "ico": "💊", "n": "프로테라 쉐이크 키트", "r": "건강기능식품", "spec": "56.0PV", "code": "21151409", "situations": ["분류: 건강기능식품 (56.0PV)", "제품번호: 21151409", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/proterra-shake-kit-2pk/"}, {"g": "건기식", "cat2": "건기식", "ico": "💊", "n": "프로테라 쉐이크 패밀리 키트 초콜릿맛 4 팩", "r": "건강기능식품", "spec": "102.0PV", "code": "60206286", "situations": ["분류: 건강기능식품 (102.0PV)", "제품번호: 60206286", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/proterra-shake-chocolate-4pk/"}, {"g": "건기식", "cat2": "건기식", "ico": "💊", "n": "프로테라 쉐이크 패밀리 키트 - 바닐라 4 팩", "r": "건강기능식품", "spec": "102.0PV", "code": "21171409", "situations": ["분류: 건강기능식품 (102.0PV)", "제품번호: 21171409", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/proterra-shake-vanilla-4pk/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "퓨어 화이트닝 마스크팩 6pk", "r": "키트 · 디퓨저", "spec": "54.0PV", "code": "60216080", "situations": ["분류: 키트 · 디퓨저 (54.0PV)", "제품번호: 60216080", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/pure-whitening-mask-6pk/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "센세이션 키트", "r": "키트 · 디퓨저", "spec": "16.0PV", "code": "60200618", "situations": ["분류: 키트 · 디퓨저 (16.0PV)", "제품번호: 60200618", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/sensation-kit/"}, {"g": "건기식", "cat2": "건기식", "ico": "💊", "n": "라이프스타일 체인지키트 초콜릿맛", "r": "건강기능식품", "spec": "227.75PV", "code": "60205942", "situations": ["분류: 건강기능식품 (227.75PV)", "제품번호: 60205942", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/lifestyle-change-kit-slim-and-sassy-chocolate/"}, {"g": "건기식", "cat2": "건기식", "ico": "💊", "n": "라이프스타일 체인지키트 바닐라맛", "r": "건강기능식품", "spec": "227.75PV", "code": "60205940", "situations": ["분류: 건강기능식품 (227.75PV)", "제품번호: 60205940", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/lifestyle-change-kit-slim-and-sassy-vanilla/"}, {"g": "건기식", "cat2": "건기식", "ico": "💊", "n": "테라지 더블팩", "r": "건강기능식품", "spec": "51.0PV", "code": "60215247", "situations": ["분류: 건강기능식품 (51.0PV)", "제품번호: 60215247", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/terrazaim-2pk/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "버라지 스킨케어 콜렉션", "r": "스킨 · 바디", "spec": "81.0PV", "code": "42691309", "situations": ["분류: 스킨 · 바디 (81.0PV)", "제품번호: 42691309", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/verage-skin-care-collection-kit/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "화이트 에어 리페어 키트", "r": "키트 · 디퓨저", "spec": "21.0PV", "code": "60221854", "situations": ["분류: 키트 · 디퓨저 (21.0PV)", "제품번호: 60221854", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/white-air-repair-kit/"}, {"g": "건기식", "cat2": "건기식", "ico": "💊", "n": "우먼 에센셜 릴렉스 키트", "r": "건강기능식품", "spec": "55.0PV", "code": "60228266", "situations": ["분류: 건강기능식품 (55.0PV)", "제품번호: 60228266", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/womens-essential-relaxation-kit/"}, {"g": "건기식", "cat2": "건기식", "ico": "💊", "n": "메타파워 우먼 에센셜 키트", "r": "건강기능식품", "spec": "82.0PV", "code": "60229364", "situations": ["분류: 건강기능식품 (82.0PV)", "제품번호: 60229364", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/womens-wellness/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "도테라 요가 컬렉션", "r": "키트 · 디퓨저", "spec": "63.5PV", "code": "60207026", "situations": ["분류: 키트 · 디퓨저 (63.5PV)", "제품번호: 60207026", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/Yoga-Collection/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "젠도 듀오", "r": "키트 · 디퓨저", "spec": "48.0PV", "code": "60219871", "situations": ["분류: 키트 · 디퓨저 (48.0PV)", "제품번호: 60219871", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/Zendo-Duo/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "도테라 키즈컬렉션", "r": "스킨 · 바디", "spec": "98.0PV", "code": "60208743", "situations": ["분류: 스킨 · 바디 (98.0PV)", "제품번호: 60208743", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/kids-collection/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "딥블루럽", "r": "스킨 · 바디", "spec": "120mL · 37.0PV", "code": "38901309", "situations": ["분류: 스킨 · 바디 (120mL · 37.0PV)", "제품번호: 38901309", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/deep-blue-rub/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "딥블루 럽 샘플 10팩", "r": "스킨 · 바디", "spec": "0.0PV", "code": "38951309", "situations": ["분류: 스킨 · 바디 (0.0PV)", "제품번호: 38951309", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/deep-blue-rub-samples-10-pack/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "딥블루럽 샘플 팩 5박스", "r": "스킨 · 바디", "spec": "4.0PV", "code": "38971309", "situations": ["분류: 스킨 · 바디 (4.0PV)", "제품번호: 38971309", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/deep-blue-rub-samples-5-box/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "도테라 딥블루 스틱+코파이바", "r": "스킨 · 바디", "spec": "48g · 25.5PV", "code": "60217643", "situations": ["분류: 스킨 · 바디 (48g · 25.5PV)", "제품번호: 60217643", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/deep-blue-stick/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "미스트 월 디퓨저", "r": "키트 · 디퓨저", "spec": "0.0PV", "code": "60228432", "situations": ["분류: 키트 · 디퓨저 (0.0PV)", "제품번호: 60228432", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/myst-wall-plug-diffuser/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "도테라 화이트 에어 디퓨저", "r": "키트 · 디퓨저", "spec": "300g · 0.0PV", "code": "60221608", "situations": ["분류: 키트 · 디퓨저 (300g · 0.0PV)", "제품번호: 60221608", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/white-air-diffuser/"}, {"g": "터치·키즈", "cat2": "터치·키즈", "ico": "🧴", "n": "다이제스트젠 터치", "r": "롤온 · 키즈", "spec": "10mL · 28.5PV", "code": "60215137", "situations": ["분류: 롤온 · 키즈 (10mL · 28.5PV)", "제품번호: 60215137", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/doterra-digestzen-touch-oil/"}, {"g": "건기식", "cat2": "건기식", "ico": "💊", "n": "젠 컴플렉스", "r": "건강기능식품", "spec": "60정 · 27.0PV", "code": "60215198", "situations": ["분류: 건강기능식품 (60정 · 27.0PV)", "제품번호: 60215198", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/zencomplex/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "베이비 헤어&바디 워시", "r": "스킨 · 바디", "spec": "295ml · 11.5PV", "code": "60208229", "situations": ["분류: 스킨 · 바디 (295ml · 11.5PV)", "제품번호: 60208229", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/baby-hair-and-body-wash/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "도테라 베이비 로션", "r": "스킨 · 바디", "spec": "236mL · 11.75PV", "code": "60208228", "situations": ["분류: 스킨 · 바디 (236mL · 11.75PV)", "제품번호: 60208228", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/baby-lotion/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "이지에어 프라그란스 스틱", "r": "홈케어 · 부자재", "spec": "15.5g · 7.0PV", "code": "60223424", "situations": ["분류: 홈케어 · 부자재 (15.5g · 7.0PV)", "제품번호: 60223424", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/easy-air-fragrance-stick/"}, {"g": "터치·키즈", "cat2": "터치·키즈", "ico": "🧴", "n": "이지에어 터치", "r": "롤온 · 키즈", "spec": "10mL · 21.25PV", "code": "60202323", "situations": ["분류: 롤온 · 키즈 (10mL · 21.25PV)", "제품번호: 60202323", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/easy-air-touch-oil/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "안티링클 타이트닝 마스크", "r": "스킨 · 바디", "spec": "25g · 16.0PV", "code": "60216701", "situations": ["분류: 스킨 · 바디 (25g · 16.0PV)", "제품번호: 60216701", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/anti-wrinkle-tightening-mask/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "코렉트-X", "r": "스킨 · 바디", "spec": "15mL · 13.5PV", "code": "60111309", "situations": ["분류: 스킨 · 바디 (15mL · 13.5PV)", "제품번호: 60111309", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/correct-x-ointment/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "브라이트닝 딥 폼인 오일", "r": "스킨 · 바디", "spec": "120mL · 23.0PV", "code": "60215248", "situations": ["분류: 스킨 · 바디 (120mL · 23.0PV)", "제품번호: 60215248", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/brightening-deep-foam-in-oil/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "에센셜 아이크림", "r": "스킨 · 바디", "spec": "14g · 48.25PV", "code": "60203616", "situations": ["분류: 스킨 · 바디 (14g · 48.25PV)", "제품번호: 60203616", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/anti-aging-eye-cream/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "에센셜 모이스처라이저", "r": "스킨 · 바디", "spec": "50mL · 38.0PV", "code": "60203615", "situations": ["분류: 스킨 · 바디 (50mL · 38.0PV)", "제품번호: 60203615", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/essential-skin-care-essential-moisturizer/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "페이셜 클렌저", "r": "스킨 · 바디", "spec": "118mL · 15.5PV", "code": "60203377", "situations": ["분류: 스킨 · 바디 (118mL · 15.5PV)", "제품번호: 60203377", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/essential-skin-care-facial-cleanser/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "하이드래이팅 크림", "r": "스킨 · 바디", "spec": "48g · 36.5PV", "code": "60203585", "situations": ["분류: 스킨 · 바디 (48g · 36.5PV)", "제품번호: 60203585", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/essential-skin-care-hydrating-cream/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "이키세 부스터 오일", "r": "스킨 · 바디", "spec": "27mL · 40.0PV", "code": "60234310", "situations": ["분류: 스킨 · 바디 (27mL · 40.0PV)", "제품번호: 60234310", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/ikise-booster-oil/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "이키세 클렌징 밤", "r": "스킨 · 바디", "spec": "70g · 31.0PV", "code": "66000178", "situations": ["분류: 스킨 · 바디 (70g · 31.0PV)", "제품번호: 66000178", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/ikise-cleansing-balm/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "이키세 데이 앤드 나이트 페이스 크림", "r": "스킨 · 바디", "spec": "43.0PV", "code": "66000182", "situations": ["분류: 스킨 · 바디 (43.0PV)", "제품번호: 66000182", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/ikise-day-night-face-cream/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "이키세 페이스 워시", "r": "스킨 · 바디", "spec": "100g · 22.0PV", "code": "66000171", "situations": ["분류: 스킨 · 바디 (100g · 22.0PV)", "제품번호: 66000171", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/ikise-face-wash/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "이키세 인텐시브 아이 크림", "r": "스킨 · 바디", "spec": "32.0PV", "code": "66000179", "situations": ["분류: 스킨 · 바디 (32.0PV)", "제품번호: 66000179", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/ikise-intensive-eye-cream/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "이키세 로션 스무드 앤드 리치", "r": "스킨 · 바디", "spec": "150ml · 27.0PV", "code": "66000180", "situations": ["분류: 스킨 · 바디 (150ml · 27.0PV)", "제품번호: 66000180", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/ikise-smooth-and-rich-lotion/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "이키세 듀얼 세럼 스무드 앤드 리치", "r": "스킨 · 바디", "spec": "78.0PV", "code": "66000181", "situations": ["분류: 스킨 · 바디 (78.0PV)", "제품번호: 66000181", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/ikise-smooth-and-rich-serum/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "인비고래이팅 스크럽", "r": "스킨 · 바디", "spec": "70g · 18.25PV", "code": "60203584", "situations": ["분류: 스킨 · 바디 (70g · 18.25PV)", "제품번호: 60203584", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/essential-skin-care-invigorating-scrub/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "포어 리듀싱 토너", "r": "스킨 · 바디", "spec": "118mL · 20.75PV", "code": "60203557", "situations": ["분류: 스킨 · 바디 (118mL · 20.75PV)", "제품번호: 60203557", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/essential-skin-care-pore-reducing-toner/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "퓨어 화이트닝 마스크", "r": "스킨 · 바디", "spec": "26g · 12.0PV", "code": "60215261", "situations": ["분류: 스킨 · 바디 (26g · 12.0PV)", "제품번호: 60215261", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/pure-whitening-mask-5pk/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "타이트닝 세럼", "r": "스킨 · 바디", "spec": "30mL · 49.0PV", "code": "60203613", "situations": ["분류: 스킨 · 바디 (30mL · 49.0PV)", "제품번호: 60203613", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/essential-skin-care-tightening-serum/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "화이트닝 모이스처 미스트", "r": "스킨 · 바디", "spec": "70mL · 11.5PV", "code": "60215262", "situations": ["분류: 스킨 · 바디 (70mL · 11.5PV)", "제품번호: 60215262", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/whitening-moisture-mist/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "화이트닝 모이스처 미스트 토너", "r": "스킨 · 바디", "spec": "148mL · 25.25PV", "code": "60222062", "situations": ["분류: 스킨 · 바디 (148mL · 25.25PV)", "제품번호: 60222062", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/whitening-moisture-mist-toner/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "도테라 데일리 컨디셔너", "r": "스킨 · 바디", "spec": "500mL · 24.75PV", "code": "60216949", "situations": ["분류: 스킨 · 바디 (500mL · 24.75PV)", "제품번호: 60216949", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/daily-conditioner/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "휴대용 헤어케어 3종 세트 (공병)", "r": "스킨 · 바디", "spec": "0.0PV", "code": "60219037", "situations": ["분류: 스킨 · 바디 (0.0PV)", "제품번호: 60219037", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/empty-mini-travel-haircare-kit/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "프로텍팅 샴푸 전용 공병 (공병 2개)", "r": "스킨 · 바디", "spec": "0.0PV", "code": "60220105", "situations": ["분류: 스킨 · 바디 (0.0PV)", "제품번호: 60220105", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/shampoo-empty-bottle-2pk/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "딥 루트 헤어 미스트 세럼", "r": "스킨 · 바디", "spec": "120mL · 31.0PV", "code": "60225494", "situations": ["분류: 스킨 · 바디 (120mL · 31.0PV)", "제품번호: 60225494", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/deep-root-hair-mist-serum/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "리브인 컨디셔너", "r": "스킨 · 바디", "spec": "237mL · 19.0PV", "code": "60216923", "situations": ["분류: 스킨 · 바디 (237mL · 19.0PV)", "제품번호: 60216923", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/leave-in-conditioner/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "도테라 프로텍팅 샴푸", "r": "스킨 · 바디", "spec": "500mL · 23.5PV", "code": "60217881", "situations": ["분류: 스킨 · 바디 (500mL · 23.5PV)", "제품번호: 60217881", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/protecting-shampoo/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "살롱 에센셜 루트 투 팁 세럼", "r": "스킨 · 바디", "spec": "30mL · 38.75PV", "code": "60200566", "situations": ["분류: 스킨 · 바디 (30mL · 38.75PV)", "제품번호: 60200566", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/salon-essentials-root-to-tip-serum/"}, {"g": "터치·키즈", "cat2": "터치·키즈", "ico": "🧴", "n": "호프 터치", "r": "롤온 · 키즈", "spec": "0.0PV", "code": "60223648", "situations": ["분류: 롤온 · 키즈 (0.0PV)", "제품번호: 60223648", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/doterra-hope-touch-oil/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "로즈 핸드로션", "r": "홈케어 · 부자재", "spec": "100ml · 0.0PV", "code": "60200528", "situations": ["분류: 홈케어 · 부자재 (100ml · 0.0PV)", "제품번호: 60200528", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/rose-hand-lotion/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🔁", "n": "NEW DNA LRP 키트", "r": "LRP 전용 키트", "spec": "138.5PV", "code": "60211556", "situations": ["분류: LRP 전용 키트 (138.5PV)", "제품번호: 60211556", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/lrp-dna-kit/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎒", "n": "홈 에센셜 키트", "r": "신규 등록 키트", "spec": "252.0PV", "code": "60204565", "situations": ["분류: 신규 등록 키트 (252.0PV)", "제품번호: 60204565", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/home-essentials-kit/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "뉴트리션 가이드 (10권)", "r": "홈케어 · 부자재", "spec": "0.0PV", "code": "60233465", "situations": ["분류: 홈케어 · 부자재 (0.0PV)", "제품번호: 60233465", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/nutrition-guidebook-10pk/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "제품 리스트 10개", "r": "홈케어 · 부자재", "spec": "0.0PV", "code": "60203330", "situations": ["분류: 홈케어 · 부자재 (0.0PV)", "제품번호: 60203330", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/product-list/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🔁", "n": "데일리 컨디셔너 LRP 킷", "r": "LRP 전용 키트", "spec": "31.0PV", "code": "60220528", "situations": ["분류: LRP 전용 키트 (31.0PV)", "제품번호: 60220528", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/daily-conditioner-2pk/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🔁", "n": "딥블루 아로마터치 키트", "r": "LRP 전용 키트", "spec": "252.0PV", "code": "60211557", "situations": ["분류: LRP 전용 키트 (252.0PV)", "제품번호: 60211557", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/lrp-deep-blue-aromatouch-kit/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🔁", "n": "헬씨 에센셜 데일리 샴푸 LRP 키트", "r": "LRP 전용 키트", "spec": "66.0PV", "code": "60221655", "situations": ["분류: LRP 전용 키트 (66.0PV)", "제품번호: 60221655", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/lrp-shampoo-kit/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🔁", "n": "LRP 전용 프리미엄 뷰티 맞춤 킷", "r": "LRP 전용 키트", "spec": "49.0PV", "code": "60216173", "situations": ["분류: LRP 전용 키트 (49.0PV)", "제품번호: 60216173", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/lrp-premium-beauty-kit/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🔁", "n": "타임리스 뷰티 LRP 키트", "r": "LRP 전용 키트", "spec": "160.75PV", "code": "60225200", "situations": ["분류: LRP 전용 키트 (160.75PV)", "제품번호: 60225200", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/timeless-beauty-lrp-kit/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🔁", "n": "LRP전용 피부활력 ESC팩", "r": "LRP 전용 키트", "spec": "104.0PV", "code": "60205412", "situations": ["분류: LRP 전용 키트 (104.0PV)", "제품번호: 60205412", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/lrp-skin-vitality-pack/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🔁", "n": "LLV ‘나만의 맞춤 건강팩’", "r": "LRP 전용 키트", "spec": "86.0PV", "code": "60204799", "situations": ["분류: LRP 전용 키트 (86.0PV)", "제품번호: 60204799", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/lrp-lifelong-vitality-pack/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🔁", "n": "마이 버라지 키트", "r": "LRP 전용 키트", "spec": "150.0PV", "code": "60200766", "situations": ["분류: LRP 전용 키트 (150.0PV)", "제품번호: 60200766", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/lrp-my-versatile-verage-kit/"}, {"g": "건기식", "cat2": "건기식", "ico": "💊", "n": "메타파워 3종 코어 키트", "r": "건강기능식품", "spec": "122.0PV", "code": "60227134", "situations": ["분류: 건강기능식품 (122.0PV)", "제품번호: 60227134", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/metapwr-3-core/"}, {"g": "블렌드", "cat2": "블렌드", "ico": "✨", "n": "메타파워", "r": "블렌드 오일", "spec": "15mL · 35.5PV", "code": "60220962", "situations": ["분류: 블렌드 오일 (15mL · 35.5PV)", "제품번호: 60220962", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/metapwr-oil/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "온가드 세탁세제", "r": "홈케어 · 부자재", "spec": "947mL · 20.0PV", "code": "60231864", "situations": ["분류: 홈케어 · 부자재 (947mL · 20.0PV)", "제품번호: 60231864", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/kr-on-guard-laundry-detergent-2026/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "다목적 세정제", "r": "홈케어 · 부자재", "spec": "355mL · 12.5PV", "code": "38141309", "situations": ["분류: 홈케어 · 부자재 (355mL · 12.5PV)", "제품번호: 38141309", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/on-guard-cleaner-concentrate/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "내추럴 프리미엄 치약", "r": "홈케어 · 부자재", "spec": "125g · 3.0PV", "code": "60201946", "situations": ["분류: 홈케어 · 부자재 (125g · 3.0PV)", "제품번호: 60201946", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/on-guard-natural-toothpaste/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "포밍 핸드워시", "r": "홈케어 · 부자재", "spec": "473mL · 18.25PV", "code": "38011309", "situations": ["분류: 홈케어 · 부자재 (473mL · 18.25PV)", "제품번호: 38011309", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/on-guard-foaming-hand-wash/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "핸드워시 패키지", "r": "홈케어 · 부자재", "spec": "33.0PV", "code": "38021309", "situations": ["분류: 홈케어 · 부자재 (33.0PV)", "제품번호: 38021309", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/on-guard-foaming-hand-wash-2-pack/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "온가드 핸드워시&디스펜서", "r": "홈케어 · 부자재", "spec": "16.0PV", "code": "38071309", "situations": ["분류: 홈케어 · 부자재 (16.0PV)", "제품번호: 38071309", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/on-guard-foaming-hand-wash-with-two-dispensers/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "온가드 핸드미스트 3팩", "r": "홈케어 · 부자재", "spec": "13.75PV", "code": "60207212", "situations": ["분류: 홈케어 · 부자재 (13.75PV)", "제품번호: 60207212", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/on-guard-sanitizing-mist-3-pack/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "온가드 목캔디", "r": "홈케어 · 부자재", "spec": "30개 · 12.0PV", "code": "34051409", "situations": ["분류: 홈케어 · 부자재 (30개 · 12.0PV)", "제품번호: 34051409", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/on-guard-protecting-throat-drops/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "온가드 칫솔", "r": "홈케어 · 부자재", "spec": "2.0PV", "code": "50721309", "situations": ["분류: 홈케어 · 부자재 (2.0PV)", "제품번호: 50721309", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/on-guard-toothbrush-4pk/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "온가드 치약&칫솔 키트", "r": "홈케어 · 부자재", "spec": "11.0PV", "code": "20471409", "situations": ["분류: 홈케어 · 부자재 (11.0PV)", "제품번호: 20471409", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/on-guard-toothpaste-and-brush-kit/"}, {"g": "블렌드", "cat2": "블렌드", "ico": "✨", "n": "앵커", "r": "블렌드 오일", "spec": "5mL · 26.0PV", "code": "60207025", "situations": ["분류: 블렌드 오일 (5mL · 26.0PV)", "제품번호: 60207025", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/doterra-anchor-oil/"}, {"g": "블렌드", "cat2": "블렌드", "ico": "✨", "n": "어센드", "r": "블렌드 오일", "spec": "5mL · 24.5PV", "code": "60207023", "situations": ["분류: 블렌드 오일 (5mL · 24.5PV)", "제품번호: 60207023", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/ascend-oil/"}, {"g": "블렌드", "cat2": "블렌드", "ico": "✨", "n": "클리어리파이", "r": "블렌드 오일", "spec": "15mL · 37.25PV", "code": "60205350", "situations": ["분류: 블렌드 오일 (15mL · 37.25PV)", "제품번호: 60205350", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/clearify-oil/"}, {"g": "블렌드", "cat2": "블렌드", "ico": "✨", "n": "콘솔", "r": "블렌드 오일", "spec": "5mL · 50.5PV", "code": "31731309", "situations": ["분류: 블렌드 오일 (5mL · 50.5PV)", "제품번호: 31731309", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/doterra-console-oil/"}, {"g": "터치·키즈", "cat2": "터치·키즈", "ico": "🧴", "n": "인툰", "r": "롤온 · 키즈", "spec": "10mL · 46.0PV", "code": "60224989", "situations": ["분류: 롤온 · 키즈 (10mL · 46.0PV)", "제품번호: 60224989", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/in-tune-oil/"}, {"g": "블렌드", "cat2": "블렌드", "ico": "✨", "n": "패스트탠스", "r": "블렌드 오일", "spec": "15mL · 38.75PV", "code": "60218832", "situations": ["분류: 블렌드 오일 (15mL · 38.75PV)", "제품번호: 60218832", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/past-tense-oil/"}, {"g": "블렌드", "cat2": "블렌드", "ico": "✨", "n": "살루벨 오일", "r": "블렌드 오일", "spec": "10mL · 86.5PV", "code": "60225151", "situations": ["분류: 블렌드 오일 (10mL · 86.5PV)", "제품번호: 60225151", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/salubelle-roll-on-oil/"}, {"g": "블렌드", "cat2": "블렌드", "ico": "✨", "n": "수퍼민트", "r": "블렌드 오일", "spec": "15mL · 38.75PV", "code": "60222501", "situations": ["분류: 블렌드 오일 (15mL · 38.75PV)", "제품번호: 60222501", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/supermint-oil/"}, {"g": "블렌드", "cat2": "블렌드", "ico": "✨", "n": "테라쉴드", "r": "블렌드 오일", "spec": "15mL · 15.0PV", "code": "60215960", "situations": ["분류: 블렌드 오일 (15mL · 15.0PV)", "제품번호: 60215960", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/terrashield-oil/"}, {"g": "방향용 오일", "cat2": "방향용 오일", "ico": "💨", "n": "테라쉴드 스프레이", "r": "방향용 오일", "spec": "30mL · 22.25PV", "code": "60215961", "situations": ["분류: 디퓨저 오일 (30mL · 22.25PV)", "제품번호: 60215961", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/terrashield-oil-spray/"}, {"g": "터치·키즈", "cat2": "터치·키즈", "ico": "🧴", "n": "위스퍼 터치", "r": "롤온 · 키즈", "spec": "10mL · 34.75PV", "code": "60215157", "situations": ["분류: 롤온 · 키즈 (10mL · 34.75PV)", "제품번호: 60215157", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/whisper-touch-oil/"}, {"g": "블렌드", "cat2": "블렌드", "ico": "✨", "n": "야로우 폼", "r": "블렌드 오일", "spec": "30mL · 116.5PV", "code": "60211024", "situations": ["분류: 블렌드 오일 (30mL · 116.5PV)", "제품번호: 60211024", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/yarrow-pom-oil/"}, {"g": "블렌드", "cat2": "블렌드", "ico": "✨", "n": "젠도크린", "r": "블렌드 오일", "spec": "15mL · 33.25PV", "code": "31461409", "situations": ["분류: 블렌드 오일 (15mL · 33.25PV)", "제품번호: 31461409", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/zendocrine-oil/"}, {"g": "터치·키즈", "cat2": "터치·키즈", "ico": "🧴", "n": "스트롱거", "r": "롤온 · 키즈", "spec": "10mL · 21.25PV", "code": "60208745", "situations": ["분류: 롤온 · 키즈 (10mL · 21.25PV)", "제품번호: 60208745", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/stronger-roll-on-oil/"}, {"g": "터치·키즈", "cat2": "터치·키즈", "ico": "🧴", "n": "브레이브", "r": "롤온 · 키즈", "spec": "10mL · 26.0PV", "code": "60208748", "situations": ["분류: 롤온 · 키즈 (10mL · 26.0PV)", "제품번호: 60208748", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/brave-roll-on-oil/"}, {"g": "터치·키즈", "cat2": "터치·키즈", "ico": "🧴", "n": "씽커", "r": "롤온 · 키즈", "spec": "10mL · 22.25PV", "code": "60208741", "situations": ["분류: 롤온 · 키즈 (10mL · 22.25PV)", "제품번호: 60208741", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/thinker-oil/"}, {"g": "블렌드", "cat2": "블렌드", "ico": "✨", "n": "아로마터치", "r": "블렌드 오일", "spec": "15mL · 38.75PV", "code": "31201309", "situations": ["분류: 블렌드 오일 (15mL · 38.75PV)", "제품번호: 31201309", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/aromatouch-oil/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "베스트 셀러 트리오 에어 디퓨저 키트", "r": "키트 · 디퓨저", "spec": "8.0PV", "code": "60228067", "situations": ["분류: 키트 · 디퓨저 (8.0PV)", "제품번호: 60228067", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/best-seller-trio-air-diffuser-kit/"}, {"g": "싱글", "cat2": "싱글", "ico": "🌿", "n": "로즈 페탈", "r": "싱글 오일", "spec": "5mL · 228.25PV", "code": "60214095", "situations": ["분류: 싱글 오일 (5mL · 228.25PV)", "제품번호: 60214095", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/rose-petals-oil/"}, {"g": "싱글", "cat2": "싱글", "ico": "🌿", "n": "블랙 스프루스", "r": "싱글 오일", "spec": "5mL · 25.25PV", "code": "60210136", "situations": ["분류: 싱글 오일 (5mL · 25.25PV)", "제품번호: 60210136", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/black-spruce-oil/"}, {"g": "싱글", "cat2": "싱글", "ico": "🌿", "n": "시나몬 바크", "r": "싱글 오일", "spec": "5mL · 34.75PV", "code": "60203991", "situations": ["분류: 싱글 오일 (5mL · 34.75PV)", "제품번호: 60203991", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/cinnamon-bark-oil/"}, {"g": "싱글", "cat2": "싱글", "ico": "🌿", "n": "클래리 세이지", "r": "싱글 오일", "spec": "15mL · 46.75PV", "code": "60206376", "situations": ["분류: 싱글 오일 (15mL · 46.75PV)", "제품번호: 60206376", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/clary-sage-oil/"}, {"g": "싱글", "cat2": "싱글", "ico": "🌿", "n": "클로브", "r": "싱글 오일", "spec": "15mL · 23.0PV", "code": "60202028", "situations": ["분류: 싱글 오일 (15mL · 23.0PV)", "제품번호: 60202028", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/clove-oil/"}, {"g": "터치·키즈", "cat2": "터치·키즈", "ico": "🧴", "n": "프랑킨센스 터치", "r": "롤온 · 키즈", "spec": "10mL · 60.75PV", "code": "60202321", "situations": ["분류: 롤온 · 키즈 (10mL · 60.75PV)", "제품번호: 60202321", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/frankincense-touch-oil/"}, {"g": "싱글", "cat2": "싱글", "ico": "🌿", "n": "자몽", "r": "싱글 오일", "spec": "15mL · 23.75PV", "code": "30101409", "situations": ["분류: 싱글 오일 (15mL · 23.75PV)", "제품번호: 30101409", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/grapefruit-oil/"}, {"g": "터치·키즈", "cat2": "터치·키즈", "ico": "🧴", "n": "자스민 터치", "r": "롤온 · 키즈", "spec": "10mL · 53.75PV", "code": "60203994", "situations": ["분류: 롤온 · 키즈 (10mL · 53.75PV)", "제품번호: 60203994", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/doterra-jasmine-touch/"}, {"g": "싱글", "cat2": "싱글", "ico": "🌿", "n": "히노키", "r": "싱글 오일", "spec": "5mL · 30.0PV", "code": "60204113", "situations": ["분류: 싱글 오일 (5mL · 30.0PV)", "제품번호: 60204113", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/hinoki-oil/"}, {"g": "터치·키즈", "cat2": "터치·키즈", "ico": "🧴", "n": "라벤더 터치", "r": "롤온 · 키즈", "spec": "10mL · 21.25PV", "code": "60202318", "situations": ["분류: 롤온 · 키즈 (10mL · 21.25PV)", "제품번호: 60202318", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/doterra-lavender-touch-oil/"}, {"g": "싱글", "cat2": "싱글", "ico": "🌿", "n": "마다가스카르 바닐라", "r": "싱글 오일", "spec": "5mL · 43.5PV", "code": "60219140", "situations": ["분류: 싱글 오일 (5mL · 43.5PV)", "제품번호: 60219140", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/madagascar-vanilla-oil/"}, {"g": "싱글", "cat2": "싱글", "ico": "🌿", "n": "멜리사", "r": "싱글 오일", "spec": "5mL · 103.5PV", "code": "30851409", "situations": ["분류: 싱글 오일 (5mL · 103.5PV)", "제품번호: 30851409", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/melissa-oil/"}, {"g": "터치·키즈", "cat2": "터치·키즈", "ico": "🧴", "n": "미르 터치", "r": "롤온 · 키즈", "spec": "10mL · 49.0PV", "code": "60223041", "situations": ["분류: 롤온 · 키즈 (10mL · 49.0PV)", "제품번호: 60223041", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/myrrh-touch-oil/"}, {"g": "터치·키즈", "cat2": "터치·키즈", "ico": "🧴", "n": "네롤리 터치", "r": "롤온 · 키즈", "spec": "10mL · 61.75PV", "code": "60203995", "situations": ["분류: 롤온 · 키즈 (10mL · 61.75PV)", "제품번호: 60203995", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/neroli-touch-oil/"}, {"g": "터치·키즈", "cat2": "터치·키즈", "ico": "🧴", "n": "오레가노 터치", "r": "롤온 · 키즈", "spec": "10mL · 23.75PV", "code": "60202317", "situations": ["분류: 롤온 · 키즈 (10mL · 23.75PV)", "제품번호: 60202317", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/oregano-touch-oil/"}, {"g": "터치·키즈", "cat2": "터치·키즈", "ico": "🧴", "n": "페퍼민트 터치", "r": "롤온 · 키즈", "spec": "10mL · 21.25PV", "code": "60202322", "situations": ["분류: 롤온 · 키즈 (10mL · 21.25PV)", "제품번호: 60202322", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/peppermint-touch-oil/"}, {"g": "터치·키즈", "cat2": "터치·키즈", "ico": "🧴", "n": "로즈 터치", "r": "롤온 · 키즈", "spec": "10mL · 80.25PV", "code": "60203993", "situations": ["분류: 롤온 · 키즈 (10mL · 80.25PV)", "제품번호: 60203993", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/rose-touch-blend-oil/"}, {"g": "싱글", "cat2": "싱글", "ico": "🌿", "n": "스피어민트 오일", "r": "싱글 오일", "spec": "15mL · 35.5PV", "code": "60202026", "situations": ["분류: 싱글 오일 (15mL · 35.5PV)", "제품번호: 60202026", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/spearmint-oil/"}, {"g": "터치·키즈", "cat2": "터치·키즈", "ico": "🧴", "n": "티트리 터치 오일", "r": "롤온 · 키즈", "spec": "10mL · 19.75PV", "code": "60209484", "situations": ["분류: 롤온 · 키즈 (10mL · 19.75PV)", "제품번호: 60209484", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/tea-tree-touch-oil/"}, {"g": "싱글", "cat2": "싱글", "ico": "🌿", "n": "투메릭 오일", "r": "싱글 오일", "spec": "15mL · 36.25PV", "code": "60207785", "situations": ["분류: 싱글 오일 (15mL · 36.25PV)", "제품번호: 60207785", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/turmeric-oil/"}, {"g": "싱글", "cat2": "싱글", "ico": "🌿", "n": "베티버 오일", "r": "싱글 오일", "spec": "15mL · 55.0PV", "code": "30431409", "situations": ["분류: 싱글 오일 (15mL · 55.0PV)", "제품번호: 30431409", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/vetiver-oil/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "21Days 모닝 루틴 캘린더", "r": "키트 · 디퓨저", "spec": "0.0PV", "code": "60233990", "situations": ["분류: 키트 · 디퓨저 (0.0PV)", "제품번호: 60233990", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/21-days-challenge-calendar/"}, {"g": "터치·키즈", "cat2": "터치·키즈", "ico": "🧴", "n": "비커밍 터치 10mL", "r": "롤온 · 키즈", "spec": "10mL · 34.0PV", "code": "60226378", "situations": ["분류: 롤온 · 키즈 (10mL · 34.0PV)", "제품번호: 60226378", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/becoming-blend-touch/"}, {"g": "싱글", "cat2": "싱글", "ico": "🌿", "n": "버치", "r": "싱글 오일", "spec": "5mL · 54.0PV", "code": "60226434", "situations": ["분류: 싱글 오일 (5mL · 54.0PV)", "제품번호: 60226434", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/birch/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "블루밍 트리오", "r": "키트 · 디퓨저", "spec": "66.0PV", "code": "60224684", "situations": ["분류: 키트 · 디퓨저 (66.0PV)", "제품번호: 60224684", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/blooming-trio/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "라벤더 버블 디퓨저", "r": "키트 · 디퓨저", "spec": "0.0PV", "code": "60230387", "situations": ["분류: 키트 · 디퓨저 (0.0PV)", "제품번호: 60230387", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/bubble-lavender-diffuser/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "카멜리아 씨드", "r": "키트 · 디퓨저", "spec": "30mL · 13.0PV", "code": "60231530", "situations": ["분류: 키트 · 디퓨저 (30mL · 13.0PV)", "제품번호: 60231530", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/camellia-seed/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "도테라 디퓨징 라바 키체인", "r": "키트 · 디퓨저", "spec": "0.0PV", "code": "60230421", "situations": ["분류: 키트 · 디퓨저 (0.0PV)", "제품번호: 60230421", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/diffusing-lava-keychain/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "도테라 오일 파우치(대형)", "r": "키트 · 디퓨저", "spec": "0.0PV", "code": "60234526", "situations": ["분류: 키트 · 디퓨저 (0.0PV)", "제품번호: 60234526", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/essential-oil-pouch-med/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "도테라 오일 파우치", "r": "키트 · 디퓨저", "spec": "0.0PV", "code": "60234525", "situations": ["분류: 키트 · 디퓨저 (0.0PV)", "제품번호: 60234525", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/essential-oil-pouch-sm/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "도테라 힐링핸즈 토트백", "r": "키트 · 디퓨저", "spec": "0.0PV", "code": "60229140", "situations": ["분류: 키트 · 디퓨저 (0.0PV)", "제품번호: 60229140", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/hhf-tote-bag/"}, {"g": "터치·키즈", "cat2": "터치·키즈", "ico": "🧴", "n": "헬리크리섬 터치", "r": "롤온 · 키즈", "spec": "10mL · 62.75PV", "code": "60228342", "situations": ["분류: 롤온 · 키즈 (10mL · 62.75PV)", "제품번호: 60228342", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/helichrysum-touch/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎁", "n": "홀리데이 트리오 키트", "r": "키트 · 디퓨저", "spec": "38.0PV", "code": "60225840", "situations": ["분류: 키트 · 디퓨저 (38.0PV)", "제품번호: 60225840", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/holiday-trio-kit/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎒", "n": "스타트 딥블루 아로마터치 키트", "r": "신규 등록 키트", "spec": "266.75PV", "code": "60202047", "situations": ["분류: 신규 등록 키트 (266.75PV)", "제품번호: 60202047", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/deep-blue-aromatouch-enrollment-kit/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎒", "n": "다이아몬드 키트", "r": "신규 등록 키트", "spec": "1680.0PV", "code": "60204536", "situations": ["분류: 신규 등록 키트 (1680.0PV)", "제품번호: 60204536", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/diamond-kit/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎒", "n": "다이아몬드 플러스 키트", "r": "신규 등록 키트", "spec": "2310.0PV", "code": "60204535", "situations": ["분류: 신규 등록 키트 (2310.0PV)", "제품번호: 60204535", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/diamond-plus-kit/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎒", "n": "패밀리가드 키트", "r": "신규 등록 키트", "spec": "556.5PV", "code": "60204539", "situations": ["분류: 신규 등록 키트 (556.5PV)", "제품번호: 60204539", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/family-guard-kit/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎒", "n": "에브리오일 플러스 키트", "r": "신규 등록 키트", "spec": "1890.0PV", "code": "60225086", "situations": ["분류: 신규 등록 키트 (1890.0PV)", "제품번호: 60225086", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/every-oil-plus-kit/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎒", "n": "오일 컬렉션 키트", "r": "신규 등록 키트", "spec": "1155.0PV", "code": "60204537", "situations": ["분류: 신규 등록 키트 (1155.0PV)", "제품번호: 60204537", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/fast-track-everyday-oil-kit/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎒", "n": "웰니스 인트로 키트", "r": "신규 등록 키트", "spec": "250.0PV", "code": "60230929", "situations": ["분류: 신규 등록 키트 (250.0PV)", "제품번호: 60230929", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/wellness-intro-kit/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎒", "n": "웰니스 키트", "r": "신규 등록 키트", "spec": "500.0PV", "code": "60230940", "situations": ["분류: 신규 등록 키트 (500.0PV)", "제품번호: 60230940", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/wellness-kit/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎒", "n": "웰니스 프리미엄 키트", "r": "신규 등록 키트", "spec": "1000.0PV", "code": "60230950", "situations": ["분류: 신규 등록 키트 (1000.0PV)", "제품번호: 60230950", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/wellness-premium-kit/"}, {"g": "홈·기타", "cat2": "홈·기타", "ico": "🏠", "n": "수퍼쿨링 화이트 내추럴 치약", "r": "홈케어 · 부자재", "spec": "125g · 3.25PV", "code": "60224154", "situations": ["분류: 홈케어 · 부자재 (125g · 3.25PV)", "제품번호: 60224154", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/supercooling-toothpaste/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "버라지 클렌저", "r": "스킨 · 바디", "spec": "60mL · 25.0PV", "code": "37381309", "situations": ["분류: 스킨 · 바디 (60mL · 25.0PV)", "제품번호: 37381309", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/verage-cleanser/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "버라지 모이스처라이저", "r": "스킨 · 바디", "spec": "30mL · 31.25PV", "code": "37411309", "situations": ["분류: 스킨 · 바디 (30mL · 31.25PV)", "제품번호: 37411309", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/verage-moisturizer/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "버라지 살루벨 하이드래이팅 세럼", "r": "스킨 · 바디", "spec": "15mL · 59.0PV", "code": "37401309", "situations": ["분류: 스킨 · 바디 (15mL · 59.0PV)", "제품번호: 37401309", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/verage-salubelle-hydrating-serum/"}, {"g": "스킨·바디", "cat2": "스킨·바디", "ico": "🫧", "n": "버라지 토너", "r": "스킨 · 바디", "spec": "50mL · 21.0PV", "code": "60215806", "situations": ["분류: 스킨 · 바디 (50mL · 21.0PV)", "제품번호: 60215806", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/verage-toner/"}, {"g": "건기식", "cat2": "건기식", "ico": "💊", "n": "위장건강 키트", "r": "건강기능식품", "spec": "84.0PV", "code": "60224280", "situations": ["분류: 건강기능식품 (84.0PV)", "제품번호: 60224280", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/gastrointestinal-health-kit/"}, {"g": "건기식", "cat2": "건기식", "ico": "💊", "n": "파운데이셔널 웰니스 번들", "r": "건강기능식품", "spec": "150.0PV", "code": "60232679", "situations": ["분류: 건강기능식품 (150.0PV)", "제품번호: 60232679", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/foundational-wellness-bundle-general/"}, {"g": "건기식", "cat2": "건기식", "ico": "💊", "n": "트루 메모리 듀오 더블 키트", "r": "건강기능식품", "spec": "49.0PV", "code": "60230352", "situations": ["분류: 건강기능식품 (49.0PV)", "제품번호: 60230352", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/true-memory-duo-double-kit/"}, {"g": "건기식", "cat2": "건기식", "ico": "💊", "n": "이오 메가 리퀴드", "r": "건강기능식품", "spec": "250mL · 60.0PV", "code": "60231764", "situations": ["분류: 건강기능식품 (250mL · 60.0PV)", "제품번호: 60231764", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/eomega-liquid/"}, {"g": "건기식", "cat2": "건기식", "ico": "💊", "n": "포스티엠 카시스", "r": "건강기능식품", "spec": "40.0PV", "code": "60231860", "situations": ["분류: 건강기능식품 (40.0PV)", "제품번호: 60231860", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/phossil-mineral-cassis/"}, {"g": "건기식", "cat2": "건기식", "ico": "💊", "n": "프로테라 쉐이크 초콜릿맛", "r": "건강기능식품", "spec": "637.5g · 35.0PV", "code": "60205439", "situations": ["분류: 건강기능식품 (637.5g · 35.0PV)", "제품번호: 60205439", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/proterra-shake-chocolate/"}, {"g": "건기식", "cat2": "건기식", "ico": "💊", "n": "프로테라 쉐이크 (바닐라맛)", "r": "건강기능식품", "spec": "637.5g · 35.0PV", "code": "35341409", "situations": ["분류: 건강기능식품 (637.5g · 35.0PV)", "제품번호: 35341409", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/proterra-shake-vanilla/"}, {"g": "건기식", "cat2": "건기식", "ico": "💊", "n": "트루 메모리 듀오", "r": "건강기능식품", "spec": "33.0PV", "code": "60229128", "situations": ["분류: 건강기능식품 (33.0PV)", "제품번호: 60229128", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/true-memory-duo/"}, {"g": "건기식", "cat2": "건기식", "ico": "💊", "n": "브이엠브이플러스", "r": "건강기능식품", "spec": "96.0PV", "code": "60231693", "situations": ["분류: 건강기능식품 (96.0PV)", "제품번호: 60231693", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://shop.doterra.com/KR/ko_KR/shop/vmv-plus/"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🔁", "n": "파운데이셔널 웰니스 번들(LRP 전용)", "r": "LRP 전용 키트", "spec": "150.0PV", "code": "60233472", "situations": ["분류: LRP 전용 키트 (150.0PV)", "제품번호: 60233472", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://www.doterra.com/KR/ko_KR/p/foundational-wellness-bundle-lrp"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🔁", "n": "올바디 케어", "r": "LRP 전용 키트", "spec": "131.25PV", "code": "60228860", "situations": ["분류: LRP 전용 키트 (131.25PV)", "제품번호: 60228860", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://www.doterra.com/KR/ko_KR/p/all-body-care-lrp-kit"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🔁", "n": "프로텍팅 샴푸 LRP 킷", "r": "LRP 전용 키트", "spec": "32.5PV", "code": "60217922", "situations": ["분류: LRP 전용 키트 (32.5PV)", "제품번호: 60217922", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://www.doterra.com/KR/ko_KR/p/protecting-shampoo-lrp-kit"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎒", "n": "심플 솔루션 키트", "r": "신규 등록 키트", "spec": "105.0PV", "code": "60224967", "situations": ["분류: 신규 등록 키트 (105.0PV)", "제품번호: 60224967", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://www.doterra.com/KR/ko_KR/p/simple-solutions-kit"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎒", "n": "딥블루 패밀리 키트", "r": "신규 등록 키트", "spec": "105.0PV", "code": "60224964", "situations": ["분류: 신규 등록 키트 (105.0PV)", "제품번호: 60224964", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://www.doterra.com/KR/ko_KR/p/deep-blue-family-kit"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎒", "n": "타임리스 뷰티 스타트 키트", "r": "신규 등록 키트", "spec": "160.75PV", "code": "60224965", "situations": ["분류: 신규 등록 키트 (160.75PV)", "제품번호: 60224965", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://www.doterra.com/KR/ko_KR/p/timeless-beauty-start-kit"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎒", "n": "에센셜 파운데이셔널 키트", "r": "신규 등록 키트", "spec": "270.0PV", "code": "60232723", "situations": ["분류: 신규 등록 키트 (270.0PV)", "제품번호: 60232723", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://www.doterra.com/KR/ko_KR/p/essentials-foundation-kit"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎒", "n": "헬씨 데일리 파운데이셔널 키트", "r": "신규 등록 키트", "spec": "220.0PV", "code": "60232730", "situations": ["분류: 신규 등록 키트 (220.0PV)", "제품번호: 60232730", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"], "url": "https://www.doterra.com/KR/ko_KR/p/healthy-foundational-kit"}, {"g": "키트·디퓨저", "cat2": "키트·디퓨저", "ico": "🎒", "n": "신규 등록 패킷", "r": "신규 등록 키트", "spec": "0.0PV", "code": "32011309", "situations": ["분류: 신규 등록 키트 (0.0PV)", "제품번호: 32011309", "구매: 도테라 코리아 공식몰에서 일반 주문·LRP 주문으로 만나실 수 있어요"]}, {"g": "회원가이드", "ico": "🌍", "n": "도테라(dōTERRA) 회사 소개", "r": "회사 소개", "situations": ["이름의 뜻: 라틴어에서 온 \"땅의 선물(Gift of the Earth)\"", "설립: 2008년 미국 유타주에서 설립된 글로벌 에센셜 오일·웰니스 기업", "특징: 전 세계 40개국 이상의 농가와 직접 협력해 순수한 원료를 확보하고, 웰니스 애드보케이트(회원) 중심으로 전하는 구조"]}, {"g": "회원가이드", "ico": "🔬", "n": "CPTG® 순수 품질 기준이란?", "r": "품질 철학", "situations": ["뜻: Certified Pure Tested Grade (도테라 자체 순수·품질 검증 기준)", "핵심: 합성향료·필러·불순물 없이 식물 본연의 순수한 오일인지 로트별로 다단계 과학 검사", "확인법: 오일 병 바닥의 품질 번호를 공식 확인 사이트(Source to You)에서 직접 조회 가능"]}, {"g": "회원가이드", "ico": "🤝", "n": "코-임팩트 소싱 & 힐링 핸즈", "r": "사회 공헌", "situations": ["코-임팩트 소싱(Co-Impact Sourcing®): 중간 유통을 줄이고 원산지 농가와 장기 공정 거래를 맺어 안정적인 생계 지원", "힐링 핸즈(dōTERRA Healing Hands Foundation®): 식수·학교·의료·자립 등 산지 지역사회를 돕는 도테라 사회공헌 재단", "의미: 오일 한 병을 쓰는 소비가 곧 산지 농가의 지속 가능한 삶으로 이어져요"]}, {"g": "회원가이드", "ico": "🏢", "n": "도테라 코리아 공식 이용 안내", "r": "한국 지사", "situations": ["공식 사이트: doterra.com/KR/ko_KR (한국 정식 제품명·가격·PV 기준)", "본사 체험·클래스: 서울 양재 도테라 코리아 본사 (원더우먼 그룹 정기 수요일 오전 클래스)", "구매 팁: 정품 보장과 LRP 적립·무료 증정 혜택을 위해 공식몰·회원 계정 이용 권장"]}, {"g": "회원가이드", "ico": "🛒", "n": "도테라 주문 방법 한눈에", "r": "회원 필수", "situations": ["1) 로그인: 도테라 코리아 공식 사이트·앱에서 회원 번호와 비밀번호로 로그인", "2) 일반 주문(표준 주문): 필요한 제품을 장바구니에 담아 1회성으로 결제", "3) LRP 주문(정기구매): 매달 날짜를 정해 자동 적립 혜택을 받는 주문", "4) 주문 확인: 결제 뒤 마이페이지 → 주문 내역에서 송장·배송 상태 확인"]}, {"g": "회원가이드", "ico": "🔁", "n": "LRP(로열티 리워드 프로그램)란?", "r": "포인트 적립", "situations": ["핵심: 매달 50PV 이상 정기구매를 유지하면 구매 PV의 10% → 15% → 20% → 25% → 30%까지 단계적으로 포인트 적립", "1~49PV 유지: 적립률은 오르지 않지만 기존에 쌓인 포인트와 적립률은 그대로 유지", "125PV 이상 + 매달 15일 이전: 그달의 무료 증정 오일(POM) 혜택", "변경·취소: 배송 예정일 전에 장바구니 제품·날짜를 자유롭게 바꿀 수 있어요", "포인트 사용: 쌓인 포인트로 원하는 제품을 교환 (소량 수수료 별도)"]}, {"g": "회원가이드", "ico": "⭐", "n": "PV(포인트 볼륨)가 뭐예요?", "r": "기초 용어", "situations": ["뜻: 도테라 전 세계 공통으로 제품마다 매겨진 점수 단위", "어디에 쓰나: LRP 적립(50PV·125PV 기준), 무료 증정, 회원 혜택·보너스 계산 기준", "확인법: 이 공부방의 각 제품 카드 안에서도 용량·PV를 바로 확인할 수 있어요"]}, {"g": "회원가이드", "ico": "👥", "n": "도테라 회원 유형 (WC vs IPC)", "r": "회원 유형", "situations": ["소비 회원(WC): 도테라 제품을 회원가로 편하게 사고 LRP 포인트만 챙기는 회원", "사업 회원(IPC): 회원가 구매 + LRP 적립은 물론, 주변에 소개하고 보너스까지 받을 수 있는 회원", "전환: 소비 회원으로 시작했다가 나중에 사업 회원으로 바꿀 수도 있어요"]}, {"g": "회원가이드", "ico": "💡", "n": "에센셜 오일 기초 사용 3가지", "r": "초보 필수", "situations": ["향으로 맡기(디퓨징): 디퓨저에 켜 두거나 손바닥에 떨어뜨려 코끝에 대고 깊게 호흡 (하루 종일 켜 두셔도 돼요)", "피부에 바르기(도포): 적당량의 코코넛 오일에 희석해서 목·어깨·배·발바닥에 부드럽게 마사지", "주의할 뜨거운 오일: 오레가노 · 시나몬 바크 · 클로브 · 타임은 피부에 바를 때 충분히 희석해서 써요", "햇빛 주의(감광성): 레몬 · 베르가못 · 자몽 · 라임 등 시트러스는 피부에 바른 뒤 12시간 직사광선 피하기"]}, {"g": "회원가이드", "ico": "📦", "n": "오일 보관법 & 꿀팁", "r": "관리 팁", "situations": ["직사광선·열 피하기: 서늘하고 어두운 곳에 뚜껑을 꼭 닫아 세워서 보관", "사용 후 입구 닦기: 시트러스나 진한 레진 오일(미르 등)은 병목에 오일이 남으면 뚜껑이 뻑뻑해질 수 있어요", "코코넛 오일과 세트: 바를 때는 코코넛 오일을 먼저 바르거나 같이 섞으면 흡수·지속력이 편해요"]}];
+    let studyGroup = "전체";
+
+    function renderStudy() {
+      const q = ($("studySearch").value || "").trim().toLowerCase();
+      const filtered = STUDY_DATA.filter(it => {
+        if (studyGroup === "전체" && it.g === "회원가이드" && !q) return false;
+        if (studyGroup === "회원가이드" && it.g !== "회원가이드") return false;
+        if (studyGroup === "기본" && it.g !== "기본") return false;
+        if (["싱글","블렌드","방향용 오일","터치·키즈","건기식","스킨·바디","키트·디퓨저","홈·기타"].includes(studyGroup) && it.cat2 !== studyGroup && it.g !== studyGroup) return false;
+        if (!q) return true;
+        const hay = [it.n, it.r, it.u || '', it.t || '', it.mix || '', ...(it.situations || []), ...(it.pair || []), ...(it.blends || [])].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+      const box = $("studyList");
+      if (!filtered.length) {
+        box.innerHTML = `<div class="lb-empty">검색 결과가 없어요</div>`;
+        return;
+      }
+      box.innerHTML = filtered.map(it => `
+        <div class="study-card">
+          <div class="study-head">
+            <div class="study-name"><span>${it.ico}</span><span>${escapeHTML(it.n)}</span></div>
+            <div class="study-role">${escapeHTML(it.r)}${it.spec ? ` · ${escapeHTML(it.spec)}` : ""}</div>
+          </div>
+          <div class="study-body">
+            ${it.situations ? `
+              <div class="s-sec" style="margin-top:0;">
+                <div class="s-sec-label">${it.g === "건기식" ? "핵심 · 이런 분께 · 타이밍" : "상황별 사용법"}</div>
+                <ul class="s-ul">${it.situations.map(s => `<li>${escapeHTML(s)}</li>`).join("")}</ul>
+              </div>
+              ${it.mix ? `<div class="study-tip" style="margin-top:6px;color:var(--ink);"><strong>🧪 추천 조합:</strong> ${escapeHTML(it.mix)}</div>` : ""}
+              ${it.pair && it.pair.length ? `<div class="s-sec">
+                <div class="s-sec-label">${it.g === "건기식" ? "같이 챙기면 좋은 짝꿍" : "함께 쓰면 좋은 오일"}</div>
+                <div class="s-chips">${it.pair.map(p => `<span class="s-chip">${escapeHTML(p)}</span>`).join("")}</div>
+              </div>` : ""}
+              ${it.blends && it.blends.length ? `<div class="s-sec">
+                <div class="s-sec-label">${escapeHTML(it.blends_label || "들어간 블렌드")}</div>
+                <div class="s-chips">${it.blends.map(b => `<span class="s-chip blend">${escapeHTML(b)}</span>`).join("")}</div>
+              </div>` : ""}
+              ${it.papers && it.papers.length ? `
+                <div class="s-sec">
+                  <div class="s-sec-label">📚 논문 · 연구 근거</div>
+                  <ul class="s-ul">${it.papers.map(p => `<li>${escapeHTML(p)}</li>`).join("")}</ul>
+                </div>
+              ` : ""}
+              ${it.url ? `<div class="s-sec"><a href="${escapeHTML(it.url)}" style="font-size:12.5px;font-weight:700;color:var(--accent);text-decoration:none;">도테라 코리아 공식 페이지 보기 →</a></div>` : ""}
+            ` : `
+              <div><strong>활용:</strong> ${escapeHTML(it.u)}</div>
+              ${it.mix ? `<div class="study-tip" style="margin-top:6px;color:var(--ink);"><strong>🧪 추천 조합:</strong> ${escapeHTML(it.mix)}</div>` : ""}
+              ${it.t ? `<div class="study-tip" style="margin-top:5px;">💡 ${escapeHTML(it.t)}</div>` : ""}
+              ${it.situations && it.situations.length ? `
+                <div class="s-sec" style="margin-top:8px;">
+                  <div class="s-sec-label">상황별 사용법</div>
+                  <ul class="s-ul">${it.situations.map(s => `<li>${escapeHTML(s)}</li>`).join("")}</ul>
+                </div>
+              ` : ""}
+              ${it.papers && it.papers.length ? `
+                <div class="s-sec" style="margin-top:8px;">
+                  <div class="s-sec-label">📚 논문 · 연구 근거</div>
+                  <ul class="s-ul">${it.papers.map(p => `<li>${escapeHTML(p)}</li>`).join("")}</ul>
+                </div>
+              ` : ""}
+            `}
+          </div>
+        </div>
+      `).join("");
+      box.querySelectorAll(".study-card").forEach(c => {
+        c.onclick = () => c.classList.toggle("open");
+      });
+    }
+
+    $("studySearch").addEventListener("input", renderStudy);
+    $("studyFilters").querySelectorAll(".pill").forEach(btn => {
+      btn.onclick = () => {
+        $("studyFilters").querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        studyGroup = btn.dataset.g;
+        renderStudy();
+      };
+    });
+
+    function openQuizTab() {
+      $("tabQuiz").classList.add("active");
+      $("tabStudy").classList.remove("active");
+      $("studyView").classList.add("hidden");
+      renderLB("lbLobby");
+      showView("lobbyView");
+    }
+    function openStudyTab() {
+      stopTimer();
+      $("tabStudy").classList.add("active");
+      $("tabQuiz").classList.remove("active");
+      ["lobbyView", "playView", "resultView"].forEach(id => $(id).classList.add("hidden"));
+      $("studyView").classList.remove("hidden");
+      renderStudy();
+    }
+    $("tabQuiz").onclick = openQuizTab;
+    $("tabStudy").onclick = openStudyTab;
+    $("goQuizFromStudy").onclick = openQuizTab;
+    renderStudy();
+  </script>
+</body>
+</html>

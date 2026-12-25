@@ -90,6 +90,12 @@
   .menu-tile.open .mt-s{color:#1F5E3A}
   /* 2026-12-22(밤) 7칸 개편: 일곱 번째(펫 테라피)만 2열 전체 폭 — 색·테두리·글씨는 다른 타일과 똑같이 */
   .menu-tile.wide{grid-column:1 / -1}
+  /* 2026-12-25: 📚 공부방 & 퀴즈 — study/ 페이지로 이동하는 링크 타일 */
+  a.menu-tile{text-decoration:none}
+  a.menu-tile.wide{flex-direction:row;align-items:center;gap:9px;min-height:64px;padding:11px 12px}
+  a.menu-tile.wide .mt-i{font-size:22px;flex:0 0 auto}
+  a.menu-tile.wide .mt-box{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
+  a.menu-tile.wide .mt-g{flex:0 0 auto;font-size:18px;font-weight:800;color:#2F7A4F;line-height:1}
   .menu-grid + .topics-inline{margin-top:8px}
   /* ── 🎼 심포니 오브 셀즈 카드 ── */
   .ssteps{list-style:none;margin:2px 0 0;padding:0}
@@ -11729,7 +11735,7 @@
     if (tbox && tbox.addEventListener) tbox.addEventListener('click', onTopicsBoxClick);
   }
 
-  /* 첫 인사말 카드: 짧은 인사 + 홈페이지형 2열 통일 메뉴 타일 12칸(2열 6행)
+  /* 첫 인사말 카드: 짧은 인사 + 홈페이지형 2열 통일 메뉴 타일 12칸(2열 6행) + 2026-12-25 맨 위 전체 폭 📚 공부방 & 퀴즈(study/ 링크)
      2026-12-23: 6 🧽 생활용품 · 9 🏢 도테라 회사 이야기 · 10 🎁 회원 혜택 · 11 📕 레시피북 · 12 💼 보상 플랜 추가. 모두 같은 .menu-tile 크기(wide 없음) */
   function welcomeHTML(){
     return '<p class="hello">' + HELLO + '</p>' +
@@ -11737,6 +11743,14 @@
         '<span class="pls-i" aria-hidden="true">📋</span><span class="pls-t">전 제품 리스트 · 가격 · PV 한눈에 보기</span><span class="pls-g" aria-hidden="true">›</span>' +
       '</button>' +
       '<div class="menu-grid">' +
+        '<a class="menu-tile wide menu-study" href="study/" aria-label="공부방 & 퀴즈 열기">' +
+          '<span class="mt-i">📚</span>' +
+          '<span class="mt-box">' +
+            '<span class="mt-t">공부방 &amp; 퀴즈</span>' +
+            '<span class="mt-s">전 제품·회원가이드·논문·퀴즈</span>' +
+          '</span>' +
+          '<span class="mt-g" aria-hidden="true">›</span>' +
+        '</a>' +
         '<button type="button" class="menu-tile" data-ask="증상별 레시피">' +
           '<span class="mt-i">📖</span>' +
           '<span class="mt-t">증상별 레시피</span>' +
