@@ -16732,6 +16732,11 @@
     } else {
       var ext = "kakaotalk://web/openExternal?url=" + encodeURIComponent(location.href);
       bar.innerHTML = '<span>크게 보이면 기본 브라우저로</span><a class="kakao-bar-link" href="' + ext + '">열기</a><button type="button" class="kakao-bar-close" aria-label="닫기">×</button>';
+      bar.querySelector(".kakao-bar-link").addEventListener("click", function () {
+        setTimeout(function () {
+          location.href = "kakaotalk://inappbrowser/close";
+        }, 150);
+      });
     }
     bar.querySelector(".kakao-bar-close").onclick = function () { bar.remove(); };
     app.insertBefore(bar, app.firstChild);
