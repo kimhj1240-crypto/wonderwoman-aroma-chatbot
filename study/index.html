@@ -515,19 +515,78 @@
       color: var(--ink);
       box-shadow: 0 3px 10px rgba(31, 51, 41, 0.08);
     }
+    .study-search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-bottom: 8px;
+      border-radius: 999px;
+      border: 2px solid var(--accent);
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(40, 73, 55, 0.10);
+      padding: 0 10px 0 13px;
+      min-height: 42px;
+      transition: box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .study-search-wrap:focus-within {
+      border-color: var(--accent-dark);
+      box-shadow: 0 0 0 3px rgba(61, 107, 82, 0.18), 0 2px 8px rgba(40, 73, 55, 0.12);
+    }
+    .study-search-ico {
+      flex: 0 0 18px;
+      width: 18px;
+      height: 18px;
+      color: var(--accent);
+      margin-right: 8px;
+      pointer-events: none;
+    }
     .study-search {
-      width: 100%;
-      min-height: 40px;
-      border-radius: 11px;
-      border: 1.5px solid var(--line);
-      background: #fff;
+      flex: 1 1 auto;
+      min-width: 0;
+      border: none;
+      background: transparent;
       color: var(--ink);
       font-family: inherit;
-      font-size: 14px;
-      padding: 0 11px;
-      margin-bottom: 8px;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 8px 0;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
     }
-    .study-search:focus { outline: none; border-color: var(--amber); }
+    .study-search::placeholder {
+      color: #6b7d73;
+      font-weight: 500;
+    }
+    .study-search::-webkit-search-cancel-button,
+    .study-search::-webkit-search-decoration {
+      -webkit-appearance: none;
+      display: none;
+    }
+    .study-search-clear {
+      flex: 0 0 auto;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border: none;
+      border-radius: 999px;
+      background: #e5ece7;
+      color: var(--accent-dark);
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      margin-left: 6px;
+      padding: 0;
+    }
+    .study-search-wrap.has-text .study-search-clear {
+      display: inline-flex;
+    }
+    .study-search-clear:active {
+      background: #d2dfd6;
+    }
     .study-filters {
       display: flex;
       flex-wrap: wrap;
@@ -748,7 +807,14 @@
 
     <!-- STUDY ROOM VIEW -->
     <section class="panel" id="studyView">
-      <input type="search" id="studySearch" class="study-search" placeholder="전 제품 329종·LRP·효능 검색 (예: 오레가노, LRP, 샴푸)" />
+      <div class="study-search-wrap" id="studySearchWrap">
+        <svg class="study-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+        <input type="search" id="studySearch" class="study-search" placeholder="제품·효능 검색 (예: 오레가노, LRP)" aria-label="제품·효능 검색" />
+        <button type="button" id="studySearchClear" class="study-search-clear" aria-label="검색어 지우기">×</button>
+      </div>
       <div class="study-filters" id="studyFilters">
         <button class="pill active" data-g="전체">전체</button>
         <button class="pill" data-g="회원가이드">가이드</button>
@@ -1218,7 +1284,19 @@
       });
     }
 
-    $("studySearch").addEventListener("input", renderStudy);
+    function syncSearchWrap() {
+      $("studySearchWrap").classList.toggle("has-text", Boolean(($("studySearch").value || "").length));
+    }
+    $("studySearch").addEventListener("input", () => {
+      syncSearchWrap();
+      renderStudy();
+    });
+    $("studySearchClear").onclick = () => {
+      $("studySearch").value = "";
+      syncSearchWrap();
+      renderStudy();
+      $("studySearch").focus();
+    };
     $("studyFilters").querySelectorAll(".pill").forEach(btn => {
       btn.onclick = () => {
         $("studyFilters").querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
