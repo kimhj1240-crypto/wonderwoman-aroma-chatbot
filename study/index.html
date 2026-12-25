@@ -82,33 +82,33 @@
       max-width: 520px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 8px;
     }
 
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 2px 2px;
+      padding: 0 2px;
     }
 
     .brand {
       font-family: "Jua", "Pretendard", sans-serif;
-      font-size: clamp(16px, 4.6vw, 21px);
-      line-height: 1.25;
+      font-size: clamp(16px, 4.4vw, 19px);
+      line-height: 1.2;
       word-break: keep-all;
       color: var(--accent);
       min-width: 0;
     }
 
     .sound-btn {
-      min-width: 44px;
-      min-height: 44px;
+      min-width: 36px;
+      min-height: 36px;
       border-radius: 999px;
       border: 1px solid var(--line);
       background: var(--card);
       color: var(--ink);
-      font-size: 18px;
+      font-size: 16px;
       cursor: pointer;
     }
 
@@ -117,7 +117,7 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      padding: 18px 15px;
+      padding: 12px 11px;
     }
 
     .hidden { display: none !important; }
@@ -461,22 +461,21 @@
 
     /* 도테라 톡톡으로 돌아가기 (상단·하단) */
     .tt-back {
-      display: flex; align-items: center; justify-content: center; gap: 6px;
-      min-height: 44px; padding: 9px 14px; border-radius: 14px;
-      background: var(--card); border: 1.5px solid var(--accent);
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+      min-height: 34px; padding: 5px 10px; border-radius: 10px;
+      background: #fff; border: 1px solid #c9d5cc;
       color: var(--accent-dark); text-decoration: none;
-      font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em;
+      font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em;
       text-align: center;
-      box-shadow: 0 2px 8px rgba(31, 51, 41, 0.08);
     }
     .tt-back:active { transform: scale(0.985); background: var(--bg-2); }
-    .tt-back.bottom { margin-top: 2px; }
+    .tt-back.bottom { margin-top: 4px; }
 
     /* 공식 제품 사진 — 목록 왼쪽 썸네일 + 펼친 본문 상단 사진 */
     .study-thumb {
-      width: 36px; height: 36px; flex: 0 0 36px;
+      width: 40px; height: 40px; flex: 0 0 40px;
       object-fit: contain; border-radius: 9px;
-      background: #fff; border: 1px solid var(--line);
+      background: #fff; border: 1px solid #ece6db;
       padding: 2px; box-sizing: border-box;
     }
     .study-card.has-thumb .study-name {
@@ -518,88 +517,97 @@
     }
     .study-search {
       width: 100%;
-      min-height: 46px;
-      border-radius: 13px;
+      min-height: 40px;
+      border-radius: 11px;
       border: 1.5px solid var(--line);
-      background: var(--bg);
+      background: #fff;
       color: var(--ink);
       font-family: inherit;
-      font-size: 15px;
-      padding: 0 13px;
-      margin-bottom: 9px;
+      font-size: 14px;
+      padding: 0 11px;
+      margin-bottom: 8px;
     }
     .study-search:focus { outline: none; border-color: var(--amber); }
     .study-filters {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
+      gap: 4px;
+      margin-bottom: 10px;
     }
     .study-filters .pill {
       flex: 0 0 auto;
       width: auto;
-      min-height: 36px;
+      min-height: 30px;
       height: auto;
-      padding: 6px 11px;
-      font-size: 12.5px;
-      line-height: 1.2;
+      padding: 4px 8px;
+      font-size: 12px;
+      line-height: 1.15;
       white-space: nowrap;
+      border-radius: 9px;
     }
     .study-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      max-height: 64vh;
-      overflow-y: auto;
-      padding-right: 2px;
+      gap: 6px;
     }
     .study-card {
-      background: var(--bg);
-      border: 1.5px solid var(--line);
-      border-radius: 15px;
-      padding: 12px 13px;
+      background: #ffffff;
+      border: 1px solid #e2dbd0;
+      border-radius: 12px;
+      padding: 9px 11px;
       cursor: pointer;
+      box-shadow: 0 1px 2px rgba(31, 51, 41, 0.04);
     }
     .study-head {
       display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 6px;
-    }
-    .study-row1 {
-      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 9px;
       min-width: 0;
     }
-    .study-row2 {
+    .study-left {
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      min-width: 0;
-    }
-    .study-name {
-      font-size: 15.5px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      gap: 9px;
       flex: 1 1 auto;
       min-width: 0;
-      line-height: 1.25;
+    }
+    .study-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .study-badges {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+      flex: 0 0 auto;
+    }
+    .study-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: #1b2b20;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+      line-height: 1.2;
       word-break: keep-all;
       white-space: normal;
     }
     .study-role {
       font-size: 12px;
-      font-weight: 800;
-      color: var(--amber);
-      background: var(--amber-soft);
-      padding: 3px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
+      font-weight: 700;
+      color: #9a5a18;
+      background: none;
+      padding: 0;
+      border-radius: 0;
+      white-space: normal;
+      word-break: keep-all;
+      line-height: 1.25;
     }
     .study-body {
       margin-top: 8px;
@@ -743,11 +751,11 @@
       <input type="search" id="studySearch" class="study-search" placeholder="전 제품 329종·LRP·효능 검색 (예: 오레가노, LRP, 샴푸)" />
       <div class="study-filters" id="studyFilters">
         <button class="pill active" data-g="전체">전체</button>
-        <button class="pill" data-g="회원가이드">💡 가이드</button>
+        <button class="pill" data-g="회원가이드">가이드</button>
         <button class="pill" data-g="기본">기본오일</button>
         <button class="pill" data-g="싱글">싱글</button>
         <button class="pill" data-g="블렌드">블렌드</button>
-        <button class="pill" data-g="방향용 오일">방향용 오일</button>
+        <button class="pill" data-g="방향용 오일">방향용</button>
         <button class="pill" data-g="터치·키즈">터치·키즈</button>
         <button class="pill" data-g="건기식">건기식</button>
         <button class="pill" data-g="스킨·바디">스킨·바디</button>
@@ -1149,13 +1157,15 @@
       box.innerHTML = filtered.map(it => `
         <div class="study-card${it.img ? " has-thumb" : ""}">
           <div class="study-head">
-            <div class="study-row1">
-              ${it.img ? `<img class="study-thumb" src="${escapeHTML(it.img)}" alt="${escapeHTML(it.n)}" width="36" height="36" loading="lazy" decoding="async" onerror="this.style.display='none'">` : ""}
-              <div class="study-name"><span>${it.ico}</span><span>${escapeHTML(it.n)}</span></div>
-              ${it.useLabel ? `<span class="use-badge use-${it.useCls}">${escapeHTML(it.useLabel)}</span>` : ""}
+            <div class="study-left">
+              ${it.img ? `<img class="study-thumb" src="${escapeHTML(it.img)}" alt="${escapeHTML(it.n)}" width="40" height="40" loading="lazy" decoding="async" onerror="this.style.display='none'">` : ""}
+              <div class="study-info">
+                <div class="study-name"><span>${it.ico}</span><span>${escapeHTML(it.n)}</span></div>
+                ${it.r ? `<div class="study-role">${escapeHTML(it.r)}</div>` : ""}
+              </div>
             </div>
-            ${(it.r || it.diluteTag) ? `<div class="study-row2">
-              ${it.r ? `<div class="study-role">${escapeHTML(it.r)}</div>` : ""}
+            ${(it.useLabel || it.diluteTag) ? `<div class="study-badges">
+              ${it.useLabel ? `<span class="use-badge use-${it.useCls}">${escapeHTML(it.useLabel)}</span>` : ""}
               ${it.diluteTag ? `<span class="use-badge use-dilute">${escapeHTML(it.diluteTag)}</span>` : ""}
             </div>` : ""}
           </div>
