@@ -759,7 +759,7 @@
   <div class="topdock" id="topdock">
     <form class="composer" id="composer" autocomplete="off" role="search">
       <span class="cico" aria-hidden="true">🔍</span>
-      <textarea id="q" rows="1" placeholder="검색" aria-label="질문 입력" enterkeyhint="send"></textarea>
+      <textarea id="q" rows="1" placeholder="" aria-label="질문 입력" enterkeyhint="send"></textarea>
       <button id="send" type="submit" aria-label="보내기">➤</button>
     </form>
     <div class="sugbar" id="sug" hidden></div>
@@ -11369,7 +11369,7 @@
       h += '<button type="button" class="qpick' + (con ? ' on' : '') + '" data-oilcs="' + cch + '" aria-pressed="' + (con ? 'true' : 'false') + '">' + cch + '</button>';
     }
     h += '</div></div>';
-    h += '<div class="oilfind"><input id="oilSearch" type="text" inputmode="search" autocomplete="off" placeholder="오일 이름 검색 (예: 라벤더)" value="' + esc(oilQuery) + '" aria-label="내 오일 검색"></div>';
+    h += '<div class="oilfind"><input id="oilSearch" type="text" inputmode="search" autocomplete="off" placeholder="" value="' + esc(oilQuery) + '" aria-label="내 오일 검색"></div>';
     h += '<div id="oilList">' + oilListHTML() + '</div>';
     body.innerHTML = h;
   }
