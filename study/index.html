@@ -809,6 +809,11 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
     }
     .study-toast[hidden] { display: none; }
+    .copy-modal { position: fixed; inset: 0; z-index: 95; background: rgba(15, 25, 20, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .copy-modal-box { width: 100%; max-width: 420px; background: #ffffff; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .copy-modal-t { font-size: 13.5px; font-weight: 800; color: var(--accent-dark); }
+    .copy-modal-ta { width: 100%; min-height: 180px; max-height: 50vh; font-size: 13px; line-height: 1.5; font-family: inherit; border: 1px solid var(--line); border-radius: 10px; padding: 8px; color: var(--ink); background: #ffffff; }
+    .copy-modal-close { min-height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -1540,6 +1545,20 @@
       } catch (e) { return false; }
     }
 
+    function studyCopyFallbackUI(text) {
+      const old = document.getElementById("studyCopyModal");
+      if (old) old.remove();
+      const d = document.createElement("div");
+      d.id = "studyCopyModal"; d.className = "copy-modal";
+      d.innerHTML = '<div class="copy-modal-box"><div class="copy-modal-t">아래 글을 길게 눌러 전체 선택한 뒤 복사해 주세요</div><textarea class="copy-modal-ta" readonly></textarea><button type="button" class="copy-modal-close">닫기</button></div>';
+      d.querySelector("textarea").value = text;
+      document.body.appendChild(d);
+      const ta = d.querySelector("textarea");
+      try { ta.focus(); ta.select(); } catch (e) {}
+      d.addEventListener("click", ev => { if (ev.target === d || (ev.target.classList && ev.target.classList.contains("copy-modal-close"))) d.remove(); });
+      return d;
+    }
+
     function studyCardText(it) {
       const L = [];
       L.push("도테라 " + it.n);
@@ -1584,8 +1603,10 @@
       const it = studyCardOf(btn); if (!it) return;
       const label = btn.getAttribute("data-label") || btn.textContent;
       btn.setAttribute("data-label", label);
-      studyCopy(studyCardText(it), ok => {
-        studyToast(ok ? "카드 내용을 복사했어요. 카톡에 붙여 넣어 보세요." : "복사하지 못했어요");
+      const text = studyCardText(it);
+      studyCopy(text, ok => {
+        studyToast(ok ? "카드 내용을 복사했어요. 카톡에 붙여 넣어 보세요." : "직접 복사할 수 있게 열었어요");
+        if (!ok) studyCopyFallbackUI(text);
         btn.textContent = ok ? "✅ 복사됨" : "복사 실패";
         setTimeout(() => { btn.textContent = label; }, 1600);
       });
@@ -1594,8 +1615,10 @@
       const it = studyCardOf(btn); if (!it) return;
       const label = btn.getAttribute("data-label") || btn.textContent;
       btn.setAttribute("data-label", label);
-      studyCopy(studyCardUrl(it.id), ok => {
-        studyToast(ok ? "링크를 복사했어요. 보내면 이 카드가 바로 열려요." : "링크를 복사하지 못했어요");
+      const link = studyCardUrl(it.id);
+      studyCopy(link, ok => {
+        studyToast(ok ? "링크를 복사했어요. 보내면 이 카드가 바로 열려요." : "직접 복사할 수 있게 열었어요");
+        if (!ok) studyCopyFallbackUI(link);
         btn.textContent = ok ? "✅ 복사됨" : "복사 실패";
         setTimeout(() => { btn.textContent = label; }, 1600);
       });
