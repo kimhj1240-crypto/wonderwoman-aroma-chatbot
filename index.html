@@ -13421,7 +13421,10 @@
     if (e.id === 'diy-index') h += diyHubHTML();
     if (e.id === 'price-list-index' && BROCHURE_UI_ON) h += brBarHTML();
     (e.b || []).forEach(function(b){ h += blockHTML(b); });
-    if (e.id === 'price-list-index') h += plPdfCardHTML();
+    if (e.id === 'price-list-index'){
+      h += plPdfCardHTML();
+      if (e.loginBlock) h += blockHTML(e.loginBlock);
+    }
     h += cardShareFootHTML('kb', e.id, plainText(e), e.t || '', e.s || e.t || '');
     h += cardCloseFooterHTML();
     h += '</div>';
@@ -17993,9 +17996,9 @@
       p: 1,
       b: [
         {v: 'chipsflat', tiles: 1, a: chips},
-        {v: 'plsum'},
-        {v: 'pllogin', l: '🔐 도테라 코리아 로그인 · 주문하러 가기'}
+        {v: 'plsum'}
       ],
+      loginBlock: {v: 'pllogin', l: '🔐 도테라 코리아 로그인 · 주문하러 가기'},
       f: [['🌿 싱글 오일 가격', '싱글 오일 가격'], ['💊 건강기능식품 가격', '건강기능식품 가격'], ['🎁 LRP 키트', 'LRP 키트'], ['🆕 신규 등록 키트', '신규 등록 키트']]
     });
     return out;
