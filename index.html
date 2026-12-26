@@ -879,6 +879,37 @@
   .bz-care:has(input:checked){border-left-color:#2F7A4F;background:#E6F4EB;border-radius:0 11px 11px 0}
   .bz-care:has(input:checked) .bz-care-t{color:#1F5A3B}
   .bz-ns{font-size:11.5px;color:#5B7567;font-weight:600;line-height:1.4;word-break:keep-all;font-variant-numeric:tabular-nums}
+  /* 2026-12-26: 후원인·추천인 — 트리 보조 한 줄 · 회원 정보 보기(펼침/잎 이름 탭) · 명단 카드·모달 */
+  .bz-nrel{display:block;max-width:100%;font-size:11px;font-weight:700;color:#2F6A4B;overflow-wrap:anywhere}
+  .bz-nmain-tap{cursor:pointer}
+  .bz-nmain-tap:active{background:#F2F8F3;border-radius:10px}
+  .bz-ninfo{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;box-sizing:border-box;max-width:100%;padding:7px 9px;border:1px dashed #B9D3C3;border-radius:10px;background:#F7FBF8;font-size:11.5px;line-height:1.45;color:#2F5D46;word-break:keep-all}
+  .bz-ni{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 4px;min-width:0;max-width:100%}
+  .bz-ni em{flex:0 0 auto;font-style:normal;font-weight:700;color:#6A8375}
+  .bz-ni b{font-weight:800;color:#17452D;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+  .bz-ni-none{font-weight:700;color:#6A8375}
+  .bz-crel{margin-top:3px;font-size:11.5px;font-weight:700;color:#2F6A4B;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+  .bz-mrel{display:flex;flex-direction:column;gap:2px;margin:6px 0 2px;padding:7px 9px;border:1px solid #D6E6DC;border-radius:10px;background:#F7FBF8;font-size:12px;line-height:1.45;color:#3E5C4C}
+  .bz-mrel-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;min-width:0}
+  .bz-mrel-l{flex:0 0 auto;font-weight:800;color:#2F6A4B}
+  .bz-mrel-v{flex:1 1 auto;min-width:0;font-weight:700;color:#173D2C;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+  /* 2026-12-26: 산하 대수 구분 — 행마다 {N}대 pill 배지 + 깊이별 왼쪽 색 막대·옅은 배경 (1대 딥그린 · 2대 틸 · 3대 앰버 · 4대 슬레이트 · 5대+ 그레이) */
+  .bz-genb{display:inline-block;flex:0 0 auto;padding:0 6px;border-radius:999px;font-size:10px;font-weight:800;line-height:1.55;white-space:nowrap;color:#fff;letter-spacing:0;font-variant-numeric:tabular-nums}
+  .bz-genb.g1{background:#1F5A3B}
+  .bz-genb.g2{background:#0F6C74}
+  .bz-genb.g3{background:#A35F00}
+  .bz-genb.g4{background:#3F5A7A}
+  .bz-genb.g5{background:#6B7278}
+  .bz-node.g1{border-left:5px solid #1F5A3B;background:#FBFEFC}
+  .bz-node.g2{border-left:5px solid #0F6C74;background:#F5FBFB}
+  .bz-node.g3{border-left:5px solid #A35F00;background:#FFFBF3}
+  .bz-node.g4{border-left:5px solid #3F5A7A;background:#F7FAFD}
+  .bz-node.g5{border-left:5px solid #6B7278;background:#FAFAFA}
+  .bz-ninfo.g1{border-left:4px solid #1F5A3B}
+  .bz-ninfo.g2{border-left:4px solid #0F6C74}
+  .bz-ninfo.g3{border-left:4px solid #A35F00}
+  .bz-ninfo.g4{border-left:4px solid #3F5A7A}
+  .bz-ninfo.g5{border-left:4px solid #6B7278}
   .bz-alarm{border:1px solid #D6E6DC;border-radius:14px;background:#fff;padding:9px 10px 10px;box-shadow:0 1px 2px rgba(47,93,70,.04)}
   .bz-alarm-h{font-size:12.5px;font-weight:800;color:#2F5D46;margin-bottom:6px}
   .bz-acs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
@@ -17491,7 +17522,7 @@
     return {
       token: '', user: null, mustChangePw: false,
       tab: 'tree',
-      rootLoaded: false, root: null, children: {}, expanded: {}, loadingChild: {}, typeMap: {},
+      rootLoaded: false, root: null, children: {}, expanded: {}, loadingChild: {}, typeMap: {}, relMap: {}, info: {},
       treeQ: '', treeResults: null, treeTruncated: false, treeSearching: false,
       care: null, careFilter: '전체', careQuery: '', alarm: '',
       modal: null, modalErr: '',
@@ -17640,6 +17671,97 @@
     var tid = String(it.targetId || '');
     if (!tid) return '';
     return (map || bizTypeMap())[tid] || '';
+  }
+
+  /* 2026-12-26: 후원인(Sponsor)·추천인(Enroller) — 노드의 sponsorId/sponsorName · enrollerId/enrollerName 을 biz.relMap 에 쌓아 둔다 (typeMap 과 같은 패턴) */
+  function bizRelNorm(o){
+    function s(v){ return (v === null || v === undefined) ? '' : String(v).trim(); }
+    return {
+      sponsorId: s(o && o.sponsorId), sponsorName: s(o && o.sponsorName),
+      enrollerId: s(o && o.enrollerId), enrollerName: s(o && o.enrollerName)
+    };
+  }
+  function bizRelEmpty(r){
+    return !(r && (r.sponsorId || r.sponsorName || r.enrollerId || r.enrollerName));
+  }
+  function bizCacheRels(arr){
+    if (!biz || !arr) return;
+    if (!biz.relMap) biz.relMap = {};
+    for (var i = 0; i < arr.length; i++){
+      var n = arr[i];
+      if (!n || n.id == null) continue;
+      var r = bizRelNorm(n);
+      if (!bizRelEmpty(r)) biz.relMap[String(n.id)] = r;
+    }
+  }
+  function bizRelMap(){
+    var map = {}, k, i;
+    if (biz && biz.relMap) for (k in biz.relMap) if (Object.prototype.hasOwnProperty.call(biz.relMap, k)) map[k] = biz.relMap[k];
+    function add(arr){
+      if (!arr) return;
+      for (i = 0; i < arr.length; i++){
+        var n = arr[i];
+        if (!n || n.id == null) continue;
+        var r = bizRelNorm(n);
+        if (!bizRelEmpty(r)) map[String(n.id)] = r;
+      }
+    }
+    if (biz){
+      add(biz.root);
+      for (k in biz.children) if (Object.prototype.hasOwnProperty.call(biz.children, k)) add(biz.children[k]);
+      add(biz.treeResults);
+    }
+    return map;
+  }
+  /* 트리 노드: 노드에 실려 온 값 우선, 전부 비어 있으면 relMap 에서 찾는다 */
+  function bizRelOfNode(n, map){
+    if (!n || n.id == null) return null;
+    var direct = bizRelNorm(n);
+    if (!bizRelEmpty(direct)) return direct;
+    var m = (map || bizRelMap())[String(n.id)];
+    return m ? bizRelNorm(m) : null;
+  }
+  /* 명단 카드·모달용: 항목에 직접 실려 온 후원·추천 값을 우선 쓰고, 빈 쪽은 relMap 으로 보완. 비회원·미상 회원은 null */
+  function bizRelFor(it, map){
+    if (!it || it.kind === '비회원') return null;
+    var d = bizRelNorm(it);
+    var tid = String(it.targetId || '');
+    var m = null;
+    if (tid){
+      var all = map || bizRelMap();
+      m = all[tid] ? bizRelNorm(all[tid]) : null;
+    }
+    var hasSp = !!(d.sponsorId || d.sponsorName), hasEn = !!(d.enrollerId || d.enrollerName);
+    var r = {
+      sponsorId: hasSp ? d.sponsorId : (m ? m.sponsorId : ''),
+      sponsorName: hasSp ? d.sponsorName : (m ? m.sponsorName : ''),
+      enrollerId: hasEn ? d.enrollerId : (m ? m.enrollerId : ''),
+      enrollerName: hasEn ? d.enrollerName : (m ? m.enrollerName : '')
+    };
+    return bizRelEmpty(r) ? null : r;
+  }
+  function bizRelSame(r){
+    if (!r) return false;
+    var hasS = !!(r.sponsorId || r.sponsorName), hasE = !!(r.enrollerId || r.enrollerName);
+    if (!hasS || !hasE) return false;
+    if (r.sponsorId && r.enrollerId) return r.sponsorId === r.enrollerId;
+    return r.sponsorName === r.enrollerName;
+  }
+  /* 한 줄 표기 — 다르면 '후원 김혜정 · 추천 허성희', 같으면 '후원·추천 김혜정', 한쪽만 있으면 그 이름만 */
+  function bizRelLine(r){
+    if (!r) return '';
+    var sn = r.sponsorName || r.sponsorId || '', en = r.enrollerName || r.enrollerId || '';
+    if (sn && en && bizRelSame(r)) return '후원·추천 ' + (r.sponsorName || r.enrollerName);
+    if (sn && en) return '후원 ' + sn + ' · 추천 ' + en;
+    if (sn) return '후원 ' + sn;
+    if (en) return '추천 ' + en;
+    return '';
+  }
+  /* 정보 보기·모달용 — '이름 (회원번호)' */
+  function bizRelWho(name, id){
+    name = name || ''; id = id || '';
+    if (name && id) return name + ' (' + id + ')';
+    return name || id || '';
   }
 
   /* ── 상태별 렌더 ── */
@@ -17828,6 +17950,7 @@
       }
       biz.root = r.nodes || [];
       bizCacheTypes(biz.root);
+      bizCacheRels(biz.root);
       if (r.me) biz.user = { id: r.me.id, name: r.me.name, rank: r.me.rank, role: r.me.role };
       biz.rootLoaded = true;
       bizRenderTreeList();
@@ -17907,21 +18030,45 @@
     return null;
   }
 
-  function bizNodeHTML(n, depth, showParent){
+  /* 2026-12-26: 대수(1대·2대·3대…) 클래스·배지 — bizGenMap(루트=1대, 펼친 자식마다 +1) 기준, 모르는 검색 결과는 생략 */
+  function bizGenClass(gen){
+    gen = Number(gen) || 0;
+    if (gen <= 0) return '';
+    return 'g' + (gen > 5 ? 5 : gen);
+  }
+  function bizGenBadge(gen){
+    if (!(Number(gen) > 0)) return '';
+    return '<span class="bz-genb ' + bizGenClass(gen) + '">' + gen + '대</span>';
+  }
+
+  function bizNodeHTML(n, depth, showParent, ctx){
     var ind = Math.min(depth, 4) * 12;
     var open = !!biz.expanded[n.id];
     var kids = bizNodeHasKids(n);
     var inCare = bizInCare(n.id);
+    var relmap = ctx ? ctx.relmap : null;
+    var gen = (ctx && ctx.genmap) ? (ctx.genmap[String(n.id)] || 0) : 0;
+    var gcls = bizGenClass(gen);
     var exp = kids
       ? '<button type="button" class="bz-exp' + (open ? ' open' : '') + '" data-bz-toggle="' + esc(n.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-label="' + esc(n.name) + ' 산하 ' + (open ? '접기' : '펼치기') + '">' + (open ? '−' : '+') + '</button>'
       : '<span class="bz-exp leaf" aria-hidden="true">·</span>';
-    var info = '<span class="bz-nt"><b>' + esc(n.name) + '</b>' + bizTypeBadge(n.type) + (n.rank ? '<span class="bz-rank">' + esc(n.rank) + '</span>' : '') + '</span>' +
+    /* 2026-12-26: 후원인·추천인 — 평소 행은 깔끔하게 유지, 서로 다를 때(또는 한쪽만 있을 때)와 검색 결과 행에만 한 줄로 */
+    var rel = bizRelOfNode(n, relmap);
+    var relTxt = rel ? bizRelLine(rel) : '';
+    var showRel = !!relTxt && (!!showParent || !bizRelSame(rel));
+    var info = '<span class="bz-nt">' + bizGenBadge(gen) + '<b>' + esc(n.name) + '</b>' + bizTypeBadge(n.type) + (n.rank ? '<span class="bz-rank">' + esc(n.rank) + '</span>' : '') + '</span>' +
         '<span class="bz-ns">' + esc(n.id) + ' · 직속 ' + n.direct + '명 · 산하 ' + n.total + '명</span>' +
-        ((showParent && n.parentName) ? '<span class="bz-ns">상위 · ' + esc(n.parentName) + '</span>' : '');
-    var main = kids
-      ? '<button type="button" class="bz-nmain" data-bz-toggle="' + esc(n.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + info + '</button>'
-      : '<div class="bz-nmain bz-nmain-leaf">' + info + '</div>';
-    return '<div class="bz-node' + (open ? ' open' : '') + (kids ? '' : ' leaf') + '" style="margin-left:' + ind + 'px">' +
+        ((showParent && n.parentName) ? '<span class="bz-ns">상위 · ' + esc(n.parentName) + '</span>' : '') +
+        (showRel ? '<span class="bz-ns bz-nrel">' + esc(relTxt) + '</span>' : '');
+    var main;
+    if (kids){
+      main = '<button type="button" class="bz-nmain" data-bz-toggle="' + esc(n.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + info + '</button>';
+    } else {
+      /* 잎 행: 직속이 없어 펼침이 없으니 이름(가운데)을 누르면 간단한 회원 정보 보기가 열린다 */
+      var infoOn = !!(biz.info && biz.info[n.id]);
+      main = '<div class="bz-nmain bz-nmain-leaf bz-nmain-tap" data-bz-info="' + esc(n.id) + '" role="button" tabindex="0" aria-expanded="' + (infoOn ? 'true' : 'false') + '" aria-label="' + esc(n.name) + ' 회원 정보 보기">' + info + '</div>';
+    }
+    return '<div class="bz-node' + (open ? ' open' : '') + (kids ? '' : ' leaf') + (gcls ? ' ' + gcls : '') + '" style="margin-left:' + ind + 'px">' +
       exp + main +
       '<label class="bz-care' + (inCare ? ' on' : '') + '" title="내 명단관리에 담기">' +
         '<input type="checkbox" data-bz-add="' + esc(n.id) + '"' + (inCare ? ' checked' : '') + ' aria-label="' + esc(n.name) + ' 내 명단에 담기">' +
@@ -17930,7 +18077,38 @@
     '</div>';
   }
 
-  function bizChildrenRows(n, depth, out){
+  /* 2026-12-26: 간단한 회원 정보 보기 — 펼친 행 아래에 붙는다 (잎 행은 이름을 누르면 열림) */
+  function bizInfoHTML(n, depth, ctx){
+    var ind = Math.min(depth, 4) * 12;
+    var relmap = ctx ? ctx.relmap : null;
+    var gen = (ctx && ctx.genmap) ? (ctx.genmap[String(n.id)] || 0) : 0;
+    var gcls = bizGenClass(gen);
+    var rel = bizRelOfNode(n, relmap);
+    var tl = bizTypeLabel(n.type);
+    function item(l, v){ return '<span class="bz-ni"><em>' + l + '</em><b>' + esc(v) + '</b></span>'; }
+    var h = item('회원번호', String(n.id));
+    if (n.rank) h += item('최고직급', String(n.rank));
+    if (tl) h += item('회원유형', tl);
+    var sp = rel ? bizRelWho(rel.sponsorName, rel.sponsorId) : '';
+    var en = rel ? bizRelWho(rel.enrollerName, rel.enrollerId) : '';
+    if (sp) h += item('후원인', sp);
+    if (en) h += item('추천인', en);
+    if (!sp && !en) h += '<span class="bz-ni bz-ni-none">후원·추천 정보 없음</span>';
+    return '<div class="bz-ninfo' + (gcls ? ' ' + gcls : '') + '" style="margin-left:' + ind + 'px" role="note">' + h + '</div>';
+  }
+  function bizInfoOpen(n){
+    if (!n || n.id == null) return false;
+    var id = String(n.id);
+    return !!((biz.expanded && biz.expanded[id]) || (biz.info && biz.info[id]));
+  }
+  function bizToggleInfo(id){
+    if (!id) return;
+    if (!biz.info) biz.info = {};
+    biz.info[id] = !biz.info[id];
+    bizRenderTreeList();
+  }
+
+  function bizChildrenRows(n, depth, out, ctx){
     var ind = Math.min(depth, 4) * 12;
     if (biz.loadingChild[n.id]){
       out.push('<div class="bz-empty bz-sub-empty" style="margin-left:' + ind + 'px">불러오는 중…</div>');
@@ -17942,14 +18120,15 @@
       out.push('<div class="bz-empty bz-sub-empty" style="margin-left:' + ind + 'px">직속 산하가 없어요.</div>');
       return out;
     }
-    return bizTreeRows(ch, depth, out);
+    return bizTreeRows(ch, depth, out, ctx);
   }
 
-  function bizTreeRows(nodes, depth, out){
+  function bizTreeRows(nodes, depth, out, ctx){
     for (var i = 0; i < nodes.length; i++){
       var n = nodes[i];
-      out.push(bizNodeHTML(n, depth));
-      if (biz.expanded[n.id]) bizChildrenRows(n, depth + 1, out);
+      out.push(bizNodeHTML(n, depth, false, ctx));
+      if (bizInfoOpen(n)) out.push(bizInfoHTML(n, depth, ctx));
+      if (biz.expanded[n.id]) bizChildrenRows(n, depth + 1, out, ctx);
     }
     return out;
   }
@@ -17957,6 +18136,7 @@
   function bizRenderTreeList(){
     var box = document.getElementById('bzTreeList');
     if (!box) return;
+    var ctx = { relmap: bizRelMap(), genmap: bizGenMap() };
     var q = String(biz.treeQ || '').trim();
     if (q){
       if (biz.treeSearching){ box.innerHTML = '<div class="bz-empty">🔍 찾는 중…</div>'; return; }
@@ -17964,8 +18144,9 @@
       if (!res.length){ box.innerHTML = '<div class="bz-empty">본인 산하에서 <b>' + esc(q) + '</b> 검색 결과가 없어요.</div>'; return; }
       var rows = [];
       for (var i = 0; i < res.length; i++){
-        rows.push(bizNodeHTML(res[i], 0, true));
-        if (biz.expanded[res[i].id]) bizChildrenRows(res[i], 1, rows);
+        rows.push(bizNodeHTML(res[i], 0, true, ctx));
+        if (bizInfoOpen(res[i])) rows.push(bizInfoHTML(res[i], 0, ctx));
+        if (biz.expanded[res[i].id]) bizChildrenRows(res[i], 1, rows, ctx);
       }
       var h = '<div class="bz-list">' + rows.join('') + '</div>';
       if (biz.treeTruncated) h += '<div class="bz-hint">결과가 많아 앞의 ' + res.length + '명만 보여요. 이름이나 회원번호를 더 정확히 넣어 보세요.</div>';
@@ -17975,7 +18156,7 @@
     if (!biz.rootLoaded){ box.innerHTML = '<div class="bz-empty">산하 명단을 불러오는 중…</div>'; return; }
     var root = biz.root || [];
     if (!root.length){ box.innerHTML = '<div class="bz-empty">등록된 직속 산하가 없어요.</div>'; return; }
-    box.innerHTML = '<div class="bz-list">' + bizTreeRows(root, 0, []).join('') + '</div>';
+    box.innerHTML = '<div class="bz-list">' + bizTreeRows(root, 0, [], ctx).join('') + '</div>';
   }
 
   function bizTreeSearch(v){
@@ -17993,6 +18174,7 @@
         if (!r || !r.ok){ if (bizAuthFail(r)) return; biz.treeResults = []; biz.treeTruncated = false; bizRenderTreeList(); return; }
         biz.treeResults = r.nodes || [];
         bizCacheTypes(biz.treeResults);
+        bizCacheRels(biz.treeResults);
         biz.treeTruncated = !!r.truncated;
         bizRenderTreeList();
       }).catch(function(){
@@ -18015,7 +18197,7 @@
     bizApi('tree', { token: tk, parentId: id }).then(function(r){
       if (biz.token !== tk) return;
       delete biz.loadingChild[id];
-      if (r && r.ok){ biz.children[id] = r.nodes || []; bizCacheTypes(biz.children[id]); }
+      if (r && r.ok){ biz.children[id] = r.nodes || []; bizCacheTypes(biz.children[id]); bizCacheRels(biz.children[id]); }
       else { biz.children[id] = []; if (bizAuthFail(r)) return; }
       bizRenderTreeList();
     }).catch(function(){
@@ -18145,18 +18327,22 @@
     }
     var gen = bizGenMap();
     var tmap = bizTypeMap();
+    var rmap = bizRelMap();
     var h = '';
     for (var j = 0; j < out.length; j++){
       var it = out[j];
       var cls = it.done ? 'dn' : (it.due === 'overdue' ? 'od' : (it.due === 'today' ? 'td' : (it.due === 'upcoming' ? 'up' : '')));
       var tg = String(it.tag || '');
       var isMember = it.kind !== '비회원';
+      var rel = isMember ? bizRelFor(it, rmap) : null;
+      var relTxt = rel ? bizRelLine(rel) : '';
       h += '<button type="button" class="bz-card ' + cls + '" data-bz-edit="' + esc(it.recordId) + '">' +
         '<div class="bz-ct"><b class="bz-cn">' + esc(it.name) + '</b>' + (isMember ? bizTypeBadge(bizTypeFor(it, tmap)) : '') +
           ((tg && tg !== '관심') ? '<span class="bz-tg" data-t="' + esc(tg) + '">' + esc(tg) + '</span>' : '') +
           '<span class="bz-kind' + (isMember ? ' bz-gen' : '') + '">' + esc(bizCareKind(it, gen)) + '</span>' +
           (it.done ? '<span class="bz-donemark">✅ 연락 완료</span>' : '') +
         '</div>' +
+        (relTxt ? '<div class="bz-crel">' + esc(relTxt) + '</div>' : '') +
         (it.phone ? '<div class="bz-cl">📞 ' + esc(it.phone) + '</div>' : '') +
         (it.keywords ? '<div class="bz-cl">🏷 ' + esc(it.keywords) + '</div>' : '') +
         (it.memo ? '<div class="bz-cl bz-memo">' + esc(bizClip(it.memo, 90)) + '</div>' : '') +
@@ -18236,8 +18422,19 @@
       var isNew = (m.type === 'new');
       var it = isNew ? { kind: '비회원', targetId: '', name: '', phone: '', tag: '관심', keywords: '', memo: '', nextDate: '', done: false } : m.record;
       var who = (it.kind === '비회원');
+      /* 2026-12-26: 모달 기본 정보 — 회원 카드에 후원인·추천인을 '이름 (번호)' 로 (비회원은 표시 안 함) */
+      var mrel = who ? null : bizRelFor(it);
+      var mrelSp = mrel ? bizRelWho(mrel.sponsorName, mrel.sponsorId) : '';
+      var mrelEn = mrel ? bizRelWho(mrel.enrollerName, mrel.enrollerId) : '';
+      var mrelHtml = (mrelSp || mrelEn)
+        ? '<div class="bz-mrel">' +
+            (mrelSp ? '<div class="bz-mrel-row"><span class="bz-mrel-l">후원인</span><span class="bz-mrel-v">' + esc(mrelSp) + '</span></div>' : '') +
+            (mrelEn ? '<div class="bz-mrel-row"><span class="bz-mrel-l">추천인</span><span class="bz-mrel-v">' + esc(mrelEn) + '</span></div>' : '') +
+          '</div>'
+        : '';
       h = '<div class="bz-mpanel" role="dialog" aria-modal="true" aria-label="명단 카드">' +
         '<div class="bz-mh"><b>' + (isNew ? '＋ 비회원 추가' : esc(it.name)) + '</b>' + (who ? '' : bizTypeBadge(bizTypeFor(it))) + '<span class="bz-kind">' + (who ? '비회원' : esc(bizCareKind(it))) + '</span><button type="button" class="bz-mx" data-bz="close-modal" aria-label="닫기">✕</button></div>' +
+        mrelHtml +
         (who
           ? '<label class="bz-lab" for="bzMName">이름</label>' +
             '<input class="bz-in" id="bzMName" type="text" placeholder="이름" maxlength="30" value="' + esc(it.name) + '">' +
@@ -18429,6 +18626,8 @@
         if (tab){ bizSwitchTab(tab); return; }
         var tog = t.getAttribute('data-bz-toggle');
         if (tog){ bizToggle(tog); return; }
+        var inf = t.getAttribute('data-bz-info');
+        if (inf){ bizToggleInfo(inf); return; }
         var ed = t.getAttribute('data-bz-edit');
         if (ed){ var rec = bizRecordById(ed); if (rec) bizOpenModal({ type: 'edit', record: rec }); return; }
         var flt = t.getAttribute('data-bz-filter');
@@ -18456,7 +18655,11 @@
     });
     root.addEventListener('keydown', function(ev){
       var t = ev && ev.target;
-      if (!t || !t.id) return;
+      if (!t || !t.getAttribute) return;
+      if ((ev.key === 'Enter' || ev.key === ' ') && t.getAttribute('data-bz-info')){
+        ev.preventDefault(); bizToggleInfo(t.getAttribute('data-bz-info')); return;
+      }
+      if (!t.id) return;
       if (ev.key === 'Enter' && !ev.isComposing){
         if (t.id === 'bzId'){ ev.preventDefault(); var p = document.getElementById('bzPw'); if (p) p.focus(); return; }
         if (t.id === 'bzPw'){ ev.preventDefault(); bizDoLogin(); return; }
