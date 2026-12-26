@@ -13444,7 +13444,8 @@
     }
     var isPlCard = (e.id === 'price-list-index' || /^pl-/.test(e.id || ''));
     var isNavChipsOnly = (e.id !== 'diy-index' && e.b && e.b.length > 0 && e.b.every(function(b){ return b.v === 'chips'; }));
-    if (!isPlCard && !isNavChipsOnly) h += cardShareFootHTML('kb', e.id, plainText(e), e.t || '', e.s || e.t || '');
+    var isNoShareCard = (e.id === 'contact');
+    if (!isPlCard && !isNavChipsOnly && !isNoShareCard) h += cardShareFootHTML('kb', e.id, plainText(e), e.t || '', e.s || e.t || '');
     if (e.id === 'ikise') h += ikiseGallery();
     h += ownedBadgeForCard(e);
     if (e.id === 'diy-index') h += diyHubHTML();
