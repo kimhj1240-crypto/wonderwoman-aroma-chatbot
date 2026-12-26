@@ -13417,12 +13417,15 @@
       if (e.s) h += '<span>' + esc(e.s) + '</span>';
       h += '</div></div>';
     }
-    h += cardShareFootHTML('kb', e.id, plainText(e), e.t || '', e.s || e.t || '');
+    if (e.id !== 'price-list-index') h += cardShareFootHTML('kb', e.id, plainText(e), e.t || '', e.s || e.t || '');
     if (e.id === 'ikise') h += ikiseGallery();
     h += ownedBadgeForCard(e);
     if (e.id === 'diy-index') h += diyHubHTML();
     if (e.id === 'price-list-index' && BROCHURE_UI_ON) h += brBarHTML();
-    (e.b || []).forEach(function(b){ h += blockHTML(b); });
+    (e.b || []).forEach(function(b){
+      h += blockHTML(b);
+      if (e.id === 'price-list-index' && b.v === 'plsum') h += cardShareFootHTML('kb', e.id, plainText(e), e.t || '', e.s || e.t || '');
+    });
     if (e.id === 'price-list-index'){
       h += plPdfCardHTML();
       if (e.loginBlock) h += blockHTML(e.loginBlock);
