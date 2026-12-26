@@ -982,8 +982,10 @@
   .tv-title{flex:1 1 auto;min-width:0;font-size:16px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .tv-x{flex:0 0 auto;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;font-family:inherit;font-size:15px;font-weight:800;line-height:1;cursor:pointer}
   .tv-tabs{flex:0 0 auto;display:flex;background:#fff;border-bottom:1px solid #DCE8E0}
-  .tv-tab{flex:1 1 0;min-width:0;padding:10px 4px 9px;border:0;border-bottom:3px solid transparent;background:#fff;color:#5B7567;font-family:inherit;font-size:15px;font-weight:800;line-height:1.3;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;word-break:keep-all;text-align:center}
+  .tv-tab{flex:1 1 0;min-width:0;padding:10px 3px 9px;border:0;border-bottom:3px solid transparent;background:#fff;color:#5B7567;font-family:inherit;font-size:15px;font-weight:800;line-height:1.3;letter-spacing:-.01em;cursor:pointer;white-space:normal;word-break:keep-all;text-align:center}
   .tv-tab.on{color:#17452D;border-bottom-color:#2F7A4F;background:#F2F8F3}
+  /* 2026-12-26: 🎬 방송·셀럽 11 — 탭 3개(영상 364 · 자료실 63 · 방송·셀럽 11)에서 큰 글씨(1.3x)일 때 "방송·셀럽 11"이 잘리지 않고 이름/건수 사이에서 두 줄로 자연스럽게 줄바꿈 */
+  .tv-ccard .tv-badge.src{display:block;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;overflow:visible;text-overflow:clip;line-height:1.45;padding:3px 8px;border-radius:8px;background:#EAF3ED;color:#2F5D46;font-size:12px;font-weight:800}
   .tv-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
   .tv-panel{padding:0 12px calc(28px + env(safe-area-inset-bottom))}
   .tv-ctrl{position:sticky;top:0;z-index:5;margin:0 -12px;padding:9px 12px 8px;background:#F1F6F2}
@@ -19038,14 +19040,16 @@
     videos: TV_BASE + 'data/videos.json',
     resources: TV_BASE + 'data/resources.json',
     faq: TV_BASE + 'data/faq.json',
-    lessons: TV_BASE + 'data/lessons.json'
+    lessons: TV_BASE + 'data/lessons.json',
+    /* 2026-12-26: 🎬 방송·셀럽 11 — 연예인·방송 아로마 사용 영상(terra-village/data/media.json, 원본 보존) */
+    celebs: TV_BASE + 'data/media.json'
   };
   var TV_GROUP = {
-    media: { title: '영상·자료', ico: '🎬', tabs: ['videos', 'resources'] },
+    media: { title: '영상·자료', ico: '🎬', tabs: ['videos', 'resources', 'celebs'] },
     faq:   { title: 'FAQ·교육', ico: '❓', tabs: ['faq', 'lessons'] }
   };
-  var TV_NAME = { videos: '영상', resources: '자료실', faq: 'FAQ', lessons: '교육' };
-  var TV_UNIT = { videos: '편', resources: '건', faq: '개', lessons: '강' };
+  var TV_NAME = { videos: '영상', resources: '자료실', celebs: '방송·셀럽', faq: 'FAQ', lessons: '교육' };
+  var TV_UNIT = { videos: '편', resources: '건', celebs: '편', faq: '개', lessons: '강' };
   var TV_FAQ_ALIAS = { account: 'login-account', promo: 'promotions', 'monthly-lrp': 'lrp-monthly', rollon: 'coconut-rollon', renewal: 'member-renewal' };
   /* FAQ 앵커 → 해당 교육의 h2/h3 순서(0부터). lessons.json html 에는 id 가 없어 화면에서 제목에 표시를 붙인다 */
   var TV_ANCHOR = {
@@ -19080,13 +19084,13 @@
     if (tv) return tv;
     tv = {
       group: 'media', tab: 'videos',
-      data: { videos: null, resources: null, faq: null, lessons: null },
-      count: { videos: 0, resources: 0, faq: 0, lessons: 0 },
-      load: { videos: 0, resources: 0, faq: 0, lessons: 0 },
-      q: { videos: '', resources: '', faq: '', lessons: '' },
+      data: { videos: null, resources: null, celebs: null, faq: null, lessons: null },
+      count: { videos: 0, resources: 0, celebs: 0, faq: 0, lessons: 0 },
+      load: { videos: 0, resources: 0, celebs: 0, faq: 0, lessons: 0 },
+      q: { videos: '', resources: '', celebs: '', faq: '', lessons: '' },
       cat: '', lvl: '', rgroup: '', lgroup: '', faqLesson: '',
       more: {}, pending: null,
-      scroll: { videos: 0, resources: 0, faq: 0, lessons: 0 },
+      scroll: { videos: 0, resources: 0, celebs: 0, faq: 0, lessons: 0 },
       bySlug: {},
       cur: { slug: '', anchor: '', q: '' }
     };
@@ -19175,6 +19179,24 @@
         r._hay = tvNormText([r.title, r.group, r.type, r.meta, r.body, (r.tags || []).join(' ')].join(' '));
       }
       st.data.resources = out;
+    } else if (key === 'celebs'){
+      /* 🎬 방송·셀럽 — media.json(title·source·url)을 영상 카드와 같은 모양으로.
+         유튜브 ID(v=...)로 썸네일(i.ytimg.com/vi/{id}/hqdefault.jpg) 자동 생성 · 같은 영상 ID·URL 중복 제거 */
+      var seenC = {};
+      for (i = 0; i < arr.length; i++){
+        var c0 = arr[i] || {};
+        var curl = String(c0.url || '').trim();
+        if (!tvSafeUrl(curl)) continue;
+        var cid = String(c0.id || tvYtId(curl) || '').trim();
+        var ckey = cid ? ('id:' + cid) : ('url:' + curl.toLowerCase());
+        if (seenC[ckey]) continue;
+        seenC[ckey] = 1;
+        var cel = { id: cid, title: String(c0.title || '').trim(), source: String(c0.source || '').trim(), url: curl,
+                    thumbnail: cid ? ('https://i.ytimg.com/vi/' + cid + '/hqdefault.jpg') : '' };
+        cel._hay = tvNormText([cel.title, cel.source].join(' '));
+        out.push(cel);
+      }
+      st.data.celebs = out;
     } else if (key === 'faq'){
       out = tvDedupeFaq(arr);
       for (i = 0; i < out.length; i++){
@@ -19253,7 +19275,7 @@
     var root = document.getElementById('tv');
     if (root) root.hidden = true;
     tvReaderHideVisual();
-    if (tv){ tv.scroll = { videos: 0, resources: 0, faq: 0, lessons: 0 }; tv.pending = null; }
+    if (tv){ tv.scroll = { videos: 0, resources: 0, celebs: 0, faq: 0, lessons: 0 }; tv.pending = null; }
   }
   function tvClose(){
     var top = navTopKind();
@@ -19436,6 +19458,7 @@
     }
     if (k === 'videos') listEl.innerHTML = tvVideosHTML(items);
     else if (k === 'resources') listEl.innerHTML = tvResourcesHTML(items);
+    else if (k === 'celebs') listEl.innerHTML = tvCelebsHTML(items);
     else if (k === 'faq') listEl.innerHTML = tvFaqHTML(items);
     else listEl.innerHTML = tvLessonsHTML(items);
     tvAfterList(k);
@@ -19468,6 +19491,26 @@
              '<span class="tv-vtxt">' +
                '<span class="tv-vtitle">' + esc(v.title || '') + '</span>' +
                '<span class="tv-vmeta">' + (v.publisher ? '<span class="tv-badge">' + esc(v.publisher) + '</span>' : '') + (v.level ? '<span class="tv-badge lv">' + esc(v.level) + '</span>' : '') + '</span>' +
+             '</span>' +
+           '</a>';
+    }
+    return h;
+  }
+  /* 🎬 방송·셀럽 11 — 연예인·방송 아로마 사용 영상 (영상 카드와 같은 톤: 썸네일 + 제목 2줄 + 출처 배지) */
+  function tvCelebsHTML(items){
+    var h = '';
+    for (var i = 0; i < items.length; i++){
+      var c = items[i], url = tvSafeUrl(c.url);
+      if (!url) continue;
+      var thumb = tvSafeUrl(c.thumbnail);
+      h += '<a class="tv-vcard tv-ccard" href="' + esc(url) + '" target="_blank" rel="noopener">' +
+             '<span class="tv-thumb' + (thumb ? '' : ' noimg') + '">' +
+               (thumb ? '<img src="' + esc(thumb) + '" alt="" loading="lazy" decoding="async">' : '') +
+               '<span class="tv-thumb-ph" aria-hidden="true">📺</span>' +
+             '</span>' +
+             '<span class="tv-vtxt">' +
+               '<span class="tv-vtitle">' + esc(c.title || '') + '</span>' +
+               '<span class="tv-vmeta">' + (c.source ? '<span class="tv-badge src">' + esc(c.source).replace(/ · /g, ' ·&nbsp;') + '</span>' : '') + '</span>' +
              '</span>' +
            '</a>';
     }
