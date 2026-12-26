@@ -17465,6 +17465,9 @@
   var bizToastTimer = null;
   var bizPwOkTimer = null;
   var bizTreeTimer = null;
+  /* 7일 자동 로그인: localStorage 에 token·user·mustChangePw·savedAt 만 저장 (비밀번호는 절대 저장 안 함) */
+  var BIZ_SESS_KEY = 'ww_biz_session_v1';
+  var BIZ_SESS_TTL = 7 * 24 * 3600 * 1000;
 
   function bizNewState(){
     return {
@@ -17476,6 +17479,46 @@
       modal: null, modalErr: '',
       loginBusy: false, pwBusy: false, pwDone: false
     };
+  }
+
+  /* ── 7일 자동 로그인 세션 저장소 (localStorage) ── */
+  function bizSessRead(){
+    try { if (typeof localStorage !== 'undefined' && localStorage) return localStorage.getItem(BIZ_SESS_KEY); } catch(e){}
+    return null;
+  }
+  function bizSessWrite(v){
+    try { if (typeof localStorage !== 'undefined' && localStorage) localStorage.setItem(BIZ_SESS_KEY, v); } catch(e){}
+  }
+  function bizSessClear(){
+    try { if (typeof localStorage !== 'undefined' && localStorage) localStorage.removeItem(BIZ_SESS_KEY); } catch(e){}
+  }
+  function bizSessUser(u){
+    return { id: String(u.id), name: String(u.name || ''), rank: String(u.rank || ''), role: String(u.role || '') };
+  }
+  function bizSessSave(){
+    if (!biz || !biz.token || !biz.user || !biz.user.id){ bizSessClear(); return; }
+    try {
+      bizSessWrite(JSON.stringify({
+        token: String(biz.token),
+        user: bizSessUser(biz.user),
+        mustChangePw: !!biz.mustChangePw,
+        savedAt: Date.now()
+      }));
+    } catch(e){}
+  }
+  function bizSessRestore(){
+    if (biz && biz.token) return true;
+    var raw = bizSessRead();
+    if (!raw) return false;
+    var s = null;
+    try { s = JSON.parse(raw); } catch(e){ s = null; }
+    var age = s ? (Date.now() - Number(s.savedAt)) : NaN;
+    if (!s || !s.token || !s.user || !s.user.id || !(age >= 0) || age >= BIZ_SESS_TTL){ bizSessClear(); return false; }
+    if (!biz) biz = bizNewState();
+    biz.token = String(s.token);
+    biz.user = bizSessUser(s.user);
+    biz.mustChangePw = !!s.mustChangePw;
+    return true;
   }
 
   function bizApi(action, payload){
@@ -17673,6 +17716,7 @@
       biz.token = tk;
       biz.user = r.user;
       biz.mustChangePw = !!r.mustChangePw;
+      bizSessSave();
       bizRender();
       bizLoadRoot();
       bizLoadCare();
@@ -17684,19 +17728,23 @@
   }
 
   function bizLogout(msg){
+    bizSessClear();
     biz = bizNewState();
     bizRender();
     if (msg) bizToast(msg);
   }
 
   function bizForceLogout(msg){
+    bizSessClear();
     biz = bizNewState();
     bizRender();
-    bizToast(msg || '다시 로그인해 주세요.');
+    var note = msg || '다시 로그인해 주세요.';
+    bizLoginErr(note);
+    bizToast(note);
   }
 
   function bizAuthFail(r){
-    if (r && (r.error === 'bad_token' || r.error === 'expired')){
+    if (r && (r.error === 'bad_token' || r.error === 'expired' || r.error === 'token_invalid' || r.error === 'no_token')){
       bizForceLogout(r.message || '다시 로그인해 주세요.');
       return true;
     }
@@ -18176,6 +18224,7 @@
       if (!r || !r.ok){ fail((r && r.message) ? r.message : '바꾸지 못했어요.'); return; }
       if (r.token) biz.token = r.token;
       biz.mustChangePw = !!r.mustChangePw;
+      bizSessSave();
       biz.modal = null;
       biz.modalErr = '';
       biz.pwDone = true;
@@ -18197,6 +18246,7 @@
   /* ── 열기 · 닫기 · 탭 ── */
   function bizOpen(){
     if (!biz) biz = bizNewState();
+    if (!biz.token) bizSessRestore();
     var root = document.getElementById('biz');
     if (!root) return;
     var wasHidden = !!root.hidden;
@@ -18235,6 +18285,7 @@
 
   function bizInit(){
     if (!biz) biz = bizNewState();
+    bizSessRestore();
     var root = document.getElementById('biz');
     if (!root) return;
     root.addEventListener('click', function(ev){
