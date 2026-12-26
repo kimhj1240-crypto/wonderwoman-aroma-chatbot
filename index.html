@@ -19460,32 +19460,52 @@
     } catch(e){ done(false); }
   }
 
+  /* ── 주소 해시 동기화: 방송·셀럽 등 탭 보고 있을 때 주소 복사하면 그 탭으로 바로 열림 ── */
+  function tvSyncHash(group, tab){
+    try {
+      var want = '#' + group + '-' + tab;
+      if (location.hash !== want && history && history.replaceState){
+        history.replaceState(null, '', location.pathname + location.search + want);
+      }
+    } catch(e){}
+  }
+  function tvClearHash(){
+    try {
+      if (/^#(media|faq)-[a-z]+$/i.test(location.hash || '') && history && history.replaceState){
+        history.replaceState(null, '', location.pathname + location.search);
+      }
+    } catch(e){}
+  }
   /* ── 열기 · 닫기 ── */
-  function tvOpen(group){
+  function tvOpen(group, initTab){
     var st = tvState();
     group = group === 'faq' ? 'faq' : 'media';
     var root = document.getElementById('tv');
     if (!root) return;
     var wasHidden = !!root.hidden;
     var tabs = TV_GROUP[group].tabs, i;
+    var targetTab = (initTab && tabs.indexOf(initTab) >= 0) ? initTab : tabs[0];
     if (wasHidden){
       st.group = group;
-      st.tab = tabs[0];
+      st.tab = targetTab;
       for (i = 0; i < tabs.length; i++){ st.q[tabs[i]] = ''; st.scroll[tabs[i]] = 0; }
       st.cat = ''; st.lvl = ''; st.rgroup = ''; st.lgroup = ''; st.faqLesson = ''; st.more = {}; st.pending = null;
       root.hidden = false;
       tvRenderTab(true);
       tvLoadTab(st.tab);
       navPush({ kind: 'tv' });
+      tvSyncHash(st.group, st.tab);
     } else {
       st.group = group;
-      if (st.tab !== tabs[0]){ st.tab = tabs[0]; st.q[st.tab] = ''; tvRenderTab(true); tvLoadTab(st.tab); }
+      if (st.tab !== targetTab){ st.tab = targetTab; st.q[st.tab] = ''; tvRenderTab(true); tvLoadTab(st.tab); }
+      tvSyncHash(st.group, st.tab);
     }
   }
   function tvHideVisual(){
     var root = document.getElementById('tv');
     if (root) root.hidden = true;
     tvReaderHideVisual();
+    tvClearHash();
     if (tv){ tv.scroll = { videos: 0, resources: 0, celebs: 0, faq: 0, lessons: 0 }; tv.pending = null; }
   }
   function tvClose(){
@@ -19516,6 +19536,7 @@
     var body = document.getElementById('tvBody');
     st.scroll[st.tab] = body ? body.scrollTop : 0;
     st.tab = k;
+    tvSyncHash(st.group, k);
     tvRenderTab(true);
     tvLoadTab(k);
   }
@@ -20953,11 +20974,19 @@
     var he = entryByKey('kb', h === 'company' ? 'company-index' : 'member-index');
     if (he) reply({ kind: 'hit', type: 'kb', e: he, related: [], labels: [] });
   }
-  openHashCard();
+  function openTvHash(){
+    var hm = /^#(media|faq)-([a-z]+)$/i.exec(location.hash || '');
+    if (hm && typeof tvOpen === 'function'){
+      tvOpen(hm[1].toLowerCase(), hm[2].toLowerCase());
+      return true;
+    }
+    return false;
+  }
+  if (!openTvHash()) openHashCard();
   window.addEventListener('hashchange', function(){
     var hh = location.hash || '';
     if (/^#open=/i.test(hh)){ try { location.reload(); } catch(e){} return; }
-    openHashCard();
+    if (!openTvHash()) openHashCard();
   });
 
   // 카카오톡 인앱 브라우저에서만 '기본 브라우저로 열기' 배너 표시
