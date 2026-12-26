@@ -972,6 +972,142 @@
   .bl.supdose li{flex-direction:column;align-items:flex-start;gap:3px;padding:9px 0}
   .bl.supdose .nm{flex:0 0 auto;width:auto;max-width:100%}
   .bl.supdose .dr{flex:0 0 auto;max-width:100%;align-self:flex-start}
+
+  /* ══════ 2026-12-26: 🎬 테라빌리지 알짜 4종 통합 — 영상·자료 / FAQ·교육 ══════ */
+  .tv{position:absolute;inset:0;z-index:70;display:flex;flex-direction:column;background:#F1F6F2}
+  .tv[hidden]{display:none!important}
+  .tv [hidden]{display:none!important}
+  .tv-head{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:calc(7px + env(safe-area-inset-top)) 10px 7px;background:linear-gradient(158deg,#2C5A44 0%,#356A4F 48%,#47855F 100%);color:#fff}
+  .tv-head-ico{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-size:16px;line-height:1}
+  .tv-title{flex:1 1 auto;min-width:0;font-size:16px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tv-x{flex:0 0 auto;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;font-family:inherit;font-size:15px;font-weight:800;line-height:1;cursor:pointer}
+  .tv-tabs{flex:0 0 auto;display:flex;background:#fff;border-bottom:1px solid #DCE8E0}
+  .tv-tab{flex:1 1 0;min-width:0;padding:10px 4px 9px;border:0;border-bottom:3px solid transparent;background:#fff;color:#5B7567;font-family:inherit;font-size:15px;font-weight:800;line-height:1.3;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;word-break:keep-all;text-align:center}
+  .tv-tab.on{color:#17452D;border-bottom-color:#2F7A4F;background:#F2F8F3}
+  .tv-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  .tv-panel{padding:0 12px calc(28px + env(safe-area-inset-bottom))}
+  .tv-ctrl{position:sticky;top:0;z-index:5;margin:0 -12px;padding:9px 12px 8px;background:#F1F6F2}
+  .tv-chipbox{margin:0 0 8px}
+  .tv-chipbox .tv-chips + .tv-chips{margin-top:6px}
+  .tv-search{position:relative;display:flex;align-items:center;min-height:44px;border:2px solid #2F6E4C;border-radius:999px;background:#fff;padding:0 8px 0 13px;box-shadow:0 2px 7px rgba(40,73,55,.10)}
+  .tv-search:focus-within{border-color:#1F5A3B;box-shadow:0 0 0 3px rgba(47,110,76,.18)}
+  .tv-search-ico{flex:0 0 18px;width:18px;height:18px;color:#2F6E4C;margin-right:8px;pointer-events:none}
+  .tv-qin{flex:1 1 auto;min-width:0;width:100%;border:0;background:transparent;color:#173D2C;font-family:inherit;font-size:15.5px;font-weight:600;line-height:1.4;padding:9px 0;outline:none;-webkit-appearance:none;appearance:none}
+  .tv-qin::placeholder{color:#7D9488}
+  .tv-qin::-webkit-search-cancel-button,.tv-qin::-webkit-search-decoration{-webkit-appearance:none;display:none}
+  .tv-clear{flex:0 0 auto;display:none;align-items:center;justify-content:center;width:26px;height:26px;margin-left:6px;padding:0;border:0;border-radius:999px;background:#E5ECE7;color:#1F5A3B;font-family:inherit;font-size:16px;font-weight:800;line-height:1;cursor:pointer}
+  .tv-search.has-text .tv-clear{display:inline-flex}
+  .tv-chips{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding:0 0 1px;scrollbar-width:none}
+  .tv-chips::-webkit-scrollbar{display:none}
+  .tv-chiplab{flex:0 0 auto;align-self:center;padding:0 2px 0 0;font-size:12px;font-weight:800;color:#5B7567;white-space:nowrap}
+  .tv-chip{flex:0 0 auto;min-height:34px;padding:6px 12px;border:1.5px solid #C9DCD0;border-radius:999px;background:#fff;color:#355748;font-family:inherit;font-size:13.5px;font-weight:800;line-height:1.25;white-space:nowrap;cursor:pointer}
+  .tv-chip.on{border-color:#2F7A4F;background:#2F7A4F;color:#fff}
+  .tv-flt{display:flex;align-items:center;gap:8px;margin:0 0 9px;padding:9px 11px;border-radius:11px;background:#FFF6D9;border:1px solid #E8D48E;color:#5F4A10;font-size:13.5px;font-weight:700;line-height:1.5;word-break:keep-all}
+  .tv-flt>span{flex:1 1 auto;min-width:0}
+  .tv-flt-x{flex:0 0 auto;padding:6px 9px;border:0;border-radius:8px;background:#fff;color:#5F4A10;font-family:inherit;font-size:12.5px;font-weight:800;line-height:1.2;cursor:pointer;white-space:nowrap}
+  .tv-count{margin:0 2px 8px;font-size:13px;font-weight:800;color:#4B6B5A;line-height:1.4}
+  .tv-list{display:flex;flex-direction:column;gap:10px}
+  .tv-msg{margin:18px 0 6px;padding:22px 14px;border-radius:14px;background:#fff;border:1px dashed #C9DCD0;text-align:center;font-size:14.5px;font-weight:700;line-height:1.75;color:#3B5B4A;word-break:keep-all}
+  .tv-retry{display:inline-block;margin-top:10px;padding:10px 18px;border:0;border-radius:11px;background:#2F7A4F;color:#fff;font-family:inherit;font-size:14.5px;font-weight:800;cursor:pointer}
+  .tv-spin{display:inline-block;width:18px;height:18px;border:2.5px solid #C9DCD0;border-top-color:#2F7A4F;border-radius:50%;animation:tvspin .8s linear infinite;vertical-align:-3px;margin-right:6px}
+  @keyframes tvspin{to{transform:rotate(360deg)}}
+  .tv-vcard{display:flex;align-items:stretch;gap:11px;padding:11px;background:#fff;border:1px solid #DFEAE3;border-radius:14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(30,58,44,.05)}
+  .tv-vcard:active{background:#F3F8F4}
+  .tv-thumb{flex:0 0 108px;width:108px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#E8F0EA;display:flex;align-items:center;justify-content:center}
+  .tv-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .tv-thumb-ph{display:none;font-size:24px;line-height:1}
+  .tv-thumb.noimg img{display:none}
+  .tv-thumb.noimg .tv-thumb-ph{display:block}
+  .tv-vtxt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:6px}
+  .tv-vtitle{font-size:15.5px;font-weight:800;color:#173D2C;line-height:1.42;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .tv-vmeta{display:flex;flex-wrap:wrap;gap:4px}
+  .tv-badge{display:inline-block;padding:2px 7px;border-radius:7px;background:#EAF3ED;color:#2F5D46;font-size:11.5px;font-weight:800;line-height:1.5;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .tv-badge.lv{background:#FDF3E9;color:#8A5320}
+  .tv-rcard{background:#fff;border:1px solid #DFEAE3;border-radius:14px;padding:14px 15px;box-shadow:0 1px 3px rgba(30,58,44,.05)}
+  .tv-rtitle{margin:0;font-size:16.5px;font-weight:800;color:#173D2C;line-height:1.42;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
+  .tv-badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+  .tv-rtag{display:inline-block;padding:2px 8px;border-radius:8px;background:#F1F6F2;border:1px solid #DCE8E0;color:#3C5A4A;font-size:12px;font-weight:700;line-height:1.5;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .tv-rmeta{margin:8px 0 0;font-size:13px;font-weight:700;color:#4C6C5B;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+  .tv-rbody{margin:8px 0 0;font-size:15px;line-height:1.7;color:#1F3B2D;word-break:keep-all;overflow-wrap:anywhere;white-space:pre-line}
+  .tv-rbody.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .tv-more{margin-top:6px;padding:7px 2px;border:0;background:transparent;color:#1F6B44;font-family:inherit;font-size:13.5px;font-weight:800;line-height:1.3;cursor:pointer}
+  .tv-link{display:inline-flex;align-items:center;gap:4px;margin-top:11px;padding:9px 14px;border-radius:10px;background:#2F7A4F;color:#fff;font-size:14px;font-weight:800;line-height:1.3;text-decoration:none}
+  .tv-fitem{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:11px 13px;border:1px solid #DFEAE3;border-radius:13px;background:#fff;color:#173D2C;font-family:inherit;text-align:left;cursor:pointer;box-shadow:0 1px 2px rgba(30,58,44,.04)}
+  .tv-fitem:active{background:#F1F8F3}
+  .tv-qmark{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9px;background:#2F7A4F;color:#fff;font-size:14px;font-weight:800;line-height:1}
+  .tv-fq{flex:1 1 auto;min-width:0;font-size:15px;font-weight:700;line-height:1.55;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
+  .tv-farrow{flex:0 0 auto;color:#6E9782;font-size:20px;font-weight:800;line-height:1}
+  .tv-litem{display:flex;align-items:center;gap:11px;width:100%;min-height:58px;padding:12px 13px;border:1px solid #DFEAE3;border-radius:13px;background:#fff;color:#173D2C;font-family:inherit;text-align:left;cursor:pointer;box-shadow:0 1px 2px rgba(30,58,44,.04)}
+  .tv-litem:active{background:#F1F8F3}
+  .tv-lno{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:#EAF3ED;color:#1F5E3A;font-size:14px;font-weight:800;line-height:1}
+  .tv-ltxt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .tv-ltitle{display:block;font-size:15.5px;font-weight:800;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+  .tv-ldesc{display:block;font-size:13.5px;font-weight:600;color:#4C6C5B;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+  .tv-first{display:inline-block;margin-left:5px;padding:0 6px;border-radius:6px;background:#FFF1CC;color:#7A5410;font-size:11px;font-weight:800;vertical-align:middle;white-space:nowrap}
+  /* 📖 회원 교육 본문 보기 */
+  .tvr{position:absolute;inset:0;z-index:80;display:flex;flex-direction:column;background:#F1F6F2}
+  .tvr[hidden]{display:none!important}
+  .tvr [hidden]{display:none!important}
+  .tvr-head{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top)) 8px 6px;background:#fff;border-bottom:1px solid #DCE8E0;box-shadow:0 1px 6px rgba(30,58,44,.06)}
+  .tvr-btn{flex:0 0 auto;width:36px;height:36px;padding:0;border:1px solid #D6E5DB;border-radius:50%;background:#F4F8F5;color:#1F5E3A;font-family:inherit;font-size:17px;font-weight:800;line-height:1;cursor:pointer}
+  .tvr-htxt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .tvr-eyebrow{font-size:11px;font-weight:800;color:#5C7E6C;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tvr-title{font-size:15px;font-weight:800;color:#173D2C;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tvr-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:10px 10px calc(30px + env(safe-area-inset-bottom))}
+  .tvr-art{background:#fff;border:1px solid #E0EBE4;border-radius:16px;padding:16px 15px 24px;box-shadow:0 2px 8px rgba(30,58,44,.05);font-size:15.5px;line-height:1.75;color:#1E3A2C;word-break:keep-all;overflow-wrap:anywhere}
+  .tvr-art>*:first-child{margin-top:0}
+  .tvr-art .tvr-qbox{display:flex;align-items:flex-start;gap:9px;margin:0 0 14px;padding:11px 12px;border-radius:12px;background:#F1F8F3;border:1px solid #D6E8DC}
+  .tvr-art .tvr-qbox .tv-qmark{width:26px;height:26px;font-size:13px;border-radius:8px}
+  .tvr-qt{flex:1 1 auto;min-width:0;font-size:15px;font-weight:800;color:#14442E;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+  .tvr-art .tvr-kicker{margin:.1em 0 .35em;font-size:12.5px;font-weight:800;letter-spacing:.08em;color:#5C7E6C;line-height:1.5}
+  .tvr-art h1{font-size:22px;line-height:1.38;font-weight:800;color:#103A27;letter-spacing:-.02em;margin:0 0 .55em;word-break:keep-all}
+  .tvr-art h2{position:relative;font-size:18.5px;line-height:1.42;font-weight:800;color:#14442E;letter-spacing:-.015em;margin:1.5em 0 .55em;padding-left:11px;word-break:keep-all;scroll-margin-top:12px}
+  .tvr-art h2::before{content:'';position:absolute;left:0;top:.22em;bottom:.22em;width:4px;border-radius:4px;background:#4E8E6C}
+  .tvr-art h3{font-size:16.5px;line-height:1.45;font-weight:800;color:#1F5A3B;margin:1.15em 0 .4em;word-break:keep-all;scroll-margin-top:12px}
+  .tvr-art h4{font-size:15.5px;line-height:1.5;font-weight:800;color:#2A6247;margin:1em 0 .35em}
+  .tvr-art p{margin:.62em 0}
+  .tvr-art strong{font-weight:800;color:#0F3B28}
+  .tvr-art ul,.tvr-art ol{margin:.55em 0;padding-left:1.35em}
+  .tvr-art li{margin:.42em 0;padding-left:2px}
+  .tvr-art li>p{margin:.25em 0}
+  .tvr-art a{color:#1B5E3B;text-decoration:underline;text-decoration-color:#9BC4AC;text-underline-offset:3px;font-weight:700}
+  .tvr-art a:active{color:#0F4329}
+  .tvr-art a[href^="tel:"]{display:inline-flex;align-items:center;gap:8px;margin:6px 0;padding:9px 14px;border-radius:11px;background:#2F7A4F;color:#fff;text-decoration:none;font-weight:800}
+  .tvr-art a span{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:6px;background:rgba(47,122,79,.12);color:#1F5E3A;font-size:11.5px;font-weight:800;line-height:1.5;white-space:nowrap;vertical-align:1px}
+  .tvr-art a[href^="tel:"] span{background:rgba(255,255,255,.22);color:#fff}
+  .tvr-art .tvr-dead{color:#44604F;border-bottom:1px dotted #9BB8A8}
+  .tvr-art figure{margin:1em 0;padding:0}
+  .tvr-art img{display:block;max-width:100%;height:auto;border-radius:12px;border:1px solid #E1EAE3;background:#F4F8F5}
+  .tvr-art figcaption{margin-top:7px;font-size:13px;line-height:1.55;color:#4A6656;word-break:keep-all}
+  .tvr-art section{margin:0}
+  .tvr-art section.tv-hit{background:#EEF8F1;box-shadow:0 0 0 2px #6DB08C;border-radius:14px;padding:2px 10px 6px;margin:0 -9px .6em}
+  .tvr-art h2.tv-aim,.tvr-art h3.tv-aim{background:#FFF0B8;border-radius:6px;box-shadow:0 0 0 4px #FFF0B8;color:#14442E}
+  .tvr-art details{margin:.8em 0;padding:10px 13px;border:1px solid #D9E7DD;border-radius:12px;background:#F7FAF8}
+  .tvr-art details[open]{background:#F4F9F5}
+  .tvr-art summary{cursor:pointer;font-size:15.5px;font-weight:800;color:#17442E;line-height:1.55;word-break:keep-all}
+  .tvr-art summary~*{margin-top:.5em}
+  .tvr-art aside{margin:1em 0;padding:12px 14px;border-radius:12px;background:#F1F8F3;border:1px solid #D6E8DC;border-left:4px solid #5E9B7C}
+  .tvr-art aside>*:first-child{margin-top:0}
+  .tvr-art aside h3{margin-top:0}
+  .tvr-art blockquote{margin:1em 0;padding:12px 14px;border-radius:0 12px 12px 0;border-left:4px solid #6FA488;background:#F4F9F5;color:#1E3A2C}
+  .tvr-art div{margin:.8em 0;padding:10px 12px;border-radius:12px;background:#F4F9F5;border:1px solid #DCEADF}
+  .tvr-art div div{margin:5px 0;padding:8px 10px;background:#fff;border:1px solid #D9E7DD}
+  .tvr-art div div span{display:inline-block;margin-right:8px;font-weight:700;color:#3B5B4A}
+  .tvr-art div div strong{font-size:18px;color:#17452D}
+  .tvr-art div>label{display:block;margin:0;padding:0;border:0;background:transparent;font-weight:800;color:#17452D}
+  .tvr-art div>a{display:block;padding:6px 0;line-height:1.55}
+  .tvr-art div>a+a{border-top:1px dashed #D9E7DD}
+  .tvr-art form,.tvr-art fieldset{margin:.8em 0;padding:0;border:0}
+  .tvr-art legend{padding:0;font-size:15px;font-weight:800;color:#17452D;line-height:1.55;margin-bottom:6px;word-break:keep-all}
+  .tvr-art fieldset label{display:block;margin:6px 0;padding:10px 12px;border:1px solid #D9E7DD;border-radius:11px;background:#F7FAF8;font-size:15px;line-height:1.6;font-weight:600}
+  .tvr-art fieldset label::before{content:'○ ';color:#6E9782;font-weight:800}
+  .tvr-art output{display:inline-block;padding:2px 8px;border-radius:8px;background:#EAF3ED;font-weight:800;color:#17452D}
+  .tvr-art .tvr-tblwrap{margin:1em 0;padding:0;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #D9E7DD;border-radius:12px;background:#fff}
+  .tvr-art table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.6;margin:0}
+  .tvr-art th,.tvr-art td{padding:9px 10px;border-bottom:1px solid #E3EDE7;text-align:left;vertical-align:top;word-break:keep-all;min-width:84px}
+  .tvr-art th{background:#EAF2EC;color:#17452D;font-weight:800;white-space:nowrap}
+  .tvr-art tbody tr:nth-child(even) td{background:#F7FAF7}
+  .tvr-art tbody tr:last-child td{border-bottom:0}
 </style>
 </head>
 <body>
@@ -1025,6 +1161,31 @@
       <div class="sheet-ctrl" id="sheetCtrl" hidden></div>
       <div class="sheet-b" id="sheetBody"></div>
     </section>
+  </div>
+
+
+  <!-- 2026-12-26: 🎬 테라빌리지 알짜 4종 (영상·자료 / FAQ·교육) — 탭을 열 때 1회 지연 로딩 -->
+  <div class="tv" id="tv" hidden>
+    <div class="tv-head">
+      <span class="tv-head-ico" id="tvIco" aria-hidden="true">🎬</span>
+      <b class="tv-title" id="tvTitle">영상·자료</b>
+      <button type="button" class="tv-x" id="tvClose" data-tv-close="1" aria-label="닫기">✕</button>
+    </div>
+    <div class="tv-tabs" id="tvTabs" role="tablist"></div>
+    <div class="tv-body" id="tvBody"><div class="tv-panel" id="tvPanel"></div></div>
+  </div>
+
+  <!-- 2026-12-26: 📖 회원 교육 본문 보기 (FAQ 질문·교육 목록에서 열림) -->
+  <div class="tvr" id="tvr" hidden>
+    <div class="tvr-head">
+      <button type="button" class="tvr-btn" id="tvrBack" data-tvr-back="1" aria-label="목록으로 돌아가기">←</button>
+      <div class="tvr-htxt">
+        <small class="tvr-eyebrow" id="tvrEyebrow"></small>
+        <b class="tvr-title" id="tvrTitle"></b>
+      </div>
+      <button type="button" class="tvr-btn" id="tvrClose" data-tvr-close="1" aria-label="닫기">✕</button>
+    </div>
+    <div class="tvr-body" id="tvrBody"><article class="tvr-art" id="tvrArt"></article></div>
   </div>
 
   <!-- 2026-12-26: 💼 비즈니스 — 산하 1대 트리 · 내 명단관리 · 연락 알람 (회원 데이터는 비공개 시트 + Apps Script 에만 저장) -->
@@ -11698,6 +11859,12 @@
       bizHideModalVisual();
     } else if (entry.kind === 'rbview'){
       if (entry.view) entry.view.hidden = true;
+    } else if (entry.kind === 'tv'){
+      tvHideVisual();
+    } else if (entry.kind === 'tvlesson'){
+      tvReaderHideVisual();
+      var belowTv = navTop();
+      if (!skipRestore && belowTv && belowTv.kind === 'tv') tvRestoreScrollSoon();
     }
   }
   function navUndoTo(depth){
@@ -12438,6 +12605,16 @@
           '</span>' +
           '<span class="mt-g" aria-hidden="true">›</span>' +
         '</a>' +
+        '<button type="button" class="menu-tile" data-tv-open="media">' +
+          '<span class="mt-i">🎬</span>' +
+          '<span class="mt-t">영상·자료</span>' +
+          '<span class="mt-s">회원 영상 · 자료실</span>' +
+        '</button>' +
+        '<button type="button" class="menu-tile" data-tv-open="faq">' +
+          '<span class="mt-i">❓</span>' +
+          '<span class="mt-t">FAQ·교육</span>' +
+          '<span class="mt-s">자주 묻는 질문 · 회원 교육</span>' +
+        '</button>' +
         '<button type="button" class="menu-tile" data-ask="증상별 레시피">' +
           '<span class="mt-i">📖</span>' +
           '<span class="mt-t">증상별 레시피</span>' +
@@ -18687,6 +18864,837 @@
     api: function(action, payload){ return bizApi(action, payload); }
   };
   bizInit();
+
+  /* ══════════════════════════════════════════════════════════
+     2026-12-26: 🎬 테라빌리지 알짜 4종 통합 — 영상·자료 / FAQ·교육
+     - terra-village/data/{videos,resources,faq,lessons}.json 을 탭을 열 때 1회 지연 로딩 + 메모리 캐시
+     - 중복 제거(영상: url·유튜브ID / 자료실: url·제목 / FAQ: 질문 / 교육: slug·제목) 후 실측 건수를 탭에 표기
+     - 뒤로가기·× 는 navStack(history.pushState/popstate) 와 같은 길로 복귀 (탭·필터·검색어·스크롤 유지)
+     ══════════════════════════════════════════════════════════ */
+  var TV_BASE = 'terra-village/';
+  var TV_OLD = 'https://terra-garden-walk-study.kimhj1240.chatgpt.site';
+  var TV_DATA_URL = {
+    videos: TV_BASE + 'data/videos.json',
+    resources: TV_BASE + 'data/resources.json',
+    faq: TV_BASE + 'data/faq.json',
+    lessons: TV_BASE + 'data/lessons.json'
+  };
+  var TV_GROUP = {
+    media: { title: '영상·자료', ico: '🎬', tabs: ['videos', 'resources'] },
+    faq:   { title: 'FAQ·교육', ico: '❓', tabs: ['faq', 'lessons'] }
+  };
+  var TV_NAME = { videos: '영상', resources: '자료실', faq: 'FAQ', lessons: '교육' };
+  var TV_UNIT = { videos: '편', resources: '건', faq: '개', lessons: '강' };
+  var TV_FAQ_ALIAS = { account: 'login-account', promo: 'promotions', 'monthly-lrp': 'lrp-monthly', rollon: 'coconut-rollon', renewal: 'member-renewal' };
+  /* FAQ 앵커 → 해당 교육의 h2/h3 순서(0부터). lessons.json html 에는 id 가 없어 화면에서 제목에 표시를 붙인다 */
+  var TV_ANCHOR = {
+    'login-account': { entry: 0, password: 1, trouble: 2, profile: 4, member: 5 },
+    'company': { story: 0, quality: 3 },
+    'member-benefits': { types: 0, 'my-type': 3, choose: 11, 'ipc-discount': 4, 'wc-points': 5, rates: 6, example: 7, 'other-benefits': 10, change: 14 },
+    'order-types': { compare: 0, entry: 4, exclusive: 5 },
+    'first-order': { entry: 1, products: 2, cart: 3, address: 4, payment: 6, check: 8, complete: 9 },
+    'first-use': { choose: 0, label: 1, type: 2, library: 5, video: 6, try: 9, finish: 10 },
+    'lrp-setup': { start: 2, products: 3, date: 4, address: 5, card: 6, finish: 9, login: 1 },
+    'lrp-monthly': { status: 0, products: 1, date: 2, process: 4, receipt: 7, 'next-month': 8, checklist: 9 },
+    'lrp-stop': { before: 0, skip: 6, difference: 1, paid: 1, stop: 11, deadline: 9, duplicates: 12, benefits: 10, verify: 14 },
+    'payment-help': { 'first-check': 0, declined: 4, expired: 5, 'lrp-failed': 6, retry: 7, duplicates: 10, refund: 11, help: 12 },
+    'village-tools': { spaces: 0, search: 1, inventory: 2, rooms: 3, record: 4, garden: 5, atelier: 6, save: 7, notes: 10 },
+    'diffuser': { model: 0, air: 1, bubble: 6, lumist: 11, myst: 16, handy: 21, sola: 26, help: 30 },
+    'coconut-rollon': { coconut: 0, prepare: 2, recipe: 3, make: 4, use: 5, label: 6, help: 7, record: 12 },
+    'product-list': { columns: 1, 'pv-points': 2, calculate: 3, conditions: 5 },
+    'points-order': { balance: 0, 'point-earned': 2, 'point-no-accrual': 3, 'point-expiry': 4, 'point-expiry-where': 5, 'point-dates': 1, products: 6, entry: 6, 'pv-points': 8, use: 9, fees: 10, 'customer-support': 13 },
+    'promotions': { find: 1, read: 2, count: 6, single: 7, deadline: 8, check: 9 },
+    'order-delivery': { entry: 0, find: 1, detail: 4, pickup: 5, tracking: 6, dates: 7, help: 8 },
+    'returns': { cancel: 1, period: 2, 'return': 4, exchange: 5, refund: 6 },
+    'stock-missing': { stock: 4, 'lrp-stock': 5, compare: 6, kits: 7, missing: 8, wrong: 9, gift: 10, contact: 11 },
+    'kakao': { channel: 0, promotion: 2 },
+    'member-renewal': { when: 0, check: 1, gift: 2, pay: 3, receipt: 4, help: 5 }
+  };
+  var TV_ALLOW = { P:1, BR:1, STRONG:1, B:1, EM:1, I:1, SPAN:1, A:1, H1:1, H2:1, H3:1, H4:1, UL:1, OL:1, LI:1, SECTION:1, DIV:1, FIGURE:1, FIGCAPTION:1, IMG:1, PICTURE:1, SOURCE:1, TABLE:1, THEAD:1, TBODY:1, TR:1, TH:1, TD:1, CAPTION:1, DETAILS:1, SUMMARY:1, ASIDE:1, BLOCKQUOTE:1, FORM:1, FIELDSET:1, LEGEND:1, LABEL:1, OUTPUT:1, SMALL:1, HR:1, SUP:1, SUB:1, CODE:1, PRE:1, TIME:1 };
+  var TV_DROP = { SCRIPT:1, STYLE:1, IFRAME:1, OBJECT:1, EMBED:1, LINK:1, META:1, BASE:1, SVG:1, MATH:1, VIDEO:1, AUDIO:1, INPUT:1, TEXTAREA:1, SELECT:1, BUTTON:1, CANVAS:1, NOSCRIPT:1, TEMPLATE:1, FRAME:1, FRAMESET:1 };
+  var TV_ATTR = { alt:1, loading:1, decoding:1, colspan:1, rowspan:1, scope:1, open:1, media:1, type:1, srcset:1, width:1, height:1, href:1, src:1 };
+
+  var tv = null;
+  function tvState(){
+    if (tv) return tv;
+    tv = {
+      group: 'media', tab: 'videos',
+      data: { videos: null, resources: null, faq: null, lessons: null },
+      count: { videos: 0, resources: 0, faq: 0, lessons: 0 },
+      load: { videos: 0, resources: 0, faq: 0, lessons: 0 },
+      q: { videos: '', resources: '', faq: '', lessons: '' },
+      cat: '', lvl: '', rgroup: '', lgroup: '', faqLesson: '',
+      more: {}, pending: null,
+      scroll: { videos: 0, resources: 0, faq: 0, lessons: 0 },
+      bySlug: {},
+      cur: { slug: '', anchor: '', q: '' }
+    };
+    return tv;
+  }
+  function tvNormText(s){ return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ' ').trim(); }
+  function tvKey(s){ return tvNormText(s).replace(/[\s?？!！.。,·…"'“”‘’()\[\]{}:;\/\\\-_]+/g, ''); }
+  function tvSafeUrl(u){ u = String(u == null ? '' : u).trim(); return /^https?:\/\//i.test(u) ? u : ''; }
+  function tvYtId(u){ var m = String(u || '').match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{6,})/); return m ? m[1] : ''; }
+
+  /* ── 중복 제거 (앞 항목 유지 · 태그/카테고리는 합칠 수 있으면 합침) ── */
+  function tvDedupeVideos(list){
+    var out = [], byId = {}, byUrl = {}, i;
+    for (i = 0; i < list.length; i++){
+      var v = list[i] || {};
+      var id = String(v.id || tvYtId(v.url) || '').trim();
+      var url = String(v.url || '').trim().toLowerCase();
+      var hit = (id && byId[id]) || (url && byUrl[url]);
+      if (hit){
+        var kc = hit.categories, kk = hit.keywords, j;
+        for (j = 0; j < (v.categories || []).length; j++){ if (kc.indexOf(v.categories[j]) < 0) kc.push(v.categories[j]); }
+        for (j = 0; j < (v.keywords || []).length; j++){ if (kk.indexOf(v.keywords[j]) < 0) kk.push(v.keywords[j]); }
+        continue;
+      }
+      var c = { id: id || String(v.id || ''), title: String(v.title || '').trim(), categories: (v.categories || []).slice(), level: v.level || '', publisher: v.publisher || '', url: String(v.url || '').trim(), thumbnail: String(v.thumbnail || '').trim(), keywords: (v.keywords || []).slice() };
+      out.push(c);
+      if (id) byId[id] = c;
+      if (url) byUrl[url] = c;
+    }
+    return out;
+  }
+  function tvDedupeResources(list){
+    var out = [], byUrl = {}, byTitle = {}, i;
+    for (i = 0; i < list.length; i++){
+      var r = list[i] || {};
+      var url = String(r.url || '').trim().toLowerCase();
+      var tk = tvKey(r.title);
+      var hit = (url && byUrl[url]) || (tk && byTitle[tk]);
+      if (hit){
+        var j, ht = hit.tags;
+        for (j = 0; j < (r.tags || []).length; j++){ if (ht.indexOf(r.tags[j]) < 0) ht.push(r.tags[j]); }
+        continue;
+      }
+      var c = { id: String(r.id || ('r' + i)), group: r.group || '', title: String(r.title || '').trim(), type: r.type || '', url: String(r.url || '').trim(), meta: r.meta || '', body: r.body || '', tags: (r.tags || []).slice(), checkedAt: r.checkedAt || '' };
+      out.push(c);
+      if (url) byUrl[url] = c;
+      if (tk) byTitle[tk] = c;
+    }
+    return out;
+  }
+  function tvDedupeFaq(list){
+    var out = [], seen = {}, i;
+    for (i = 0; i < list.length; i++){
+      var f = list[i] || {}, k = tvKey(f.q);
+      if (!k || seen[k]) continue;
+      seen[k] = 1;
+      out.push({ q: String(f.q || '').trim(), lesson: f.lesson || '', anchor: f.anchor || '', _i: out.length });
+    }
+    return out;
+  }
+  function tvDedupeLessons(list){
+    var out = [], seenSlug = {}, seenTitle = {}, i;
+    for (i = 0; i < list.length; i++){
+      var l = list[i] || {}, sk = String(l.slug || '').trim(), tk = tvKey(l.title);
+      if ((sk && seenSlug[sk]) || (tk && seenTitle[tk])) continue;
+      if (sk) seenSlug[sk] = 1;
+      if (tk) seenTitle[tk] = 1;
+      var plain = tvNormText(String(l.html || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' '));
+      out.push({ slug: sk, no: l.no || 0, first: l.first || 0, group: l.group || '', title: String(l.title || '').trim(), headline: l.headline || '', desc: l.desc || '', html: l.html || '', _plain: plain, _hay: tvNormText([l.title, l.headline, l.desc, l.group, plain].join(' ')) });
+    }
+    return out;
+  }
+  function tvApplyData(key, arr){
+    var st = tvState(), i, out = [];
+    if (key === 'videos'){
+      out = tvDedupeVideos(arr);
+      for (i = 0; i < out.length; i++){
+        var v = out[i];
+        v._hay = tvNormText([v.title, v.level, v.publisher, (v.categories || []).join(' '), (v.keywords || []).join(' ')].join(' '));
+      }
+      st.data.videos = out;
+    } else if (key === 'resources'){
+      out = tvDedupeResources(arr);
+      for (i = 0; i < out.length; i++){
+        var r = out[i];
+        r._hay = tvNormText([r.title, r.group, r.type, r.meta, r.body, (r.tags || []).join(' ')].join(' '));
+      }
+      st.data.resources = out;
+    } else if (key === 'faq'){
+      out = tvDedupeFaq(arr);
+      for (i = 0; i < out.length; i++){
+        var f = out[i], ls = st.bySlug[f.lesson];
+        f._hay = tvNormText([f.q, ls ? ls.title : '', ls ? ls.group : ''].join(' '));
+      }
+      st.data.faq = out;
+    } else if (key === 'lessons'){
+      out = tvDedupeLessons(arr);
+      out.sort(function(a, b){ return (a.no || 0) - (b.no || 0); });
+      st.bySlug = {};
+      for (i = 0; i < out.length; i++){ st.bySlug[out[i].slug] = out[i]; }
+      if (st.data.faq){
+        for (i = 0; i < st.data.faq.length; i++){
+          var ff = st.data.faq[i], l2 = st.bySlug[ff.lesson];
+          ff._hay = tvNormText([ff.q, l2 ? l2.title : '', l2 ? l2.group : ''].join(' '));
+        }
+      }
+      st.data.lessons = out;
+    }
+    st.count[key] = out.length;
+  }
+  function tvLoadTab(key, force){
+    var st = tvState();
+    if (!TV_DATA_URL[key]) return;
+    if (st.load[key] === 1) return;
+    if (st.load[key] === 2 && !force) return;
+    st.load[key] = 1;
+    tvRenderList();
+    function done(ok, json){
+      if (!tv) return;
+      if (ok){ try { tvApplyData(key, json); } catch(e){ ok = false; } }
+      st.load[key] = ok ? 2 : 3;
+      tvRenderTabs();
+      if (ok && key === 'faq' && st.load.lessons === 0) tvLoadTab('lessons');
+      if (ok && key === 'lessons' && st.pending){
+        var p = st.pending; st.pending = null;
+        tvOpenLesson(p.slug, p.anchor, p.q, false);
+      }
+      if (tv.tab === key) tvRenderTab(true);
+    }
+    try {
+      fetch(TV_DATA_URL[key], { cache: 'no-cache' }).then(function(res){
+        if (!res || !res.ok) throw new Error('HTTP ' + (res ? res.status : 0));
+        return res.json();
+      }).then(function(json){
+        if (!Array.isArray(json)) throw new Error('bad json');
+        done(true, json);
+      })['catch'](function(){ done(false); });
+    } catch(e){ done(false); }
+  }
+
+  /* ── 열기 · 닫기 ── */
+  function tvOpen(group){
+    var st = tvState();
+    group = group === 'faq' ? 'faq' : 'media';
+    var root = document.getElementById('tv');
+    if (!root) return;
+    var wasHidden = !!root.hidden;
+    var tabs = TV_GROUP[group].tabs, i;
+    if (wasHidden){
+      st.group = group;
+      st.tab = tabs[0];
+      for (i = 0; i < tabs.length; i++){ st.q[tabs[i]] = ''; st.scroll[tabs[i]] = 0; }
+      st.cat = ''; st.lvl = ''; st.rgroup = ''; st.lgroup = ''; st.faqLesson = ''; st.more = {}; st.pending = null;
+      root.hidden = false;
+      tvRenderTab(true);
+      tvLoadTab(st.tab);
+      navPush({ kind: 'tv' });
+    } else {
+      st.group = group;
+      if (st.tab !== tabs[0]){ st.tab = tabs[0]; st.q[st.tab] = ''; tvRenderTab(true); tvLoadTab(st.tab); }
+    }
+  }
+  function tvHideVisual(){
+    var root = document.getElementById('tv');
+    if (root) root.hidden = true;
+    tvReaderHideVisual();
+    if (tv){ tv.scroll = { videos: 0, resources: 0, faq: 0, lessons: 0 }; tv.pending = null; }
+  }
+  function tvClose(){
+    var top = navTopKind();
+    if (top === 'tvlesson' || top === 'tv'){ navCloseTop(); return; }
+    tvHideVisual();
+  }
+  function tvReaderHideVisual(){
+    var root = document.getElementById('tvr');
+    if (root) root.hidden = true;
+    var art = document.getElementById('tvrArt');
+    if (art) art.innerHTML = '';
+    if (tv) tv.cur = { slug: '', anchor: '', q: '' };
+  }
+  function tvRestoreScrollSoon(){
+    var body = document.getElementById('tvBody');
+    if (!body || !tv) return;
+    var s = tv.scroll[tv.tab] || 0;
+    body.scrollTop = s;
+    if (typeof requestAnimationFrame === 'function'){
+      requestAnimationFrame(function(){ if (document.getElementById('tvBody') === body) body.scrollTop = s; });
+    }
+  }
+  function tvSwitchTab(k){
+    var st = tvState();
+    if (st.tab === k) return;
+    if ((TV_GROUP[st.group] || { tabs: [] }).tabs.indexOf(k) < 0) return;
+    var body = document.getElementById('tvBody');
+    st.scroll[st.tab] = body ? body.scrollTop : 0;
+    st.tab = k;
+    tvRenderTab(true);
+    tvLoadTab(k);
+  }
+
+  /* ── 탭 · 패널 렌더 ── */
+  function tvTabLabel(k){
+    var st = tvState();
+    if (st.load[k] === 2) return TV_NAME[k] + ' ' + st.count[k] + (k === 'lessons' ? '강' : '');
+    return TV_NAME[k];
+  }
+  function tvRenderTabs(){
+    var st = tvState();
+    var tabsEl = document.getElementById('tvTabs');
+    if (!tabsEl) return;
+    var g = TV_GROUP[st.group] || TV_GROUP.media;
+    var titleEl = document.getElementById('tvTitle'), icoEl = document.getElementById('tvIco');
+    if (titleEl) titleEl.textContent = g.title;
+    if (icoEl) icoEl.textContent = g.ico;
+    var h = '';
+    for (var i = 0; i < g.tabs.length; i++){
+      var k = g.tabs[i], on = k === st.tab;
+      h += '<button type="button" class="tv-tab' + (on ? ' on' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-tv-tab="' + k + '">' + esc(tvTabLabel(k)) + '</button>';
+    }
+    tabsEl.innerHTML = h;
+  }
+  function tvCountPairs(arr, getNames){
+    var m = {}, order = [], i;
+    for (i = 0; i < arr.length; i++){
+      var ns = getNames(arr[i]) || [];
+      for (var j = 0; j < ns.length; j++){
+        var n = ns[j];
+        if (!n) continue;
+        if (!m[n]){ m[n] = 0; order.push(n); }
+        m[n]++;
+      }
+    }
+    order.sort(function(a, b){ return m[b] - m[a]; });
+    return order.map(function(n){ return [n, m[n]]; });
+  }
+  function tvChipsHTML(attr, items, cur, lab){
+    var h = '<div class="tv-chips">' + (lab ? '<span class="tv-chiplab">' + esc(lab) + '</span>' : '');
+    h += '<button type="button" class="tv-chip' + (!cur ? ' on' : '') + '" ' + attr + '="">전체</button>';
+    for (var i = 0; i < items.length; i++){
+      var n = items[i][0], c = items[i][1];
+      h += '<button type="button" class="tv-chip' + (cur === n ? ' on' : '') + '" ' + attr + '="' + esc(n) + '">' + esc(n) + ' ' + c + '</button>';
+    }
+    h += '</div>';
+    return h;
+  }
+  function tvCtrlHTML(k){
+    var st = tvState();
+    var q = st.q[k] || '';
+    return '<div class="tv-search' + (q ? ' has-text' : '') + '" id="tvSearchWrap">' +
+      '<svg class="tv-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>' +
+      '<input type="search" id="tvQ" class="tv-qin" placeholder="" aria-label="' + esc(TV_NAME[k] + ' 검색') + '" autocomplete="off" value="' + esc(q) + '">' +
+      '<button type="button" class="tv-clear" id="tvClear" data-tv-clear="1" aria-label="검색어 지우기">×</button>' +
+      '</div>';
+  }
+  function tvChipsFor(k){
+    var st = tvState(), h = '';
+    if (k === 'videos' && st.data.videos){
+      var cats = tvCountPairs(st.data.videos, function(v){ return v.categories || []; });
+      var lvls = tvCountPairs(st.data.videos, function(v){ return v.level ? [v.level] : []; });
+      h += tvChipsHTML('data-tv-vcat', cats, st.cat, '분류') + tvChipsHTML('data-tv-vlvl', lvls, st.lvl, '난이도');
+    } else if (k === 'resources' && st.data.resources){
+      var grps = tvCountPairs(st.data.resources, function(r){ return r.group ? [r.group] : []; });
+      h += tvChipsHTML('data-tv-rgrp', grps, st.rgroup, '분류');
+    } else if (k === 'lessons' && st.data.lessons){
+      var lgrps = tvCountPairs(st.data.lessons, function(l){ return l.group ? [l.group] : []; });
+      h += tvChipsHTML('data-tv-lgrp', lgrps, st.lgroup, '주제');
+    }
+    return h ? ('<div class="tv-chipbox">' + h + '</div>') : '';
+  }
+  function tvPanelHTML(){
+    var st = tvState(), k = st.tab;
+    var banner = '';
+    if (k === 'faq' && st.faqLesson){
+      var l = st.bySlug[st.faqLesson];
+      var t = l ? (l.no + '편 · ' + l.title) : st.faqLesson;
+      banner = '<div class="tv-flt"><span>🎓 <b>' + esc(t) + '</b> 질문만 보는 중</span><button type="button" class="tv-flt-x" data-tv-fltclear="1">전체 보기 ×</button></div>';
+    }
+    /* 상단 고정은 검색창만(슬림) — 필터 칩은 본문과 함께 스크롤 */
+    return '<div class="tv-ctrl">' + tvCtrlHTML(k) + '</div>' + tvChipsFor(k) + banner + '<div class="tv-count" id="tvCount"></div><div class="tv-list" id="tvList"></div>';
+  }
+  function tvRenderTab(resetScroll){
+    if (!tv) return;
+    var body = document.getElementById('tvBody'), panel = document.getElementById('tvPanel');
+    if (!body || !panel) return;
+    tvRenderTabs();
+    panel.innerHTML = tvPanelHTML();
+    tvRenderList();
+    if (resetScroll) body.scrollTop = 0;
+  }
+  function tvHasFilter(k){
+    var st = tvState();
+    if (st.q[k]) return true;
+    if (k === 'videos') return !!(st.cat || st.lvl);
+    if (k === 'resources') return !!st.rgroup;
+    if (k === 'lessons') return !!st.lgroup;
+    if (k === 'faq') return !!st.faqLesson;
+    return false;
+  }
+  function tvFiltered(k){
+    var st = tvState(), arr = st.data[k] || [];
+    var q = tvNormText(st.q[k] || '');
+    var tokens = q ? q.split(' ').filter(function(x){ return !!x; }) : [];
+    var out = [], i, j;
+    for (i = 0; i < arr.length; i++){
+      var it = arr[i];
+      if (k === 'videos'){
+        if (st.cat && (it.categories || []).indexOf(st.cat) < 0) continue;
+        if (st.lvl && it.level !== st.lvl) continue;
+      } else if (k === 'resources'){
+        if (st.rgroup && it.group !== st.rgroup) continue;
+      } else if (k === 'lessons'){
+        if (st.lgroup && it.group !== st.lgroup) continue;
+      } else if (k === 'faq'){
+        if (st.faqLesson && it.lesson !== st.faqLesson) continue;
+      }
+      if (tokens.length){
+        var hay = it._hay || '';
+        var ok = true;
+        for (j = 0; j < tokens.length; j++){ if (hay.indexOf(tokens[j]) < 0){ ok = false; break; } }
+        if (!ok) continue;
+      }
+      out.push(it);
+    }
+    return out;
+  }
+  function tvRenderList(){
+    var st = tvState(), k = st.tab;
+    var listEl = document.getElementById('tvList'), cntEl = document.getElementById('tvCount');
+    if (!listEl) return;
+    var load = st.load[k];
+    if (load === 0){ tvLoadTab(k); return; }
+    if (load === 1){
+      if (cntEl) cntEl.textContent = '';
+      listEl.innerHTML = '<div class="tv-msg"><span class="tv-spin" aria-hidden="true"></span>불러오는 중…</div>';
+      return;
+    }
+    if (load === 3){
+      if (cntEl) cntEl.textContent = '';
+      listEl.innerHTML = '<div class="tv-msg"><b>자료를 불러오지 못했어요.</b><br>인터넷 연결을 확인하고 다시 눌러 주세요.<br><button type="button" class="tv-retry" data-tv-retry="' + k + '">다시 시도</button></div>';
+      return;
+    }
+    var items = tvFiltered(k), total = st.count[k];
+    if (cntEl) cntEl.textContent = tvHasFilter(k) ? ('검색 결과 ' + items.length + TV_UNIT[k] + ' · 전체 ' + total + TV_UNIT[k]) : ('전체 ' + total + TV_UNIT[k]);
+    if (!items.length){
+      listEl.innerHTML = '<div class="tv-msg">조건에 맞는 ' + TV_NAME[k] + '이 없어요.<br>다른 낱말이나 다른 분류로 찾아보세요.</div>';
+      return;
+    }
+    if (k === 'videos') listEl.innerHTML = tvVideosHTML(items);
+    else if (k === 'resources') listEl.innerHTML = tvResourcesHTML(items);
+    else if (k === 'faq') listEl.innerHTML = tvFaqHTML(items);
+    else listEl.innerHTML = tvLessonsHTML(items);
+    tvAfterList(k);
+  }
+  function tvAfterList(k){
+    if (k !== 'resources') return;
+    var listEl = document.getElementById('tvList');
+    if (!listEl) return;
+    var bodies = listEl.querySelectorAll('.tv-rbody.clamp');
+    for (var i = 0; i < bodies.length; i++){
+      var b = bodies[i], id = b.getAttribute('data-tv-body');
+      var btn = listEl.querySelector('[data-tv-more="' + id + '"]');
+      if (!btn) continue;
+      btn.hidden = !(b.scrollHeight > b.clientHeight + 3);
+    }
+  }
+
+  /* ── 목록 HTML ── */
+  function tvVideosHTML(items){
+    var h = '';
+    for (var i = 0; i < items.length; i++){
+      var v = items[i], url = tvSafeUrl(v.url);
+      if (!url) continue;
+      var thumb = tvSafeUrl(v.thumbnail);
+      h += '<a class="tv-vcard" href="' + esc(url) + '" target="_blank" rel="noopener">' +
+             '<span class="tv-thumb' + (thumb ? '' : ' noimg') + '">' +
+               (thumb ? '<img src="' + esc(thumb) + '" alt="" loading="lazy" decoding="async">' : '') +
+               '<span class="tv-thumb-ph" aria-hidden="true">🎬</span>' +
+             '</span>' +
+             '<span class="tv-vtxt">' +
+               '<span class="tv-vtitle">' + esc(v.title || '') + '</span>' +
+               '<span class="tv-vmeta">' + (v.publisher ? '<span class="tv-badge">' + esc(v.publisher) + '</span>' : '') + (v.level ? '<span class="tv-badge lv">' + esc(v.level) + '</span>' : '') + '</span>' +
+             '</span>' +
+           '</a>';
+    }
+    return h;
+  }
+  function tvResourceTags(r){
+    var skip = {}, out = [], seen = {}, i;
+    skip[tvKey(r.title)] = 1; skip[tvKey(r.type)] = 1; skip[tvKey(r.group)] = 1;
+    var tags = r.tags || [];
+    for (i = 0; i < tags.length && out.length < 3; i++){
+      var tg = String(tags[i] || '').trim(); if (!tg) continue;
+      var kk = tvKey(tg);
+      if (!kk || skip[kk] || seen[kk]) continue;
+      seen[kk] = 1; out.push(tg);
+    }
+    return out;
+  }
+  function tvResourcesHTML(items){
+    var st = tvState(), h = '';
+    for (var i = 0; i < items.length; i++){
+      var r = items[i], id = String(r.id || ('r' + i));
+      var url = tvSafeUrl(r.url);
+      var isMore = !!st.more[id];
+      var body = String(r.body || '').trim();
+      var longBody = body.length > 90;
+      var tags = tvResourceTags(r), tagHTML = '';
+      for (var j = 0; j < tags.length; j++) tagHTML += '<span class="tv-rtag">' + esc(tags[j]) + '</span>';
+      h += '<article class="tv-rcard">' +
+             '<h3 class="tv-rtitle">' + esc(r.title || '') + '</h3>' +
+             '<div class="tv-badges">' + (r.type ? '<span class="tv-badge">' + esc(r.type) + '</span>' : '') + tagHTML + '</div>' +
+             (r.meta ? '<p class="tv-rmeta">' + esc(r.meta) + '</p>' : '') +
+             (body ? '<p class="tv-rbody' + (longBody && !isMore ? ' clamp' : '') + '" data-tv-body="' + esc(id) + '">' + esc(body) + '</p>' : '') +
+             (longBody ? '<button type="button" class="tv-more" data-tv-more="' + esc(id) + '"' + (isMore ? '' : ' hidden') + '>' + (isMore ? '접기 ▲' : '더 보기 ▼') + '</button>' : '') +
+             (url ? '<div class="tv-rbody-link"><a class="tv-link" href="' + esc(url) + '" target="_blank" rel="noopener">자료 열기 ↗</a></div>' : '') +
+           '</article>';
+    }
+    return h;
+  }
+  function tvFaqHTML(items){
+    var h = '';
+    for (var i = 0; i < items.length; i++){
+      var f = items[i];
+      h += '<button type="button" class="tv-fitem" data-tv-faq="' + f._i + '">' +
+             '<span class="tv-qmark" aria-hidden="true">Q</span>' +
+             '<span class="tv-fq">' + esc(f.q) + '</span>' +
+             '<span class="tv-farrow" aria-hidden="true">›</span>' +
+           '</button>';
+    }
+    return h;
+  }
+  function tvLessonsHTML(items){
+    var h = '';
+    for (var i = 0; i < items.length; i++){
+      var l = items[i];
+      var desc = l.headline || l.desc || '';
+      if (desc && tvKey(desc) === tvKey(l.title)) desc = (l.desc && tvKey(l.desc) !== tvKey(l.title)) ? l.desc : '';
+      h += '<button type="button" class="tv-litem" data-tv-lesson="' + esc(l.slug) + '">' +
+             '<span class="tv-lno" aria-hidden="true">' + esc(String(l.no || '')) + '</span>' +
+             '<span class="tv-ltxt">' +
+               '<span class="tv-ltitle">' + esc(l.title || '') + (l.first ? ' <span class="tv-first">처음 꼭 볼</span>' : '') + '</span>' +
+               (desc ? '<span class="tv-ldesc">' + esc(desc) + '</span>' : '') +
+             '</span>' +
+             '<span class="tv-farrow" aria-hidden="true">›</span>' +
+           '</button>';
+    }
+    return h;
+  }
+
+  /* ── FAQ 질문 → 교육 본문 열기 · 목록 항목 → 본문 ── */
+  function tvOpenFaqItem(idx){
+    var st = tvState(), f = st.data.faq && st.data.faq[idx];
+    if (!f) return;
+    if (!st.bySlug[f.lesson]){
+      st.pending = { slug: f.lesson, anchor: f.anchor || '', q: f.q || '' };
+      var cnt = document.getElementById('tvCount');
+      if (cnt) cnt.textContent = '교육 본문을 불러오는 중…';
+      tvLoadTab('lessons');
+      return;
+    }
+    tvOpenLesson(f.lesson, f.anchor || '', f.q || '', false);
+  }
+  function tvToggleMore(id){
+    var st = tvState();
+    st.more[id] = !st.more[id];
+    var body = document.getElementById('tvBody');
+    var sc = body ? body.scrollTop : 0;
+    tvRenderList();
+    if (body) body.scrollTop = sc;
+  }
+  function tvReaderGo(go, faqLesson){
+    var st = tvState();
+    if (go === 'lessons'){
+      st.group = 'faq'; st.tab = 'lessons'; st.lgroup = ''; st.q.lessons = ''; st.scroll.lessons = 0;
+      tvRenderTab(true); tvLoadTab('lessons');
+    } else if (go === 'faq'){
+      st.group = 'faq'; st.tab = 'faq'; st.q.faq = '';
+      var slug = String(faqLesson || '').replace(/^#/, '');
+      slug = TV_FAQ_ALIAS[slug] || slug;
+      st.faqLesson = (slug && st.bySlug[slug]) ? slug : '';
+      st.scroll.faq = 0;
+      tvRenderTab(true); tvLoadTab('faq');
+    }
+    tvClose();
+  }
+
+  /* ── 회원 교육 본문: 안전 처리 + 링크 재작성 + 읽기 스타일 ── */
+  function tvMapLegacyHref(href){
+    var s = String(href || '').trim();
+    if (/^\/terra-library-main\/?(\?.*)?$/i.test(s)){
+      var qs = (s.split('?')[1] || ''), params = {};
+      qs.split('&').forEach(function(kv){ var p = kv.split('='); if (p[0]) params[p[0]] = decodeURIComponent((p[1] || '').replace(/\+/g, ' ')); });
+      var q = params.q || '';
+      if (q) return TV_BASE + '#/search?q=' + encodeURIComponent(q);
+      if (params.view === 'uses') return TV_BASE + '#/learn';
+      if (params.category === '영상자료') return TV_BASE + '#/videos';
+      return TV_BASE + '#/';
+    }
+    if (/^\/member-resources\/?$/i.test(s)) return TV_BASE + '#/resources';
+    return '';
+  }
+  function tvBuildArticle(lesson, anchor, qText){
+    var result = { html: '', target: null };
+    var doc = null, root = null;
+    try {
+      doc = new DOMParser().parseFromString('<div id="tvr-root">' + String(lesson.html || '') + '</div>', 'text/html');
+      root = doc.getElementById('tvr-root');
+    } catch(e){ root = null; }
+    if (!root) return result;
+    var i, arr = [];
+
+    function cleanNode(node){
+      var kids = [], c;
+      for (c = node.firstChild; c; c = c.nextSibling) kids.push(c);
+      for (var n = 0; n < kids.length; n++){
+        var ch = kids[n];
+        if (ch.nodeType === 1){
+          var tag = ch.tagName;
+          if (TV_DROP[tag]){ node.removeChild(ch); continue; }
+          if (!TV_ALLOW[tag]){
+            cleanNode(ch);
+            while (ch.firstChild) node.insertBefore(ch.firstChild, ch);
+            node.removeChild(ch);
+            continue;
+          }
+          var at = [], k;
+          for (k = 0; k < ch.attributes.length; k++) at.push(ch.attributes[k].name);
+          for (k = 0; k < at.length; k++){ if (!TV_ATTR[at[k].toLowerCase()]) ch.removeAttribute(at[k]); }
+          cleanNode(ch);
+        } else if (ch.nodeType === 8 || ch.nodeType === 9 || ch.nodeType === 10){
+          node.removeChild(ch);
+        } else if (ch.nodeType !== 3){
+          node.removeChild(ch);
+        }
+      }
+    }
+    cleanNode(root);
+
+    function deadLink(a){
+      var sp = doc.createElement('span');
+      sp.className = 'tvr-dead';
+      sp.setAttribute('data-tvr-dead', '1');
+      sp.setAttribute('title', '지금은 열 수 없는 이전 안내 링크예요');
+      while (a.firstChild) sp.appendChild(a.firstChild);
+      if (a.parentNode) a.parentNode.replaceChild(sp, a);
+    }
+    function ext(a){ a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener'); }
+
+    /* 이미지 · source */
+    var imgs = root.querySelectorAll('img');
+    for (i = 0; i < imgs.length; i++){
+      var im = imgs[i], src = String(im.getAttribute('src') || '').trim();
+      if (/^assets\//i.test(src)) im.setAttribute('src', TV_OLD + '/member-lessons/' + src);
+      else if (/^\.\/assets\//i.test(src)) im.setAttribute('src', TV_OLD + '/member-lessons/' + src.replace(/^\.\//, ''));
+      else if (/^\/(?!\/)/.test(src)) im.setAttribute('src', TV_OLD + src);
+      else if (/^\/\//.test(src)) im.setAttribute('src', 'https:' + src);
+      im.setAttribute('loading', 'lazy');
+      im.setAttribute('decoding', 'async');
+      if (!im.getAttribute('alt')) im.setAttribute('alt', '');
+    }
+    var sources = root.querySelectorAll('source');
+    for (i = 0; i < sources.length; i++){
+      var so = sources[i], atts = ['src', 'srcset'];
+      for (var si = 0; si < atts.length; si++){
+        var vv = so.getAttribute(atts[si]);
+        if (!vv) continue;
+        var parts = vv.split(',');
+        for (var pi = 0; pi < parts.length; pi++){
+          var pt = parts[pi].replace(/^\s+/, '');
+          if (/^assets\//i.test(pt)) pt = TV_OLD + '/member-lessons/' + pt;
+          else if (/^\.\/assets\//i.test(pt)) pt = TV_OLD + '/member-lessons/' + pt.replace(/^\.\//, '');
+          else if (/^\/(?!\/)/.test(pt)) pt = TV_OLD + pt;
+          parts[pi] = pt;
+        }
+        so.setAttribute(atts[si], parts.join(', '));
+      }
+    }
+
+    /* 링크 */
+    var links = root.querySelectorAll('a');
+    arr = [];
+    for (i = 0; i < links.length; i++) arr.push(links[i]);
+    for (i = 0; i < arr.length; i++){
+      var a = arr[i], href = String(a.getAttribute('href') || '').trim(), m;
+      if (!href || /^javascript:/i.test(href)){ deadLink(a); continue; }
+      if ((m = /^(?:\.\/)?index\.html(?:#.*)?$/i.exec(href))){ a.setAttribute('href', '#'); a.setAttribute('data-tvr-go', 'lessons'); continue; }
+      if ((m = /^(?:\.\/)?faq\.html(?:#(.*))?$/i.exec(href))){ a.setAttribute('href', '#'); a.setAttribute('data-tvr-go', 'faq'); if (m[1]) a.setAttribute('data-tvr-faqlesson', m[1]); continue; }
+      if ((m = /^(?:\.\/)?([a-z0-9-]+)\.html(?:#(.*))?$/i.exec(href))){
+        var sl = m[1].toLowerCase(), an = m[2] || '';
+        if (sl === 'index'){ a.setAttribute('href', '#'); a.setAttribute('data-tvr-go', 'lessons'); continue; }
+        if (sl === 'faq'){ a.setAttribute('href', '#'); a.setAttribute('data-tvr-go', 'faq'); if (an) a.setAttribute('data-tvr-faqlesson', an); continue; }
+        if (tvState().bySlug[sl]){ a.setAttribute('href', '#'); a.setAttribute('data-tvr-lesson', sl); if (an) a.setAttribute('data-tvr-anchor', an); continue; }
+        deadLink(a); continue;
+      }
+      if (href.charAt(0) === '#'){ a.setAttribute('href', '#'); a.setAttribute('data-tvr-anchor', href.slice(1)); continue; }
+      if (/^https?:\/\//i.test(href) || /^\/\//.test(href)){ if (/^\/\//.test(href)) a.setAttribute('href', 'https:' + href); ext(a); continue; }
+      if (/^(tel:|mailto:)/i.test(href)) continue;
+      if (href.charAt(0) === '/'){
+        var mappedUrl = tvMapLegacyHref(href);
+        if (mappedUrl){ a.setAttribute('href', mappedUrl); ext(a); continue; }
+        deadLink(a); continue;
+      }
+      if (/^assets\//i.test(href) || /^\.\/assets\//i.test(href)){
+        a.setAttribute('href', TV_OLD + '/member-lessons/' + href.replace(/^\.\//, '')); ext(a); continue;
+      }
+      deadLink(a);
+    }
+
+    /* 표 → 가로 스크롤 래퍼 */
+    var tables = root.querySelectorAll('table');
+    arr = [];
+    for (i = 0; i < tables.length; i++) arr.push(tables[i]);
+    for (i = 0; i < arr.length; i++){
+      var tb = arr[i], wrap = doc.createElement('div');
+      wrap.className = 'tvr-tblwrap';
+      tb.parentNode.insertBefore(wrap, tb);
+      wrap.appendChild(tb);
+    }
+
+    /* 맨 위 '전체 교육 / MEMBER GUIDE' 머리글은 화면 헤더와 겹치므로 정리하고, 영문 킥커 줄은 작게 */
+    var first = root.firstElementChild, guard = 0;
+    while (first && first.tagName === 'P' && guard < 4){
+      var tx = String(first.textContent || '').replace(/\s+/g, ' ').trim();
+      var fa = first.querySelector('a[href]');
+      var hasIdxLink = !!fa && /^(?:\.\/)?index\.html/i.test(fa.getAttribute('href') || '');
+      var isCrumb = hasIdxLink || /전체\s*교육\s*\//.test(tx) || /^[^\/]{1,24}\s*\/\s*[^\/]{1,24}$/.test(tx) || /^MEMBER GUIDE/i.test(tx);
+      if (isCrumb){
+        var nx = first.nextElementSibling;
+        root.removeChild(first);
+        first = nx; guard++;
+      } else break;
+    }
+    if (first && first.tagName === 'P'){
+      var ktx = String(first.textContent || '').trim();
+      if (/^[A-Z0-9][A-Z0-9 &'’·\-\.]{3,44}$/.test(ktx)) first.className = 'tvr-kicker';
+    }
+
+    /* <section> 없이 h2 가 바로 나오는 교육은 h2 경계마다 section 으로 묶어 앵커 섹션 강조가 되게 한다 */
+    var topKids = [], tk;
+    for (tk = root.firstChild; tk; tk = tk.nextSibling) topKids.push(tk);
+    var secWrap = null;
+    for (tk = 0; tk < topKids.length; tk++){
+      var kn = topKids[tk];
+      if (kn.nodeType !== 1) continue;
+      if (kn.tagName === 'H2' || (kn.tagName === 'H3' && !secWrap)){
+        secWrap = doc.createElement('section');
+        root.insertBefore(secWrap, kn);
+      }
+      if (secWrap) secWrap.appendChild(kn);
+    }
+
+    /* h2/h3 순서 표시 + 앵커 목표 */
+    var hs = root.querySelectorAll('h2, h3');
+    for (i = 0; i < hs.length; i++) hs[i].setAttribute('data-tvr-h', String(i));
+    var map = TV_ANCHOR[lesson.slug] || {};
+    if (anchor && typeof map[anchor] === 'number') result.target = { idx: map[anchor] };
+
+    var qbox = '';
+    if (qText) qbox = '<div class="tvr-qbox"><span class="tv-qmark" aria-hidden="true">Q</span><span class="tvr-qt">' + esc(qText) + '</span></div>';
+    result.html = qbox + root.innerHTML;
+    return result;
+  }
+  function tvMarkAnchor(slug, anchor, scroll){
+    var map = TV_ANCHOR[slug] || {}, idx = map[anchor];
+    var art = document.getElementById('tvrArt'), tbody = document.getElementById('tvrBody');
+    if (!art || !tbody) return false;
+    var old = art.querySelectorAll('.tv-aim, .tv-hit');
+    for (var i = 0; i < old.length; i++) old[i].classList.remove('tv-aim', 'tv-hit');
+    if (typeof idx !== 'number') return false;
+    var target = art.querySelector('[data-tvr-h="' + idx + '"]');
+    if (!target) return false;
+    var det = target.parentNode;
+    while (det && det !== art){ if (det.tagName === 'DETAILS') det.open = true; det = det.parentNode; }
+    target.classList.add('tv-aim');
+    var sec = target.closest ? target.closest('section') : null;
+    if (sec) sec.classList.add('tv-hit');
+    if (scroll){
+      try { target.scrollIntoView({ block: 'start' }); } catch(e){}
+      if (typeof requestAnimationFrame === 'function'){
+        requestAnimationFrame(function(){
+          var y = target.getBoundingClientRect().top - tbody.getBoundingClientRect().top + tbody.scrollTop;
+          tbody.scrollTop = Math.max(0, y - 12);
+        });
+      }
+    }
+    return true;
+  }
+  function tvOpenLesson(slug, anchor, q, inPlace){
+    var st = tvState();
+    var l = st.bySlug[slug];
+    if (!l) return;
+    var root = document.getElementById('tvr');
+    if (!root) return;
+    anchor = String(anchor || '').replace(/^#/, '');
+    var wasHidden = !!root.hidden;
+    if (wasHidden){
+      var body = document.getElementById('tvBody');
+      st.scroll[st.tab] = body ? body.scrollTop : 0;
+    }
+    st.cur = { slug: slug, anchor: anchor, q: q || '' };
+    var built = tvBuildArticle(l, anchor, q || '');
+    var eb = document.getElementById('tvrEyebrow'), tt = document.getElementById('tvrTitle'), art = document.getElementById('tvrArt'), tbody = document.getElementById('tvrBody');
+    if (eb) eb.textContent = 'MEMBER GUIDE · ' + (l.no || '') + '편 · ' + (l.group || '');
+    if (tt) tt.textContent = l.title || '';
+    if (art) art.innerHTML = built.html;
+    root.hidden = false;
+    if (wasHidden) navPush({ kind: 'tvlesson' });
+    if (tbody) tbody.scrollTop = 0;
+    if (anchor) tvMarkAnchor(slug, anchor, true);
+  }
+
+  /* ── 입력 · 클릭 ── */
+  function tvOnClick(ev){
+    var t = ev && ev.target;
+    if (!t || !t.getAttribute) return;
+    var n = t;
+    while (n && n.nodeType === 1 && n !== document.documentElement){
+      if (n.hasAttribute('data-tv-open')){ ev.preventDefault(); tvOpen(n.getAttribute('data-tv-open')); return; }
+      if (n.hasAttribute('data-tv-close')){ ev.preventDefault(); tvClose(); return; }
+      if (n.hasAttribute('data-tv-tab')){ ev.preventDefault(); tvSwitchTab(n.getAttribute('data-tv-tab')); return; }
+      if (n.hasAttribute('data-tv-retry')){ ev.preventDefault(); tvLoadTab(n.getAttribute('data-tv-retry'), true); return; }
+      if (n.hasAttribute('data-tv-clear')){
+        ev.preventDefault();
+        var stc = tvState(); stc.q[stc.tab] = '';
+        var inp = document.getElementById('tvQ');
+        if (inp){ inp.value = ''; try { inp.focus(); } catch(e){} }
+        var wr = document.getElementById('tvSearchWrap');
+        if (wr) wr.classList.remove('has-text');
+        tvRenderList();
+        return;
+      }
+      if (n.hasAttribute('data-tv-vcat')){ ev.preventDefault(); tvState().cat = n.getAttribute('data-tv-vcat') || ''; tvRenderTab(true); return; }
+      if (n.hasAttribute('data-tv-vlvl')){ ev.preventDefault(); tvState().lvl = n.getAttribute('data-tv-vlvl') || ''; tvRenderTab(true); return; }
+      if (n.hasAttribute('data-tv-rgrp')){ ev.preventDefault(); tvState().rgroup = n.getAttribute('data-tv-rgrp') || ''; tvRenderTab(true); return; }
+      if (n.hasAttribute('data-tv-lgrp')){ ev.preventDefault(); tvState().lgroup = n.getAttribute('data-tv-lgrp') || ''; tvRenderTab(true); return; }
+      if (n.hasAttribute('data-tv-fltclear')){ ev.preventDefault(); tvState().faqLesson = ''; tvRenderTab(true); return; }
+      if (n.hasAttribute('data-tv-more')){ ev.preventDefault(); tvToggleMore(n.getAttribute('data-tv-more')); return; }
+      if (n.hasAttribute('data-tv-faq')){ ev.preventDefault(); tvOpenFaqItem(parseInt(n.getAttribute('data-tv-faq'), 10)); return; }
+      if (n.hasAttribute('data-tv-lesson')){ ev.preventDefault(); tvOpenLesson(n.getAttribute('data-tv-lesson'), '', '', false); return; }
+      if (n.hasAttribute('data-tvr-back') || n.hasAttribute('data-tvr-close')){ ev.preventDefault(); tvClose(); return; }
+      if (n.hasAttribute('data-tvr-go')){ ev.preventDefault(); tvReaderGo(n.getAttribute('data-tvr-go'), n.getAttribute('data-tvr-faqlesson') || ''); return; }
+      if (n.hasAttribute('data-tvr-lesson')){ ev.preventDefault(); tvOpenLesson(n.getAttribute('data-tvr-lesson'), n.getAttribute('data-tvr-anchor') || '', '', true); return; }
+      if (n.hasAttribute('data-tvr-anchor')){ ev.preventDefault(); if (tv && tv.cur && tv.cur.slug) tvMarkAnchor(tv.cur.slug, n.getAttribute('data-tvr-anchor'), true); return; }
+      n = n.parentNode;
+    }
+  }
+  function tvOnInput(ev){
+    var t = ev && ev.target;
+    if (!t || !t.id) return;
+    if (t.id === 'tvQ'){
+      var st = tvState();
+      st.q[st.tab] = t.value || '';
+      var w = document.getElementById('tvSearchWrap');
+      if (w) w.classList.toggle('has-text', !!t.value);
+      tvRenderList();
+    }
+  }
+  function tvInit(){
+    document.addEventListener('click', tvOnClick);
+    document.addEventListener('input', tvOnInput);
+    document.addEventListener('error', function(ev){
+      var t = ev && ev.target;
+      if (t && t.tagName === 'IMG' && t.parentNode && typeof t.parentNode.className === 'string' && t.parentNode.className.indexOf('tv-thumb') !== -1){
+        t.parentNode.classList.add('noimg');
+      }
+    }, true);
+  }
+  tvInit();
+  window.__tv = { open: tvOpen, close: tvClose, state: function(){ return tv; }, openLesson: tvOpenLesson, load: tvLoadTab, anchorMap: TV_ANCHOR };
 
   window.__bot = { osmMatch: osmMatch, OSM_ALIAS: OSM_ALIAS, osmListData: osmListData, socMatch: socMatch, compMatch: compMatch, COMP_LABELS: COMP_LABELS, COMP_CARDS: COMP_CARDS, SOC_ALIAS: SOC_ALIAS, SOC_SAFE: SOC_SAFE, SOC_LABELS: SOC_LABELS, answerFor: answerFor, findBest: findBest, KB: KB, OILS: OILS, OIL_USES: OIL_USES, AGES: AGES, reply: reply, closeBtnHTML: closeBtnHTML, cardCloseFooterHTML: cardCloseFooterHTML, closeCardRow: closeCardRow, calcData: calcData, dropsText: dropsText, TOPIC_GROUPS: TOPIC_GROUPS, WELCOME_CHIPS: WELCOME_CHIPS, QUICK_BAR: QUICK_BAR, showTopics: showTopics, openTopicsSheet: openTopicsSheet, toggleTopics: toggleTopics, closeTopics: closeTopics, topicsHTML: topicsHTML, toggleTopicAcc: toggleTopicAcc, onTopicsBoxClick: onTopicsBoxClick, resetChat: resetChat, updateResetBtn: updateResetBtn, splitGroupTitle: splitGroupTitle, buildQuery: buildQuery, extractConcepts: extractConcepts, koStemToken: koStemToken, suggestFor: suggestFor, fuzzyCandidates: fuzzyCandidates, lev: lev, choseong: choseong, toggleFav: toggleFav, isFav: isFav, getFavs: function(){ return favs.slice(); }, myOilIds: myOilIds, toggleMyOil: toggleMyOil, setMyOil: setMyOil, myOilUseCards: myOilUseCards, myProdKeys: myProdKeys, myProdKeyOfPl: myProdKeyOfPl, prodInfoByKey: prodInfoByKey, isMyProductKey: isMyProductKey, PROD_GROUPS: PROD_GROUPS, setOilCat: function(c){ oilCat = c; }, getOilCat: function(){ return oilCat; }, setUseOpen: function(v){ useOpen = !!v; }, getProdKeyMap: function(){ var m = {}; for (var i = 0; i < PL_ITEMS.length; i++){ var k = myProdKeyOfPl(PL_ITEMS[i]); if (k.indexOf('p:') !== 0) m[k] = (m[k] || 0) + 1; } return m; }, cardOilIndex: cardOilIndex, oilGroup: oilGroup, oilListHTML: oilListHTML, myOilUseHTML: myOilUseHTML, renderFavSheet: renderFavSheet, renderOilSheet: renderOilSheet, openSheet: openSheet, closeSheet: closeSheet, openFromKey: openFromKey, loadState: loadState, saveFavs: saveFavs, saveMyOils: saveMyOils, setSheetTab: function(t){ sheetTab = t; }, setOilQuery: function(q){ oilQuery = q; }, getSheetMode: function(){ return sheetMode; }, getSheetTab: function(){ return sheetTab; }, onSheetClick: onSheetClick, onSheetInput: onSheetInput, onTypeSuggest: onTypeSuggest, hideSug: hideSug, exactOil: exactOil, askByKey: askByKey, csListData: csListData, csKey: csKey, csFold: csFold, bookIndexLabel: bookIndexLabel, CS_ORDER: CS_ORDER, BOOK_RECIPE_CARDS: BOOK_RECIPE_CARDS, setOilCs: function(v){ oilCs = v; }, getOilCs: function(){ return oilCs; }, PL_ITEMS: PL_ITEMS, PL_CATS: PL_CATS, PL_BY_CAT: PL_BY_CAT, PL_Q: PL_Q, PL_IPC_RATE: PL_IPC_RATE, PL_ADDONS: PL_ADDONS, PL_KIT_INFO: PL_KIT_INFO, plTotals: plTotals, plChange: plChange, plRemove: plRemove, plClear: plClear, plCfgToggle: plCfgToggle, plCfgToggleOpen: plCfgToggleOpen, plCfgRemove: plCfgRemove, plCfgHTML: plCfgHTML, plCartText: plCartText, plCopyCart: plCopyCart, plAddonsState: function(){ return plAddons; }, plCartState: function(){ return plCart; }, plToggleIpc: plToggleIpc, plSetIpc: plSetIpc, plIsIpc: function(){ return plIpc; }, plUnit: plUnit, plFmtWon: plFmtWon, plFmtPv: plFmtPv, plListHTML: plListHTML, plSumHTML: plSumHTML, renderCartSheet: renderCartSheet, plUpdate: plUpdate };
 
