@@ -11446,7 +11446,7 @@
   function myProductsHTML(){
     var keys = myProdKeys();
     if (!keys.length){
-      return '<div class="sheet-empty"><b>아직 보관함이 비어 있어요.</b><br>가진 제품을 체크해 두면 여기에 모여요.<br>아래 <b>전체에서 고르기</b>에서 골라 보세요.</div>' +
+      return '<div class="sheet-empty"><b>아직 보관함이 비어 있어요.</b><br>가진 제품을 체크해 두면 여기에 모여요.<br>아래 <b>전체에서 고르기</b>를 눌러 골라 보세요.</div>' +
         '<button type="button" class="stab on" style="width:100%;margin-top:10px" data-tab="all">전체에서 고르기 →</button>';
     }
     var byG = {}, i;
@@ -11510,7 +11510,7 @@
     if (sheetTab === 'mine'){
       h += myProductsHTML();
     } else {
-      h += '<p class="sheet-note">가진 제품을 체크하면 <b>내가 가진 제품</b>에 바로 담겨요.</p>';
+      h += '<p class="sheet-note">가진 제품을 체크하면 <b>내가 가진 제품</b> 탭에 모여요.</p>';
       h += '<div class="oilfind"><input id="oilSearch" type="text" inputmode="search" autocomplete="off" placeholder="" value="' + esc(oilQuery) + '" aria-label="제품 검색"></div>';
       h += catPillsHTML();
       h += '<div id="oilList">' + oilListHTML() + '</div>';
