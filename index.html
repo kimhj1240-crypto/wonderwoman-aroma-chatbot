@@ -20599,11 +20599,10 @@
   function shareBtnsHTML(key, title, text){
     var url = deepLinkUrl(key);
     var a = ' data-share-title="' + esc(title || '') + '" data-share-text="' + esc(text || '') + '"';
-    return '<button type="button" class="copy sbtn" data-label="🔗 링크 복사" data-share-link="' + esc(url) + '"' + a + '>🔗 링크 복사</button>' +
-           '<button type="button" class="copy sbtn s-share" data-label="📤 공유" data-share="' + esc(url) + '"' + a + '>📤 공유</button>';
+    return '<button type="button" class="copy sbtn" data-label="🔗 링크 복사" data-share-link="' + esc(url) + '"' + a + '>🔗 링크 복사</button>';
   }
   function cardShareFootHTML(type, id, copyVal, title, text){
-    return '<div class="card-foot sharebar sb3">' +
+    return '<div class="card-foot sharebar sb2">' +
       '<button type="button" class="copy sbtn" data-label="📋 내용 복사" data-copy="' + encodeURIComponent(copyVal) + '">📋 내용 복사</button>' +
       shareBtnsHTML(deepLinkKey(type, id), title, text) +
     '</div>';
