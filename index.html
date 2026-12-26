@@ -16766,6 +16766,16 @@
 
   boot();
 
+  /* 2026-12-26: 공부방 가이드 탭 바로열기 — #company(도테라 회사 이야기) · #member(회원 혜택) */
+  function openHashCard(){
+    var h = (location.hash || '').replace(/^#/, '').toLowerCase();
+    if (h !== 'company' && h !== 'member') return;
+    var he = entryByKey('kb', h === 'company' ? 'company-index' : 'member-index');
+    if (he) reply({ kind: 'hit', type: 'kb', e: he, related: [], labels: [] });
+  }
+  openHashCard();
+  window.addEventListener('hashchange', openHashCard);
+
   // 카카오톡 인앱 브라우저에서만 '기본 브라우저로 열기' 배너 표시
   (function () {
     var ua = navigator.userAgent || "";
