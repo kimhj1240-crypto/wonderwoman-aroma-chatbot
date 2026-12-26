@@ -308,6 +308,17 @@
     font-family:inherit;cursor:pointer;
   }
   .copy:active{transform:scale(.97)}
+  /* 2026-12-26: 🔗 바로열기 공유 바 — 카드 하단 3버튼(내용 복사 · 링크 복사 · 공유) · 공식 DIY 상세/교육 본문 상단 2버튼 */
+  .card-foot.sharebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:14px}
+  .sharebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .sharebar .copy.sbtn{display:flex;align-items:center;justify-content:center;gap:3px;width:100%;min-height:44px;padding:7px 5px;box-sizing:border-box;border:1px solid #C9DFD2;border-radius:11px;background:#F4F8F5;color:#1F5E3A;font-family:inherit;font-size:12px;font-weight:800;line-height:1.3;letter-spacing:-.01em;text-align:center;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .sharebar .copy.sbtn:active{background:#E1EFE6;border-color:#9AC2AB;transform:scale(.99)}
+  .sharebar.sb3 .s-share{grid-column:1 / -1}
+  .sharebar.sb2 .s-share{grid-column:auto}
+  .sharebar.sb2 .copy.sbtn{font-size:13px}
+  .tvr .tvr-sharebar,.dvd .dvd-sharebar{flex:0 0 auto;margin:0;padding:8px 10px 7px;background:#F1F6F2;border-bottom:1px solid #DCE8E0}
+  .st-toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:130;max-width:86vw;padding:10px 16px;border-radius:999px;background:#17452D;color:#fff;font-size:13px;font-weight:800;line-height:1.35;text-align:center;box-shadow:0 6px 18px rgba(23,69,45,.28);pointer-events:none;word-break:keep-all}
+  .st-toast[hidden]{display:none!important}
   .tiny{font-size:10.5px;color:#A8BAB0}
 
   /* ── 제품 사진 썸네일 ── */
@@ -1238,6 +1249,43 @@
   .dvd-official:active{background:#276A44}
   .dvd-src{margin:10px 2px 0;font-size:12.5px;font-weight:600;line-height:1.55;color:#5C7E6C;word-break:keep-all;overflow-wrap:anywhere}
 
+  /* 2026-12-26: 📄 제품 브로셔 (20) — 전제품 리스트 / 장바구니 상단 버튼 → 브로셔 목록 오버레이 */
+  .brbar{display:flex;align-items:center;gap:7px;width:100%;min-height:44px;margin:0 0 10px;padding:8px 10px;box-sizing:border-box;border:1.5px solid #2F7A4F;border-radius:11px;background:#F2F8F3;color:#17452D;font-family:inherit;font-size:13px;font-weight:800;line-height:1.3;letter-spacing:-.01em;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .brbar:active{background:#DDEEE2}
+  .brbar .brb-i{flex:0 0 auto;font-size:16px;line-height:1}
+  .brbar .brb-t{flex:1 1 auto;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+  .brbar .brb-n{font-variant-numeric:tabular-nums}
+  .brbar .brb-go{flex:0 0 auto;color:#5B876F;font-weight:800;font-size:16px;line-height:1}
+  .br{position:absolute;inset:0;z-index:80;display:flex;flex-direction:column;background:#F1F6F2}
+  .br[hidden]{display:none!important}
+  .br-head{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top)) 8px 6px;background:#fff;border-bottom:1px solid #DCE8E0;box-shadow:0 1px 6px rgba(30,58,44,.06)}
+  .br-btn{flex:0 0 auto;width:36px;height:36px;padding:0;border:1px solid #D6E5DB;border-radius:50%;background:#F4F8F5;color:#1F5E3A;font-family:inherit;font-size:17px;font-weight:800;line-height:1;cursor:pointer}
+  .br-htxt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .br-eyebrow{font-size:11px;font-weight:800;color:#5C7E6C;line-height:1.3}
+  .br-title{font-size:15px;font-weight:800;color:#173D2C;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .br-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:10px 12px calc(30px + env(safe-area-inset-bottom))}
+  .br-search{display:flex;align-items:center;gap:6px;padding:8px 10px;border:1.5px solid #C9DCD0;border-radius:12px;background:#fff}
+  .br-search-ico{flex:0 0 auto;width:17px;height:17px;color:#5C7E6C}
+  .br-qin{flex:1 1 auto;min-width:0;border:0;outline:0;background:transparent;font-family:inherit;font-size:15px;font-weight:700;color:#173D2C;line-height:1.5;padding:2px 0}
+  .br-qin::-webkit-search-cancel-button,.br-qin::-webkit-search-decoration{-webkit-appearance:none;display:none}
+  .br-clear{flex:0 0 auto;display:none;align-items:center;justify-content:center;width:26px;height:26px;margin-left:6px;padding:0;border:0;border-radius:999px;background:#E5ECE7;color:#1F5A3B;font-family:inherit;font-size:16px;font-weight:800;line-height:1;cursor:pointer}
+  .br-search.has-text .br-clear{display:inline-flex}
+  .br-count{margin:9px 2px 8px;font-size:13px;font-weight:800;color:#4B6B5A;line-height:1.4}
+  .br-list{display:flex;flex-direction:column;gap:10px}
+  .br-msg{margin:18px 0 6px;padding:22px 14px;border-radius:14px;background:#fff;border:1px dashed #C9DCD0;text-align:center;font-size:14.5px;font-weight:700;line-height:1.75;color:#3B5B4A;word-break:keep-all}
+  .br-retry{display:inline-block;margin-top:10px;padding:10px 18px;border:0;border-radius:11px;background:#2F7A4F;color:#fff;font-family:inherit;font-size:14.5px;font-weight:800;cursor:pointer}
+  .br-spin{display:inline-block;width:18px;height:18px;border:2.5px solid #C9DCD0;border-top-color:#2F7A4F;border-radius:50%;animation:brspin .8s linear infinite;vertical-align:-3px;margin-right:6px}
+  @keyframes brspin{to{transform:rotate(360deg)}}
+  .br-card{background:#fff;border:1px solid #DFEAE3;border-radius:14px;padding:13px 14px 12px;box-shadow:0 1px 3px rgba(30,58,44,.05)}
+  .br-ctitle{margin:0;font-size:16px;font-weight:800;color:#173D2C;line-height:1.42;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
+  .br-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+  .br-tag{display:inline-block;padding:2px 8px;border-radius:8px;background:#F1F6F2;border:1px solid #DCE8E0;color:#3C5A4A;font-size:12px;font-weight:700;line-height:1.5;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .br-csum{margin:8px 0 0;font-size:14px;font-weight:600;color:#3C5A4A;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+  .br-cfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:11px}
+  .br-type{font-size:12px;font-weight:800;color:#5C7E6C;line-height:1.4;word-break:keep-all}
+  .br-link{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:9px 14px;border-radius:10px;background:#2F7A4F;color:#fff;font-size:14px;font-weight:800;line-height:1.3;text-decoration:none;white-space:nowrap}
+  .br-link:active{background:#276A44}
+
 </style>
 </head>
 <body>
@@ -1315,6 +1363,7 @@
       </div>
       <button type="button" class="tvr-btn" id="tvrClose" data-tvr-close="1" aria-label="닫기">✕</button>
     </div>
+    <div class="tvr-sharebar sharebar sb2" id="tvrShare"></div>
     <div class="tvr-body" id="tvrBody"><article class="tvr-art" id="tvrArt"></article></div>
   </div>
 
@@ -1341,8 +1390,34 @@
       </div>
       <button type="button" class="dvd-btn" id="dvdClose" data-dvd-close="1" aria-label="목록으로 돌아가기">✕</button>
     </div>
+    <div class="dvd-sharebar sharebar sb2" id="dvdShare"></div>
     <div class="dvd-body" id="dvdBody"><article class="dvd-art" id="dvdArt"></article></div>
   </div>
+
+  <!-- 2026-12-26: 📄 제품 브로셔 (20) — 🛒 전제품 리스트 / 장바구니 상단 버튼으로 열림 (resources.json 의 제품 브로셔 20건) -->
+  <div class="br" id="br" hidden>
+    <div class="br-head">
+      <button type="button" class="br-btn" id="brBack" data-br-back="1" aria-label="뒤로 가기">←</button>
+      <div class="br-htxt">
+        <small class="br-eyebrow">도테라 본사 공식 · 제품별 브로셔</small>
+        <b class="br-title" id="brTitle">제품 브로셔</b>
+      </div>
+      <button type="button" class="br-btn" id="brClose" data-br-close="1" aria-label="닫기">✕</button>
+    </div>
+    <div class="br-body" id="brBody">
+      <div class="br-ctrl">
+        <div class="br-search" id="brSearchWrap">
+          <svg class="br-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>
+          <input type="search" id="brQ" class="br-qin" placeholder="" aria-label="제품 브로셔 검색" autocomplete="off">
+          <button type="button" class="br-clear" id="brClear" data-br-clear="1" aria-label="검색어 지우기">×</button>
+        </div>
+      </div>
+      <div class="br-count" id="brCount"></div>
+      <div class="br-list" id="brList"></div>
+    </div>
+  </div>
+
+  <div class="st-toast" id="stToast" role="status" aria-live="polite" hidden></div>
 
   <!-- 2026-12-26: 💼 비즈니스 — 산하 1대 트리 · 내 명단관리 · 연락 알람 (회원 데이터는 비공개 시트 + Apps Script 에만 저장) -->
   <div class="biz" id="biz" hidden>
@@ -12027,6 +12102,8 @@
       dvdHideVisual();
       var belowDiy = navTop();
       if (!skipRestore && belowDiy && belowDiy.kind === 'diy') dvRestoreScrollSoon();
+    } else if (entry.kind === 'brochure'){
+      brHideVisual();
     }
   }
   function navUndoTo(depth){
@@ -12047,11 +12124,12 @@
     var d = navHistDepth();
     if (typeof history !== 'undefined' && history.back && !navBusy && d >= navStack.length){
       navBusy = true;
-      try { history.back(); } catch(e){ navBusy = false; navUndoTo(navStack.length - 1); navReplaceState(); }
+      try { history.back(); } catch(e){ navBusy = false; navUndoTo(navStack.length - 1); navReplaceState(); if (!navStack.length) onNavZero(); }
       return true;
     }
     navUndoTo(navStack.length - 1);
     navReplaceState();
+    if (!navStack.length) onNavZero();
     return true;
   }
   function navNoteCardRow(row){
@@ -12079,6 +12157,7 @@
       var d = (st && typeof st.ttDepth === 'number') ? st.ttDepth : 0;
       if (d > navStack.length){ navReplaceState(); return; }
       navUndoTo(d);
+      if (!navStack.length) onNavZero();
     });
     /* 새로고침으로 열린 화면은 항상 메인 — 남아 있는 옛 history 깊이를 0 으로 맞춘다 */
     if (navHistDepth() !== 0) navReplaceState();
@@ -12457,6 +12536,7 @@
     topicSeq = 0;
     if (input){ input.value = ''; autoGrow(); }
     navResetAll();
+    if (deepLinkOpen){ deepLinkOpen = false; stripDeepLinkUrl(); }
     hideSheetVisual();
     reply({ kind:'hello' });
     scrollToTop();
@@ -12756,7 +12836,7 @@
   function welcomeHTML(){
     return '<p class="hello">' + HELLO + '</p>' +
       '<button type="button" class="plslug" data-openkey="kb:price-list-index" data-openlabel="전 제품 리스트">' +
-        '<span class="pls-i" aria-hidden="true">🛒</span><span class="pls-t">전제품 리스트 장바구니</span><span class="pls-g" aria-hidden="true">›</span>' +
+        '<span class="pls-i" aria-hidden="true">🛒</span><span class="pls-t">전제품 리스트 / 장바구니</span><span class="pls-g" aria-hidden="true">›</span>' +
       '</button>' +
       '<div class="menu-grid">' +
         '<a class="menu-tile wide menu-study" href="study/" aria-label="공부방 & 퀴즈 열기">' +
@@ -13280,8 +13360,9 @@
     if (e.id === 'ikise') h += ikiseGallery();
     h += ownedBadgeForCard(e);
     if (e.id === 'diy-index') h += diyHubHTML();
+    if (e.id === 'price-list-index') h += brBarHTML();
     (e.b || []).forEach(function(b){ h += blockHTML(b); });
-    h += '<div class="card-foot"><button type="button" class="copy" data-copy="' + encodeURIComponent(plainText(e)) + '">📋 복사</button></div>';
+    h += cardShareFootHTML('kb', e.id, plainText(e), e.t || '', e.s || e.t || '');
     h += cardCloseFooterHTML();
     h += '</div>';
     return h;
@@ -13395,7 +13476,7 @@
     for (var ci = 0; ci < us.length; ci++){ cp += '\n' + (ci + 1) + '. ' + us[ci]; }
     if (us.length) cp += '\n';
     cp += '\n· 팁: ' + o.t + '\n· 함께: ' + o.m + '\n— 도테라 톡톡';
-    h += '<div class="card-foot"><button type="button" class="copy" data-copy="' + encodeURIComponent(cp) + '">📋 복사</button></div>';
+    h += cardShareFootHTML('oil', o.id, cp, '도테라 ' + o.n, '역할 · ' + (o.role || ''));
     h += cardCloseFooterHTML() + '</div>';
     return h;
   }
@@ -13418,9 +13499,10 @@
       nodes[i].addEventListener('click', function(){
         var text = decodeURIComponent(this.getAttribute('data-copy'));
         var btn = this;
+        var label = btn.getAttribute('data-label') || btn.textContent;
         copyText(text, function(ok){
           btn.textContent = ok ? '✅ 복사됨' : '복사 실패';
-          setTimeout(function(){ btn.textContent = '📋 복사'; }, 1600);
+          setTimeout(function(){ btn.textContent = label; }, 1600);
         });
       });
     }
@@ -14455,9 +14537,16 @@
   }
   input.addEventListener('input', autoGrow);
 
-  /* 첫 화면 */
+  /* 첫 화면 — #open=... 바로열기 링크면 메인 메뉴를 건너뛰고 그 카드/상세만 연다 */
   function boot(){
     initExtras();
+    var dl = parseDeepLink();
+    if (dl){
+      if (dl.kind === 'kb' && openDeeplinkCard('kb', dl.id)) return;
+      if (dl.kind === 'oil'){ var oid = resolveOilId(dl.id); if (oid && openDeeplinkCard('oil', oid)) return; }
+      if (dl.kind === 'diy' && startDeeplinkDiy(dl.id)) return;
+      if (dl.kind === 'lesson' && startDeeplinkLesson(dl.slug, dl.anchor)) return;
+    }
     reply({ kind:'hello' });
     scrollToTop();
   }
@@ -17828,7 +17917,7 @@
       });
     }
     out.unshift({
-      id: 'price-list-index', ico: '🛒', t: '전제품 리스트 장바구니', s: '2026년 12월 공식몰 기준 329종 · 회원가 · PV',
+      id: 'price-list-index', ico: '🛒', t: '전제품 리스트 / 장바구니', s: '2026년 12월 공식몰 기준 329종 · 회원가 · PV',
       q: ['전 제품 리스트', '전 제품', '전제품', '제품 리스트', '전제품 리스트', '가격표', '도테라 가격표', '도테라 가격', '가격', 'PV', '피브이', '전 제품 가격표', '전제품 가격표', '가격 리스트', '제품 가격', '도테라 제품 리스트', '도테라 전제품', '가격 PV', '장바구니'],
       p: 1,
       b: [
@@ -19174,6 +19263,12 @@
       st.data.videos = out;
     } else if (key === 'resources'){
       out = tvDedupeResources(arr);
+      /* 2026-12-26: 자료실 — '신규등록 패킷' 19건 · '제품 브로셔' 20건 제외
+         (제품 브로셔는 🛒 전제품 리스트 / 장바구니 상단 📄 제품 브로셔 (20) 버튼으로 이동 · 원본 resources.json 은 그대로) */
+      out = out.filter(function(x){
+        var g = String((x && x.group) || '');
+        return g !== '신규등록 패킷' && g !== '제품 브로셔';
+      });
       for (i = 0; i < out.length; i++){
         var r = out[i];
         r._hay = tvNormText([r.title, r.group, r.type, r.meta, r.body, (r.tags || []).join(' ')].join(' '));
@@ -19232,9 +19327,15 @@
       st.load[key] = ok ? 2 : 3;
       tvRenderTabs();
       if (ok && key === 'faq' && st.load.lessons === 0) tvLoadTab('lessons');
-      if (ok && key === 'lessons' && st.pending){
-        var p = st.pending; st.pending = null;
-        tvOpenLesson(p.slug, p.anchor, p.q, false);
+      if (key === 'lessons'){
+        if (ok && st.pending){
+          var p = st.pending; st.pending = null;
+          if (st.bySlug[p.slug]) tvOpenLesson(p.slug, p.anchor, p.q, false);
+          else if (deepLinkOpen){ deepLinkOpen = false; ensureMainWelcome(); }
+        } else if (!ok && st.pending){
+          st.pending = null;
+          if (deepLinkOpen){ deepLinkOpen = false; ensureMainWelcome(); }
+        }
       }
       if (tv.tab === key) tvRenderTab(true);
     }
@@ -19835,6 +19936,8 @@
     if (eb) eb.textContent = 'MEMBER GUIDE · ' + (l.no || '') + '편 · ' + (l.group || '');
     if (tt) tt.textContent = l.title || '';
     if (art) art.innerHTML = built.html;
+    var sbar = document.getElementById('tvrShare');
+    if (sbar) sbar.innerHTML = shareBtnsHTML('lesson:' + slug + (anchor ? ':' + anchor : ''), l.title || '', String(l.headline || l.desc || ('회원 교육 ' + (l.no || '') + '편')).slice(0, 70));
     root.hidden = false;
     if (wasHidden) navPush({ kind: 'tvlesson' });
     if (tbody) tbody.scrollTop = 0;
@@ -19965,6 +20068,11 @@
         if (arr.length){ st.data = arr; st.load = 2; } else st.load = 3;
       } else st.load = 3;
       dvRenderAll(true);
+      if (dvDeepPending){
+        var pid = dvDeepPending; dvDeepPending = '';
+        if (st.load === 2 && st.byId[pid]) dvdOpen(pid);
+        else if (deepLinkOpen){ deepLinkOpen = false; ensureMainWelcome(); }
+      }
     }
     try {
       fetch(DV_DATA_URL, { cache: 'no-cache' }).then(function(res){
@@ -20293,6 +20401,8 @@
     }
     st.curId = id;
     dvFillDetail(r);
+    var sbar = document.getElementById('dvdShare');
+    if (sbar) sbar.innerHTML = shareBtnsHTML('diy:' + id, r.title || '', r.summary || '');
     root.hidden = false;
     var b = document.getElementById('dvdBody');
     if (b) b.scrollTop = 0;
@@ -20366,6 +20476,355 @@
 
   window.__bot = { osmMatch: osmMatch, OSM_ALIAS: OSM_ALIAS, osmListData: osmListData, socMatch: socMatch, compMatch: compMatch, COMP_LABELS: COMP_LABELS, COMP_CARDS: COMP_CARDS, SOC_ALIAS: SOC_ALIAS, SOC_SAFE: SOC_SAFE, SOC_LABELS: SOC_LABELS, answerFor: answerFor, findBest: findBest, KB: KB, OILS: OILS, OIL_USES: OIL_USES, AGES: AGES, reply: reply, closeBtnHTML: closeBtnHTML, cardCloseFooterHTML: cardCloseFooterHTML, closeCardRow: closeCardRow, calcData: calcData, dropsText: dropsText, TOPIC_GROUPS: TOPIC_GROUPS, WELCOME_CHIPS: WELCOME_CHIPS, QUICK_BAR: QUICK_BAR, showTopics: showTopics, openTopicsSheet: openTopicsSheet, toggleTopics: toggleTopics, closeTopics: closeTopics, topicsHTML: topicsHTML, toggleTopicAcc: toggleTopicAcc, onTopicsBoxClick: onTopicsBoxClick, resetChat: resetChat, updateResetBtn: updateResetBtn, splitGroupTitle: splitGroupTitle, buildQuery: buildQuery, extractConcepts: extractConcepts, koStemToken: koStemToken, suggestFor: suggestFor, fuzzyCandidates: fuzzyCandidates, lev: lev, choseong: choseong, toggleFav: toggleFav, isFav: isFav, getFavs: function(){ return favs.slice(); }, myOilIds: myOilIds, toggleMyOil: toggleMyOil, setMyOil: setMyOil, myOilUseCards: myOilUseCards, myProdKeys: myProdKeys, myProdKeyOfPl: myProdKeyOfPl, prodInfoByKey: prodInfoByKey, isMyProductKey: isMyProductKey, PROD_GROUPS: PROD_GROUPS, setOilCat: function(c){ oilCat = c; }, getOilCat: function(){ return oilCat; }, setUseOpen: function(v){ useOpen = !!v; }, getProdKeyMap: function(){ var m = {}; for (var i = 0; i < PL_ITEMS.length; i++){ var k = myProdKeyOfPl(PL_ITEMS[i]); if (k.indexOf('p:') !== 0) m[k] = (m[k] || 0) + 1; } return m; }, cardOilIndex: cardOilIndex, oilGroup: oilGroup, oilListHTML: oilListHTML, myOilUseHTML: myOilUseHTML, renderFavSheet: renderFavSheet, renderOilSheet: renderOilSheet, openSheet: openSheet, closeSheet: closeSheet, openFromKey: openFromKey, loadState: loadState, saveFavs: saveFavs, saveMyOils: saveMyOils, setSheetTab: function(t){ sheetTab = t; }, setOilQuery: function(q){ oilQuery = q; }, getSheetMode: function(){ return sheetMode; }, getSheetTab: function(){ return sheetTab; }, onSheetClick: onSheetClick, onSheetInput: onSheetInput, onTypeSuggest: onTypeSuggest, hideSug: hideSug, exactOil: exactOil, askByKey: askByKey, csListData: csListData, csKey: csKey, csFold: csFold, bookIndexLabel: bookIndexLabel, CS_ORDER: CS_ORDER, BOOK_RECIPE_CARDS: BOOK_RECIPE_CARDS, setOilCs: function(v){ oilCs = v; }, getOilCs: function(){ return oilCs; }, PL_ITEMS: PL_ITEMS, PL_CATS: PL_CATS, PL_BY_CAT: PL_BY_CAT, PL_Q: PL_Q, PL_IPC_RATE: PL_IPC_RATE, PL_ADDONS: PL_ADDONS, PL_KIT_INFO: PL_KIT_INFO, plTotals: plTotals, plChange: plChange, plRemove: plRemove, plClear: plClear, plCfgToggle: plCfgToggle, plCfgToggleOpen: plCfgToggleOpen, plCfgRemove: plCfgRemove, plCfgHTML: plCfgHTML, plCartText: plCartText, plCopyCart: plCopyCart, plAddonsState: function(){ return plAddons; }, plCartState: function(){ return plCart; }, plToggleIpc: plToggleIpc, plSetIpc: plSetIpc, plIsIpc: function(){ return plIpc; }, plUnit: plUnit, plFmtWon: plFmtWon, plFmtPv: plFmtPv, plListHTML: plListHTML, plSumHTML: plSumHTML, renderCartSheet: renderCartSheet, plUpdate: plUpdate };
 
+  /* ══════════════════════════════════════════════════════════
+     2026-12-26: 🔗 바로열기 공유 링크 (#open=...) · 공유 바 · 📄 제품 브로셔 (20)
+     - 링크: #open=kb:<id> · #open=oil:<id> · #open=diy:<id> · #open=lesson:<slug>[:<anchor>] (또는 ?open=...)
+     - 첫 진입 시 메인 메뉴를 건너뛰고 그 카드/상세만 연다 · 없는 id 는 조용히 메인으로 폴백
+     - × · ← · 브라우저 뒤로 가기 → 메인(또는 상위)으로 · 닫을 때 주소의 #open= 정리
+     - 📄 제품 브로셔 (20): resources.json 의 group === '제품 브로셔' 20건 (원본은 수정하지 않음)
+     ══════════════════════════════════════════════════════════ */
+  var deepLinkOpen = false;
+  var dvDeepPending = '';
+  var stToastTimer = null;
+
+  function shareBaseUrl(){
+    try {
+      var u = String(location.href || '').split('#')[0];
+      var qi = u.indexOf('?');
+      if (qi >= 0){
+        var qs = u.slice(qi + 1).split('&').filter(function(x){ return x && !/^open=/i.test(x); });
+        u = u.slice(0, qi) + (qs.length ? ('?' + qs.join('&')) : '');
+      }
+      return u;
+    } catch(e){ return ''; }
+  }
+  function deepLinkUrl(key){
+    var parts = String(key || '').split(':'), out = [];
+    for (var i = 0; i < parts.length; i++){
+      try { out.push(encodeURIComponent(parts[i])); } catch(e){ out.push(parts[i]); }
+    }
+    return shareBaseUrl() + '#open=' + out.join(':');
+  }
+  function deepLinkKey(type, id){
+    var t = (type === 'oil') ? 'oil' : ((type === 'diy') ? 'diy' : ((type === 'lesson') ? 'lesson' : 'kb'));
+    return t + ':' + id;
+  }
+  function shareBtnsHTML(key, title, text){
+    var url = deepLinkUrl(key);
+    var a = ' data-share-title="' + esc(title || '') + '" data-share-text="' + esc(text || '') + '"';
+    return '<button type="button" class="copy sbtn" data-label="🔗 링크 복사" data-share-link="' + esc(url) + '"' + a + '>🔗 링크 복사</button>' +
+           '<button type="button" class="copy sbtn s-share" data-label="📤 공유" data-share="' + esc(url) + '"' + a + '>📤 공유</button>';
+  }
+  function cardShareFootHTML(type, id, copyVal, title, text){
+    return '<div class="card-foot sharebar sb3">' +
+      '<button type="button" class="copy sbtn" data-label="📋 내용 복사" data-copy="' + encodeURIComponent(copyVal) + '">📋 내용 복사</button>' +
+      shareBtnsHTML(deepLinkKey(type, id), title, text) +
+    '</div>';
+  }
+  function shareToast(msg){
+    if (typeof document === 'undefined') return;
+    var el = document.getElementById('stToast');
+    if (!el){
+      el = document.createElement('div');
+      el.id = 'stToast'; el.className = 'st-toast'; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite');
+      el.hidden = true;
+      (document.getElementById('app') || document.body).appendChild(el);
+    }
+    el.textContent = msg;
+    el.hidden = false;
+    if (stToastTimer) clearTimeout(stToastTimer);
+    stToastTimer = setTimeout(function(){ var x = document.getElementById('stToast'); if (x) x.hidden = true; }, 1800);
+  }
+  function copyLinkBtn(btn){
+    if (!btn) return;
+    var url = btn.getAttribute('data-share-link') || btn.getAttribute('data-share') || '';
+    if (!url) return;
+    var label = btn.getAttribute('data-label') || btn.textContent;
+    copyText(url, function(ok){
+      if (!ok){ shareToast('링크를 복사하지 못했어요'); return; }
+      shareToast('링크 복사됨!');
+      btn.textContent = '✅ 복사됨';
+      setTimeout(function(){ btn.textContent = label; }, 1500);
+    });
+  }
+  function shareBtn(btn){
+    if (!btn) return;
+    var url = btn.getAttribute('data-share') || '';
+    var title = btn.getAttribute('data-share-title') || '도테라 톡톡';
+    var text = btn.getAttribute('data-share-text') || '';
+    if (typeof navigator !== 'undefined' && navigator.share){
+      try {
+        var pr = navigator.share({ title: title, text: text, url: url });
+        if (pr && pr.catch) pr.catch(function(err){
+          if (err && err.name === 'AbortError') return;
+          copyLinkBtn(btn);
+        });
+        return;
+      } catch(e){}
+    }
+    copyLinkBtn(btn);
+  }
+  function onShareClick(ev){
+    var t = ev && ev.target;
+    while (t && t.nodeType === 1 && t !== document.documentElement){
+      if (t.hasAttribute){
+        if (t.hasAttribute('data-share-link')){ ev.preventDefault(); copyLinkBtn(t); return; }
+        if (t.hasAttribute('data-share')){ ev.preventDefault(); shareBtn(t); return; }
+      }
+      t = t.parentNode;
+    }
+  }
+  document.addEventListener('click', onShareClick);
+
+  function resolveOilId(id){
+    var v = String(id || '').trim();
+    if (!v) return '';
+    if (oilById(v)) return v;
+    var byName = oilIdByName(v);
+    return byName || '';
+  }
+  function parseDeepLink(){
+    var raw = '';
+    try {
+      var h = location.hash || '';
+      if (/^#open=/i.test(h)) raw = h.slice(6);
+      else {
+        var qs = location.search || '';
+        if (/[?&]open=/i.test(qs)){
+          try { raw = (new URLSearchParams(qs)).get('open') || ''; } catch(e){ raw = ''; }
+        }
+      }
+    } catch(e){ raw = ''; }
+    if (!raw) return null;
+    try { raw = decodeURIComponent(raw); } catch(e){}
+    raw = String(raw).trim();
+    if (!raw) return null;
+    var p = raw.split(':');
+    var kind = String(p[0] || '').toLowerCase();
+    if (kind === 'kb' || kind === 'oil'){
+      var id = p.slice(1).join(':');
+      return id ? { kind: kind, id: id } : null;
+    }
+    if (kind === 'diy'){
+      var did = p.slice(1).join(':');
+      return did ? { kind: 'diy', id: did } : null;
+    }
+    if (kind === 'lesson'){
+      var slug = String(p[1] || '').trim();
+      if (!slug) return null;
+      return { kind: 'lesson', slug: slug, anchor: String(p[2] || '').trim() };
+    }
+    if (entryByKey('kb', raw)) return { kind: 'kb', id: raw };
+    var oid = resolveOilId(raw);
+    if (oid) return { kind: 'oil', id: oid };
+    return null;
+  }
+  function stripDeepLinkUrl(){
+    try {
+      if (typeof history === 'undefined' || !history.replaceState) return;
+      var search = location.search || '';
+      if (/[?&]open=/.test(search)){
+        var qs = search.replace(/^\?/, '').split('&').filter(function(x){ return x && !/^open=/i.test(x); });
+        search = qs.length ? ('?' + qs.join('&')) : '';
+      }
+      history.replaceState({ ttView: 'main', ttDepth: 0 }, '', location.pathname + search);
+    } catch(e){}
+  }
+  function ensureMainWelcome(){
+    if (log && !log.children.length){ reply({ kind: 'hello' }); scrollToTop(); }
+  }
+  function onNavZero(){
+    if (!deepLinkOpen) return;
+    deepLinkOpen = false;
+    stripDeepLinkUrl();
+    ensureMainWelcome();
+  }
+  function openDeeplinkCard(type, id){
+    var e = entryByKey(type, id);
+    if (!e) return false;
+    var t = (type === 'oil') ? 'oil' : 'kb';
+    deepLinkOpen = true;
+    navPush({ kind: 'card', rows: [], deeplink: true });
+    var row = reply({ kind: 'hit', type: t, e: e, related: [], labels: [] });
+    if (!row){
+      navUndoTo(navStack.length - 1); navReplaceState(); deepLinkOpen = false;
+      return false;
+    }
+    return true;
+  }
+  function startDeeplinkDiy(id){
+    var st = dvState();
+    if (st.load === 2){
+      if (!st.byId[id]) return false;
+      deepLinkOpen = true;
+      dvdOpen(id);
+      return true;
+    }
+    if (st.load === 3) st.load = 0;
+    deepLinkOpen = true;
+    dvDeepPending = id;
+    dvLoad();
+    return true;
+  }
+  function startDeeplinkLesson(slug, anchor){
+    var st = tvState();
+    if (st.load.lessons === 2){
+      if (!st.bySlug[slug]) return false;
+      deepLinkOpen = true;
+      tvOpenLesson(slug, anchor || '', '', false);
+      return true;
+    }
+    if (st.load.lessons === 3){ st.load.lessons = 0; st.pending = null; }
+    deepLinkOpen = true;
+    st.pending = { slug: slug, anchor: anchor || '', q: '' };
+    tvLoadTab('lessons');
+    return true;
+  }
+
+  /* ── 📄 제품 브로셔 (20) — resources.json 의 group === '제품 브로셔' ── */
+  var BR_URL = TV_BASE + 'data/resources.json';
+  var br = null;
+  function brState(){
+    if (br) return br;
+    br = { load: 0, data: [], q: '' };
+    return br;
+  }
+  function brNorm(s){ return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ' ').trim(); }
+  function brUpdateCounts(){
+    var st = brState();
+    var n = (st.load === 2) ? st.data.length : -1;
+    var nodes = document.querySelectorAll('[data-br-count]');
+    for (var i = 0; i < nodes.length; i++) nodes[i].textContent = (n >= 0 ? ('(' + n + ')') : '');
+    var tt = document.getElementById('brTitle');
+    if (tt) tt.textContent = '제품 브로셔' + (n >= 0 ? (' (' + n + ')') : '');
+  }
+  function brApply(json){
+    var st = brState();
+    var raw = Array.isArray(json) ? json : [], only = [], i;
+    for (i = 0; i < raw.length; i++){
+      var x = raw[i] || {};
+      if (String(x.group || '') === '제품 브로셔') only.push(x);
+    }
+    var out = tvDedupeResources(only);
+    for (i = 0; i < out.length; i++){
+      var r = out[i];
+      r._hay = brNorm([r.title, r.type, r.meta, r.body, (r.tags || []).join(' ')].join(' '));
+    }
+    st.data = out;
+    st.load = 2;
+    brUpdateCounts();
+  }
+  function brLoad(){
+    var st = brState();
+    if (st.load === 1 || st.load === 2) return;
+    st.load = 1;
+    brRender();
+    try {
+      fetch(BR_URL, { cache: 'no-cache' }).then(function(res){
+        if (!res || !res.ok) throw new Error('HTTP ' + (res ? res.status : 0));
+        return res.json();
+      }).then(function(json){
+        if (!Array.isArray(json)) throw new Error('bad json');
+        brApply(json);
+        brRender();
+        brUpdateCounts();
+      })['catch'](function(){ brState().load = 3; brRender(); });
+    } catch(e){ st.load = 3; brRender(); }
+  }
+  function brCardHTML(r){
+    var url = tvSafeUrl(r.url);
+    var tags = r.tags || [], th = '', i;
+    for (i = 0; i < tags.length && i < 3; i++) th += '<span class="br-tag">' + esc(tags[i]) + '</span>';
+    var sum = String(r.body || r.meta || '').trim();
+    return '<article class="br-card">' +
+      '<h3 class="br-ctitle">' + esc(r.title || '') + '</h3>' +
+      (th ? '<div class="br-tags">' + th + '</div>' : '') +
+      (sum ? '<p class="br-csum">' + esc(sum) + '</p>' : '') +
+      '<div class="br-cfoot">' +
+        '<span class="br-type">' + esc(r.type || '공식 자료') + ((r.meta && r.meta !== sum) ? (' · ' + esc(r.meta)) : '') + '</span>' +
+        (url ? '<a class="br-link" href="' + esc(url) + '" target="_blank" rel="noopener">자료 열기 ↗</a>' : '') +
+      '</div>' +
+    '</article>';
+  }
+  function brRender(){
+    var st = brState();
+    var listEl = document.getElementById('brList'), cntEl = document.getElementById('brCount');
+    if (!listEl) return;
+    brUpdateCounts();
+    if (st.load === 0){ brLoad(); return; }
+    if (st.load === 1){ if (cntEl) cntEl.textContent = ''; listEl.innerHTML = '<div class="br-msg"><span class="br-spin" aria-hidden="true"></span>제품 브로셔를 불러오는 중…</div>'; return; }
+    if (st.load === 3){ if (cntEl) cntEl.textContent = ''; listEl.innerHTML = '<div class="br-msg"><b>제품 브로셔를 불러오지 못했어요.</b><br>인터넷 연결을 확인하고 다시 눌러 주세요.<br><button type="button" class="br-retry" data-br-retry="1">다시 시도</button></div>'; return; }
+    var q = brNorm(st.q || ''), tokens = q ? q.split(' ').filter(function(x){ return !!x; }) : [];
+    var items = [], i, j;
+    for (i = 0; i < st.data.length; i++){
+      var it = st.data[i], ok = true;
+      for (j = 0; j < tokens.length; j++){ if ((it._hay || '').indexOf(tokens[j]) < 0){ ok = false; break; } }
+      if (ok) items.push(it);
+    }
+    if (cntEl) cntEl.textContent = q ? ('검색 결과 ' + items.length + '건 · 전체 ' + st.data.length + '건') : ('전체 ' + st.data.length + '건 · 본사 공식 제품 브로셔');
+    if (!items.length){ listEl.innerHTML = '<div class="br-msg">조건에 맞는 제품 브로셔가 없어요.<br>다른 낱말로 찾아보세요.</div>'; return; }
+    var h = '';
+    for (i = 0; i < items.length; i++) h += brCardHTML(items[i]);
+    listEl.innerHTML = h;
+  }
+  function brHideVisual(){
+    var root = document.getElementById('br');
+    if (root) root.hidden = true;
+  }
+  function brOpen(){
+    var root = document.getElementById('br');
+    if (!root) return;
+    var wasHidden = !!root.hidden;
+    root.hidden = false;
+    brUpdateCounts();
+    brRender();
+    brLoad();
+    if (wasHidden) navPush({ kind: 'brochure' });
+  }
+  function brClose(){
+    if (navTopKind() === 'brochure'){ navCloseTop(); return; }
+    brHideVisual();
+  }
+  function brOnClick(ev){
+    var t = ev && ev.target;
+    while (t && t.nodeType === 1 && t !== document.documentElement){
+      if (t.hasAttribute){
+        if (t.hasAttribute('data-br-back') || t.hasAttribute('data-br-close')){ ev.preventDefault(); brClose(); return; }
+        if (t.hasAttribute('data-br-clear')){
+          ev.preventDefault();
+          brState().q = '';
+          var inp = document.getElementById('brQ');
+          if (inp){ inp.value = ''; try { inp.focus(); } catch(e){} }
+          var wr = document.getElementById('brSearchWrap');
+          if (wr) wr.classList.remove('has-text');
+          brRender();
+          return;
+        }
+        if (t.hasAttribute('data-br-retry')){ ev.preventDefault(); brState().load = 0; brLoad(); return; }
+        if (t.hasAttribute('data-br-open')){ ev.preventDefault(); brOpen(); return; }
+      }
+      t = t.parentNode;
+    }
+  }
+  function brOnInput(ev){
+    var t = ev && ev.target;
+    if (!t || t.id !== 'brQ') return;
+    brState().q = t.value || '';
+    var w = document.getElementById('brSearchWrap');
+    if (w) w.classList.toggle('has-text', !!t.value);
+    brRender();
+  }
+  function brBarHTML(){
+    try { brLoad(); } catch(e){}
+    return '<button type="button" class="brbar" data-br-open="1">' +
+      '<span class="brb-i" aria-hidden="true">📄</span> ' +
+      '<span class="brb-t">제품 브로셔 <span class="brb-n" data-br-count></span></span> ' +
+      '<span class="brb-go" aria-hidden="true">›</span>' +
+    '</button>';
+  }
+  document.addEventListener('click', brOnClick);
+  document.addEventListener('input', brOnInput);
+
   boot();
 
   /* 2026-12-26: 공부방 가이드 탭 바로열기 — #company(도테라 회사 이야기) · #member(회원 혜택) */
@@ -20376,7 +20835,11 @@
     if (he) reply({ kind: 'hit', type: 'kb', e: he, related: [], labels: [] });
   }
   openHashCard();
-  window.addEventListener('hashchange', openHashCard);
+  window.addEventListener('hashchange', function(){
+    var hh = location.hash || '';
+    if (/^#open=/i.test(hh)){ try { location.reload(); } catch(e){} return; }
+    openHashCard();
+  });
 
   // 카카오톡 인앱 브라우저에서만 '기본 브라우저로 열기' 배너 표시
   (function () {
@@ -20393,6 +20856,7 @@
       var ext = "kakaotalk://web/openExternal?url=" + encodeURIComponent(location.href);
       bar.innerHTML = '<span>크게 보이면 기본 브라우저로</span><a class="kakao-bar-link" href="' + ext + '">열기</a><button type="button" class="kakao-bar-close" aria-label="닫기">×</button>';
       bar.querySelector(".kakao-bar-link").addEventListener("click", function () {
+        try { this.setAttribute("href", "kakaotalk://web/openExternal?url=" + encodeURIComponent(location.href)); } catch(e){}
         setTimeout(function () {
           location.href = "kakaotalk://inappbrowser/close";
         }, 150);
