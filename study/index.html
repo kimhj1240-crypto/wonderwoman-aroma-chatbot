@@ -17,11 +17,11 @@
     :root {
       --bg: #f3efe4;
       --bg-2: #e5ddc9;
-      --card: #fffdf8;
+      --card: #ffffff;
       --ink: #1f3329;
       --ink-soft: #4e6357;
-      --accent: #3d6b52;
-      --accent-dark: #284937;
+      --accent: #2e5941;
+      --accent-dark: #234634;
       --amber: #b87333;
       --gold: #d9a14a;
       --amber-soft: #f5e6d3;
@@ -529,6 +529,8 @@
       background: #fff; border: 1px solid var(--line); padding: 6px;
       box-sizing: border-box;
     }
+    /* 2026-12-26: 카드를 펼치면 헤더의 작은 썸네일은 숨기고(큰 사진 1장만), 닫으면 다시 보여요 */
+    .study-card.open .study-thumb { display: none; }
 
     .tabs {
       display: grid;
@@ -595,7 +597,9 @@
     }
     .study-search::placeholder {
       color: #6b7d73;
+      font-size: 13px;
       font-weight: 500;
+      letter-spacing: -0.01em;
     }
     .study-search::-webkit-search-cancel-button,
     .study-search::-webkit-search-decoration {
@@ -1004,7 +1008,7 @@
           <circle cx="11" cy="11" r="7"></circle>
           <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
         </svg>
-        <input type="search" id="studySearch" class="study-search" placeholder="" aria-label="제품·효능 검색" />
+        <input type="search" id="studySearch" class="study-search" placeholder="제품·효능 검색 (예: 라벤더, 수면)" aria-label="제품·효능 검색" />
         <button type="button" id="studySearchClear" class="study-search-clear" aria-label="검색어 지우기">×</button>
       </div>
       <div class="study-filters" id="studyFilters">
