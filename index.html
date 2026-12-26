@@ -11559,22 +11559,181 @@
     return out;
   }
 
-  /* ── 시트(패널) 렌더 ── */
-  function openSheet(mode){
-    sheetMode = mode;
-    if (mode === 'oils'){ sheetTab = 'mine'; oilQuery = ''; oilCs = ''; oilCat = ''; cardCat = ''; cardQuery = ''; cardShown = 30; useOpen = false; useShowAll = false; }
+  /* ══════════════════════════════════════════════════════════
+     2026-12-26: ↩️ 뒤로가기 · × 앞 화면 복귀 — 화면 스택 + history.pushState/popstate
+     - 시트(보관함·즐겨찾기·장바구니) · 비즈니스 · 비즈니스 모달 · 레시피북 뷰어 ·
+       보관함에서 연 카드가 열릴 때마다 history 항목을 하나씩 쌓는다.
+       (탭·분류·검색 전환은 history 를 쌓지 않는다)
+     - 폰 뒤로가기(popstate)와 × 버튼 모두 navCloseTop() → history.back() → popstate →
+       navUndoTo() 로 같은 길을 타서 앞 화면(시트의 탭·필터·스크롤 포함)이 그대로 돌아온다.
+     ══════════════════════════════════════════════════════════ */
+  var navStack = [];
+  var navBusy = false;
+  function navTop(){ return navStack.length ? navStack[navStack.length - 1] : null; }
+  function navTopKind(){ var t = navTop(); return t ? t.kind : ''; }
+  function navHistDepth(){
+    try {
+      var st = (typeof history !== 'undefined') ? history.state : null;
+      return (st && typeof st.ttDepth === 'number') ? st.ttDepth : 0;
+    } catch(e){ return 0; }
+  }
+  function navReplaceState(){
+    if (typeof history === 'undefined' || !history.replaceState) return;
+    try { history.replaceState({ ttView: navTopKind() || 'main', ttDepth: navStack.length }, ''); } catch(e){}
+  }
+  function navPush(entry){
+    navStack.push(entry);
+    if (typeof history === 'undefined' || !history.pushState) return;
+    try { history.pushState({ ttView: entry.kind, ttDepth: navStack.length }, ''); } catch(e){}
+  }
+  function sheetSnapOf(){
+    var sb = (typeof document !== 'undefined') ? document.getElementById('sheetBody') : null;
+    return {
+      mode: sheetMode, tab: sheetTab,
+      oilQuery: oilQuery, oilCs: oilCs, oilCat: oilCat,
+      useOpen: useOpen, useShowAll: useShowAll,
+      cardCat: cardCat, cardQuery: cardQuery, cardShown: cardShown,
+      scrollTop: sb ? sb.scrollTop : 0
+    };
+  }
+  function navRestoreSheet(entry){
+    var s = entry.snap || { mode: entry.mode };
+    sheetMode = s.mode || entry.mode || 'oils';
+    if (sheetMode === 'oils'){
+      sheetTab = s.tab || 'mine';
+      oilQuery = s.oilQuery || ''; oilCs = s.oilCs || ''; oilCat = s.oilCat || '';
+      useOpen = !!s.useOpen; useShowAll = !!s.useShowAll;
+      cardCat = s.cardCat || ''; cardQuery = s.cardQuery || ''; cardShown = s.cardShown || CARD_PAGE;
+    }
+    entry.snap = null;
     if (typeof document === 'undefined') return;
     var sh = document.getElementById('sheet');
     if (sh){ sh.hidden = false; sh.classList.add('open'); }
-    if (mode === 'fav'){ hideOilSheetChrome(); renderFavSheet(); }
-    else if (mode === 'cart'){ hideOilSheetChrome(); renderCartSheet(); }
+    if (sheetMode === 'fav'){ hideOilSheetChrome(); renderFavSheet(); }
+    else if (sheetMode === 'cart'){ hideOilSheetChrome(); renderCartSheet(); }
+    else renderOilSheet(false);
+    var sb = document.getElementById('sheetBody');
+    var st = s.scrollTop || 0;
+    if (sb){
+      sb.scrollTop = st;
+      if (typeof requestAnimationFrame === 'function'){
+        requestAnimationFrame(function(){
+          if (sheetMode && document.getElementById('sheetBody') === sb) sb.scrollTop = st;
+        });
+      }
+    }
+  }
+  function navUndoEntry(entry, skipRestore){
+    if (!entry) return;
+    if (entry.kind === 'sheet'){
+      hideSheetVisual();
+    } else if (entry.kind === 'card'){
+      if (entry.rows && entry.rows.length){
+        for (var i = entry.rows.length - 1; i >= 0; i--){
+          var r = entry.rows[i];
+          if (r && r.parentNode) closeCardRow(r);
+        }
+      }
+      var below = navTop();
+      if (!skipRestore && below && below.kind === 'sheet' && below.snap) navRestoreSheet(below);
+    } else if (entry.kind === 'biz'){
+      bizHideVisual();
+    } else if (entry.kind === 'bizmodal'){
+      bizHideModalVisual();
+    } else if (entry.kind === 'rbview'){
+      if (entry.view) entry.view.hidden = true;
+    }
+  }
+  function navUndoTo(depth){
+    while (navStack.length > depth){
+      var e = navStack.pop();
+      navUndoEntry(e);
+    }
+  }
+  function navResetAll(){
+    while (navStack.length){
+      var e = navStack.pop();
+      navUndoEntry(e, true);
+    }
+    navReplaceState();
+  }
+  function navCloseTop(){
+    if (!navStack.length) return false;
+    var d = navHistDepth();
+    if (typeof history !== 'undefined' && history.back && !navBusy && d >= navStack.length){
+      navBusy = true;
+      try { history.back(); } catch(e){ navBusy = false; navUndoTo(navStack.length - 1); navReplaceState(); }
+      return true;
+    }
+    navUndoTo(navStack.length - 1);
+    navReplaceState();
+    return true;
+  }
+  function navNoteCardRow(row){
+    var t = navTop();
+    if (!t || t.kind !== 'card' || !row) return;
+    if (!t.rows) t.rows = [];
+    if (t.rows.indexOf(row) < 0) t.rows.push(row);
+    t.row = row;
+  }
+  function navRowOf(el){
+    while (el && el !== log && el.getAttribute){
+      if (hasRowClass(el, 'row')) return el;
+      el = el.parentNode;
+    }
+    return null;
+  }
+  function navIsActiveCardRow(row){
+    var t = navTop();
+    return !!(row && t && t.kind === 'card' && t.rows && t.rows.indexOf(row) >= 0);
+  }
+  if (typeof window !== 'undefined' && window.addEventListener){
+    window.addEventListener('popstate', function(ev){
+      navBusy = false;
+      var st = ev && ev.state;
+      var d = (st && typeof st.ttDepth === 'number') ? st.ttDepth : 0;
+      if (d > navStack.length){ navReplaceState(); return; }
+      navUndoTo(d);
+    });
+    /* 새로고침으로 열린 화면은 항상 메인 — 남아 있는 옛 history 깊이를 0 으로 맞춘다 */
+    if (navHistDepth() !== 0) navReplaceState();
+  }
+  if (typeof window !== 'undefined'){
+    window.__nav = { depth: function(){ return navStack.length; }, stack: function(){ return navStack.slice(); }, closeTop: navCloseTop };
+  }
+
+  /* ── 시트(패널) 렌더 ── */
+  function paintSheet(){
+    if (typeof document === 'undefined') return;
+    var sh = document.getElementById('sheet');
+    if (sh){ sh.hidden = false; sh.classList.add('open'); }
+    if (sheetMode === 'fav'){ hideOilSheetChrome(); renderFavSheet(); }
+    else if (sheetMode === 'cart'){ hideOilSheetChrome(); renderCartSheet(); }
     else renderOilSheet(true);
   }
-  function closeSheet(){
+  function hideSheetVisual(){
     sheetMode = null;
     if (typeof document === 'undefined') return;
     var sh = document.getElementById('sheet');
     if (sh){ sh.hidden = true; sh.classList.remove('open'); }
+  }
+  function openSheet(mode){
+    /* 이미 시트가 열려 있으면(빈 즐겨찾기 → 보관함 열기 등) 내용만 바꾸고 history 는 더 쌓지 않는다 */
+    var onSheet = !!(sheetMode && navTopKind() === 'sheet');
+    sheetMode = mode;
+    if (mode === 'oils'){ sheetTab = 'mine'; oilQuery = ''; oilCs = ''; oilCat = ''; cardCat = ''; cardQuery = ''; cardShown = 30; useOpen = false; useShowAll = false; }
+    if (onSheet){
+      var t = navTop(); if (t) t.mode = mode;
+      paintSheet();
+      return;
+    }
+    paintSheet();
+    navPush({ kind: 'sheet', mode: mode, snap: null });
+  }
+  function closeSheet(){
+    /* ×·배경 탭 — 시트 레이어가 스택에 있으면 폰 뒤로가기와 같은 길(history.back→popstate)로 닫는다 */
+    if (sheetMode && navTopKind() === 'sheet'){ navCloseTop(); return; }
+    hideSheetVisual();
   }
   function renderFavSheet(){
     if (typeof document === 'undefined') return;
@@ -11912,7 +12071,8 @@
     calcSeq = 0;
     topicSeq = 0;
     if (input){ input.value = ''; autoGrow(); }
-    closeSheet();
+    navResetAll();
+    hideSheetVisual();
     reply({ kind:'hello' });
     scrollToTop();
     updateResetBtn();
@@ -11922,10 +12082,19 @@
     if (p.length !== 2) return;
     var e = entryByKey(p[0], p[1]);
     if (!e) return;
-    closeSheet();
+    var fromSheet = !!(sheetMode && navTopKind() === 'sheet');
+    if (fromSheet){
+      /* 돌아올 수 있게 탭·필터·검색·스크롤 위치를 스택에 저장하고 시트를 내린다 */
+      var sheetEntry = navTop();
+      sheetEntry.snap = sheetSnapOf();
+      hideSheetVisual();
+    } else {
+      closeSheet();
+    }
     pendingListRow = null;
     var row = reply({ kind: 'hit', type: p[0], e: e, related: [], labels: [] });
     scrollToAnswer(row);
+    if (fromSheet && row) navPush({ kind: 'card', fromSheet: true, rows: [row], row: row });
   }
   function onSheetClick(ev){
     var el = ev && ev.target;
@@ -12043,7 +12212,7 @@
     var rb = document.getElementById('resetBtn');
     if (rb) rb.addEventListener('click', resetChat);
     var hb = document.getElementById('homeBtn');
-    if (hb) hb.addEventListener('click', function(){ closeSheet(); resetChat(); });
+    if (hb) hb.addEventListener('click', function(){ resetChat(); });
     var sh = document.getElementById('sheet');
     if (sh) sh.addEventListener('click', function(ev){
       var t = ev && ev.target;
@@ -12054,7 +12223,11 @@
       log.addEventListener('click', function(ev){
         var t = ev && ev.target;
         while (t && t !== log && t.getAttribute){
-          if (t.getAttribute('data-card-close')){ closeCardRow(t); return; }
+          if (t.getAttribute('data-card-close')){
+            var crow = navRowOf(t);
+            if (navIsActiveCardRow(crow)){ navCloseTop(); return; }
+            closeCardRow(t); return;
+          }
           var lco = t.getAttribute('data-plcfgopen');
           if (lco){ plCfgToggleOpen(lco); return; }
           var lca = t.getAttribute('data-plcfgadd');
@@ -12458,11 +12631,16 @@
     }
     var cur = parseInt(view.getAttribute('data-rb-cur'), 10) || 1;
     rbShowPage(wrap, cur);
+    var wasHidden = !!view.hidden;
     view.hidden = false;
+    if (wasHidden && navTopKind() !== 'rbview') navPush({ kind: 'rbview', view: view });
   }
   function rbCloseViewer(wrap){
     var view = wrap ? wrap.querySelector('[data-rb-view]') : null;
-    if (view) view.hidden = true;
+    if (!view) return;
+    var t = navTop();
+    if (t && t.kind === 'rbview' && t.view === view){ navCloseTop(); return; }
+    view.hidden = true;
   }
   function rbStepPage(wrap, d){
     var view = wrap ? wrap.querySelector('[data-rb-view]') : null;
@@ -13803,6 +13981,7 @@
           if (isListCard(e)) row.setAttribute('data-listrow', '1');
         }
       }
+      navNoteCardRow(row);
       bindChips(row);
       bindCopy(row);
       bindFav(row);
@@ -17273,7 +17452,7 @@
      - 이 파일에는 회원 이름·회원번호를 하나도 넣지 않습니다.
      - 아래 BIZ_API_URL 에 Apps Script 웹 앱 주소(/exec)만 넣으면 바로 열립니다.
      ══════════════════════════════════════════════════════════ */
-  var BIZ_API_URL = "";
+  var BIZ_API_URL = "https://script.google.com/macros/s/AKfycbyW60g3nVcfl0yHe_-9qz8wkqI0sG27rS09fEtyWMhKeeR3tR47lTDH_uxAWg2CvyMa3g/exec";
   var BIZ_TAGS = ['체험', '관심', '꾸준구매', '휴면', '사업자'];
   var biz = null;
   var bizToastTimer = null;
@@ -17799,11 +17978,16 @@
     biz.modal = m;
     biz.modalErr = '';
     bizRenderModal();
+    if (navTopKind() !== 'bizmodal') navPush({ kind: 'bizmodal' });
+  }
+  function bizHideModalVisual(){
+    if (biz){ biz.modal = null; biz.modalErr = ''; }
+    var el = document.getElementById('bzModal');
+    if (el){ el.hidden = true; el.innerHTML = ''; }
   }
   function bizCloseModal(){
-    biz.modal = null;
-    biz.modalErr = '';
-    bizRenderModal();
+    if (navTopKind() === 'bizmodal'){ navCloseTop(); return; }
+    bizHideModalVisual();
   }
 
   function bizModalErr(msg, btnKey, btnLabel){
@@ -17828,7 +18012,11 @@
   function bizRenderModal(){
     var el = document.getElementById('bzModal');
     if (!el) return;
-    if (!biz.modal){ el.hidden = true; el.innerHTML = ''; return; }
+    if (!biz.modal){
+      /* 2026-12-26: 저장 등으로 모달이 스스로 닫히면 뒤로가기 스택에서도 한 칸 걷어 낸다 */
+      if (navTopKind() === 'bizmodal' && !navBusy) navCloseTop();
+      el.hidden = true; el.innerHTML = ''; return;
+    }
     el.hidden = false;
     var m = biz.modal;
     var h = '';
@@ -17971,8 +18159,10 @@
     if (!biz) biz = bizNewState();
     var root = document.getElementById('biz');
     if (!root) return;
+    var wasHidden = !!root.hidden;
     root.hidden = false;
     bizRender();
+    if (wasHidden && navTopKind() !== 'biz') navPush({ kind: 'biz' });
     if (bizLogged()){
       if (!biz.rootLoaded) bizLoadRoot();
       if (!biz.care) bizLoadCare();
@@ -17982,10 +18172,18 @@
     }
   }
 
-  function bizClose(){
-    bizCloseModal();
+  function bizHideVisual(){
+    if (biz){ biz.modal = null; biz.modalErr = ''; }
+    var m = document.getElementById('bzModal');
+    if (m){ m.hidden = true; m.innerHTML = ''; }
     var root = document.getElementById('biz');
     if (root) root.hidden = true;
+  }
+
+  function bizClose(){
+    if (navTopKind() === 'bizmodal'){ navCloseTop(); return; }
+    if (navTopKind() === 'biz'){ navCloseTop(); return; }
+    bizHideVisual();
   }
 
   function bizSwitchTab(tab){
