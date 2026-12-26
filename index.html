@@ -668,6 +668,25 @@
   .oilrow .orl{font-size:11px;color:#6E8A7B}
   .oilrow .ck{border-radius:50%}
   .oilrow .ck{font-size:12px}
+  /* ── 2026-12-26: 🧴 내 제품 보관함 — 상단 고정 3탭 바(#sheetTabs) + 탭별 필터/검색 고정 줄(#sheetCtrl) ── */
+  .sheet-tabs{flex:0 0 auto;display:flex;gap:4px;padding:8px 10px 7px;background:#fff;border-bottom:1px solid #E1ECE5}
+  .sheet-tabs[hidden]{display:none}
+  .mstab{flex:1 1 auto;min-width:0;padding:8px 2px;border-radius:10px;border:1.5px solid #CFE1D5;background:#fff;color:#35684E;font-family:inherit;font-size:11px;font-weight:800;line-height:1.25;letter-spacing:-.03em;text-align:center;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .mstab.on{background:#236038;border-color:#236038;color:#fff}
+  .mstab:active{transform:scale(.985)}
+  .sheet-ctrl{flex:0 0 auto;display:flex;flex-direction:column;gap:6px;padding:8px 12px 9px;background:#fff;border-bottom:1px solid #E1ECE5}
+  .sheet-ctrl[hidden]{display:none}
+  .sheet-ctrl .oilpills{margin:0}
+  .sheet-ctrl .oilfind{margin:0;display:flex;align-items:center;gap:6px;padding:0 10px;border:1.5px solid #2F7A4F;border-radius:11px;background:#fff;box-shadow:0 1px 3px rgba(35,96,56,.08)}
+  .sheet-ctrl .oilfind .f-ico{flex:0 0 auto;font-size:14px;line-height:1}
+  .sheet-ctrl .oilfind input{flex:1 1 auto;min-width:0;width:auto;padding:8px 0;border:0;border-radius:0;background:transparent;font-size:14.5px;line-height:1.4;outline:none;box-shadow:none}
+  .sheet-ctrl .oilfind input:focus{border:0;box-shadow:none}
+  .oil-line{display:flex;align-items:stretch;gap:0}
+  .oil-line .oilrow{flex:1 1 auto;min-width:0}
+  .oiljump{flex:0 0 auto;align-self:stretch;width:34px;padding:0;border:0;border-bottom:1px dashed #EDF2EE;background:transparent;color:#6F9B84;font-family:inherit;font-size:17px;font-weight:800;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .oiljump:active{background:var(--sage2)}
+  .fopen .ft small.oilnames{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#5C8570;font-size:11px;line-height:1.45}
+  .fopen .ft small.oilnames .nw{white-space:nowrap}
   /* ── 2026-12-23: 📋 전 제품 리스트 · 🛒 장바구니 합계 · 사업자 회원(IPC) 5% 할인 ── */
   .htxt{padding-right:118px}
   .hutil{flex-direction:row;gap:4px}
@@ -776,6 +795,128 @@
   .pl-loginbtn:active{background:#245F3E}
   .pl-toast{margin-top:6px;padding:6px 9px;border-radius:8px;background:#17452D;color:#fff;font-size:11.5px;font-weight:700;text-align:center}
   .pl-toast[hidden]{display:none}
+  /* ══════════ 2026-12-26: 💼 비즈니스 — 산하 1대 트리 · 내 명단관리 · 연락 알람 ══════════ */
+  .menu-tile.wide{grid-column:1 / -1}
+  button.menu-tile.wide{flex-direction:row;align-items:center;gap:9px;min-height:64px;padding:11px 12px}
+  button.menu-tile.wide .mt-i{font-size:22px;flex:0 0 auto}
+  button.menu-tile.wide .mt-box{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
+  button.menu-tile.wide .mt-g{flex:0 0 auto;font-size:18px;font-weight:800;color:#2F7A4F;line-height:1}
+  .biz{position:absolute;inset:0;z-index:70;display:flex;flex-direction:column;background:#F1F6F2}
+  .biz[hidden]{display:none}
+  .biz [hidden]{display:none !important}
+  .bz-head{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 11px 8px;background:linear-gradient(158deg,#2C5A44 0%,#356A4F 48%,#47855F 100%);color:#fff}
+  .bz-x{flex:0 0 auto;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-family:inherit;font-size:15px;font-weight:800;line-height:1;cursor:pointer}
+  .bz-title{flex:1 1 auto;min-width:0;font-size:15.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bz-out{flex:0 0 auto;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:6px 11px;font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+  .bz-me{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:9px 12px;background:#fff;border-bottom:1px solid var(--line)}
+  .bz-me-t{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;line-height:1.3}
+  .bz-me-t b{font-size:15.5px;font-weight:800;color:#173D2C;word-break:keep-all}
+  .bz-rank{display:inline-block;padding:1px 7px;border-radius:999px;background:#E3F0E8;color:#2F6A4B;font-size:11px;font-weight:800;line-height:1.5;white-space:nowrap}
+  .bz-id{font-size:11.5px;color:#6A8375;font-weight:700;font-variant-numeric:tabular-nums}
+  .bz-pwbtn{flex:0 0 auto;border:1.5px solid #2F7A4F;background:#fff;color:#17452D;border-radius:999px;padding:5px 10px;font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+  .bz-warn{flex:0 0 auto;padding:9px 12px;background:#FFF3C4;color:#6B4E00;font-size:12px;font-weight:700;line-height:1.5;border-bottom:1px solid #EBD98A;word-break:keep-all}
+  .bz-tabs{flex:0 0 auto;display:flex;background:#fff;border-bottom:1px solid var(--line)}
+  .bz-tab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:8px 4px 7px;border:0;border-bottom:3px solid transparent;background:transparent;color:#5B7567;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer;line-height:1.25;word-break:keep-all}
+  .bz-tab.on{color:#17452D;border-bottom-color:#2F7A4F;background:#F2F8F3}
+  .bz-tabn{font-size:10.5px;font-weight:800;color:#B5541B;line-height:1.3}
+  .bz-tabn.zero{color:#8AA095}
+  .bz-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 12px calc(20px + env(safe-area-inset-bottom))}
+  .bz-login{display:flex;flex-direction:column;padding:8px 6px 0}
+  .bz-login-ico{text-align:center;font-size:36px;line-height:1.1}
+  .bz-login h2{margin:4px 0 0;text-align:center;font-size:20px;font-weight:800;color:#17452D;letter-spacing:-.01em}
+  .bz-login-sub{margin:4px 0 12px;text-align:center;font-size:12.5px;line-height:1.55;color:#5B7567;word-break:keep-all}
+  .bz-noapi{margin:0 0 10px;padding:10px 11px;border-radius:11px;background:#EEF2FF;border:1px solid #C9D3F3;color:#38477A;font-size:12px;font-weight:700;line-height:1.55;text-align:center;word-break:keep-all}
+  .bz-lab{display:block;margin:8px 0 4px;font-size:12px;font-weight:800;color:#2F5D46}
+  .bz-in{display:block;width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #B9D3C3;border-radius:11px;background:#fff;font-family:inherit;font-size:15px;line-height:1.4;color:#173D2C;outline:none;-webkit-appearance:none;appearance:none}
+  .bz-in:focus{border-color:#2F7A4F;box-shadow:0 0 0 3px rgba(47,122,79,.13)}
+  .bz-in::placeholder{color:#94AAA0;font-size:13.5px}
+  textarea.bz-in{resize:vertical;min-height:84px;line-height:1.55}
+  select.bz-in{background-image:linear-gradient(45deg,transparent 50%,#2F7A4F 50%),linear-gradient(135deg,#2F7A4F 50%,transparent 50%);background-position:calc(100% - 17px) 55%,calc(100% - 12px) 55%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:30px}
+  .bz-btn{display:block;width:100%;box-sizing:border-box;margin-top:12px;padding:12px;border:0;border-radius:12px;background:#2F7A4F;color:#fff;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;text-align:center}
+  .bz-btn:active{background:#245F3E}
+  .bz-btn:disabled{background:#A9C3B5;cursor:default}
+  .bz-btn2{flex:1 1 auto;padding:11px 8px;border:1.5px solid #C9DFD2;border-radius:12px;background:#fff;color:#3E5C4C;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
+  .bz-btn3{flex:0 0 auto;padding:11px 12px;border:1px solid #E7CFC4;border-radius:12px;background:#FDF6F1;color:#8A4B2E;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
+  .bz-note{margin:10px 0 0;padding:9px 11px;border-radius:11px;background:#FDF3E9;color:#8A5320;font-size:12px;font-weight:700;line-height:1.55;text-align:center;word-break:keep-all}
+  .bz-err{margin-top:9px;padding:8px 10px;border-radius:10px;background:#FDECEA;color:#9C3B2E;font-size:12.5px;font-weight:700;line-height:1.5;word-break:keep-all}
+  .bz-search{display:flex;align-items:center;gap:6px;padding:9px 11px;border:1.5px solid #2F7A4F;border-radius:12px;background:#fff;box-shadow:0 1px 3px rgba(35,96,56,.10)}
+  .bz-search>span{flex:0 0 auto;font-size:15px;line-height:1}
+  .bz-search input{flex:1 1 auto;min-width:0;border:0;outline:none;background:transparent;font-family:inherit;font-size:14.5px;color:#173D2C;padding:2px 0;-webkit-appearance:none;appearance:none}
+  .bz-search input::placeholder{color:#8FA69A;font-size:12.5px}
+  .bz-hint{margin:6px 2px 0;font-size:11.5px;color:#5B7567;line-height:1.5;word-break:keep-all}
+  .bz-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+  .bz-empty{margin-top:4px;padding:14px 12px;border:1px dashed #C9DCCF;border-radius:12px;background:#F8FBF9;font-size:12.5px;line-height:1.65;color:#4E6B5C;word-break:keep-all;text-align:center}
+  .bz-sub-empty{margin-top:2px;padding:8px 10px;font-size:11.5px;text-align:left}
+  .bz-node{display:flex;align-items:center;gap:2px;padding:6px 6px 6px 4px;border:1px solid #D6E6DC;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(47,93,70,.04)}
+  .bz-chk{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:34px;height:42px;cursor:pointer}
+  .bz-chk input{width:20px;height:20px;margin:0;accent-color:#2F7A4F}
+  .bz-nmain{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:0;background:transparent;padding:3px 2px;font-family:inherit;text-align:left;cursor:pointer}
+  .bz-nt{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;line-height:1.25;max-width:100%}
+  .bz-nt b{font-size:15px;font-weight:800;color:#173D2C;word-break:keep-all}
+  .bz-arrow{flex:0 0 auto;display:inline-block;font-size:12px;font-weight:800;color:#2F7A4F;transition:transform .15s}
+  .bz-arrow.open{transform:rotate(90deg)}
+  .bz-ns{font-size:11.5px;color:#5B7567;font-weight:600;line-height:1.4;word-break:keep-all;font-variant-numeric:tabular-nums}
+  .bz-alarm{border:1px solid #D6E6DC;border-radius:14px;background:#fff;padding:9px 10px 10px;box-shadow:0 1px 2px rgba(47,93,70,.04)}
+  .bz-alarm-h{font-size:12.5px;font-weight:800;color:#2F5D46;margin-bottom:6px}
+  .bz-acs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .bz-ac{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:8px 3px;border-radius:11px;border:1.5px solid #E1EAE3;background:#F7FAF7;font-family:inherit;cursor:pointer;line-height:1.2}
+  .bz-ac b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+  .bz-ac span{font-size:11px;font-weight:700;color:#516B5E;word-break:keep-all}
+  .bz-ac.overdue b{color:#C0392B}
+  .bz-ac.today b{color:#D97A1B}
+  .bz-ac.upcoming b{color:#2F7A4F}
+  .bz-ac.on{border-color:#2F7A4F;background:#EAF3EE;box-shadow:inset 0 0 0 1.5px #2F7A4F}
+  .bz-alarm-f{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:7px;font-size:11.5px;font-weight:700;color:#3E5C4C}
+  .bz-alarm-x{flex:0 0 auto;border:1px solid #C9DFD2;border-radius:999px;background:#fff;color:#2F6A4B;font-family:inherit;font-size:11px;font-weight:800;padding:4px 9px;cursor:pointer}
+  .bz-tools{display:flex;gap:6px;margin-top:8px}
+  .bz-addbtn{flex:1 1 auto;padding:10px 10px;border:1.5px dashed #2F7A4F;border-radius:11px;background:#F2F8F3;color:#17452D;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;text-align:center}
+  .bz-chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .bz-chips::-webkit-scrollbar{display:none}
+  .bz-chip{flex:0 0 auto;padding:6px 12px;border:1.5px solid #C9DFD2;border-radius:999px;background:#fff;color:#3E5C4C;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+  .bz-chip.on{background:#2F7A4F;border-color:#2F7A4F;color:#fff}
+  .bz-card{display:block;width:100%;box-sizing:border-box;text-align:left;border:1px solid #D6E6DC;border-left:4px solid #D6E6DC;border-radius:13px;background:#fff;padding:10px 11px;font-family:inherit;cursor:pointer;box-shadow:0 1px 2px rgba(47,93,70,.05)}
+  .bz-card:active{background:#F2F8F3}
+  .bz-card.od{border-left-color:#D9534F}
+  .bz-card.td{border-left-color:#E6A23C}
+  .bz-card.up{border-left-color:#2F7A4F}
+  .bz-card.dn{border-left-color:#9BB5A6;background:#FAFCFA}
+  .bz-ct{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px}
+  .bz-cn{font-size:15px;font-weight:800;color:#173D2C;word-break:keep-all}
+  .bz-tg{display:inline-block;padding:1px 8px;border-radius:999px;font-size:10.5px;font-weight:800;line-height:1.6;background:#E3F0E8;color:#2F6A4B;white-space:nowrap}
+  .bz-tg[data-t="체험"]{background:#E7F0FB;color:#2B5C8A}
+  .bz-tg[data-t="관심"]{background:#E3F0E8;color:#2F6A4B}
+  .bz-tg[data-t="꾸준구매"]{background:#FBEEDB;color:#8A5A17}
+  .bz-tg[data-t="휴면"]{background:#F0EFEA;color:#6B6B5E}
+  .bz-tg[data-t="사업자"]{background:#EFE7F8;color:#5B3E86}
+  .bz-kind{font-size:11px;font-weight:700;color:#7A8F83;white-space:nowrap}
+  .bz-donemark{margin-left:auto;font-size:10.5px;font-weight:800;color:#2F6A4B;white-space:nowrap}
+  .bz-cl{margin-top:4px;font-size:12.5px;color:#3E5C4C;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+  .bz-memo{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .bz-cdue{margin-top:5px;font-size:11.5px;font-weight:800;color:#5B7567;font-variant-numeric:tabular-nums}
+  .bz-cdue.od{color:#C0392B}
+  .bz-cdue.td{color:#C2680F}
+  .bz-cdue.up{color:#2F6A4B}
+  .bz-toast{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;width:max-content;max-width:88%;padding:9px 14px;border-radius:999px;background:#17452D;color:#fff;font-size:12.5px;font-weight:700;text-align:center;line-height:1.4;box-shadow:0 4px 14px rgba(20,40,30,.28);word-break:keep-all}
+  .bz-modal{position:absolute;inset:0;z-index:75;display:flex;align-items:flex-end;justify-content:center;background:rgba(20,40,30,.45)}
+  .bz-mpanel{width:100%;max-height:92%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff;border-radius:18px 18px 0 0;padding:13px 14px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -8px 28px rgba(20,40,30,.2)}
+  .bz-mh{display:flex;align-items:center;gap:7px;margin-bottom:2px}
+  .bz-mh b{flex:0 1 auto;min-width:0;font-size:16px;font-weight:800;color:#173D2C;word-break:keep-all}
+  .bz-mx{flex:0 0 auto;margin-left:auto;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid var(--line);background:#F4F8F5;color:#4E6B5C;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+  .bz-mnote{margin:6px 0 2px;padding:8px 10px;border-radius:10px;background:#FFF3C4;color:#6B4E00;font-size:12px;font-weight:700;line-height:1.5;word-break:keep-all}
+  .bz-donechk{display:flex;align-items:center;gap:8px;margin-top:12px;padding:10px 11px;border:1.5px solid #D6E6DC;border-radius:11px;background:#F7FAF7;font-size:13.5px;font-weight:800;color:#173D2C;cursor:pointer}
+  .bz-donechk input{width:20px;height:20px;margin:0;accent-color:#2F7A4F}
+  .bz-mbtns{display:flex;gap:6px;margin-top:14px}
+  .bz-mbtns .bz-btn{flex:1 1 auto;width:auto;margin-top:0}
+  /* 2026-12-26: 📖 오일 도감 목록 — 오일 이름을 누르면 상세 카드가 열림 (초록 밑줄 링크) */
+  .bl .oil-link{flex:1 1 auto;min-width:0;display:inline-block;background:none;border:0;padding:0;margin:0;font-family:inherit;font-size:15px;line-height:1.42;font-weight:700;color:#1B5E3B;text-align:left;text-decoration:underline;text-decoration-color:#9BC4AC;text-underline-offset:3px;cursor:pointer;word-break:keep-all;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+  .bl .oil-link:active{color:#0F4329}
+  .bl.oillinks .nm{font-weight:700}
+  /* 2026-12-26: 💊 건강기능식품 한눈에 — 상황별 목록 이름 클릭 + 섭취량 배지 한 줄 정렬 */
+  .bl .sup-link{flex:1 1 auto;min-width:0;display:inline-block;background:none;border:0;padding:0;margin:0;font-family:inherit;font-size:15px;line-height:1.42;font-weight:700;color:#1B5E3B;text-align:left;text-decoration:underline;text-decoration-color:#9BC4AC;text-underline-offset:3px;cursor:pointer;word-break:keep-all;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+  .bl .sup-link:active{color:#0F4329}
+  .bl.supdose li{flex-direction:column;align-items:flex-start;gap:3px;padding:9px 0}
+  .bl.supdose .nm{flex:0 0 auto;width:auto;max-width:100%}
+  .bl.supdose .dr{flex:0 0 auto;max-width:100%;align-self:flex-start}
 </style>
 </head>
 <body>
@@ -820,13 +961,26 @@
 
   <div class="sheet" id="sheet" hidden>
     <div class="sheet-bg" data-sheet-close="1"></div>
-    <section class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <section class="sheet-panel" id="sheetPanel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
       <div class="sheet-h">
         <b id="sheetTitle"></b>
         <button type="button" class="sheet-x" id="sheetClose" aria-label="닫기">✕</button>
       </div>
+      <div class="sheet-tabs" id="sheetTabs" hidden></div>
+      <div class="sheet-ctrl" id="sheetCtrl" hidden></div>
       <div class="sheet-b" id="sheetBody"></div>
     </section>
+  </div>
+
+  <!-- 2026-12-26: 💼 비즈니스 — 산하 1대 트리 · 내 명단관리 · 연락 알람 (회원 데이터는 비공개 시트 + Apps Script 에만 저장) -->
+  <div class="biz" id="biz" hidden>
+    <div class="bz-head" id="bzHead"></div>
+    <div class="bz-me" id="bzMe" hidden></div>
+    <div class="bz-warn" id="bzWarn" hidden></div>
+    <div class="bz-tabs" id="bzTabs" hidden></div>
+    <div class="bz-body" id="bzBody"></div>
+    <div class="bz-toast" id="bzToast" hidden></div>
+    <div class="bz-modal" id="bzModal" hidden></div>
   </div>
 </div>
 
@@ -11010,11 +11164,15 @@
   var oilCat = '';
   var useOpen = false;
   var useShowAll = false;
+  var cardCat = '';
+  var cardQuery = '';
+  var cardShown = 30;
   var sugTimer = null;
   var __oilMap = null;
   var __cardOilMap = null;
   var __prodKeyMap = null;
   var __prodInfoMap = null;
+  var __prodTitleMap = null;
   /* 2026-12-26: 🧴 내 제품 보관함 — 전 제품 리스트(PL_ITEMS 329종) 분류 · 저장 키 규칙
      · OILS(오일 도감)에 있는 오일은 지금처럼 OILS id 그대로 저장한다(기존 저장값 그대로 호환).
      · 그 밖의 전 제품은 'p:품번'(PL_ITEMS 제품코드)으로 저장한다.
@@ -11043,6 +11201,21 @@
   }
   function lsSet(k, v){
     try { if (typeof localStorage !== 'undefined' && localStorage) localStorage.setItem(k, v); } catch(e){}
+  }
+  /* 2026-12-26: 오일 도감(oillist) 목록 이름 → 오일 id 찾기 (95종 · 도테라 코리아 정식 이름 기준) */
+  var OIL_NAME_ALIAS = { '프랙셔네이티드 코코넛 오일': '코코넛 오일' };
+  var __oilByName = null;
+  function oilIdByName(name){
+    var key = String(name || '').trim();
+    key = OIL_NAME_ALIAS[key] || key;
+    key = key.replace(/\s+/g, '');
+    if (!__oilByName){
+      __oilByName = {};
+      for (var i = 0; i < OILS.length; i++){
+        __oilByName[String(OILS[i].n || '').replace(/\s+/g, '')] = OILS[i].id;
+      }
+    }
+    return __oilByName[key] || '';
   }
   function oilById(id){
     if (!__oilMap){
@@ -11108,7 +11281,10 @@
       __prodInfoMap = {};
       for (var i = 0; i < PL_ITEMS.length; i++){
         var it = PL_ITEMS[i], kk = myProdKeyOfPl(it);
-        if (!__prodInfoMap[kk]) __prodInfoMap[kk] = { k: kk, n: it[0], v: it[1] || '', g: prodGroupOfPl(it) };
+        if (!__prodInfoMap[kk]){
+          var dk0 = (it[7] && (String(it[7]).indexOf('kb:') === 0 || String(it[7]).indexOf('oil:') === 0)) ? String(it[7]) : '';
+          __prodInfoMap[kk] = { k: kk, n: it[0], v: it[1] || '', g: prodGroupOfPl(it), dk: dk0 };
+        }
       }
     }
     if (__prodInfoMap[key]) return __prodInfoMap[key];
@@ -11116,10 +11292,29 @@
     if (o){
       var og = oilGroup(o);
       var g = (og === '싱글') ? 'singles' : (og === '블렌드') ? 'blends' : (og === '캐리어') ? 'kit' : 'touch';
-      __prodInfoMap[key] = { k: key, n: o.n, v: '', g: g };
+      __prodInfoMap[key] = { k: key, n: o.n, v: '', g: g, dk: 'oil:' + key };
       return __prodInfoMap[key];
     }
     return null;
+  }
+  /* 2026-12-26: 내 제품 상세 카드 바로가기 — 오일 도감(oil:…) · 전 제품표의 상세 키(kb:…) · 영양제 이름 매칭 순 */
+  function prodDetailKey(key){
+    if (oilById(key)) return 'oil:' + key;
+    var info = prodInfoByKey(key);
+    if (!info) return '';
+    if (info.dk) return info.dk;
+    var sk = supKeyByName(info.n);
+    if (sk) return sk;
+    if (!__prodTitleMap){
+      __prodTitleMap = {};
+      for (var i = 0; i < KB.length; i++){
+        var e = KB[i];
+        if (!e.t || e.id === 'oillist' || e.id.indexOf('pl-') === 0) continue;
+        var hd = supNormName(String(e.t).split(' · ')[0]);
+        if (hd && !__prodTitleMap[hd]) __prodTitleMap[hd] = 'kb:' + e.id;
+      }
+    }
+    return __prodTitleMap[supNormName(info.n)] || '';
   }
   function loadState(){
     favs = [];
@@ -11212,10 +11407,10 @@
         /* 내가 가진 제품 목록은 바로 다시 그린다(스크롤 위치 유지) */
         var sb = (typeof document !== 'undefined' && document.getElementById) ? document.getElementById('sheetBody') : null;
         var st = sb ? sb.scrollTop : 0;
-        renderOilSheet();
+        renderOilSheet(false);
         if (sb) sb.scrollTop = st;
       } else {
-        /* 전체에서 고르기: 행 체크 표시·탭 숫자만 그 자리에서 갱신 */
+        /* 제품 고르기: 행 체크 표시·탭 숫자만 그 자리에서 갱신 */
         syncOilSheetUI();
       }
     }
@@ -11233,14 +11428,24 @@
       el.className = 'oilrow' + (on ? ' on' : '');
       el.setAttribute('aria-pressed', on ? 'true' : 'false');
     }
-    if (document.querySelectorAll){
-      var tabs = document.querySelectorAll('#sheetBody .stab[data-tab]');
-      for (var j = 0; j < tabs.length; j++){
-        var tb = tabs[j], tt = tb.getAttribute('data-tab');
-        if (tt === 'mine') tb.textContent = '내가 가진 제품 (' + n + ')';
-        tb.className = (tt === sheetTab) ? 'stab on' : 'stab';
-      }
+    /* 상단 고정 탭 바 숫자(내 제품 · 가진 오일 카드)를 함께 갱신 */
+    var tb = document.getElementById('sheetTabs');
+    if (tb && !tb.hidden) tb.innerHTML = tabsHTML();
+  }
+  function syncPillActive(attr, val){
+    if (typeof document === 'undefined' || !document.querySelectorAll) return;
+    var pills = document.querySelectorAll('#sheetCtrl .pl-pill[' + attr + ']');
+    for (var i = 0; i < pills.length; i++){
+      var p = pills[i], on = (p.getAttribute(attr) === val);
+      p.className = 'pl-pill' + (on ? ' on' : '');
+      p.setAttribute('aria-pressed', on ? 'true' : 'false');
     }
+  }
+  function hideOilSheetChrome(){
+    if (typeof document === 'undefined') return;
+    var tb = document.getElementById('sheetTabs'), cb = document.getElementById('sheetCtrl');
+    if (tb){ tb.hidden = true; tb.innerHTML = ''; }
+    if (cb){ cb.hidden = true; cb.innerHTML = ''; }
   }
 
   /* ── 카드 본문에서 오일 이름 찾기 (내 오일 활용법·보유 배지용) ── */
@@ -11357,13 +11562,13 @@
   /* ── 시트(패널) 렌더 ── */
   function openSheet(mode){
     sheetMode = mode;
-    if (mode === 'oils'){ sheetTab = 'mine'; oilQuery = ''; oilCs = ''; oilCat = ''; useOpen = false; useShowAll = false; }
+    if (mode === 'oils'){ sheetTab = 'mine'; oilQuery = ''; oilCs = ''; oilCat = ''; cardCat = ''; cardQuery = ''; cardShown = 30; useOpen = false; useShowAll = false; }
     if (typeof document === 'undefined') return;
     var sh = document.getElementById('sheet');
     if (sh){ sh.hidden = false; sh.classList.add('open'); }
-    if (mode === 'fav') renderFavSheet();
-    else if (mode === 'cart') renderCartSheet();
-    else renderOilSheet();
+    if (mode === 'fav'){ hideOilSheetChrome(); renderFavSheet(); }
+    else if (mode === 'cart'){ hideOilSheetChrome(); renderCartSheet(); }
+    else renderOilSheet(true);
   }
   function closeSheet(){
     sheetMode = null;
@@ -11373,6 +11578,7 @@
   }
   function renderFavSheet(){
     if (typeof document === 'undefined') return;
+    hideOilSheetChrome();
     var title = document.getElementById('sheetTitle'), body = document.getElementById('sheetBody');
     if (!title || !body) return;
     title.textContent = '⭐ 즐겨찾기 (' + favs.length + ')';
@@ -11434,20 +11640,31 @@
     if (!total) return head + '<div class="sheet-empty">조건에 맞는 제품이 없어요. 이름 일부만 써 보세요. (예: 라벤 · 딥블루 · 평생활력)</div>';
     return head + h;
   }
+  function prodGroupCounts(){
+    var cnt = {}, i;
+    for (i = 0; i < PL_ITEMS.length; i++){
+      var g = prodGroupOfPl(PL_ITEMS[i]);
+      cnt[g] = (cnt[g] || 0) + 1;
+    }
+    cnt.all = PL_ITEMS.length;
+    return cnt;
+  }
   function catPillsHTML(){
+    var cnt = prodGroupCounts();
     var h = '<div class="pl-pills oilpills" role="group" aria-label="제품 분류">';
-    h += '<button type="button" class="pl-pill' + (!oilCat ? ' on' : '') + '" data-oilcat="" aria-pressed="' + (!oilCat ? 'true' : 'false') + '">전체</button>';
+    h += '<button type="button" class="pl-pill' + (!oilCat ? ' on' : '') + '" data-oilcat="" aria-pressed="' + (!oilCat ? 'true' : 'false') + '">전체 ' + cnt.all + '</button>';
     for (var i = 0; i < PROD_GROUPS.length; i++){
       var g = PROD_GROUPS[i], on = (oilCat === g.id);
-      h += '<button type="button" class="pl-pill' + (on ? ' on' : '') + '" data-oilcat="' + esc(g.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(g.label) + '</button>';
+      if (!cnt[g.id]) continue;
+      h += '<button type="button" class="pl-pill' + (on ? ' on' : '') + '" data-oilcat="' + esc(g.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(g.label) + ' ' + cnt[g.id] + '</button>';
     }
     return h + '</div>';
   }
   function myProductsHTML(){
     var keys = myProdKeys();
     if (!keys.length){
-      return '<div class="sheet-empty"><b>아직 보관함이 비어 있어요.</b><br>가진 제품을 체크해 두면 여기에 모여요.<br>아래 <b>전체에서 고르기</b>를 눌러 골라 보세요.</div>' +
-        '<button type="button" class="stab on" style="width:100%;margin-top:10px" data-tab="all">전체에서 고르기 →</button>';
+      return '<div class="sheet-empty"><b>아직 보관함이 비어 있어요.</b><br>가진 제품을 체크해 두면 여기에 모여요.<br>위 <b>제품 고르기</b> 탭에서 골라 보세요.</div>' +
+        '<button type="button" class="stab on" style="width:100%;margin-top:10px" data-tab="all">제품 고르기 →</button>';
     }
     var byG = {}, i;
     for (i = 0; i < keys.length; i++){
@@ -11456,66 +11673,147 @@
       if (!byG[info.g]) byG[info.g] = [];
       byG[info.g].push(info);
     }
-    var h = '<p class="sheet-note">가진 제품을 체크해 둔 목록이에요. 다시 누르면 보관함에서 빠져요.</p>';
+    var h = '<p class="sheet-note">누르면 빠지고 · 오른쪽 <b>›</b> 는 상세 카드</p>';
     for (var gi = 0; gi < PROD_GROUPS.length; gi++){
       var g = PROD_GROUPS[gi], arr = byG[g.id];
       if (!arr || !arr.length) continue;
       h += '<div class="ogroup">' + esc(g.ico + ' ' + g.label) + ' · ' + arr.length + '</div>';
       for (var k = 0; k < arr.length; k++){
-        var pi = arr[k];
-        h += '<button type="button" class="oilrow on" data-myoin="' + esc(pi.k) + '" aria-pressed="true"><span class="ck">✓</span><span class="onm">' + esc(pi.n) + '</span>' + (pi.v ? '<span class="orl">' + esc(pi.v) + '</span>' : '') + '</button>';
+        var pi = arr[k], dk = prodDetailKey(pi.k);
+        var row = '<button type="button" class="oilrow on" data-myoin="' + esc(pi.k) + '" aria-pressed="true"><span class="ck">✓</span><span class="onm">' + esc(pi.n) + '</span>' + (pi.v ? '<span class="orl">' + esc(pi.v) + '</span>' : '') + '</button>';
+        h += dk
+          ? '<div class="oil-line">' + row + '<button type="button" class="oiljump" data-open="' + esc(dk) + '" aria-label="' + esc(pi.n) + ' 상세 카드 열기">›</button></div>'
+          : row;
       }
-    }
-    if (myOilIds().length){
-      h += '<button type="button" class="stab" style="width:100%;margin-top:12px" data-usetoggle="1" aria-expanded="' + (useOpen ? 'true' : 'false') + '">' + (useOpen ? '▾' : '▸') + ' 가진 오일이 쓰인 카드 보기</button>';
-      if (useOpen) h += myOilUseHTML();
     }
     return h;
   }
-  function myOilUseHTML(){
-    var ids = myOilIds();
-    if (!ids.length) return '';
-    var cards = myOilUseCards();
-    var h = '<div class="ogroup">💡 가진 오일이 들어간 카드 · ' + cards.length + '</div>';
-    if (!cards.length){
-      h += '<div class="sheet-empty">아직 가진 오일이 들어간 카드는 없어요. 다른 오일도 추가해 보세요.</div>';
-      return h;
+  /* ── 가진 오일 카드 탭 — 분류 · 검색 · 3줄 요약 ── */
+  var CARD_PAGE = 30;
+  var CARD_CATS = [
+    { id: 'symptom', label: '증상' },
+    { id: 'symphony', label: '심포니' },
+    { id: 'health', label: '건강 레시피' },
+    { id: 'etc', label: '기타' }
+  ];
+  var ETC_CARD_RE = /^(sup-|supplements$|sk-|skin-|home|company-|kids$|pregnant$|pet|safety$|howto$|blendrule$|dilution$|diy-|starter$|storage$|accident$|class$|contact$|ikise$|emotion$|comp-)/;
+  function cardCatOf(e){
+    var id = (e && e.id) || '';
+    if (id.indexOf('soc') === 0) return 'symphony';
+    if (id.indexOf('osm-') === 0) return 'health';
+    if (id.indexOf('bk') === 0) return 'symptom';
+    if (ETC_CARD_RE.test(id)) return 'etc';
+    return 'symptom';
+  }
+  function cardSearchHit(c, qn){
+    if (norm(c.e.t || '').indexOf(qn) >= 0) return true;
+    if (c.e.s && norm(c.e.s).indexOf(qn) >= 0) return true;
+    for (var i = 0; i < c.oils.length; i++){
+      var o = oilById(c.oils[i]);
+      if (!o) continue;
+      if (norm(o.n || '').indexOf(qn) >= 0) return true;
+      if (o.q) for (var j = 0; j < o.q.length; j++){ if (norm(o.q[j]).indexOf(qn) >= 0) return true; }
     }
-    h += '<p class="sheet-note">가진 오일이 쓰인 카드예요. 눌러서 바로 열어 보세요.</p><ul class="flist">';
-    var showN = useShowAll ? cards.length : Math.min(20, cards.length);
+    return false;
+  }
+  function cardFiltered(){
+    var all = myOilUseCards();
+    var qn = norm(cardQuery || '');
+    var out = [];
+    for (var i = 0; i < all.length; i++){
+      var c = all[i];
+      if (cardCat && cardCatOf(c.e) !== cardCat) continue;
+      if (qn && !cardSearchHit(c, qn)) continue;
+      out.push(c);
+    }
+    return out;
+  }
+  function oilNamesPreview(c){
+    var names = [];
+    for (var n = 0; n < c.oils.length && n < 3; n++){
+      var oo = oilById(c.oils[n]);
+      if (oo) names.push('<span class="nw">' + esc(oilShort(oo)) + '</span>');
+    }
+    var more = c.oils.length - names.length;
+    var s = names.join(' · ');
+    if (more > 0) s += '<span class="nw"> 외 ' + more + '개 포함</span>';
+    else if (s) s += ' 포함';
+    return s;
+  }
+  function cardPillsHTML(){
+    var all = myOilUseCards();
+    var cnt = { all: all.length }, i;
+    for (i = 0; i < all.length; i++){
+      var k = cardCatOf(all[i].e);
+      cnt[k] = (cnt[k] || 0) + 1;
+    }
+    var h = '<div class="pl-pills oilpills" role="group" aria-label="카드 분류">';
+    h += '<button type="button" class="pl-pill' + (!cardCat ? ' on' : '') + '" data-cardcat="" aria-pressed="' + (!cardCat ? 'true' : 'false') + '">전체 ' + cnt.all + '</button>';
+    for (i = 0; i < CARD_CATS.length; i++){
+      var c = CARD_CATS[i], num = cnt[c.id] || 0;
+      if (!num) continue;
+      h += '<button type="button" class="pl-pill' + (cardCat === c.id ? ' on' : '') + '" data-cardcat="' + esc(c.id) + '" aria-pressed="' + (cardCat === c.id ? 'true' : 'false') + '">' + esc(c.label) + ' ' + num + '</button>';
+    }
+    return h + '</div>';
+  }
+  function cardListHTML(){
+    var qs = String(cardQuery || '').trim();
+    if (!myOilIds().length){
+      return '<div class="sheet-empty"><b>가진 오일이 아직 없어요.</b><br><b>제품 고르기</b> 탭에서 가진 오일을 체크해 보세요.</div>';
+    }
+    var cards = cardFiltered();
+    var head = qs ? ('<div class="qlab">🔍 ‘' + esc(qs) + '’ 검색 결과 ' + cards.length + '개</div>') : '';
+    if (!cards.length){
+      return head + '<div class="sheet-empty">조건에 맞는 카드가 없어요.<br>다른 분류나 다른 낱말로 찾아보세요.</div>';
+    }
+    var showN = Math.min(cardShown, cards.length);
+    var h = head + '<ul class="flist cardlist">';
     for (var k = 0; k < showN; k++){
-      var c = cards[k], names = [];
-      for (var n = 0; n < c.oils.length; n++){
-        var oo = oilById(c.oils[n]);
-        if (oo) names.push(oilShort(oo));
-      }
-      h += '<li data-open="kb:' + esc(c.e.id) + '"><button type="button" class="fopen" data-open="kb:' + esc(c.e.id) + '"><span class="fi">' + esc(c.e.ico || '🌿') + '</span><span class="ft"><b>' + esc(c.e.t) + '</b><small>' + esc(names.join(' · ')) + ' 포함</small></span></button><span class="fgo">›</span></li>';
+      var c = cards[k];
+      h += '<li data-open="kb:' + esc(c.e.id) + '"><button type="button" class="fopen" data-open="kb:' + esc(c.e.id) + '"><span class="fi">' + esc(c.e.ico || '🌿') + '</span><span class="ft"><b>' + esc(c.e.t) + '</b><small class="oilnames">' + oilNamesPreview(c) + '</small></span></button><span class="fgo">›</span></li>';
     }
     h += '</ul>';
     if (cards.length > showN){
-      h += '<button type="button" class="stab" style="width:100%;margin-top:10px" data-tabuse="all">남은 카드 더 보기 (' + (cards.length - showN) + '개)</button>';
+      h += '<button type="button" class="stab" style="width:100%;margin-top:10px" data-cardmore="1">더 보기 · 남은 ' + (cards.length - showN) + '개</button>';
     }
     return h;
   }
-  function renderOilSheet(){
+  function myOilUseHTML(){ return cardListHTML(); }
+  function tabsHTML(){
+    var n = myProdKeys().length;
+    var m = myOilUseCards().length;
+    return '<button type="button" class="mstab' + (sheetTab === 'mine' ? ' on' : '') + '" data-tab="mine" aria-pressed="' + (sheetTab === 'mine' ? 'true' : 'false') + '">내 제품 (' + n + ')</button>' +
+      '<button type="button" class="mstab' + (sheetTab === 'all' ? ' on' : '') + '" data-tab="all" aria-pressed="' + (sheetTab === 'all' ? 'true' : 'false') + '">제품 고르기</button>' +
+      '<button type="button" class="mstab' + (sheetTab === 'cards' ? ' on' : '') + '" data-tab="cards" aria-pressed="' + (sheetTab === 'cards' ? 'true' : 'false') + '">가진 오일 카드 (' + m + ')</button>';
+  }
+  function ctrlHTML(){
+    if (sheetTab === 'all'){
+      return catPillsHTML() +
+        '<div class="oilfind"><span class="f-ico" aria-hidden="true">🔍</span><input id="oilSearch" type="text" inputmode="search" autocomplete="off" placeholder="" value="' + esc(oilQuery) + '" aria-label="제품 검색"></div>';
+    }
+    if (sheetTab === 'cards'){
+      return cardPillsHTML() +
+        '<div class="oilfind"><span class="f-ico" aria-hidden="true">🔍</span><input id="cardSearch" type="text" inputmode="search" autocomplete="off" placeholder="" value="' + esc(cardQuery) + '" aria-label="가진 오일 카드 검색"></div>';
+    }
+    return '';
+  }
+  function bodyHTML(){
+    if (sheetTab === 'mine') return myProductsHTML();
+    if (sheetTab === 'all') return '<div id="oilList">' + oilListHTML() + '</div>';
+    return '<div id="oilList">' + cardListHTML() + '</div>';
+  }
+  function renderOilSheet(resetScroll){
     if (typeof document === 'undefined') return;
     var title = document.getElementById('sheetTitle'), body = document.getElementById('sheetBody');
     if (!title || !body) return;
     var n = myProdKeys().length;
     title.textContent = '🧴 내 제품 보관함 (' + n + ')';
-    var h = '<div class="stabs">' +
-      '<button type="button" class="stab' + (sheetTab === 'mine' ? ' on' : '') + '" data-tab="mine">내가 가진 제품 (' + n + ')</button>' +
-      '<button type="button" class="stab' + (sheetTab === 'all' ? ' on' : '') + '" data-tab="all">전체에서 고르기</button>' +
-      '</div>';
-    if (sheetTab === 'mine'){
-      h += myProductsHTML();
-    } else {
-      h += '<p class="sheet-note">가진 제품을 체크하면 <b>내가 가진 제품</b> 탭에 모여요.</p>';
-      h += '<div class="oilfind"><input id="oilSearch" type="text" inputmode="search" autocomplete="off" placeholder="" value="' + esc(oilQuery) + '" aria-label="제품 검색"></div>';
-      h += catPillsHTML();
-      h += '<div id="oilList">' + oilListHTML() + '</div>';
-    }
-    body.innerHTML = h;
+    var tb = document.getElementById('sheetTabs'), cb = document.getElementById('sheetCtrl');
+    if (tb){ tb.hidden = false; tb.innerHTML = tabsHTML(); }
+    var ctl = ctrlHTML();
+    if (cb){ cb.innerHTML = ctl; cb.hidden = !ctl; }
+    body.innerHTML = bodyHTML();
+    if (resetScroll) body.scrollTop = 0;
   }
   /* ↺ 처음: 대화·대기 중 응답을 비우고 첫 인사 카드로 되돌린다 */
   function clearLog(){
@@ -11631,18 +11929,23 @@
   }
   function onSheetClick(ev){
     var el = ev && ev.target;
-    var body = (typeof document !== 'undefined') ? document.getElementById('sheetBody') : null;
-    while (el && el !== body && el.getAttribute){
+    var root = (typeof document !== 'undefined') ? (document.getElementById('sheetPanel') || document.getElementById('sheetBody')) : null;
+    while (el && el !== root && el.getAttribute){
       var mode = el.getAttribute('data-sheet-mode');
       if (mode){ openSheet(mode); return; }
       var tab = el.getAttribute('data-tab');
-      if (tab){ sheetTab = tab; useShowAll = false; renderOilSheet(); var sbt = document.getElementById('sheetBody'); if (sbt) sbt.scrollTop = 0; return; }
-      var tabuse = el.getAttribute('data-tabuse');
-      if (tabuse){ useShowAll = true; renderOilSheet(); return; }
+      if (tab){ sheetTab = tab; useShowAll = false; useOpen = false; cardShown = CARD_PAGE; renderOilSheet(true); return; }
       var oc = el.getAttribute('data-oilcat');
-      if (oc !== null){ oilCat = oc; renderOilSheet(); return; }
-      var utg = el.getAttribute('data-usetoggle');
-      if (utg){ useOpen = !useOpen; var sbu = document.getElementById('sheetBody'); var stu = sbu ? sbu.scrollTop : 0; renderOilSheet(); if (sbu) sbu.scrollTop = stu; return; }
+      if (oc !== null){ oilCat = oc; renderOilSheet(true); return; }
+      var cc = el.getAttribute('data-cardcat');
+      if (cc !== null){ cardCat = cc; cardShown = CARD_PAGE; renderOilSheet(true); return; }
+      var cm = el.getAttribute('data-cardmore');
+      if (cm){
+        cardShown += CARD_PAGE;
+        var moreList = document.getElementById('oilList');
+        if (moreList) moreList.innerHTML = cardListHTML();
+        return;
+      }
       var my = el.getAttribute('data-myoin');
       if (my){ toggleMyOil(my); return; }
       var unf = el.getAttribute('data-unfav');
@@ -11670,10 +11973,18 @@
   }
   function onSheetInput(ev){
     var t = ev && ev.target;
-    if (t && t.id === 'oilSearch'){
+    if (!t) return;
+    if (t.id === 'oilSearch'){
       oilQuery = t.value || '';
       var list = document.getElementById('oilList');
       if (list) list.innerHTML = oilListHTML();
+      /* 검색어가 있으면 전체 제품에서 찾으므로 알약 표시도 전체로 맞춘다 */
+      syncPillActive('data-oilcat', oilQuery ? '' : oilCat);
+    } else if (t.id === 'cardSearch'){
+      cardQuery = t.value || '';
+      cardShown = CARD_PAGE;
+      var list2 = document.getElementById('oilList');
+      if (list2) list2.innerHTML = cardListHTML();
     }
   }
   function hideSug(){
@@ -11727,7 +12038,7 @@
     if (cbi) cbi.addEventListener('change', function(){ plSetIpc(this.checked); });
     var sc = document.getElementById('sheetClose');
     if (sc) sc.addEventListener('click', closeSheet);
-    var sb = document.getElementById('sheetBody');
+    var sb = document.getElementById('sheetPanel') || document.getElementById('sheetBody');
     if (sb){ sb.addEventListener('click', onSheetClick); sb.addEventListener('input', onSheetInput); }
     var rb = document.getElementById('resetBtn');
     if (rb) rb.addEventListener('click', resetChat);
@@ -11957,6 +12268,14 @@
           '<span class="mt-i">💼</span>' +
           '<span class="mt-t">보상 플랜</span>' +
           '<span class="mt-s">4대 보너스 · 직급 · 2026.7 변경</span>' +
+        '</button>' +
+        '<button type="button" class="menu-tile wide" data-biz-open="1">' +
+          '<span class="mt-i">💼</span>' +
+          '<span class="mt-box">' +
+            '<span class="mt-t">비즈니스</span>' +
+            '<span class="mt-s">산하 1대 트리 · 내 명단관리 · 연락 알람</span>' +
+          '</span>' +
+          '<span class="mt-g" aria-hidden="true">›</span>' +
         '</button>' +
       '</div>';
   }
@@ -12254,6 +12573,16 @@
 
   function blockHTML(b){
     if (b.v === 'bl'){
+      if (b.oillinks){
+        return '<div class="sec"><div class="lab">' + esc(b.l || '🌿 블렌드') + '</div><ul class="bl oillinks">' +
+          b.a.map(function(x){
+            var oid = oilIdByName(x[0]);
+            var nHTML = oid
+              ? '<button type="button" class="nm oil-link" data-openkey="oil:' + esc(oid) + '" data-openlabel="' + esc(x[0]) + '" aria-label="' + esc(x[0]) + ' 상세 카드 열기">' + esc(x[0]) + '</button>'
+              : '<span class="nm">' + esc(x[0]) + '</span>';
+            return '<li>' + nHTML + '<span class="dr">' + esc(x[1]) + '</span></li>';
+          }).join('') + '</ul></div>';
+      }
       return '<div class="sec"><div class="lab">' + esc(b.l || '🌿 블렌드') + '</div><ul class="bl">' +
         b.a.map(function(x){
           return '<li><span class="nm">' + esc(x[0]) + '</span><span class="dr">' + esc(x[1]) + '</span></li>';
@@ -12276,8 +12605,17 @@
     }
     if (b.v === 'sup'){
       return '<div class="sec sup"><div class="lab">' + esc(b.l || '💊 함께 챙기는 건강기능식품') + '</div>' +
-        '<ul class="bl">' + (b.a || []).map(function(x){
-          return '<li><span class="nm">' + esc(x[0]) + '</span><span class="dr">' + esc(x[1]) + '</span></li>';
+        '<ul class="bl' + (b.dose ? ' supdose' : '') + '">' + (b.a || []).map(function(x){
+          var nmHTML;
+          if (b.dose){
+            var sk = supKeyByName(x[0]);
+            nmHTML = sk
+              ? '<button type="button" class="nm sup-link" data-openkey="' + esc(sk) + '" data-openlabel="' + esc(x[0]) + '" aria-label="' + esc(x[0]) + ' 상세 카드 열기">' + esc(x[0]) + '</button>'
+              : '<span class="nm">' + esc(x[0]) + '</span>';
+          } else {
+            nmHTML = '<span class="nm">' + esc(x[0]) + '</span>';
+          }
+          return '<li>' + nmHTML + '<span class="dr">' + esc(x[1]) + '</span></li>';
         }).join('') + '</ul>' +
         (b.n ? '<p class="supnote">' + esc(b.n) + '</p>' : '') + '</div>';
     }
@@ -15476,6 +15814,57 @@
 
 
   /* ══════════════════════════════════════════════════════════
+     1-D-b. 💊 건강기능식품 한눈에(supplements) 카드 정리 (2026-12-26)
+     - 제품별 상세 보기 버튼 목록(14종 + 15종)과 하루 영양제 루틴을 카드 맨 위로.
+     - 상황별(sup) 목록의 제품 이름을 누르면 그 제품 상세 카드(kb:sup-...)가 바로 열림.
+     - 섭취량 배지(1일 1회 1캡슐 등)는 이름 아래 줄에 한 가지 모양으로 정렬(dose:1).
+     ══════════════════════════════════════════════════════════ */
+  var SUP_NAME_ALIAS = { 'LLV 팩': 'kb:sup-llv', '평생활력 LLV 팩': 'kb:sup-llv' };
+  var __supKeyByName = null;
+  function supNormName(s){ return String(s || '').replace(/\s+/g, '').toLowerCase(); }
+  function supKeyByName(name){
+    var raw = String(name || '').trim();
+    if (!raw) return '';
+    var base = raw.replace(/^도테라\s+/, '').replace(/\s*\([^()]*\)\s*$/, '').trim();
+    if (SUP_NAME_ALIAS[base]) return SUP_NAME_ALIAS[base];
+    if (SUP_NAME_ALIAS[raw]) return SUP_NAME_ALIAS[raw];
+    if (!__supKeyByName){
+      __supKeyByName = {};
+      var sc = null;
+      for (var i = 0; i < KB.length; i++){ if (KB[i].id === 'supplements'){ sc = KB[i]; break; } }
+      if (sc){
+        for (var bi = 0; bi < (sc.b || []).length; bi++){
+          var b = sc.b[bi];
+          if (b.v !== 'socgrid') continue;
+          for (var ai = 0; ai < (b.a || []).length; ai++){
+            var x = b.a[ai];
+            if (!x[4]) continue;
+            __supKeyByName[supNormName(x[0])] = x[4];
+            if (x[1]) __supKeyByName[supNormName(x[1])] = x[4];
+          }
+        }
+      }
+    }
+    return __supKeyByName[supNormName(base)] || '';
+  }
+  (function(){
+    var card = null;
+    for (var i = 0; i < KB.length; i++){ if (KB[i].id === 'supplements'){ card = KB[i]; break; } }
+    if (!card || !card.b) return;
+    var top = [], mid = [], safety = [];
+    for (var k = 0; k < card.b.length; k++){
+      var b = card.b[k];
+      if (b.v === 'socgrid' || b.v === 'chipsflat') top.push(b);
+      else if (b.v === 'wn') safety.push(b);
+      else {
+        if (b.v === 'sup') b.dose = 1;
+        mid.push(b);
+      }
+    }
+    card.b = top.concat(mid, safety);
+  })();
+
+  /* ══════════════════════════════════════════════════════════
      1-E. 에센셜 오일 전수 대조 추가 라인업 (2026-12-16)
      - 도테라 코리아 공식 라인업(싱글·블렌드·터치·키즈·캐리어) + 아로마천사몰
      - 빠져 있던 42종을 카드로 더하고, 방향 전용 12종·전체 목록 카드를 붙입니다.
@@ -15540,10 +15929,20 @@
   })();
 
   (function(){
-    var CARDS = [{"id":"diffuser-oils","ico":"🏠","t":"방향 오일 12종 · 디퓨저 전용 라인","s":"피부에 바르지 않는 공간 향 오일 · 2026 도테라 코리아","q":["방향 오일","방향제 오일","디퓨저 전용","라벤더 피스","오렌지 해피","레몬 디톡스","좋은 꿈 세레니티","스피어민트 프레시","에어 리페어","온가드 프로텍트","테라쉴드 아웃도어","페퍼민트 쿨링","편한 숨 브래스","포레스트 배싱","맑은 숲 유칼립투스","방향 오일 라인"],"p":2,"b":[{"v":"tx","l":"🧭 어떤 라인","t":"방향 오일은 도테라 코리아가 디퓨저용으로 따로 만든 공간 향 라인입니다. 성분은 도테라 에센셜 오일과 똑같이 순수 천연 오일이고, 용도가 방향용으로 등록된 제품입니다(페퍼민트 ↔ 페퍼민트 쿨링처럼). 15mL 스프레이형이라 물 없이 화이트 에어 디퓨저에 그대로 끼워 쓰고, 피부 도포·섭취용은 아닙니다."},{"v":"bl","l":"🌸 플로럴 · 시트러스","a":[["라벤더 피스","편안한 휴식 · 침실"],["좋은 꿈 세레니티","잠자리 · 저녁"],["오렌지 해피","기분 전환 · 거실"],["레몬 디톡스","주방 · 상쾌"],["스피어민트 프레시","상쾌 · 집중"]]},{"v":"bl","l":"🌲 우디 · 프로텍트","a":[["맑은 숲 유칼립투스","공기 · 환기"],["포레스트 배싱","산림욕 · 차분"],["온가드 프로텍트","환절기 · 현관"],["테라쉴드 아웃도어","야외 · 베란다"],["페퍼민트 쿨링","여름 · 상쾌"],["편한 숨 브래스","호흡 · 겨울"],["에어 리페어","냄새 정리 · 주방"]]},{"v":"tx","l":"🌿 쓰는 법","t":"디퓨저에 그대로 끼우고, 두 종류를 섞어 나만의 향을 만들어도 좋아요(라벤더 피스 + 오렌지 해피 등). "}],"f":[["🌫 실내 공기 카드","실내 공기"],["🌿 오일 전체 목록","오일 전체 목록"]]},{"id":"oillist","ico":"📖","t":"도테라 오일 전체 목록 · 95종","s":"싱글 45 · 블렌드 30 · 터치 12 · 키즈 6 · 캐리어 2","q":["오일 전체 목록","오일 목록","전체 오일","오일 종류","오일 몇 개","오일 도감","전체 제품","라인업"],"p":3,"b":[{"v":"chips","l":"🔤 초성으로 찾기 (ㄱ~ㅎ)","a":[["ㄱ","오일 ㄱ"],["ㄴ","오일 ㄴ"],["ㄷ","오일 ㄷ"],["ㄹ","오일 ㄹ"],["ㅁ","오일 ㅁ"],["ㅂ","오일 ㅂ"],["ㅅ","오일 ㅅ"],["ㅇ","오일 ㅇ"],["ㅈ","오일 ㅈ"],["ㅊ","오일 ㅊ"],["ㅋ","오일 ㅋ"],["ㅌ","오일 ㅌ"],["ㅍ","오일 ㅍ"],["ㅎ","오일 ㅎ"]]},{"v":"bl","l":"🌿 싱글 45","a":[["라벤더","잠·진정"],["페퍼민트","집중·상쾌"],["레몬","아침·정리"],["티트리","청결·두피"],["프랑킨센스","피부·호흡"],["와일드 오렌지","기분 전환·디퓨징"],["코파이바","진정·마무리"],["유칼립투스","호흡·상쾌"],["로즈마리","맑음·두피"],["진저","따뜻함·소화"],["미르","피부 진정·구강"],["로즈제라늄","밸런스·피부"],["일랑일랑","마음 녹임"],["마조람","이완·근육"],["시더우드","안정·피부"],["사이프레스","다리·순환"],["주니퍼 베리","정화·붓기"],["레몬그라스","상쾌·힘줄"],["로만 캐모마일","순한 진정"],["베르가못","기분 전환"],["바질","긴장 이완·집중"],["타임","강한 보습·계절"],["윈터그린","시원함·근육"],["헬리크리섬","진정·피부"],["아버비테","뿌리내림·상쾌"],["파촐리","깊은 안정·피부"],["라임","상쾌함"],["블랙페퍼","따뜻함·소화"],["시베리안 퍼","안정·균형"],["하와이안 샌달우드","차분함·명상"],["그린만다린","기분 전환·밝음"],["레몬 유칼립투스","상쾌·호흡"],["멜리사","진정·마음"],["자몽","기분 전환·정리"],["오레가노","강한 정화·계절"],["베티버","뿌리내림·잠"],["스피어민트","순한 민트·구강"],["클로브","따뜻한 정화"],["히노키","차분·목욕"],["시나몬 바크","따뜻함·향신"],["투메릭","관절·활력"],["로즈 페탈","장미·마음"],["마다가스카르 바닐라","달콤·마무리"],["블랙 스프루스","안정·뿌리"],["버치","시원함·관절"]]},{"v":"bl","l":"🍃 블렌드 30","a":[["이지에어","코·공기"],["온가드","환절기·외출"],["딥블루","근육·어깨"],["다이제스트젠","식후·배"],["밸런스","저녁·균형"],["세레니티","잠자리"],["클래리캄","여성 밸런스"],["어댑티브","긴장 이완"],["시트러스블리스","기분 전환·활력"],["포기브","용서·내려놓기"],["치어","기분 전환·행복"],["모티베이트","의욕·자신감"],["패션","열정·설렘"],["엘리베이트 에센스","기분 상승"],["피스 필","평온·안정"],["얼라인","균형·내면 정리"],["퓨리파이","정화·상쾌"],["아로마터치","마사지·이완"],["메타파워","활력·대사 루틴"],["인튠","집중·공부"],["젠도크린","정리·균형"],["콘솔","위로·상실"],["어센드","기운·자신감"],["테라쉴드","야외·벌레"],["클리어리파이","맑은 느낌·집중"],["살루벨","피부·탄력"],["야로우 폼","피부·활력"],["앵커","중심·안정"],["패스트탠스","긴장·머리"],["수퍼민트","강한 민트·상쾌"]]},{"v":"bl","l":"💧 터치 12 · 이미 희석된 10mL","a":[["라벤더 터치","잠·진정"],["페퍼민트 터치","상쾌·집중"],["티트리 터치","청결·국소"],["프랑킨센스 터치","피부·진정"],["온가드 터치","환절기·외출"],["오레가노 터치","강한 정화"],["이지에어 터치","코·공기"],["다이제스트젠 터치","식후·배"],["네롤리 터치","마음·피부"],["로즈 터치","장미·여성"],["자스민 터치","꽃·기분"],["헬리크리섬 터치","피부·진정"]]},{"v":"bl","l":"🧒 키즈 6","a":[["씽커","아이 집중"],["브레이브","아이 용기"],["스트롱거","아이 보호"],["카머","아이 진정"],["레스큐어","아이 회복"],["스테디","아이 중심"]]},{"v":"bl","l":"🥥 캐리어 2","a":[["프랙셔네이티드 코코넛 오일","희석 기본"],["카멜리아 씨드 오일","가벼운 캐리어"]]},{"v":"tx","l":"🔍 찾는 법","t":"이름을 그대로 입력하면 바로 카드가 열려요. \"라벤더 터치\", \"오레가노\"처럼 쓰시면 되고, 위 초성 버튼으로 ㄱ·ㄴ 순으로도 찾아볼 수 있어요."}],"f":[["📞 제품 문의","제품 문의"],["🏠 방향 오일 12종","방향 오일"]]},{"id":"peppermint-cooling","ico":"🌬","t":"페퍼민트 쿨링 · 방향용 페퍼민트","s":"페퍼민트 100% · 방향제(실내 공간·섬유·자동차용) · 15mL","q":["페퍼민트 쿨링","페퍼민트쿨링","페퍼민트 쿨링 오일","peppermint cooling"],"p":2,"b":[{"v":"tx","l":"🌿 어떤 제품","t":"페퍼민트 쿨링은 페퍼민트와 성분이 같습니다. 둘 다 페퍼민트 100% 오일입니다. 다만 페퍼민트 쿨링은 방향용(방향제)으로 등록된 제품이라, 실내 공간·섬유·자동차에 뿌리거나 디퓨저에 넣어 향만 맡습니다."},{"v":"bl","l":"📋 제품 정보","a":[["전성분","페퍼민트 100%"],["용도","방향제 — 실내 공간·섬유·자동차용"],["용량","15mL"],["제품번호","60226593"],["안전기준적합확인 신고번호","CB22-12-0257"]]},{"v":"tx","l":"🌬 어떻게 쓰나","t":"디퓨저에 넣어 향을 즐기거나 실내 공간·섬유·자동차에 뿌립니다. 향을 즐길 때는 페퍼민트 쿨링을 편하게 오래 틀어도 좋습니다."},{"v":"wn","l":"안전","t":"피부에 바르거나 먹지 않습니다. 피부에 바르거나 먹을 때는 일반 페퍼민트 오일을 쓰세요."}],"f":[["🌿 페퍼민트 오일","페퍼민트"],["🏠 방향 오일 12종","방향 오일"]]}];
+    var CARDS = [{"id":"diffuser-oils","ico":"🏠","t":"방향 오일 12종 · 디퓨저 전용 라인","s":"피부에 바르지 않는 공간 향 오일 · 2026 도테라 코리아","q":["방향 오일","방향제 오일","디퓨저 전용","라벤더 피스","오렌지 해피","레몬 디톡스","좋은 꿈 세레니티","스피어민트 프레시","에어 리페어","온가드 프로텍트","테라쉴드 아웃도어","페퍼민트 쿨링","편한 숨 브래스","포레스트 배싱","맑은 숲 유칼립투스","방향 오일 라인"],"p":2,"b":[{"v":"tx","l":"🧭 어떤 라인","t":"방향 오일은 도테라 코리아가 디퓨저용으로 따로 만든 공간 향 라인입니다. 성분은 도테라 에센셜 오일과 똑같이 순수 천연 오일이고, 용도가 방향용으로 등록된 제품입니다(페퍼민트 ↔ 페퍼민트 쿨링처럼). 15mL 스프레이형이라 물 없이 화이트 에어 디퓨저에 그대로 끼워 쓰고, 피부 도포·섭취용은 아닙니다."},{"v":"bl","l":"🌸 플로럴 · 시트러스","a":[["라벤더 피스","편안한 휴식 · 침실"],["좋은 꿈 세레니티","잠자리 · 저녁"],["오렌지 해피","기분 전환 · 거실"],["레몬 디톡스","주방 · 상쾌"],["스피어민트 프레시","상쾌 · 집중"]]},{"v":"bl","l":"🌲 우디 · 프로텍트","a":[["맑은 숲 유칼립투스","공기 · 환기"],["포레스트 배싱","산림욕 · 차분"],["온가드 프로텍트","환절기 · 현관"],["테라쉴드 아웃도어","야외 · 베란다"],["페퍼민트 쿨링","여름 · 상쾌"],["편한 숨 브래스","호흡 · 겨울"],["에어 리페어","냄새 정리 · 주방"]]},{"v":"tx","l":"🌿 쓰는 법","t":"디퓨저에 그대로 끼우고, 두 종류를 섞어 나만의 향을 만들어도 좋아요(라벤더 피스 + 오렌지 해피 등). "}],"f":[["🌫 실내 공기 카드","실내 공기"],["🌿 오일 전체 목록","오일 전체 목록"]]},{"id":"oillist","ico":"📖","t":"도테라 오일 전체 목록 · 95종","s":"싱글 45 · 블렌드 30 · 터치 12 · 키즈 6 · 캐리어 2","q":["오일 전체 목록","오일 목록","전체 오일","오일 종류","오일 몇 개","오일 도감","전체 제품","라인업"],"p":3,"b":[{"v":"chips","l":"🔤 초성으로 찾기 (ㄱ~ㅎ)","a":[["ㄱ","오일 ㄱ"],["ㄴ","오일 ㄴ"],["ㄷ","오일 ㄷ"],["ㄹ","오일 ㄹ"],["ㅁ","오일 ㅁ"],["ㅂ","오일 ㅂ"],["ㅅ","오일 ㅅ"],["ㅇ","오일 ㅇ"],["ㅈ","오일 ㅈ"],["ㅊ","오일 ㅊ"],["ㅋ","오일 ㅋ"],["ㅌ","오일 ㅌ"],["ㅍ","오일 ㅍ"],["ㅎ","오일 ㅎ"]]},{"v":"bl","l":"🌿 싱글 45","a":[["라벤더","잠·진정"],["페퍼민트","집중·상쾌"],["레몬","아침·정리"],["티트리","청결·두피"],["프랑킨센스","피부·호흡"],["와일드 오렌지","기분 전환·디퓨징"],["코파이바","진정·마무리"],["유칼립투스","호흡·상쾌"],["로즈마리","맑음·두피"],["진저","따뜻함·소화"],["미르","피부 진정·구강"],["로즈제라늄","밸런스·피부"],["일랑일랑","마음 녹임"],["마조람","이완·근육"],["시더우드","안정·피부"],["사이프레스","다리·순환"],["주니퍼 베리","정화·붓기"],["레몬그라스","상쾌·힘줄"],["로만 캐모마일","순한 진정"],["베르가못","기분 전환"],["바질","긴장 이완·집중"],["타임","강한 보습·계절"],["윈터그린","시원함·근육"],["헬리크리섬","진정·피부"],["아버비테","뿌리내림·상쾌"],["파촐리","깊은 안정·피부"],["라임","상쾌함"],["블랙페퍼","따뜻함·소화"],["시베리안 퍼","안정·균형"],["하와이안 샌달우드","차분함·명상"],["그린만다린","기분 전환·밝음"],["레몬 유칼립투스","상쾌·호흡"],["멜리사","진정·마음"],["자몽","기분 전환·정리"],["오레가노","강한 정화·계절"],["베티버","뿌리내림·잠"],["스피어민트","순한 민트·구강"],["클로브","따뜻한 정화"],["히노키","차분·목욕"],["시나몬 바크","따뜻함·향신"],["투메릭","관절·활력"],["로즈 페탈","장미·마음"],["마다가스카르 바닐라","달콤·마무리"],["블랙 스프루스","안정·뿌리"],["버치","시원함·관절"]]},{"v":"bl","l":"🍃 블렌드 30","a":[["이지에어","코·공기"],["온가드","환절기·외출"],["딥블루","근육·어깨"],["다이제스트젠","식후·배"],["밸런스","저녁·균형"],["세레니티","잠자리"],["클래리캄","여성 밸런스"],["어댑티브","긴장 이완"],["시트러스블리스","기분 전환·활력"],["포기브","용서·내려놓기"],["치어","기분 전환·행복"],["모티베이트","의욕·자신감"],["패션","열정·설렘"],["엘리베이트 에센스","기분 상승"],["피스 필","평온·안정"],["얼라인","균형·내면 정리"],["퓨리파이","정화·상쾌"],["아로마터치","마사지·이완"],["메타파워","활력·대사 루틴"],["인튠","집중·공부"],["젠도크린","정리·균형"],["콘솔","위로·상실"],["어센드","기운·자신감"],["테라쉴드","야외·벌레"],["클리어리파이","맑은 느낌·집중"],["살루벨","피부·탄력"],["야로우 폼","피부·활력"],["앵커","중심·안정"],["패스트탠스","긴장·머리"],["수퍼민트","강한 민트·상쾌"]]},{"v":"bl","l":"💧 터치 12 · 이미 희석된 10mL","a":[["라벤더 터치","잠·진정"],["페퍼민트 터치","상쾌·집중"],["티트리 터치","청결·국소"],["프랑킨센스 터치","피부·진정"],["온가드 터치","환절기·외출"],["오레가노 터치","강한 정화"],["이지에어 터치","코·공기"],["다이제스트젠 터치","식후·배"],["네롤리 터치","마음·피부"],["로즈 터치","장미·여성"],["자스민 터치","꽃·기분"],["헬리크리섬 터치","피부·진정"]]},{"v":"bl","l":"🧒 키즈 6","a":[["씽커","아이 집중"],["브레이브","아이 용기"],["스트롱거","아이 보호"],["카머","아이 진정"],["레스큐어","아이 회복"],["스테디","아이 중심"]]},{"v":"bl","l":"🥥 캐리어 2","a":[["프랙셔네이티드 코코넛 오일","희석 기본"],["카멜리아 씨드 오일","가벼운 캐리어"]]},{"v":"tx","l":"🔍 찾는 법","t":"목록에서 오일 이름을 누르면 바로 카드가 열려요. 이름을 그대로 입력해도 되고(\"라벤더 터치\", \"오레가노\"), 위 초성 버튼으로 ㄱ·ㄴ 순으로도 찾아볼 수 있어요."}],"f":[["📞 제품 문의","제품 문의"],["🏠 방향 오일 12종","방향 오일"]]},{"id":"peppermint-cooling","ico":"🌬","t":"페퍼민트 쿨링 · 방향용 페퍼민트","s":"페퍼민트 100% · 방향제(실내 공간·섬유·자동차용) · 15mL","q":["페퍼민트 쿨링","페퍼민트쿨링","페퍼민트 쿨링 오일","peppermint cooling"],"p":2,"b":[{"v":"tx","l":"🌿 어떤 제품","t":"페퍼민트 쿨링은 페퍼민트와 성분이 같습니다. 둘 다 페퍼민트 100% 오일입니다. 다만 페퍼민트 쿨링은 방향용(방향제)으로 등록된 제품이라, 실내 공간·섬유·자동차에 뿌리거나 디퓨저에 넣어 향만 맡습니다."},{"v":"bl","l":"📋 제품 정보","a":[["전성분","페퍼민트 100%"],["용도","방향제 — 실내 공간·섬유·자동차용"],["용량","15mL"],["제품번호","60226593"],["안전기준적합확인 신고번호","CB22-12-0257"]]},{"v":"tx","l":"🌬 어떻게 쓰나","t":"디퓨저에 넣어 향을 즐기거나 실내 공간·섬유·자동차에 뿌립니다. 향을 즐길 때는 페퍼민트 쿨링을 편하게 오래 틀어도 좋습니다."},{"v":"wn","l":"안전","t":"피부에 바르거나 먹지 않습니다. 피부에 바르거나 먹을 때는 일반 페퍼민트 오일을 쓰세요."}],"f":[["🌿 페퍼민트 오일","페퍼민트"],["🏠 방향 오일 12종","방향 오일"]]}];
     var TOPIC = [["🌿 싱글 · 45",[["라벤더","라벤더"],["페퍼민트","페퍼민트"],["레몬","레몬"],["티트리","티트리"],["프랑킨센스","프랑킨센스"],["와일드 오렌지","와일드 오렌지"],["코파이바","코파이바"],["유칼립투스","유칼립투스"],["로즈마리","로즈마리"],["진저","진저"],["미르","미르"],["로즈제라늄","로즈제라늄"],["일랑일랑","일랑일랑"],["마조람","마조람"],["시더우드","시더우드"],["사이프레스","사이프레스"],["주니퍼 베리","주니퍼 베리"],["레몬그라스","레몬그라스"],["로만 캐모마일","로만 캐모마일"],["베르가못","베르가못"],["바질","바질"],["타임","타임"],["윈터그린","윈터그린"],["헬리크리섬","헬리크리섬"],["아버비테","아버비테"],["파촐리","파촐리"],["라임","라임"],["블랙페퍼","블랙페퍼"],["시베리안 퍼","시베리안 퍼"],["하와이안 샌달우드","하와이안 샌달우드"],["그린만다린","그린만다린"],["레몬 유칼립투스","레몬 유칼립투스"],["멜리사","멜리사"],["자몽","자몽"],["오레가노","오레가노"],["베티버","베티버"],["스피어민트","스피어민트"],["클로브","클로브"],["히노키","히노키"],["시나몬 바크","시나몬 바크"],["투메릭","투메릭"],["로즈 페탈","로즈 페탈"],["마다가스카르 바닐라","마다가스카르 바닐라"],["블랙 스프루스","블랙 스프루스"],["버치","버치"]]],["🍃 블렌드 · 30",[["이지에어","이지에어"],["온가드","온가드"],["딥블루","딥블루"],["다이제스트젠","다이제스트젠"],["밸런스","밸런스"],["세레니티","세레니티"],["클래리캄","클래리캄"],["어댑티브","어댑티브"],["시트러스블리스","시트러스블리스"],["포기브","포기브"],["치어","치어"],["모티베이트","모티베이트"],["패션","패션"],["엘리베이트 에센스","엘리베이트 에센스"],["피스 필","피스 필"],["얼라인","얼라인"],["퓨리파이","퓨리파이"],["아로마터치","아로마터치"],["메타파워","메타파워"],["인튠","인튠"],["젠도크린","젠도크린"],["콘솔","콘솔"],["어센드","어센드"],["테라쉴드","테라쉴드"],["클리어리파이","클리어리파이"],["살루벨","살루벨"],["야로우 폼","야로우 폼"],["앵커","앵커"],["패스트탠스","패스트탠스"],["수퍼민트","수퍼민트"]]],["💧 터치 · 12",[["라벤더 터치","라벤더 터치"],["페퍼민트 터치","페퍼민트 터치"],["티트리 터치","티트리 터치"],["프랑킨센스 터치","프랑킨센스 터치"],["온가드 터치","온가드 터치"],["오레가노 터치","오레가노 터치"],["이지에어 터치","이지에어 터치"],["다이제스트젠 터치","다이제스트젠 터치"],["네롤리 터치","네롤리 터치"],["로즈 터치","로즈 터치"],["자스민 터치","자스민 터치"],["헬리크리섬 터치","헬리크리섬 터치"]]],["🧒 키즈 · 6",[["씽커","씽커"],["브레이브","브레이브"],["스트롱거","스트롱거"],["카머","카머"],["레스큐어","레스큐어"],["스테디","스테디"]]],["📖 오일 도감 안내",[["오일 전체 목록 (95종)","오일 전체 목록"],["방향 오일 12종","방향 오일"],["카멜리아 씨드 (캐리어)","카멜리아"]]]];
     var i, j;
     for (i = 0; i < CARDS.length; i++) KB.push(CARDS[i]);
+    /* 2026-12-26: 📖 오일 도감(oillist) 목록의 오일 이름을 누르면 그 오일 상세 카드가 바로 열리게 */
+    (function(){
+      for (var oi = 0; oi < KB.length; oi++){
+        if (KB[oi].id !== 'oillist') continue;
+        var obs = KB[oi].b || [];
+        for (var ob = 0; ob < obs.length; ob++){
+          if (obs[ob].v === 'bl') obs[ob].oillinks = 1;
+        }
+      }
+    })();
     for (i = 0; i < TOPIC.length; i++) TOPIC_GROUPS.push(TOPIC[i]);
     /* 2026-12-22: ㄱ~ㅎ 초성 찾기 주제 그룹 */
     var csSym = ['📖 증상별 레시피', []], csOil = ['🍶 오일 초성 찾기', []];
@@ -16867,6 +17266,813 @@
     return out;
   })();
   (function(){ for (var plI = 0; plI < PL_CARDS.length; plI++) KB.push(PL_CARDS[plI]); })();
+
+  /* ══════════════════════════════════════════════════════════
+     18. 💼 비즈니스 — 산하 1대 트리 · 내 명단관리 · 연락 알람
+     - 회원 명단·회원번호·개인 메모는 비공개 구글 시트 + Apps Script(Code.gs)에만 저장합니다.
+     - 이 파일에는 회원 이름·회원번호를 하나도 넣지 않습니다.
+     - 아래 BIZ_API_URL 에 Apps Script 웹 앱 주소(/exec)만 넣으면 바로 열립니다.
+     ══════════════════════════════════════════════════════════ */
+  var BIZ_API_URL = "";
+  var BIZ_TAGS = ['체험', '관심', '꾸준구매', '휴면', '사업자'];
+  var biz = null;
+  var bizToastTimer = null;
+  var bizTreeTimer = null;
+
+  function bizNewState(){
+    return {
+      token: '', user: null, mustChangePw: false,
+      tab: 'tree',
+      rootLoaded: false, root: null, children: {}, expanded: {}, loadingChild: {},
+      treeQ: '', treeResults: null, treeTruncated: false, treeSearching: false,
+      care: null, careFilter: '전체', careQuery: '', alarm: '',
+      modal: null, modalErr: '',
+      loginBusy: false, pwBusy: false
+    };
+  }
+
+  function bizApi(action, payload){
+    if (!BIZ_API_URL) return Promise.reject({ code: 'no_api', message: '서버 주소가 아직 연결되지 않았어요.' });
+    var body = { action: action };
+    if (payload) for (var k in payload) if (Object.prototype.hasOwnProperty.call(payload, k)) body[k] = payload[k];
+    var readOnly = (action === 'login' || action === 'tree' || action === 'careList');
+    var timer = null, ctrl = null, aborted = false;
+    function clearT(){ if (timer){ clearTimeout(timer); timer = null; } }
+    function postOnce(){
+      var opt = {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(body),
+        redirect: 'follow',
+        cache: 'no-store'
+      };
+      try { if (window.AbortController){ ctrl = new AbortController(); opt.signal = ctrl.signal; } } catch (e) {}
+      var p = fetch(BIZ_API_URL, opt).then(function(res){
+        if (!res.ok) throw new Error('http ' + res.status);
+        return res.json();
+      });
+      var t = new Promise(function(resolve, reject){
+        timer = setTimeout(function(){ aborted = true; try { if (ctrl) ctrl.abort(); } catch (e) {} reject(new Error('timeout')); }, 25000);
+      });
+      return Promise.race([p, t]).then(function(j){ clearT(); return j; }, function(e){ clearT(); throw e; });
+    }
+    function getFallback(){
+      var qs = [];
+      for (var kk in body){
+        if (!Object.prototype.hasOwnProperty.call(body, kk)) continue;
+        var v = body[kk];
+        if (v === null || v === undefined) continue;
+        if (typeof v === 'object') v = JSON.stringify(v);
+        qs.push(encodeURIComponent(kk) + '=' + encodeURIComponent(String(v)));
+      }
+      return fetch(BIZ_API_URL + '?' + qs.join('&'), { cache: 'no-store' }).then(function(res){ return res.json(); });
+    }
+    return postOnce().catch(function(err){
+      if (!readOnly) throw err;
+      return getFallback();
+    });
+  }
+
+  function bizToast(msg){
+    var el = document.getElementById('bzToast');
+    if (!el) return;
+    el.textContent = msg;
+    el.hidden = false;
+    if (bizToastTimer) clearTimeout(bizToastTimer);
+    bizToastTimer = setTimeout(function(){ el.hidden = true; }, 2600);
+  }
+
+  function bizClip(s, n){
+    s = String(s || '').replace(/\s+/g, ' ');
+    return s.length > n ? s.slice(0, n) + '…' : s;
+  }
+
+  /* ── 상태별 렌더 ── */
+  function bizLogged(){ return !!(biz && biz.token && biz.user); }
+
+  function bizRender(){
+    if (!biz) biz = bizNewState();
+    var root = document.getElementById('biz');
+    if (!root) return;
+    var logged = bizLogged();
+    var head = document.getElementById('bzHead');
+    if (head){
+      head.innerHTML = '<button type="button" class="bz-x" data-bz="close" aria-label="비즈니스 닫기">✕</button>' +
+        '<b class="bz-title">💼 비즈니스</b>' +
+        (logged ? '<button type="button" class="bz-out" data-bz="logout">로그아웃</button>' : '');
+    }
+    var me = document.getElementById('bzMe');
+    if (me){
+      me.hidden = !logged;
+      if (logged){
+        me.innerHTML = '<div class="bz-me-t"><b>' + esc(biz.user.name) + '</b>' +
+            (biz.user.rank ? '<span class="bz-rank">' + esc(biz.user.rank) + '</span>' : '') +
+            '<span class="bz-id">' + esc(biz.user.id) + '</span></div>' +
+          '<button type="button" class="bz-pwbtn" data-bz="pw">비밀번호 변경</button>';
+      } else me.innerHTML = '';
+    }
+    var warn = document.getElementById('bzWarn');
+    if (warn){
+      warn.hidden = !(logged && biz.mustChangePw);
+      warn.innerHTML = (logged && biz.mustChangePw)
+        ? '⚠️ 지금은 처음 비밀번호(회원번호)를 그대로 쓰고 있어요. <b>비밀번호 변경</b>을 눌러 새 비밀번호로 바꿔 주세요.'
+        : '';
+    }
+    var tabs = document.getElementById('bzTabs');
+    if (tabs) tabs.hidden = !logged;
+    bizUpdateTabs();
+    bizRenderBody();
+    bizRenderModal();
+  }
+
+  function bizUpdateTabs(){
+    var tabs = document.getElementById('bzTabs');
+    if (!tabs || !bizLogged()) return;
+    var c = (biz.care && biz.care.counts) ? biz.care.counts : null;
+    var todayTxt = c ? ('오늘 ' + c.today + '명' + (c.overdue ? ' · 지난 ' + c.overdue + '명' : '')) : '불러오는 중';
+    var cls = (c && c.today) ? '' : ' zero';
+    tabs.innerHTML =
+      '<button type="button" class="bz-tab' + (biz.tab === 'tree' ? ' on' : '') + '" data-bz-tab="tree">🌳 산하 트리</button>' +
+      '<button type="button" class="bz-tab' + (biz.tab === 'care' ? ' on' : '') + '" data-bz-tab="care"><span>📝 내 명단관리</span><span class="bz-tabn' + cls + '">' + esc(todayTxt) + '</span></button>';
+  }
+
+  function bizRenderBody(){
+    var body = document.getElementById('bzBody');
+    if (!body) return;
+    if (!bizLogged()){ body.innerHTML = bizLoginHTML(); return; }
+    if (biz.tab === 'tree'){
+      body.innerHTML = '<div class="bz-search"><span aria-hidden="true">🔍</span><input id="bzTreeQ" type="search" placeholder="" aria-label="산하 검색" autocomplete="off" value="' + esc(biz.treeQ) + '"></div>' +
+        '<div class="bz-list" id="bzTreeList"></div>';
+      bizRenderTreeList();
+    } else {
+      body.innerHTML = '<div id="bzAlarm"></div>' +
+        '<div class="bz-tools"><button type="button" class="bz-addbtn" data-bz="add-guest">＋ 비회원 추가</button></div>' +
+        '<div class="bz-chips" id="bzCareChips"></div>' +
+        '<div class="bz-search"><span aria-hidden="true">🔍</span><input id="bzCareQ" type="search" placeholder="이름 · 키워드 · 메모 검색" aria-label="내 명단 검색" autocomplete="off" value="' + esc(biz.careQuery) + '"></div>' +
+        '<div class="bz-list" id="bzCareList"></div>';
+      bizRenderCareAlarm();
+      bizRenderCareChips();
+      bizRenderCareList();
+    }
+  }
+
+  /* ── 로그인 화면 ── */
+  function bizLoginHTML(){
+    var noApi = !BIZ_API_URL;
+    return '<div class="bz-login">' +
+      '<div class="bz-login-ico" aria-hidden="true">💼</div>' +
+      '<h2>비즈니스</h2>' +
+      '<p class="bz-login-sub">원더우먼 그룹 사업자 전용<br>산하 트리 · 내 명단관리 · 연락 알람</p>' +
+      (noApi ? '<div class="bz-noapi">🔧 아직 서버 주소가 연결되지 않았어요.<br>Apps Script 배포가 끝나면 열려요.</div>' : '') +
+      '<label class="bz-lab" for="bzId">회원번호</label>' +
+      '<input class="bz-in" id="bzId" type="text" inputmode="numeric" autocomplete="username" placeholder="회원번호" maxlength="12">' +
+      '<label class="bz-lab" for="bzPw">비밀번호</label>' +
+      '<input class="bz-in" id="bzPw" type="password" inputmode="numeric" autocomplete="current-password" placeholder="비밀번호" maxlength="64">' +
+      '<div class="bz-err" id="bzLoginErr" hidden></div>' +
+      '<button type="button" class="bz-btn" id="bzLoginBtn" data-bz="login"' + (noApi ? ' disabled' : '') + '>로그인</button>' +
+      '<p class="bz-note">처음 접속 안내: 초기 비밀번호는 본인 회원번호예요</p>' +
+      '</div>';
+  }
+
+  function bizLoginErr(msg){
+    var el = document.getElementById('bzLoginErr');
+    if (!el) return;
+    if (msg){ el.textContent = msg; el.hidden = false; } else el.hidden = true;
+  }
+
+  function bizDoLogin(){
+    if (biz.loginBusy) return;
+    var idEl = document.getElementById('bzId'), pwEl = document.getElementById('bzPw');
+    var id = idEl ? String(idEl.value || '').replace(/[^0-9]/g, '') : '';
+    var pw = pwEl ? String(pwEl.value || '') : '';
+    if (!id){ bizLoginErr('회원번호를 입력해 주세요.'); if (idEl) idEl.focus(); return; }
+    if (!pw){ bizLoginErr('비밀번호를 입력해 주세요.'); if (pwEl) pwEl.focus(); return; }
+    bizLoginErr('');
+    biz.loginBusy = true;
+    var btn = document.getElementById('bzLoginBtn');
+    if (btn){ btn.disabled = true; btn.textContent = '로그인 중…'; }
+    var tk = '';
+    bizApi('login', { id: id, pw: pw }).then(function(r){
+      biz.loginBusy = false;
+      if (!r || !r.ok){
+        if (btn){ btn.disabled = false; btn.textContent = '로그인'; }
+        bizLoginErr((r && r.message) ? r.message : '로그인하지 못했어요.');
+        return;
+      }
+      tk = r.token;
+      biz = bizNewState();
+      biz.token = tk;
+      biz.user = r.user;
+      biz.mustChangePw = !!r.mustChangePw;
+      bizRender();
+      bizLoadRoot();
+      bizLoadCare();
+    }).catch(function(e){
+      biz.loginBusy = false;
+      if (btn){ btn.disabled = false; btn.textContent = '로그인'; }
+      bizLoginErr((e && e.message) ? e.message : '연결이 안 돼요. 잠시 뒤 다시 시도해 주세요.');
+    });
+  }
+
+  function bizLogout(msg){
+    biz = bizNewState();
+    bizRender();
+    if (msg) bizToast(msg);
+  }
+
+  function bizForceLogout(msg){
+    biz = bizNewState();
+    bizRender();
+    bizToast(msg || '다시 로그인해 주세요.');
+  }
+
+  function bizAuthFail(r){
+    if (r && (r.error === 'bad_token' || r.error === 'expired')){
+      bizForceLogout(r.message || '다시 로그인해 주세요.');
+      return true;
+    }
+    return false;
+  }
+
+  /* ── 데이터 불러오기 ── */
+  function bizLoadRoot(){
+    var tk = biz.token;
+    bizApi('tree', { token: tk }).then(function(r){
+      if (biz.token !== tk) return;
+      if (!r || !r.ok){
+        if (bizAuthFail(r)) return;
+        biz.root = []; biz.rootLoaded = true; bizRenderTreeList();
+        return;
+      }
+      biz.root = r.nodes || [];
+      if (r.me) biz.user = { id: r.me.id, name: r.me.name, rank: r.me.rank, role: r.me.role };
+      biz.rootLoaded = true;
+      bizRenderTreeList();
+    }).catch(function(){
+      if (biz.token !== tk) return;
+      biz.root = []; biz.rootLoaded = true;
+      bizRenderTreeList();
+    });
+  }
+
+  function bizLoadCare(){
+    var tk = biz.token;
+    bizApi('careList', { token: tk }).then(function(r){
+      if (biz.token !== tk) return;
+      if (!r || !r.ok){ bizAuthFail(r); return; }
+      bizApplyCare(r);
+    }).catch(function(){});
+  }
+
+  function bizApplyCare(r){
+    biz.care = {
+      items: (r && r.items) ? r.items : [],
+      counts: (r && r.counts) ? r.counts : { overdue: 0, today: 0, upcoming: 0, total: 0 }
+    };
+    bizUpdateTabs();
+    if (biz.tab === 'care'){
+      bizRenderCareAlarm();
+      bizRenderCareList();
+    } else {
+      bizRenderTreeList();
+    }
+  }
+
+  /* ── 🌳 산하 트리 ── */
+  function bizInCare(id){
+    if (!biz.care || !biz.care.items) return false;
+    for (var i = 0; i < biz.care.items.length; i++){
+      var it = biz.care.items[i];
+      if (it.kind === '산하' && it.targetId === id) return true;
+    }
+    return false;
+  }
+  function bizCareRecordFor(id){
+    if (!biz.care || !biz.care.items) return null;
+    for (var i = 0; i < biz.care.items.length; i++){
+      var it = biz.care.items[i];
+      if (it.kind === '산하' && it.targetId === id) return it;
+    }
+    return null;
+  }
+  function bizRecordById(recId){
+    if (!biz.care || !biz.care.items) return null;
+    for (var i = 0; i < biz.care.items.length; i++){
+      if (biz.care.items[i].recordId === recId) return biz.care.items[i];
+    }
+    return null;
+  }
+  function bizNameOf(id){
+    var i;
+    if (biz.root) for (i = 0; i < biz.root.length; i++) if (biz.root[i].id === id) return biz.root[i].name;
+    for (var k in biz.children) if (biz.children[k]) for (i = 0; i < biz.children[k].length; i++) if (biz.children[k][i].id === id) return biz.children[k][i].name;
+    if (biz.treeResults) for (i = 0; i < biz.treeResults.length; i++) if (biz.treeResults[i].id === id) return biz.treeResults[i].name;
+    return '';
+  }
+
+  function bizNodeHTML(n, depth, showParent){
+    var ind = Math.min(depth, 4) * 12;
+    var open = !!biz.expanded[n.id];
+    return '<div class="bz-node" style="margin-left:' + ind + 'px">' +
+      '<label class="bz-chk" title="내 명단관리에 담기"><input type="checkbox" data-bz-add="' + esc(n.id) + '"' + (bizInCare(n.id) ? ' checked' : '') + ' aria-label="' + esc(n.name) + ' 내 명단에 담기"></label>' +
+      '<button type="button" class="bz-nmain" data-bz-toggle="' + esc(n.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+        '<span class="bz-nt"><span class="bz-arrow' + (open ? ' open' : '') + '" aria-hidden="true">▸</span><b>' + esc(n.name) + '</b>' + (n.rank ? '<span class="bz-rank">' + esc(n.rank) + '</span>' : '') + '</span>' +
+        '<span class="bz-ns">' + esc(n.id) + ' · 직속 ' + n.direct + '명 · 산하 ' + n.total + '명</span>' +
+        ((showParent && n.parentName) ? '<span class="bz-ns">상위 · ' + esc(n.parentName) + '</span>' : '') +
+      '</button>' +
+    '</div>';
+  }
+
+  function bizChildrenRows(n, depth, out){
+    var ind = Math.min(depth, 4) * 12;
+    if (biz.loadingChild[n.id]){
+      out.push('<div class="bz-empty bz-sub-empty" style="margin-left:' + ind + 'px">불러오는 중…</div>');
+      return out;
+    }
+    var ch = biz.children[n.id];
+    if (!ch) return out;
+    if (!ch.length){
+      out.push('<div class="bz-empty bz-sub-empty" style="margin-left:' + ind + 'px">직속 산하가 없어요.</div>');
+      return out;
+    }
+    return bizTreeRows(ch, depth, out);
+  }
+
+  function bizTreeRows(nodes, depth, out){
+    for (var i = 0; i < nodes.length; i++){
+      var n = nodes[i];
+      out.push(bizNodeHTML(n, depth));
+      if (biz.expanded[n.id]) bizChildrenRows(n, depth + 1, out);
+    }
+    return out;
+  }
+
+  function bizRenderTreeList(){
+    var box = document.getElementById('bzTreeList');
+    if (!box) return;
+    var q = String(biz.treeQ || '').trim();
+    if (q){
+      if (biz.treeSearching){ box.innerHTML = '<div class="bz-empty">🔍 찾는 중…</div>'; return; }
+      var res = biz.treeResults || [];
+      if (!res.length){ box.innerHTML = '<div class="bz-empty">본인 산하에서 <b>' + esc(q) + '</b> 검색 결과가 없어요.</div>'; return; }
+      var rows = [];
+      for (var i = 0; i < res.length; i++){
+        rows.push(bizNodeHTML(res[i], 0, true));
+        if (biz.expanded[res[i].id]) bizChildrenRows(res[i], 1, rows);
+      }
+      var h = '<div class="bz-list">' + rows.join('') + '</div>';
+      if (biz.treeTruncated) h += '<div class="bz-hint">결과가 많아 앞의 ' + res.length + '명만 보여요. 이름이나 회원번호를 더 정확히 넣어 보세요.</div>';
+      box.innerHTML = h;
+      return;
+    }
+    if (!biz.rootLoaded){ box.innerHTML = '<div class="bz-empty">산하 명단을 불러오는 중…</div>'; return; }
+    var root = biz.root || [];
+    if (!root.length){ box.innerHTML = '<div class="bz-empty">등록된 직속 산하가 없어요.</div>'; return; }
+    box.innerHTML = '<div class="bz-list">' + bizTreeRows(root, 0, []).join('') + '</div>';
+  }
+
+  function bizTreeSearch(v){
+    biz.treeQ = String(v || '');
+    if (bizTreeTimer){ clearTimeout(bizTreeTimer); bizTreeTimer = null; }
+    var q = biz.treeQ.trim();
+    if (!q){ biz.treeResults = null; biz.treeTruncated = false; biz.treeSearching = false; bizRenderTreeList(); return; }
+    biz.treeSearching = true;
+    bizRenderTreeList();
+    var tk = biz.token;
+    bizTreeTimer = setTimeout(function(){
+      bizApi('tree', { token: tk, q: q }).then(function(r){
+        if (biz.token !== tk || biz.treeQ.trim() !== q) return;
+        biz.treeSearching = false;
+        if (!r || !r.ok){ if (bizAuthFail(r)) return; biz.treeResults = []; biz.treeTruncated = false; bizRenderTreeList(); return; }
+        biz.treeResults = r.nodes || [];
+        biz.treeTruncated = !!r.truncated;
+        bizRenderTreeList();
+      }).catch(function(){
+        if (biz.token !== tk) return;
+        biz.treeSearching = false; biz.treeResults = []; biz.treeTruncated = false;
+        bizRenderTreeList();
+      });
+    }, 280);
+  }
+
+  function bizToggle(id){
+    if (biz.expanded[id]){ biz.expanded[id] = false; bizRenderTreeList(); return; }
+    biz.expanded[id] = true;
+    if (biz.children[id] || biz.loadingChild[id]){ bizRenderTreeList(); return; }
+    biz.loadingChild[id] = true;
+    bizRenderTreeList();
+    var tk = biz.token;
+    bizApi('tree', { token: tk, parentId: id }).then(function(r){
+      if (biz.token !== tk) return;
+      delete biz.loadingChild[id];
+      if (r && r.ok) biz.children[id] = r.nodes || [];
+      else { biz.children[id] = []; if (bizAuthFail(r)) return; }
+      bizRenderTreeList();
+    }).catch(function(){
+      if (biz.token !== tk) return;
+      delete biz.loadingChild[id];
+      biz.children[id] = [];
+      bizRenderTreeList();
+      bizToast('불러오지 못했어요. 다시 눌러 주세요.');
+    });
+  }
+
+  function bizOnCheck(input){
+    var id = input.getAttribute('data-bz-add');
+    if (!id) return;
+    var nm = bizNameOf(id);
+    if (input.checked){
+      input.disabled = true;
+      bizApi('careSave', { token: biz.token, item: { kind: '산하', targetId: id, tag: '관심' } }).then(function(r){
+        input.disabled = false;
+        if (!r || !r.ok){ input.checked = false; if (bizAuthFail(r)) return; bizToast((r && r.message) ? r.message : '추가하지 못했어요.'); return; }
+        bizApplyCare(r);
+        bizToast((nm ? nm + '님' : '') + ' 내 명단관리에 담았어요');
+      }).catch(function(){
+        input.disabled = false; input.checked = false;
+        bizToast('연결이 안 돼요. 다시 시도해 주세요.');
+      });
+      return;
+    }
+    var rec = bizCareRecordFor(id);
+    if (!rec){ bizRenderTreeList(); return; }
+    var ok = true;
+    try { ok = window.confirm((nm || '이 회원') + '님을 내 명단관리에서 뺄까요?\n메모와 연락 일정도 함께 지워져요.'); } catch (e) { ok = true; }
+    if (!ok){ input.checked = true; return; }
+    bizApi('careDelete', { token: biz.token, recordId: rec.recordId }).then(function(r){
+      if (!r || !r.ok){ if (bizAuthFail(r)) return; input.checked = true; bizToast((r && r.message) ? r.message : '빼지 못했어요.'); return; }
+      bizApplyCare(r);
+      bizToast((nm ? nm + '님' : '') + '을(를) 내 명단관리에서 뺐어요');
+    }).catch(function(){
+      input.checked = true;
+      bizToast('연결이 안 돼요. 다시 시도해 주세요.');
+    });
+  }
+
+  /* ── 📝 내 명단관리 ── */
+  function bizRenderCareAlarm(){
+    var el = document.getElementById('bzAlarm');
+    if (!el) return;
+    var c = (biz.care && biz.care.counts) ? biz.care.counts : { overdue: 0, today: 0, upcoming: 0, total: 0 };
+    function ac(cls, key, n, label){
+      return '<button type="button" class="bz-ac ' + cls + (biz.alarm === key ? ' on' : '') + '" data-bz-alarm="' + key + '"><b>' + n + '</b><span>' + label + '</span></button>';
+    }
+    var f = '';
+    if (biz.alarm){
+      var fl = biz.alarm === 'overdue' ? '지난 일정' : (biz.alarm === 'today' ? '오늘 연락' : '다가오는 일정');
+      f = '<div class="bz-alarm-f"><span>🔔 ' + fl + '만 보는 중</span><button type="button" class="bz-alarm-x" data-bz-alarm="">전체 보기</button></div>';
+    }
+    el.innerHTML = '<div class="bz-alarm">' +
+      '<div class="bz-alarm-h">🔔 연락 알람 요약</div>' +
+      '<div class="bz-acs">' + ac('overdue', 'overdue', c.overdue, '지난 일정') + ac('today', 'today', c.today, '오늘 연락') + ac('upcoming', 'upcoming', c.upcoming, '다가오는 일정') + '</div>' +
+      f + '</div>';
+  }
+
+  function bizRenderCareChips(){
+    var el = document.getElementById('bzCareChips');
+    if (!el) return;
+    var list = ['전체', '비회원', '체험', '관심', '꾸준구매', '휴면', '사업자'];
+    var h = '';
+    for (var i = 0; i < list.length; i++){
+      h += '<button type="button" class="bz-chip' + (biz.careFilter === list[i] ? ' on' : '') + '" data-bz-filter="' + esc(list[i]) + '">' + esc(list[i]) + '</button>';
+    }
+    el.innerHTML = h;
+  }
+
+  function bizCareMatch(it){
+    if (biz.alarm && it.due !== biz.alarm) return false;
+    if (biz.careFilter === '비회원'){ if (it.kind !== '비회원') return false; }
+    else if (biz.careFilter !== '전체'){ if (it.tag !== biz.careFilter) return false; }
+    var q = norm(biz.careQuery);
+    if (q){
+      var hay = norm([it.name, it.phone, it.keywords, it.memo, it.targetId].join(' '));
+      if (hay.indexOf(q) === -1) return false;
+    }
+    return true;
+  }
+
+  function bizDueLabel(it){
+    if (!it.nextDate) return '';
+    if (it.done) return '📅 다음 연락 ' + it.nextDate + ' · 연락 완료';
+    if (it.due === 'overdue') return '📅 ' + it.nextDate + ' · ' + (it.daysUntil ? Math.abs(it.daysUntil) + '일 지났어요' : '지난 일정');
+    if (it.due === 'today') return '📅 오늘 연락할 날이에요 (' + it.nextDate + ')';
+    if (it.due === 'upcoming') return '📅 ' + it.nextDate + ' · D-' + it.daysUntil;
+    return '📅 ' + it.nextDate;
+  }
+
+  function bizCareListHTML(){
+    var items = (biz.care && biz.care.items) ? biz.care.items : null;
+    if (!items) return '<div class="bz-empty">내 명단을 불러오는 중…</div>';
+    var out = [];
+    for (var i = 0; i < items.length; i++) if (bizCareMatch(items[i])) out.push(items[i]);
+    if (!out.length){
+      if (items.length) return '<div class="bz-empty">조건에 맞는 회원이 없어요.<br>위의 필터나 검색을 바꿔 보세요.</div>';
+      return '<div class="bz-empty"><b>아직 내 명단관리가 비어 있어요.</b><br>🌳 산하 트리에서 <b>☐</b>를 체크하거나<br><b>＋ 비회원 추가</b>로 담아 보세요.</div>';
+    }
+    var h = '';
+    for (var j = 0; j < out.length; j++){
+      var it = out[j];
+      var cls = it.done ? 'dn' : (it.due === 'overdue' ? 'od' : (it.due === 'today' ? 'td' : (it.due === 'upcoming' ? 'up' : '')));
+      h += '<button type="button" class="bz-card ' + cls + '" data-bz-edit="' + esc(it.recordId) + '">' +
+        '<div class="bz-ct"><b class="bz-cn">' + esc(it.name) + '</b>' +
+          '<span class="bz-tg" data-t="' + esc(it.tag) + '">' + esc(it.tag || '태그 없음') + '</span>' +
+          '<span class="bz-kind">' + (it.kind === '비회원' ? '비회원' : '산하 ' + esc(it.targetId)) + '</span>' +
+          (it.done ? '<span class="bz-donemark">✅ 연락 완료</span>' : '') +
+        '</div>' +
+        (it.phone ? '<div class="bz-cl">📞 ' + esc(it.phone) + '</div>' : '') +
+        (it.keywords ? '<div class="bz-cl">🏷 ' + esc(it.keywords) + '</div>' : '') +
+        (it.memo ? '<div class="bz-cl bz-memo">' + esc(bizClip(it.memo, 90)) + '</div>' : '') +
+        (it.nextDate ? '<div class="bz-cdue ' + cls + '">' + esc(bizDueLabel(it)) + '</div>' : '') +
+      '</button>';
+    }
+    return h;
+  }
+
+  function bizRenderCareList(){
+    var el = document.getElementById('bzCareList');
+    if (!el) return;
+    el.innerHTML = bizCareListHTML();
+  }
+
+  /* ── 모달 (카드 수정 · 비회원 추가 · 비밀번호 변경) ── */
+  function bizOpenModal(m){
+    biz.modal = m;
+    biz.modalErr = '';
+    bizRenderModal();
+  }
+  function bizCloseModal(){
+    biz.modal = null;
+    biz.modalErr = '';
+    bizRenderModal();
+  }
+
+  function bizModalErr(msg, btnKey, btnLabel){
+    biz.modalErr = msg || '';
+    var el = document.getElementById('bzModalErr');
+    if (el){ el.textContent = msg || ''; el.hidden = !msg; }
+    if (btnKey){
+      var b = document.querySelector('#bzModal [data-bz="' + btnKey + '"]');
+      if (b){ b.disabled = false; b.textContent = btnLabel; }
+    }
+  }
+
+  function bizTagOptions(sel){
+    var cur = BIZ_TAGS.indexOf(sel) >= 0 ? sel : '관심';
+    var h = '';
+    for (var i = 0; i < BIZ_TAGS.length; i++){
+      h += '<option value="' + esc(BIZ_TAGS[i]) + '"' + (BIZ_TAGS[i] === cur ? ' selected' : '') + '>' + esc(BIZ_TAGS[i]) + '</option>';
+    }
+    return h;
+  }
+
+  function bizRenderModal(){
+    var el = document.getElementById('bzModal');
+    if (!el) return;
+    if (!biz.modal){ el.hidden = true; el.innerHTML = ''; return; }
+    el.hidden = false;
+    var m = biz.modal;
+    var h = '';
+    if (m.type === 'pw'){
+      h = '<div class="bz-mpanel" role="dialog" aria-modal="true" aria-label="비밀번호 변경">' +
+        '<div class="bz-mh"><b>🔑 비밀번호 변경</b><button type="button" class="bz-mx" data-bz="close-modal" aria-label="닫기">✕</button></div>' +
+        (biz.mustChangePw ? '<p class="bz-mnote">처음 비밀번호를 그대로 쓰고 있어요.<br>지금 비밀번호 칸에는 <b>본인 회원번호</b>를 넣으면 돼요.</p>' : '') +
+        '<label class="bz-lab" for="bzOldPw">지금 비밀번호</label>' +
+        '<input class="bz-in" id="bzOldPw" type="password" autocomplete="current-password" placeholder="지금 쓰는 비밀번호" maxlength="64">' +
+        '<label class="bz-lab" for="bzNewPw">새 비밀번호 (6자 이상)</label>' +
+        '<input class="bz-in" id="bzNewPw" type="password" autocomplete="new-password" placeholder="새 비밀번호" maxlength="64">' +
+        '<label class="bz-lab" for="bzNewPw2">새 비밀번호 확인</label>' +
+        '<input class="bz-in" id="bzNewPw2" type="password" autocomplete="new-password" placeholder="새 비밀번호 한 번 더" maxlength="64">' +
+        '<div class="bz-err" id="bzModalErr"' + (biz.modalErr ? '' : ' hidden') + '>' + esc(biz.modalErr) + '</div>' +
+        '<div class="bz-mbtns"><button type="button" class="bz-btn2" data-bz="close-modal">취소</button><button type="button" class="bz-btn" data-bz="save-pw">바꾸기</button></div>' +
+        '</div>';
+    } else {
+      var isNew = (m.type === 'new');
+      var it = isNew ? { kind: '비회원', targetId: '', name: '', phone: '', tag: '관심', keywords: '', memo: '', nextDate: '', done: false } : m.record;
+      var who = (it.kind === '비회원');
+      h = '<div class="bz-mpanel" role="dialog" aria-modal="true" aria-label="명단 카드">' +
+        '<div class="bz-mh"><b>' + (isNew ? '＋ 비회원 추가' : esc(it.name)) + '</b><span class="bz-kind">' + (who ? '비회원' : '산하 ' + esc(it.targetId)) + '</span><button type="button" class="bz-mx" data-bz="close-modal" aria-label="닫기">✕</button></div>' +
+        (who
+          ? '<label class="bz-lab" for="bzMName">이름</label>' +
+            '<input class="bz-in" id="bzMName" type="text" placeholder="이름" maxlength="30" value="' + esc(it.name) + '">' +
+            '<label class="bz-lab" for="bzMPhone">연락처</label>' +
+            '<input class="bz-in" id="bzMPhone" type="tel" inputmode="tel" placeholder="전화번호 (선택)" maxlength="30" value="' + esc(it.phone) + '">'
+          : '') +
+        '<label class="bz-lab" for="bzMTag">상태 태그</label>' +
+        '<select class="bz-in bz-sel" id="bzMTag">' + bizTagOptions(it.tag) + '</select>' +
+        '<label class="bz-lab" for="bzMKeys">관심 키워드</label>' +
+        '<input class="bz-in" id="bzMKeys" type="text" placeholder="예: 잠, 두통, 아이" maxlength="200" value="' + esc(it.keywords) + '">' +
+        '<label class="bz-lab" for="bzMMemo">상담 메모</label>' +
+        '<textarea class="bz-in bz-ta" id="bzMMemo" rows="4" placeholder="상담 내용 · 특이사항">' + esc(it.memo) + '</textarea>' +
+        '<label class="bz-lab" for="bzMDate">다음 연락일</label>' +
+        '<input class="bz-in" id="bzMDate" type="date" value="' + esc(it.nextDate) + '">' +
+        '<label class="bz-donechk"><input type="checkbox" id="bzMDone"' + (it.done ? ' checked' : '') + '><span>연락 완료</span></label>' +
+        '<div class="bz-err" id="bzModalErr"' + (biz.modalErr ? '' : ' hidden') + '>' + esc(biz.modalErr) + '</div>' +
+        '<div class="bz-mbtns">' +
+          (isNew ? '' : '<button type="button" class="bz-btn3" data-bz="del-item">삭제</button>') +
+          '<button type="button" class="bz-btn2" data-bz="close-modal">취소</button>' +
+          '<button type="button" class="bz-btn" data-bz="save-item">저장</button>' +
+        '</div>' +
+        '</div>';
+    }
+    el.innerHTML = h;
+  }
+
+  function bizSaveModalItem(){
+    var m = biz.modal;
+    if (!m) return;
+    var isNew = (m.type === 'new');
+    var it = isNew ? { kind: '비회원', targetId: '' } : m.record;
+    function gv(id){ var e = document.getElementById(id); return e ? String(e.value || '') : ''; }
+    var doneEl = document.getElementById('bzMDone');
+    var item = {
+      recordId: isNew ? '' : it.recordId,
+      kind: it.kind,
+      targetId: it.targetId || '',
+      tag: gv('bzMTag'),
+      keywords: gv('bzMKeys'),
+      memo: gv('bzMMemo'),
+      nextDate: gv('bzMDate'),
+      done: !!(doneEl && doneEl.checked)
+    };
+    if (it.kind === '비회원'){
+      item.name = gv('bzMName').trim();
+      item.phone = gv('bzMPhone').trim();
+      if (!item.name){ bizModalErr('이름을 입력해 주세요.', 'save-item', '저장'); var ne = document.getElementById('bzMName'); if (ne) ne.focus(); return; }
+    }
+    biz.modalErr = '';
+    var btn = document.querySelector('#bzModal [data-bz="save-item"]');
+    if (btn){ btn.disabled = true; btn.textContent = '저장 중…'; }
+    bizApi('careSave', { token: biz.token, item: item }).then(function(r){
+      if (!r || !r.ok){
+        if (bizAuthFail(r)) return;
+        bizModalErr((r && r.message) ? r.message : '저장하지 못했어요.', 'save-item', '저장');
+        return;
+      }
+      biz.modal = null;
+      bizModalErr('');
+      bizApplyCare(r);
+      bizRenderModal();
+      bizToast('저장했어요');
+    }).catch(function(){
+      bizModalErr('연결이 안 돼요. 다시 시도해 주세요.', 'save-item', '저장');
+    });
+  }
+
+  function bizDeleteModalItem(){
+    var m = biz.modal;
+    if (!m || !m.record) return;
+    var ok = true;
+    try { ok = window.confirm(m.record.name + '님 기록을 삭제할까요?'); } catch (e) { ok = true; }
+    if (!ok) return;
+    bizApi('careDelete', { token: biz.token, recordId: m.record.recordId }).then(function(r){
+      if (!r || !r.ok){
+        if (bizAuthFail(r)) return;
+        bizModalErr((r && r.message) ? r.message : '삭제하지 못했어요.', 'del-item', '삭제');
+        return;
+      }
+      biz.modal = null;
+      bizModalErr('');
+      bizApplyCare(r);
+      bizRenderModal();
+      bizToast('삭제했어요');
+    }).catch(function(){
+      bizModalErr('연결이 안 돼요. 다시 시도해 주세요.', 'del-item', '삭제');
+    });
+  }
+
+  function bizDoChangePw(){
+    if (biz.pwBusy) return;
+    var oldPw = (document.getElementById('bzOldPw') || {}).value || '';
+    var pw1 = (document.getElementById('bzNewPw') || {}).value || '';
+    var pw2 = (document.getElementById('bzNewPw2') || {}).value || '';
+    function fail(msg){ bizModalErr(msg, 'save-pw', '바꾸기'); }
+    if (!oldPw) return fail('지금 비밀번호를 입력해 주세요.');
+    if (pw1.length < 6) return fail('새 비밀번호는 6자 이상으로 정해 주세요.');
+    if (pw1 !== pw2) return fail('새 비밀번호 두 개가 서로 달라요.');
+    if (pw1 === biz.user.id) return fail('회원번호와 다른 비밀번호로 정해 주세요.');
+    biz.pwBusy = true;
+    bizApi('changePw', { token: biz.token, oldPw: oldPw, newPw: pw1 }).then(function(r){
+      biz.pwBusy = false;
+      if (!r || !r.ok){ fail((r && r.message) ? r.message : '바꾸지 못했어요.'); return; }
+      biz.token = r.token;
+      biz.mustChangePw = !!r.mustChangePw;
+      biz.modal = null;
+      biz.modalErr = '';
+      bizRender();
+      bizToast('비밀번호를 바꿨어요');
+    }).catch(function(){
+      biz.pwBusy = false;
+      fail('연결이 안 돼요. 다시 시도해 주세요.');
+    });
+  }
+
+  /* ── 열기 · 닫기 · 탭 ── */
+  function bizOpen(){
+    if (!biz) biz = bizNewState();
+    var root = document.getElementById('biz');
+    if (!root) return;
+    root.hidden = false;
+    bizRender();
+    if (bizLogged()){
+      if (!biz.rootLoaded) bizLoadRoot();
+      if (!biz.care) bizLoadCare();
+    } else {
+      var idEl = document.getElementById('bzId');
+      if (idEl){ try { idEl.focus(); } catch (e) {} }
+    }
+  }
+
+  function bizClose(){
+    bizCloseModal();
+    var root = document.getElementById('biz');
+    if (root) root.hidden = true;
+  }
+
+  function bizSwitchTab(tab){
+    if (biz.tab === tab) return;
+    biz.tab = tab;
+    bizUpdateTabs();
+    bizRenderBody();
+  }
+
+  function bizInit(){
+    if (!biz) biz = bizNewState();
+    var root = document.getElementById('biz');
+    if (!root) return;
+    root.addEventListener('click', function(ev){
+      var t = ev && ev.target;
+      while (t && t !== root && t.getAttribute){
+        var bz = t.getAttribute('data-bz');
+        if (bz){
+          if (bz === 'close'){ bizClose(); return; }
+          if (bz === 'logout'){ bizLogout('로그아웃했어요'); return; }
+          if (bz === 'pw'){ bizOpenModal({ type: 'pw' }); return; }
+          if (bz === 'login'){ bizDoLogin(); return; }
+          if (bz === 'add-guest'){ bizOpenModal({ type: 'new' }); return; }
+          if (bz === 'close-modal'){ bizCloseModal(); return; }
+          if (bz === 'save-item'){ bizSaveModalItem(); return; }
+          if (bz === 'del-item'){ bizDeleteModalItem(); return; }
+          if (bz === 'save-pw'){ bizDoChangePw(); return; }
+        }
+        var tab = t.getAttribute('data-bz-tab');
+        if (tab){ bizSwitchTab(tab); return; }
+        var tog = t.getAttribute('data-bz-toggle');
+        if (tog){ bizToggle(tog); return; }
+        var ed = t.getAttribute('data-bz-edit');
+        if (ed){ var rec = bizRecordById(ed); if (rec) bizOpenModal({ type: 'edit', record: rec }); return; }
+        var flt = t.getAttribute('data-bz-filter');
+        if (flt){ biz.careFilter = flt; bizRenderCareChips(); bizRenderCareList(); return; }
+        if (t.getAttribute('data-bz-alarm') !== null){
+          if (String(t.className || '').indexOf('bz-alarm-x') !== -1) biz.alarm = '';
+          else { var key = t.getAttribute('data-bz-alarm'); biz.alarm = (biz.alarm === key) ? '' : key; }
+          bizRenderCareAlarm();
+          bizRenderCareList();
+          return;
+        }
+        t = t.parentNode;
+      }
+    });
+    root.addEventListener('change', function(ev){
+      var t = ev && ev.target;
+      if (!t || !t.getAttribute) return;
+      if (t.getAttribute('data-bz-add')){ bizOnCheck(t); return; }
+    });
+    root.addEventListener('input', function(ev){
+      var t = ev && ev.target;
+      if (!t || !t.id) return;
+      if (t.id === 'bzTreeQ'){ bizTreeSearch(t.value); return; }
+      if (t.id === 'bzCareQ'){ biz.careQuery = t.value || ''; bizRenderCareList(); return; }
+    });
+    root.addEventListener('keydown', function(ev){
+      var t = ev && ev.target;
+      if (!t || !t.id) return;
+      if (ev.key === 'Enter' && !ev.isComposing){
+        if (t.id === 'bzId'){ ev.preventDefault(); var p = document.getElementById('bzPw'); if (p) p.focus(); return; }
+        if (t.id === 'bzPw'){ ev.preventDefault(); bizDoLogin(); return; }
+        if (t.id === 'bzOldPw'){ ev.preventDefault(); var n1 = document.getElementById('bzNewPw'); if (n1) n1.focus(); return; }
+        if (t.id === 'bzNewPw'){ ev.preventDefault(); var n2 = document.getElementById('bzNewPw2'); if (n2) n2.focus(); return; }
+      }
+    });
+    var logEl = document.getElementById('log');
+    if (logEl && logEl.addEventListener){
+      logEl.addEventListener('click', function(ev){
+        var t = ev && ev.target;
+        while (t && t !== logEl && t.getAttribute){
+          if (t.getAttribute('data-biz-open') !== null){ bizOpen(); return; }
+          t = t.parentNode;
+        }
+      });
+    }
+  }
+
+  window.__biz = {
+    open: bizOpen,
+    close: bizClose,
+    setApiUrl: function(u){ BIZ_API_URL = String(u || ''); if (!biz) biz = bizNewState(); bizRender(); },
+    state: function(){ return biz; },
+    api: function(action, payload){ return bizApi(action, payload); }
+  };
+  bizInit();
 
   window.__bot = { osmMatch: osmMatch, OSM_ALIAS: OSM_ALIAS, osmListData: osmListData, socMatch: socMatch, compMatch: compMatch, COMP_LABELS: COMP_LABELS, COMP_CARDS: COMP_CARDS, SOC_ALIAS: SOC_ALIAS, SOC_SAFE: SOC_SAFE, SOC_LABELS: SOC_LABELS, answerFor: answerFor, findBest: findBest, KB: KB, OILS: OILS, OIL_USES: OIL_USES, AGES: AGES, reply: reply, closeBtnHTML: closeBtnHTML, cardCloseFooterHTML: cardCloseFooterHTML, closeCardRow: closeCardRow, calcData: calcData, dropsText: dropsText, TOPIC_GROUPS: TOPIC_GROUPS, WELCOME_CHIPS: WELCOME_CHIPS, QUICK_BAR: QUICK_BAR, showTopics: showTopics, openTopicsSheet: openTopicsSheet, toggleTopics: toggleTopics, closeTopics: closeTopics, topicsHTML: topicsHTML, toggleTopicAcc: toggleTopicAcc, onTopicsBoxClick: onTopicsBoxClick, resetChat: resetChat, updateResetBtn: updateResetBtn, splitGroupTitle: splitGroupTitle, buildQuery: buildQuery, extractConcepts: extractConcepts, koStemToken: koStemToken, suggestFor: suggestFor, fuzzyCandidates: fuzzyCandidates, lev: lev, choseong: choseong, toggleFav: toggleFav, isFav: isFav, getFavs: function(){ return favs.slice(); }, myOilIds: myOilIds, toggleMyOil: toggleMyOil, setMyOil: setMyOil, myOilUseCards: myOilUseCards, myProdKeys: myProdKeys, myProdKeyOfPl: myProdKeyOfPl, prodInfoByKey: prodInfoByKey, isMyProductKey: isMyProductKey, PROD_GROUPS: PROD_GROUPS, setOilCat: function(c){ oilCat = c; }, getOilCat: function(){ return oilCat; }, setUseOpen: function(v){ useOpen = !!v; }, getProdKeyMap: function(){ var m = {}; for (var i = 0; i < PL_ITEMS.length; i++){ var k = myProdKeyOfPl(PL_ITEMS[i]); if (k.indexOf('p:') !== 0) m[k] = (m[k] || 0) + 1; } return m; }, cardOilIndex: cardOilIndex, oilGroup: oilGroup, oilListHTML: oilListHTML, myOilUseHTML: myOilUseHTML, renderFavSheet: renderFavSheet, renderOilSheet: renderOilSheet, openSheet: openSheet, closeSheet: closeSheet, openFromKey: openFromKey, loadState: loadState, saveFavs: saveFavs, saveMyOils: saveMyOils, setSheetTab: function(t){ sheetTab = t; }, setOilQuery: function(q){ oilQuery = q; }, getSheetMode: function(){ return sheetMode; }, getSheetTab: function(){ return sheetTab; }, onSheetClick: onSheetClick, onSheetInput: onSheetInput, onTypeSuggest: onTypeSuggest, hideSug: hideSug, exactOil: exactOil, askByKey: askByKey, csListData: csListData, csKey: csKey, csFold: csFold, bookIndexLabel: bookIndexLabel, CS_ORDER: CS_ORDER, BOOK_RECIPE_CARDS: BOOK_RECIPE_CARDS, setOilCs: function(v){ oilCs = v; }, getOilCs: function(){ return oilCs; }, PL_ITEMS: PL_ITEMS, PL_CATS: PL_CATS, PL_BY_CAT: PL_BY_CAT, PL_Q: PL_Q, PL_IPC_RATE: PL_IPC_RATE, PL_ADDONS: PL_ADDONS, PL_KIT_INFO: PL_KIT_INFO, plTotals: plTotals, plChange: plChange, plRemove: plRemove, plClear: plClear, plCfgToggle: plCfgToggle, plCfgToggleOpen: plCfgToggleOpen, plCfgRemove: plCfgRemove, plCfgHTML: plCfgHTML, plCartText: plCartText, plCopyCart: plCopyCart, plAddonsState: function(){ return plAddons; }, plCartState: function(){ return plCart; }, plToggleIpc: plToggleIpc, plSetIpc: plSetIpc, plIsIpc: function(){ return plIpc; }, plUnit: plUnit, plFmtWon: plFmtWon, plFmtPv: plFmtPv, plListHTML: plListHTML, plSumHTML: plSumHTML, renderCartSheet: renderCartSheet, plUpdate: plUpdate };
 
