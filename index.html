@@ -13442,17 +13442,20 @@
       if (e.s) h += '<span>' + esc(e.s) + '</span>';
       h += '</div></div>';
     }
-    var isPlCard = (e.id === 'price-list-index' || /^pl-/.test(e.id || ''));
-    var isNavChipsOnly = (e.id !== 'diy-index' && e.b && e.b.length > 0 && e.b.every(function(b){ return b.v === 'chips'; }));
-    var isNoShareCard = (e.id === 'contact');
-    if (!isPlCard && !isNavChipsOnly && !isNoShareCard) h += cardShareFootHTML('kb', e.id, plainText(e), e.t || '', e.s || e.t || '');
+    var cid = String(e.id || '');
+    var isShareAllowed = (
+      (cid !== 'bk-guide' && /^bk\d*-/.test(cid)) ||
+      /^soc-/.test(cid) ||
+      /^osm-/.test(cid) ||
+      (e.b && e.b.some(function(b){ return b.v === 'bl'; }))
+    );
+    if (isShareAllowed) h += cardShareFootHTML('kb', e.id, plainText(e), e.t || '', e.s || e.t || '');
     if (e.id === 'ikise') h += ikiseGallery();
     h += ownedBadgeForCard(e);
     if (e.id === 'diy-index') h += diyHubHTML();
     if (e.id === 'price-list-index' && BROCHURE_UI_ON) h += brBarHTML();
     (e.b || []).forEach(function(b){
       h += blockHTML(b);
-      if (isPlCard && b.v === 'plsum') h += cardShareFootHTML('kb', e.id, plainText(e), e.t || '', e.s || e.t || '');
     });
     if (e.id === 'price-list-index'){
       h += plPdfCardHTML();
