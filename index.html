@@ -853,14 +853,27 @@
   .bz-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}
   .bz-empty{margin-top:4px;padding:14px 12px;border:1px dashed #C9DCCF;border-radius:12px;background:#F8FBF9;font-size:12.5px;line-height:1.65;color:#4E6B5C;word-break:keep-all;text-align:center}
   .bz-sub-empty{margin-top:2px;padding:8px 10px;font-size:11.5px;text-align:left}
-  .bz-node{display:flex;align-items:center;gap:2px;padding:6px 6px 6px 4px;border:1px solid #D6E6DC;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(47,93,70,.04)}
-  .bz-chk{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:34px;height:42px;cursor:pointer}
-  .bz-chk input{width:20px;height:20px;margin:0;accent-color:#2F7A4F}
-  .bz-nmain{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:0;background:transparent;padding:3px 2px;font-family:inherit;text-align:left;cursor:pointer}
+  /* 2026-12-26: 산하 트리 한 줄 = [＋/－ 펼침] [이름·도장·회원정보] | [관리 체크] — 펼침과 명단관리 체크를 완전히 분리 */
+  .bz-node{display:flex;align-items:stretch;gap:0;padding:5px 0 5px 4px;border:1px solid #D6E6DC;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(47,93,70,.04)}
+  .bz-node.open{border-color:#A9CDB7;background:#FCFEFC}
+  .bz-exp{flex:0 0 auto;align-self:center;width:36px;height:36px;min-width:36px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:0;border:1.5px solid #2F7A4F;border-radius:10px;background:#F2F8F3;color:#17452D;font-family:inherit;font-size:22px;font-weight:800;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .bz-exp:active{background:#DDECE2}
+  .bz-exp.open{background:#2F7A4F;border-color:#2F7A4F;color:#fff}
+  .bz-exp.leaf{border-color:transparent;background:transparent;color:#C3D5CA;font-size:18px;cursor:default}
+  .bz-nmain{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:0;background:transparent;padding:3px 4px 3px 8px;font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .bz-nmain-leaf{cursor:default}
   .bz-nt{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;line-height:1.25;max-width:100%}
   .bz-nt b{font-size:15px;font-weight:800;color:#173D2C;word-break:keep-all}
-  .bz-arrow{flex:0 0 auto;display:inline-block;font-size:12px;font-weight:800;color:#2F7A4F;transition:transform .15s}
-  .bz-arrow.open{transform:rotate(90deg)}
+  .bz-care{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:48px;box-sizing:border-box;padding:3px 2px 3px 5px;border-left:1.5px solid #E1ECE5;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+  .bz-care input{-webkit-appearance:none;appearance:none;flex:0 0 auto;width:22px;height:22px;margin:0;border:1.8px solid #9BB5A6;border-radius:6px;background:#fff;box-sizing:border-box;cursor:pointer;position:relative}
+  .bz-care input:checked{background:#2F7A4F;border-color:#2F7A4F}
+  .bz-care input:checked::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2.4px 2.4px 0;transform:rotate(45deg)}
+  .bz-care input:disabled{opacity:.55}
+  .bz-care-t{font-size:10.5px;font-weight:800;color:#5B7567;line-height:1.2;letter-spacing:-.02em;white-space:nowrap}
+  .bz-care.on{border-left-color:#2F7A4F;background:#E6F4EB;border-radius:0 11px 11px 0}
+  .bz-care.on .bz-care-t{color:#1F5A3B}
+  .bz-care:has(input:checked){border-left-color:#2F7A4F;background:#E6F4EB;border-radius:0 11px 11px 0}
+  .bz-care:has(input:checked) .bz-care-t{color:#1F5A3B}
   .bz-ns{font-size:11.5px;color:#5B7567;font-weight:600;line-height:1.4;word-break:keep-all;font-variant-numeric:tabular-nums}
   .bz-alarm{border:1px solid #D6E6DC;border-radius:14px;background:#fff;padding:9px 10px 10px;box-shadow:0 1px 2px rgba(47,93,70,.04)}
   .bz-alarm-h{font-size:12.5px;font-weight:800;color:#2F5D46;margin-bottom:6px}
@@ -895,6 +908,7 @@
   .bz-tg[data-t="휴면"]{background:#F0EFEA;color:#6B6B5E}
   .bz-tg[data-t="사업자"]{background:#EFE7F8;color:#5B3E86}
   .bz-kind{font-size:11px;font-weight:700;color:#7A8F83;white-space:nowrap}
+  .bz-kind.bz-gen{color:#2F6A4B;font-weight:800;font-variant-numeric:tabular-nums}
   .bz-donemark{margin-left:auto;font-size:10.5px;font-weight:800;color:#2F6A4B;white-space:nowrap}
   .bz-cl{margin-top:4px;font-size:12.5px;color:#3E5C4C;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
   .bz-memo{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -17465,9 +17479,9 @@
   var bizToastTimer = null;
   var bizPwOkTimer = null;
   var bizTreeTimer = null;
-  /* 7일 자동 로그인: localStorage 에 token·user·mustChangePw·savedAt 만 저장 (비밀번호는 절대 저장 안 함) */
+  /* 계속 자동 로그인: localStorage 에 token·user·mustChangePw·savedAt 만 저장 (비밀번호는 절대 저장 안 함)
+     - 기한을 두지 않는다 → 로그아웃하거나 서버가 expired/bad_token 을 돌려줄 때까지(비번 변경 등) 유지 */
   var BIZ_SESS_KEY = 'ww_biz_session_v1';
-  var BIZ_SESS_TTL = 7 * 24 * 3600 * 1000;
 
   function bizNewState(){
     return {
@@ -17481,7 +17495,7 @@
     };
   }
 
-  /* ── 7일 자동 로그인 세션 저장소 (localStorage) ── */
+  /* ── 계속 자동 로그인 세션 저장소 (localStorage) ── */
   function bizSessRead(){
     try { if (typeof localStorage !== 'undefined' && localStorage) return localStorage.getItem(BIZ_SESS_KEY); } catch(e){}
     return null;
@@ -17512,8 +17526,8 @@
     if (!raw) return false;
     var s = null;
     try { s = JSON.parse(raw); } catch(e){ s = null; }
-    var age = s ? (Date.now() - Number(s.savedAt)) : NaN;
-    if (!s || !s.token || !s.user || !s.user.id || !(age >= 0) || age >= BIZ_SESS_TTL){ bizSessClear(); return false; }
+    /* 2026-12-26: 7일 만료 검사 제거 — 로그아웃 또는 서버의 만료 응답 전까지 계속 유지 */
+    if (!s || !s.token || !s.user || !s.user.id){ bizSessClear(); return false; }
     if (!biz) biz = bizNewState();
     biz.token = String(s.token);
     biz.user = bizSessUser(s.user);
@@ -17765,10 +17779,12 @@
       if (r.me) biz.user = { id: r.me.id, name: r.me.name, rank: r.me.rank, role: r.me.role };
       biz.rootLoaded = true;
       bizRenderTreeList();
+      if (biz.tab === 'care') bizRenderCareList();   /* 대수 표시가 막 알려졌을 수 있어 다시 그림 */
     }).catch(function(){
       if (biz.token !== tk) return;
       biz.root = []; biz.rootLoaded = true;
       bizRenderTreeList();
+      if (biz.tab === 'care') bizRenderCareList();
     });
   }
 
@@ -17827,16 +17843,38 @@
     return '';
   }
 
+  /* 2026-12-26: 펼침(＋/－)과 명단관리 체크를 분리 — 직속 산하가 있는 회원만 펼칠 수 있다 */
+  function bizNodeHasKids(n){
+    return !!(n && Number(n.direct) > 0);
+  }
+  function bizFindNode(id){
+    var i, k;
+    if (biz.root) for (i = 0; i < biz.root.length; i++) if (biz.root[i].id === id) return biz.root[i];
+    for (k in biz.children) if (biz.children[k]) for (i = 0; i < biz.children[k].length; i++) if (biz.children[k][i].id === id) return biz.children[k][i];
+    if (biz.treeResults) for (i = 0; i < biz.treeResults.length; i++) if (biz.treeResults[i].id === id) return biz.treeResults[i];
+    return null;
+  }
+
   function bizNodeHTML(n, depth, showParent){
     var ind = Math.min(depth, 4) * 12;
     var open = !!biz.expanded[n.id];
-    return '<div class="bz-node" style="margin-left:' + ind + 'px">' +
-      '<label class="bz-chk" title="내 명단관리에 담기"><input type="checkbox" data-bz-add="' + esc(n.id) + '"' + (bizInCare(n.id) ? ' checked' : '') + ' aria-label="' + esc(n.name) + ' 내 명단에 담기"></label>' +
-      '<button type="button" class="bz-nmain" data-bz-toggle="' + esc(n.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
-        '<span class="bz-nt"><span class="bz-arrow' + (open ? ' open' : '') + '" aria-hidden="true">▸</span><b>' + esc(n.name) + '</b>' + (n.rank ? '<span class="bz-rank">' + esc(n.rank) + '</span>' : '') + '</span>' +
+    var kids = bizNodeHasKids(n);
+    var inCare = bizInCare(n.id);
+    var exp = kids
+      ? '<button type="button" class="bz-exp' + (open ? ' open' : '') + '" data-bz-toggle="' + esc(n.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-label="' + esc(n.name) + ' 산하 ' + (open ? '접기' : '펼치기') + '">' + (open ? '−' : '+') + '</button>'
+      : '<span class="bz-exp leaf" aria-hidden="true">·</span>';
+    var info = '<span class="bz-nt"><b>' + esc(n.name) + '</b>' + (n.rank ? '<span class="bz-rank">' + esc(n.rank) + '</span>' : '') + '</span>' +
         '<span class="bz-ns">' + esc(n.id) + ' · 직속 ' + n.direct + '명 · 산하 ' + n.total + '명</span>' +
-        ((showParent && n.parentName) ? '<span class="bz-ns">상위 · ' + esc(n.parentName) + '</span>' : '') +
-      '</button>' +
+        ((showParent && n.parentName) ? '<span class="bz-ns">상위 · ' + esc(n.parentName) + '</span>' : '');
+    var main = kids
+      ? '<button type="button" class="bz-nmain" data-bz-toggle="' + esc(n.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + info + '</button>'
+      : '<div class="bz-nmain bz-nmain-leaf">' + info + '</div>';
+    return '<div class="bz-node' + (open ? ' open' : '') + (kids ? '' : ' leaf') + '" style="margin-left:' + ind + 'px">' +
+      exp + main +
+      '<label class="bz-care' + (inCare ? ' on' : '') + '" title="내 명단관리에 담기">' +
+        '<input type="checkbox" data-bz-add="' + esc(n.id) + '"' + (inCare ? ' checked' : '') + ' aria-label="' + esc(n.name) + ' 내 명단에 담기">' +
+        '<span class="bz-care-t" aria-hidden="true">관리</span>' +
+      '</label>' +
     '</div>';
   }
 
@@ -17914,6 +17952,8 @@
 
   function bizToggle(id){
     if (biz.expanded[id]){ biz.expanded[id] = false; bizRenderTreeList(); return; }
+    var nd = bizFindNode(id);
+    if (nd && !bizNodeHasKids(nd)) return;   /* 직속 산하가 없는 회원은 펼칠 것이 없어요 */
     biz.expanded[id] = true;
     if (biz.children[id] || biz.loadingChild[id]){ bizRenderTreeList(); return; }
     biz.loadingChild[id] = true;
@@ -17988,7 +18028,7 @@
   function bizRenderCareChips(){
     var el = document.getElementById('bzCareChips');
     if (!el) return;
-    var list = ['전체', '비회원', '체험', '관심', '꾸준구매', '휴면', '사업자'];
+    var list = ['전체', '비회원', '체험', '꾸준구매', '휴면', '사업자'];
     var h = '';
     for (var i = 0; i < list.length; i++){
       h += '<button type="button" class="bz-chip' + (biz.careFilter === list[i] ? ' on' : '') + '" data-bz-filter="' + esc(list[i]) + '">' + esc(list[i]) + '</button>';
@@ -18017,6 +18057,30 @@
     return '📅 ' + it.nextDate;
   }
 
+  /* 2026-12-26: 내 명단관리 카드 — 본인 기준 몇 대인지 표시 (이미 펼쳐 불러온 트리에서 아는 만큼)
+     · 알면 '{N}대 · {id}' · 아직 모르면 '{id}' — '산하' 라는 말은 쓰지 않는다 */
+  function bizGenMap(){
+    var map = {}, q = [], head = 0, i;
+    var root = biz.root || [];
+    for (i = 0; i < root.length; i++){ if (!root[i] || !root[i].id) continue; map[root[i].id] = 1; q.push(root[i].id); }
+    while (head < q.length){
+      var id = q[head++];
+      var ch = biz.children[id];
+      if (!ch) continue;
+      for (i = 0; i < ch.length; i++){
+        var cid = ch[i] && ch[i].id;
+        if (cid && map[cid] === undefined){ map[cid] = map[id] + 1; q.push(cid); }
+      }
+    }
+    return map;
+  }
+  function bizCareKind(it, gen){
+    if (it.kind === '비회원') return '비회원';
+    var tid = String(it.targetId || '');
+    var g = (gen || bizGenMap())[tid];
+    return g ? (g + '대 · ' + tid) : tid;
+  }
+
   function bizCareListHTML(){
     var items = (biz.care && biz.care.items) ? biz.care.items : null;
     if (!items) return '<div class="bz-empty">내 명단을 불러오는 중…</div>';
@@ -18024,16 +18088,19 @@
     for (var i = 0; i < items.length; i++) if (bizCareMatch(items[i])) out.push(items[i]);
     if (!out.length){
       if (items.length) return '<div class="bz-empty">조건에 맞는 회원이 없어요.<br>위의 필터나 검색을 바꿔 보세요.</div>';
-      return '<div class="bz-empty"><b>아직 내 명단관리가 비어 있어요.</b><br>🌳 산하 트리에서 <b>☐</b>를 체크하거나<br><b>＋ 비회원 추가</b>로 담아 보세요.</div>';
+      return '<div class="bz-empty"><b>아직 내 명단관리가 비어 있어요.</b><br>🌳 산하 트리에서 오른쪽 <b>관리</b>를 체크하거나<br><b>＋ 비회원 추가</b>로 담아 보세요.</div>';
     }
+    var gen = bizGenMap();
     var h = '';
     for (var j = 0; j < out.length; j++){
       var it = out[j];
       var cls = it.done ? 'dn' : (it.due === 'overdue' ? 'od' : (it.due === 'today' ? 'td' : (it.due === 'upcoming' ? 'up' : '')));
+      var tg = String(it.tag || '');
+      var isMember = it.kind !== '비회원';
       h += '<button type="button" class="bz-card ' + cls + '" data-bz-edit="' + esc(it.recordId) + '">' +
         '<div class="bz-ct"><b class="bz-cn">' + esc(it.name) + '</b>' +
-          '<span class="bz-tg" data-t="' + esc(it.tag) + '">' + esc(it.tag || '태그 없음') + '</span>' +
-          '<span class="bz-kind">' + (it.kind === '비회원' ? '비회원' : '산하 ' + esc(it.targetId)) + '</span>' +
+          ((tg && tg !== '관심') ? '<span class="bz-tg" data-t="' + esc(tg) + '">' + esc(tg) + '</span>' : '') +
+          '<span class="bz-kind' + (isMember ? ' bz-gen' : '') + '">' + esc(bizCareKind(it, gen)) + '</span>' +
           (it.done ? '<span class="bz-donemark">✅ 연락 완료</span>' : '') +
         '</div>' +
         (it.phone ? '<div class="bz-cl">📞 ' + esc(it.phone) + '</div>' : '') +
@@ -18116,7 +18183,7 @@
       var it = isNew ? { kind: '비회원', targetId: '', name: '', phone: '', tag: '관심', keywords: '', memo: '', nextDate: '', done: false } : m.record;
       var who = (it.kind === '비회원');
       h = '<div class="bz-mpanel" role="dialog" aria-modal="true" aria-label="명단 카드">' +
-        '<div class="bz-mh"><b>' + (isNew ? '＋ 비회원 추가' : esc(it.name)) + '</b><span class="bz-kind">' + (who ? '비회원' : '산하 ' + esc(it.targetId)) + '</span><button type="button" class="bz-mx" data-bz="close-modal" aria-label="닫기">✕</button></div>' +
+        '<div class="bz-mh"><b>' + (isNew ? '＋ 비회원 추가' : esc(it.name)) + '</b><span class="bz-kind">' + (who ? '비회원' : esc(bizCareKind(it))) + '</span><button type="button" class="bz-mx" data-bz="close-modal" aria-label="닫기">✕</button></div>' +
         (who
           ? '<label class="bz-lab" for="bzMName">이름</label>' +
             '<input class="bz-in" id="bzMName" type="text" placeholder="이름" maxlength="30" value="' + esc(it.name) + '">' +
