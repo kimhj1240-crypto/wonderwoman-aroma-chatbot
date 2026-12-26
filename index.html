@@ -1108,6 +1108,134 @@
   .tvr-art th{background:#EAF2EC;color:#17452D;font-weight:800;white-space:nowrap}
   .tvr-art tbody tr:nth-child(even) td{background:#F7FAF7}
   .tvr-art tbody tr:last-child td{border-bottom:0}
+  /* ══════ 2026-12-26: ✨ 공식 DIY 48선 — DIY 카드 허브 · 목록(.dv) · 상세(.dvd) ══════ */
+  .diyhub{margin:6px 0 2px;padding:13px 12px 12px;border-radius:16px;background:linear-gradient(160deg,#E7F4EC 0%,#F3FAF6 58%,#FFFFFF 100%);border:1.5px solid #B4D7C3;box-shadow:0 2px 9px rgba(33,82,56,.09)}
+  .diyhub-top{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin-bottom:9px}
+  .diyhub-badge{font-size:17px;font-weight:800;color:#0E3A27;letter-spacing:-.02em;line-height:1.3;word-break:keep-all}
+  .diyhub-sub{font-size:12px;font-weight:700;color:#4C6C5B;line-height:1.4;word-break:keep-all}
+  .diyhub-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .diyhub-cat{display:flex;flex-direction:column;align-items:stretch;width:100%;padding:0;border-radius:13px;border:1px solid #C3DECF;background:#fff;overflow:hidden;font-family:inherit;text-align:left;cursor:pointer;box-shadow:0 1px 3px rgba(47,93,70,.07)}
+  .diyhub-cat:active{background:#EAF4EE;transform:scale(.985)}
+  .diyhub-thumb{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/10;overflow:hidden;background:#E2EEE7}
+  .diyhub-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .diyhub-thumb.noimg img{display:none}
+  .diyhub-ct{display:flex;flex-direction:column;gap:1px;min-width:0;padding:6px 7px 7px}
+  .diyhub-name{font-size:13px;font-weight:800;color:#1B4431;line-height:1.3;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
+  .diyhub-n{font-size:11px;font-weight:700;color:#587A68;line-height:1.3}
+  .diyhub-all{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:8px;padding:9px 12px;border:0;border-radius:12px;background:#2F7A4F;color:#fff;font-family:inherit;font-size:14px;font-weight:800;line-height:1.3;word-break:keep-all;cursor:pointer;box-shadow:0 1px 4px rgba(35,96,56,.2)}
+  .diyhub-all:active{background:#276A44}
+  .diyhub-links{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:6px;padding:9px 12px;border:1.5px solid #2F7A4F;border-radius:12px;background:#fff;color:#1F5E3A;font-family:inherit;font-size:13.5px;font-weight:800;line-height:1.3;word-break:keep-all;cursor:pointer}
+  .diyhub-links:active{background:#EAF4EE}
+  @media(max-width:330px){.diyhub-grid{grid-template-columns:1fr}}
+
+  /* 목록 화면 */
+  .dv{position:absolute;inset:0;z-index:70;display:flex;flex-direction:column;background:#F1F6F2}
+  .dv[hidden]{display:none!important}
+  .dv [hidden]{display:none!important}
+  .dv-head{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:calc(7px + env(safe-area-inset-top)) 10px 7px;background:linear-gradient(158deg,#2C5A44 0%,#356A4F 48%,#47855F 100%);color:#fff}
+  .dv-head-ico{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-size:16px;line-height:1}
+  .dv-htxt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .dv-eyebrow{display:block;font-size:10.5px;font-weight:700;color:rgba(255,255,255,.78);line-height:1.25;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dv-title{display:block;font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dv-x{flex:0 0 auto;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;font-family:inherit;font-size:15px;font-weight:800;line-height:1;cursor:pointer}
+  .dv-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  .dv-panel{padding:0 12px calc(28px + env(safe-area-inset-bottom))}
+  .dv-ctrl{position:sticky;top:0;z-index:5;margin:0 -12px;padding:9px 12px 8px;background:#F1F6F2}
+  .dv-search{position:relative;display:flex;align-items:center;min-height:44px;border:2px solid #2F6E4C;border-radius:999px;background:#fff;padding:0 8px 0 13px;box-shadow:0 2px 7px rgba(40,73,55,.10)}
+  .dv-search:focus-within{border-color:#1F5A3B;box-shadow:0 0 0 3px rgba(47,110,76,.18)}
+  .dv-search-ico{flex:0 0 18px;width:18px;height:18px;color:#2F6E4C;margin-right:8px;pointer-events:none}
+  .dv-qin{flex:1 1 auto;min-width:0;width:100%;border:0;background:transparent;color:#173D2C;font-family:inherit;font-size:15.5px;font-weight:600;line-height:1.4;padding:9px 0;outline:none;-webkit-appearance:none;appearance:none}
+  .dv-qin::placeholder{color:#7D9488}
+  .dv-qin::-webkit-search-cancel-button,.dv-qin::-webkit-search-decoration{-webkit-appearance:none;display:none}
+  .dv-clear{flex:0 0 auto;display:none;align-items:center;justify-content:center;width:26px;height:26px;margin-left:6px;padding:0;border:0;border-radius:999px;background:#E5ECE7;color:#1F5A3B;font-family:inherit;font-size:16px;font-weight:800;line-height:1;cursor:pointer}
+  .dv-search.has-text .dv-clear{display:inline-flex}
+  .dv-chips{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;margin:2px -12px 0;padding:2px 12px 3px;scrollbar-width:none}
+  .dv-chips::-webkit-scrollbar{display:none}
+  .dv-chip{flex:0 0 auto;min-height:36px;padding:6px 12px;border:1.5px solid #C9DCD0;border-radius:999px;background:#fff;color:#355748;font-family:inherit;font-size:13.5px;font-weight:800;line-height:1.25;white-space:nowrap;cursor:pointer}
+  .dv-chip.on{border-color:#2F7A4F;background:#2F7A4F;color:#fff}
+  .dv-count{margin:9px 2px 8px;font-size:13px;font-weight:800;color:#4B6B5A;line-height:1.4}
+  .dv-list{display:flex;flex-direction:column;gap:12px}
+  @media(min-width:520px){.dv-list{display:grid;grid-template-columns:1fr 1fr;align-items:start}}
+  .dv-msg{margin:18px 0 6px;padding:22px 14px;border-radius:14px;background:#fff;border:1px dashed #C9DCD0;text-align:center;font-size:14.5px;font-weight:700;line-height:1.75;color:#3B5B4A;word-break:keep-all}
+  .dv-retry{display:inline-block;margin-top:10px;padding:10px 18px;border:0;border-radius:11px;background:#2F7A4F;color:#fff;font-family:inherit;font-size:14.5px;font-weight:800;cursor:pointer}
+  .dv-spin{display:inline-block;width:18px;height:18px;border:2.5px solid #C9DCD0;border-top-color:#2F7A4F;border-radius:50%;animation:dvspin .8s linear infinite;vertical-align:-3px;margin-right:6px}
+  @keyframes dvspin{to{transform:rotate(360deg)}}
+  /* 공식 DIY 카드 */
+  .dv-card{display:flex;flex-direction:column;width:100%;padding:0;border:1px solid #DFEAE3;border-radius:16px;background:#fff;overflow:hidden;text-align:left;font-family:inherit;color:inherit;cursor:pointer;box-shadow:0 1px 4px rgba(30,58,44,.06)}
+  .dv-card:active{background:#F3F8F4}
+  .dv-cimg{position:relative;display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/3;max-height:230px;background:#E6EFE9;overflow:hidden}
+  .dv-cimg img{width:100%;height:100%;object-fit:cover;display:block}
+  .dv-cph{display:none;font-size:34px;line-height:1}
+  .dv-cimg.noimg img{display:none}
+  .dv-cimg.noimg .dv-cph{display:block}
+  .dv-cbody{display:flex;flex-direction:column;gap:6px;padding:12px 13px 14px}
+  .dv-ctitle{font-size:16px;font-weight:800;color:#173D2C;line-height:1.4;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .dv-csum{font-size:14.5px;font-weight:600;color:#3C5A4A;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+  .dv-meta{display:flex;flex-wrap:wrap;gap:5px}
+  .dv-badge{display:inline-block;padding:2px 8px;border-radius:8px;background:#EAF3ED;color:#2F5D46;font-size:12px;font-weight:800;line-height:1.5;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .dv-badge.time{background:#FDF3E9;color:#8A5320}
+  .dv-badge.cat{background:#EEF1FA;color:#3C4C86}
+  .dv-oils{display:flex;flex-wrap:wrap;gap:5px;margin-top:1px}
+  .dv-oil{display:inline-block;padding:2px 8px;border-radius:8px;background:#F4F8F5;border:1px solid #DCE8E0;color:#355748;font-size:12.5px;font-weight:700;line-height:1.45;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .dv-oil.more{background:#FFF7E0;border-color:#ECDCB0;color:#6A5215}
+  /* 본사 공식 가이드·PDF */
+  .dv-lsec{display:flex;align-items:baseline;gap:6px;margin:14px 2px 8px;font-size:15.5px;font-weight:800;color:#17452D;line-height:1.4;word-break:keep-all}
+  .dv-lsec:first-child{margin-top:4px}
+  .dv-lsec span{font-size:12.5px;font-weight:800;color:#5B7B69}
+  .dv-lcard{background:#fff;border:1px solid #DFEAE3;border-radius:14px;padding:12px 15px 13px;box-shadow:0 1px 3px rgba(30,58,44,.05)}
+  .dv-lcard + .dv-lcard{margin-top:9px}
+  .dv-lname{margin:0;font-size:15.5px;font-weight:800;color:#173D2C;line-height:1.45;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
+  .dv-ldesc{margin:4px 0 0;font-size:13.5px;font-weight:600;color:#4C6C5B;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+  .dv-lmeta{margin:5px 0 0;font-size:12.5px;font-weight:800;color:#5C7E6C;line-height:1.4}
+  .dv-lgo{display:inline-flex;align-items:center;gap:4px;margin-top:9px;padding:9px 14px;border-radius:10px;background:#2F7A4F;color:#fff;font-size:14px;font-weight:800;line-height:1.3;text-decoration:none}
+  .dv-lgo:active{background:#276A44}
+
+  /* 상세 화면 */
+  .dvd{position:absolute;inset:0;z-index:80;display:flex;flex-direction:column;background:#F1F6F2}
+  .dvd[hidden]{display:none!important}
+  .dvd [hidden]{display:none!important}
+  .dvd-head{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top)) 8px 6px;background:#fff;border-bottom:1px solid #DCE8E0;box-shadow:0 1px 6px rgba(30,58,44,.06)}
+  .dvd-btn{flex:0 0 auto;width:36px;height:36px;padding:0;border:1px solid #D6E5DB;border-radius:50%;background:#F4F8F5;color:#1F5E3A;font-family:inherit;font-size:17px;font-weight:800;line-height:1;cursor:pointer}
+  .dvd-head .dv-eyebrow{color:#5C7E6C}
+  .dvd-head .dv-title{color:#173D2C;font-size:15px}
+  .dvd-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:10px 10px calc(34px + env(safe-area-inset-bottom))}
+  .dvd-art{background:#fff;border:1px solid #E0EBE4;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(30,58,44,.05);padding-bottom:22px}
+  .dvd-hero-wrap{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/3;max-height:290px;background:#E6EFE9;overflow:hidden}
+  .dvd-hero{width:100%;height:100%;object-fit:cover;display:block}
+  .dvd-hero-ph{display:none;font-size:44px;line-height:1}
+  .dvd-hero-wrap.noimg .dvd-hero{display:none}
+  .dvd-hero-wrap.noimg .dvd-hero-ph{display:block}
+  .dvd-inner{padding:15px 15px 0}
+  .dvd-title{margin:0;font-size:21px;font-weight:800;color:#103A27;line-height:1.35;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere}
+  .dvd-sum{margin:7px 0 0;font-size:15.5px;font-weight:600;color:#355748;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+  .dvd-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+  .dvd-sec{margin-top:19px;padding-top:15px;border-top:1px dashed #E1ECE5}
+  .dvd-lab{display:flex;align-items:baseline;gap:7px;margin:0 0 9px;font-size:16px;font-weight:800;color:#17452D;line-height:1.4;letter-spacing:-.01em;word-break:keep-all}
+  .dvd-lab-sub{font-size:11.5px;font-weight:700;color:#6A8A79;letter-spacing:0}
+  .dvd-chk{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:9px 11px;border:1px solid #D9E7DD;border-radius:11px;background:#F7FAF8;font-family:inherit;font-size:15px;font-weight:700;line-height:1.5;color:#1E3A2C;text-align:left;cursor:pointer;word-break:keep-all;overflow-wrap:anywhere}
+  .dvd-chk + .dvd-chk{margin-top:6px}
+  .dvd-chk:active{background:#EDF4EF}
+  .dvd-box{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border:2px solid #86AD9A;border-radius:7px;background:#fff;color:#fff;font-size:14px;font-weight:800;line-height:1}
+  .dvd-chk.on{background:#ECF7F0;border-color:#79B593;color:#2B5B42}
+  .dvd-chk.on .dvd-box{background:#2F7A4F;border-color:#2F7A4F}
+  .dvd-chk.on .dvd-box::after{content:'✓'}
+  .dvd-ck{flex:1 1 auto;min-width:0}
+  .dvd-chk.on .dvd-ck{text-decoration:line-through;text-decoration-color:#9DC3AC}
+  .dvd-steps{list-style:none;margin:0;padding:0}
+  .dvd-step{display:flex;align-items:flex-start;gap:11px;padding:9px 0}
+  .dvd-step + .dvd-step{border-top:1px dashed #E3EDE7}
+  .dvd-sn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:#2F7A4F;color:#fff;font-size:16px;font-weight:800;line-height:1}
+  .dvd-st{flex:1 1 auto;min-width:0;padding-top:2px;font-size:15.5px;font-weight:600;line-height:1.7;color:#1F3B2D;word-break:keep-all;overflow-wrap:anywhere}
+  .dvd-tip{margin-top:19px;padding:12px 14px;border-radius:12px;background:#F1F8F3;border:1px solid #D6E8DC;border-left:4px solid #5E9B7C}
+  .dvd-tip b{display:block;font-size:14.5px;font-weight:800;color:#1B5137;line-height:1.4;margin-bottom:3px}
+  .dvd-tip p{margin:0;font-size:15px;font-weight:600;line-height:1.7;color:#1E3A2C;word-break:keep-all;overflow-wrap:anywhere}
+  .dvd-caution{margin-top:10px;padding:11px 14px;border-radius:12px;background:#FFF6E2;border:1px solid #EBD49A}
+  .dvd-caution b{display:block;font-size:14.5px;font-weight:800;color:#7A5410;line-height:1.4;margin-bottom:2px}
+  .dvd-caution p{margin:0;font-size:14.5px;font-weight:700;line-height:1.65;color:#6A4E12;word-break:keep-all;overflow-wrap:anywhere}
+  .dvd-official{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;min-height:52px;margin-top:20px;padding:12px 16px;border-radius:13px;background:#2F7A4F;color:#fff;font-size:15.5px;font-weight:800;line-height:1.35;text-align:center;text-decoration:none;word-break:keep-all;box-shadow:0 1px 5px rgba(35,96,56,.22)}
+  .dvd-official:active{background:#276A44}
+  .dvd-src{margin:10px 2px 0;font-size:12.5px;font-weight:600;line-height:1.55;color:#5C7E6C;word-break:keep-all;overflow-wrap:anywhere}
+
 </style>
 </head>
 <body>
@@ -1186,6 +1314,32 @@
       <button type="button" class="tvr-btn" id="tvrClose" data-tvr-close="1" aria-label="닫기">✕</button>
     </div>
     <div class="tvr-body" id="tvrBody"><article class="tvr-art" id="tvrArt"></article></div>
+  </div>
+
+  <!-- 2026-12-26: ✨ 공식 DIY 48선 — 도테라 본사 공식 DIY 48건(6카테고리) + 본사 공식 가이드·PDF 27 (열 때 1회 지연 로딩) -->
+  <div class="dv" id="dv" hidden>
+    <div class="dv-head">
+      <span class="dv-head-ico" id="dvIco" aria-hidden="true">✨</span>
+      <div class="dv-htxt">
+        <small class="dv-eyebrow">도테라 본사 공식</small>
+        <b class="dv-title" id="dvTitle">공식 DIY 48선</b>
+      </div>
+      <button type="button" class="dv-x" id="dvClose" data-dv-close="1" aria-label="닫기">✕</button>
+    </div>
+    <div class="dv-body" id="dvBody"><div class="dv-panel" id="dvPanel"></div></div>
+  </div>
+
+  <!-- 2026-12-26: ✨ 공식 DIY 48선 — 레시피 상세 (준비물 체크 · 만드는 법 · 팁 · 본사 공식 자료) -->
+  <div class="dvd" id="dvd" hidden>
+    <div class="dvd-head">
+      <button type="button" class="dvd-btn" id="dvdBack" data-dvd-back="1" aria-label="목록으로 돌아가기">←</button>
+      <div class="dv-htxt">
+        <small class="dv-eyebrow" id="dvdEyebrow">공식 DIY 48선</small>
+        <b class="dv-title" id="dvdTitle"></b>
+      </div>
+      <button type="button" class="dvd-btn" id="dvdClose" data-dvd-close="1" aria-label="목록으로 돌아가기">✕</button>
+    </div>
+    <div class="dvd-body" id="dvdBody"><article class="dvd-art" id="dvdArt"></article></div>
   </div>
 
   <!-- 2026-12-26: 💼 비즈니스 — 산하 1대 트리 · 내 명단관리 · 연락 알람 (회원 데이터는 비공개 시트 + Apps Script 에만 저장) -->
@@ -11865,6 +12019,12 @@
       tvReaderHideVisual();
       var belowTv = navTop();
       if (!skipRestore && belowTv && belowTv.kind === 'tv') tvRestoreScrollSoon();
+    } else if (entry.kind === 'diy'){
+      dvHideVisual();
+    } else if (entry.kind === 'diydetail'){
+      dvdHideVisual();
+      var belowDiy = navTop();
+      if (!skipRestore && belowDiy && belowDiy.kind === 'diy') dvRestoreScrollSoon();
     }
   }
   function navUndoTo(depth){
@@ -12605,16 +12765,6 @@
           '</span>' +
           '<span class="mt-g" aria-hidden="true">›</span>' +
         '</a>' +
-        '<button type="button" class="menu-tile" data-tv-open="media">' +
-          '<span class="mt-i">🎬</span>' +
-          '<span class="mt-t">영상·자료</span>' +
-          '<span class="mt-s">회원 영상 · 자료실</span>' +
-        '</button>' +
-        '<button type="button" class="menu-tile" data-tv-open="faq">' +
-          '<span class="mt-i">❓</span>' +
-          '<span class="mt-t">FAQ·교육</span>' +
-          '<span class="mt-s">자주 묻는 질문 · 회원 교육</span>' +
-        '</button>' +
         '<button type="button" class="menu-tile" data-ask="증상별 레시피">' +
           '<span class="mt-i">📖</span>' +
           '<span class="mt-t">증상별 레시피</span>' +
@@ -12674,6 +12824,16 @@
           '<span class="mt-i">💼</span>' +
           '<span class="mt-t">보상 플랜</span>' +
           '<span class="mt-s">4대 보너스 · 직급 · 2026.7 변경</span>' +
+        '</button>' +
+        '<button type="button" class="menu-tile" data-tv-open="media">' +
+          '<span class="mt-i">🎬</span>' +
+          '<span class="mt-t">영상·자료</span>' +
+          '<span class="mt-s">회원 영상 · 자료실</span>' +
+        '</button>' +
+        '<button type="button" class="menu-tile" data-tv-open="faq">' +
+          '<span class="mt-i">❓</span>' +
+          '<span class="mt-t">FAQ·교육</span>' +
+          '<span class="mt-s">자주 묻는 질문 · 회원 교육</span>' +
         '</button>' +
         '<button type="button" class="menu-tile wide" data-biz-open="1">' +
           '<span class="mt-i">💼</span>' +
@@ -13117,6 +13277,7 @@
     }
     if (e.id === 'ikise') h += ikiseGallery();
     h += ownedBadgeForCard(e);
+    if (e.id === 'diy-index') h += diyHubHTML();
     (e.b || []).forEach(function(b){ h += blockHTML(b); });
     h += '<div class="card-foot"><button type="button" class="copy" data-copy="' + encodeURIComponent(plainText(e)) + '">📋 복사</button></div>';
     h += cardCloseFooterHTML();
@@ -19695,6 +19856,470 @@
   }
   tvInit();
   window.__tv = { open: tvOpen, close: tvClose, state: function(){ return tv; }, openLesson: tvOpenLesson, load: tvLoadTab, anchorMap: TV_ANCHOR };
+
+
+  /* ══════════════════════════════════════════════════════════
+     2026-12-26: ✨ 공식 DIY 48선 — 도테라 본사 공식 DIY 48건 · 본사 공식 가이드·PDF 27
+     - DIY 화면을 처음 열 때 1회 지연 로딩(fetch('./diy/diy_data.json')) + 메모리 캐시
+     - 허브(카드 맨 위) → 목록(카테고리 칩·검색·카드) → 상세(준비물 체크·단계·팁·주의·본사 공식 자료)
+     - 본사 공식 가이드·PDF(official_links.json: 허브 18 + PDF 9)
+     - 뒤로가기·←·× 는 navStack(history.pushState/popstate) 로 직전 상태(카테고리·검색어·스크롤) 복귀
+     ══════════════════════════════════════════════════════════ */
+  var DV_DATA_URL = 'diy/diy_data.json?v=20261226';
+  var DV_LINKS_URL = 'diy/official_links.json?v=20261226';
+  var DV_CATS = [
+    { id: 'diffusing', short: '디퓨징', full: '디퓨징 레시피', ico: '🕯️' },
+    { id: 'cooking', short: '요리·음료', full: '요리·음료 레시피', ico: '🍋' },
+    { id: 'beauty', short: '뷰티', full: '화장품·뷰티 DIY', ico: '💄' },
+    { id: 'wellness', short: '건강케어·힐링', full: '건강케어·힐링 DIY', ico: '🛁' },
+    { id: 'cleaning', short: '천연 청소·주방', full: '천연 청소·주방 DIY', ico: '🧽' },
+    { id: 'living', short: '룸·패브릭·생활', full: '룸·패브릭·생활 DIY', ico: '🏡' }
+  ];
+  var dv = null;
+  function dvState(){
+    if (dv) return dv;
+    dv = { load: 0, data: [], byId: {}, cat: '', q: '', scroll: 0, curId: '',
+           linksLoad: 0, links: null, checks: {} };
+    return dv;
+  }
+  function dvNorm(s){ return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ' ').trim(); }
+  function dvSafeUrl(u){ u = String(u == null ? '' : u).trim(); return /^https?:\/\//i.test(u) ? u : ''; }
+  function dvSafeImg(p){ p = String(p == null ? '' : p).trim(); return /^(diy\/|https:\/\/)/i.test(p) ? p : ''; }
+  function dvCat(id){
+    for (var i = 0; i < DV_CATS.length; i++){ if (DV_CATS[i].id === id) return DV_CATS[i]; }
+    return { id: id || '', short: '', full: '', ico: '✨' };
+  }
+  function dvCatCount(id){
+    var st = dvState(), n = 0, i;
+    for (i = 0; i < st.data.length; i++){ if (st.data[i].categoryId === id) n++; }
+    return n;
+  }
+  function dvFmtBytes(n){
+    n = Number(n || 0);
+    if (n >= 1048576) return (n / 1048576).toFixed(1) + 'MB';
+    if (n >= 1024) return Math.round(n / 1024) + 'KB';
+    return n + 'B';
+  }
+
+  /* ── 1회 지연 로딩 + 메모리 캐시 ── */
+  function dvLoad(){
+    var st = dvState();
+    if (st.load === 1 || st.load === 2) return;
+    st.load = 1;
+    dvRenderListArea();
+    function done(ok, json){
+      if (!dv) return;
+      if (ok && Array.isArray(json)){
+        var arr = [], i;
+        st.byId = {};
+        for (i = 0; i < json.length; i++){
+          var r = json[i];
+          if (!r || !r.id) continue;
+          r._hay = dvNorm([r.title, r.summary, r.category, (r.ingredients || []).join(' '), (r.oils || []).join(' '), (r.tags || []).join(' ')].join(' '));
+          arr.push(r);
+          st.byId[r.id] = r;
+        }
+        if (arr.length){ st.data = arr; st.load = 2; } else st.load = 3;
+      } else st.load = 3;
+      dvRenderAll(true);
+    }
+    try {
+      fetch(DV_DATA_URL, { cache: 'no-cache' }).then(function(res){
+        if (!res || !res.ok) throw new Error('HTTP ' + (res ? res.status : 0));
+        return res.json();
+      }).then(function(json){ done(true, json); })['catch'](function(){ done(false); });
+    } catch(e){ done(false); }
+  }
+  function dvLoadLinks(){
+    var st = dvState();
+    if (st.linksLoad === 1 || st.linksLoad === 2) return;
+    st.linksLoad = 1;
+    dvRenderListArea();
+    function done(ok, json){
+      if (!dv) return;
+      if (ok && json && Array.isArray(json.links) && json.links.length){
+        st.links = json.links.slice();
+        st.linksLoad = 2;
+      } else st.linksLoad = 3;
+      dvRenderAll(true);
+    }
+    try {
+      fetch(DV_LINKS_URL, { cache: 'no-cache' }).then(function(res){
+        if (!res || !res.ok) throw new Error('HTTP ' + (res ? res.status : 0));
+        return res.json();
+      }).then(function(json){ done(true, json); })['catch'](function(){ done(false); });
+    } catch(e){ done(false); }
+  }
+
+  /* ── 열기 · 닫기 ── */
+  function dvOpen(cat){
+    var st = dvState();
+    var root = document.getElementById('dv');
+    if (!root) return;
+    var wasHidden = !!root.hidden;
+    st.cat = (cat === 'links') ? 'links' : (cat || '');
+    st.q = ''; st.scroll = 0;
+    root.hidden = false;
+    dvRenderAll(true);
+    dvLoad();
+    if (st.cat === 'links') dvLoadLinks();
+    if (wasHidden) navPush({ kind: 'diy' });
+  }
+  function dvHideVisual(){
+    var root = document.getElementById('dv');
+    if (root) root.hidden = true;
+    dvdHideVisual();
+    if (dv){ dv.scroll = 0; dv.curId = ''; }
+  }
+  function dvdHideVisual(){
+    var root = document.getElementById('dvd');
+    if (root) root.hidden = true;
+    var art = document.getElementById('dvdArt');
+    if (art) art.innerHTML = '';
+    if (dv) dv.curId = '';
+  }
+  function dvClose(){
+    var top = navTopKind();
+    if (top === 'diydetail' || top === 'diy'){ navCloseTop(); return; }
+    dvHideVisual();
+  }
+  function dvRestoreScrollSoon(){
+    var body = document.getElementById('dvBody');
+    if (!body || !dv) return;
+    var s = dv.scroll || 0;
+    body.scrollTop = s;
+    if (typeof requestAnimationFrame === 'function'){
+      requestAnimationFrame(function(){ if (document.getElementById('dvBody') === body) body.scrollTop = s; });
+    }
+  }
+  function dvSetCat(cat){
+    var st = dvState();
+    st.cat = cat || '';
+    dvRenderAll(true);
+    if (st.cat === 'links') dvLoadLinks();
+  }
+
+  /* ── 허브 블록 (diy-index 카드 맨 위) ── */
+  function diyHubHTML(){
+    var h = '<div class="diyhub">' +
+      '<div class="diyhub-top"><span class="diyhub-badge">✨ 공식 DIY 48선</span><span class="diyhub-sub">도테라 본사 공식 레시피 · 사진 포함</span></div>' +
+      '<div class="diyhub-grid">';
+    for (var i = 0; i < DV_CATS.length; i++){
+      var c = DV_CATS[i];
+      h += '<button type="button" class="diyhub-cat" data-dv-open="' + c.id + '">' +
+        '<span class="diyhub-thumb"><img src="diy/images/categories/' + c.id + '.webp" alt="" loading="lazy" decoding="async"></span>' +
+        '<span class="diyhub-ct"><span class="diyhub-name">' + esc(c.short) + '</span><span class="diyhub-n">8가지</span></span>' +
+      '</button>';
+    }
+    h += '</div>' +
+      '<button type="button" class="diyhub-all" data-dv-open="">전체 48선 보기 ›</button>' +
+      '<button type="button" class="diyhub-links" data-dv-open="links">📚 본사 공식 가이드·PDF 27 ›</button>' +
+    '</div>';
+    return h;
+  }
+
+  /* ── 목록 화면 렌더 ── */
+  function dvHeader(){
+    var st = dvState();
+    var isLinks = st.cat === 'links';
+    var ti = document.getElementById('dvTitle'), ic = document.getElementById('dvIco');
+    if (ti) ti.textContent = isLinks ? '가이드·PDF 27' : '공식 DIY 48선';
+    if (ic) ic.textContent = isLinks ? '📚' : '✨';
+  }
+  function dvChipsHTML(){
+    var st = dvState();
+    var h = '<div class="dv-chips" id="dvChips">';
+    h += '<button type="button" class="dv-chip' + (!st.cat ? ' on' : '') + '" data-dv-cat="">전체' + (st.load === 2 ? ' ' + st.data.length : '') + '</button>';
+    for (var i = 0; i < DV_CATS.length; i++){
+      var c = DV_CATS[i];
+      h += '<button type="button" class="dv-chip' + (st.cat === c.id ? ' on' : '') + '" data-dv-cat="' + c.id + '">' + esc(c.short) + (st.load === 2 ? ' ' + dvCatCount(c.id) : '') + '</button>';
+    }
+    h += '<button type="button" class="dv-chip' + (st.cat === 'links' ? ' on' : '') + '" data-dv-cat="links">📚 본사 가이드·PDF ' + (st.linksLoad === 2 ? st.links.length : 27) + '</button>';
+    h += '</div>';
+    return h;
+  }
+  function dvSearchHTML(){
+    var st = dvState(), q = st.q || '';
+    return '<div class="dv-search' + (q ? ' has-text' : '') + '" id="dvSearchWrap">' +
+      '<svg class="dv-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>' +
+      '<input type="search" id="dvQ" class="dv-qin" placeholder="" aria-label="DIY 레시피 검색" autocomplete="off" value="' + esc(q) + '">' +
+      '<button type="button" class="dv-clear" id="dvClear" data-dv-clear="1" aria-label="검색어 지우기">×</button>' +
+      '</div>';
+  }
+  function dvRenderAll(resetScroll){
+    if (!dv) return;
+    var panel = document.getElementById('dvPanel'), body = document.getElementById('dvBody');
+    if (!panel || !body) return;
+    dvHeader();
+    panel.innerHTML = '<div class="dv-ctrl">' + dvSearchHTML() + '</div>' + dvChipsHTML() +
+      '<div class="dv-count" id="dvCount"></div><div class="dv-list" id="dvList"></div>';
+    dvScrollChipOn();
+    dvRenderListArea();
+    if (resetScroll){ body.scrollTop = 0; }
+  }
+  function dvScrollChipOn(){
+    var box = document.getElementById('dvChips');
+    if (!box) return;
+    var on = box.querySelector('.dv-chip.on');
+    if (!on) return;
+    var target = on.offsetLeft - (box.clientWidth - on.offsetWidth) / 2;
+    if (target < 0) target = 0;
+    try { box.scrollLeft = target; } catch(e){}
+  }
+  function dvTokens(){
+    var st = dvState();
+    var q = dvNorm(st.q || '');
+    return q ? q.split(' ').filter(function(x){ return !!x; }) : [];
+  }
+  function dvFiltered(){
+    var st = dvState(), tokens = dvTokens(), out = [], i, j;
+    for (i = 0; i < st.data.length; i++){
+      var r = st.data[i];
+      if (st.cat && st.cat !== 'links' && r.categoryId !== st.cat) continue;
+      if (tokens.length){
+        var ok = true;
+        for (j = 0; j < tokens.length; j++){ if ((r._hay || '').indexOf(tokens[j]) < 0){ ok = false; break; } }
+        if (!ok) continue;
+      }
+      out.push(r);
+    }
+    return out;
+  }
+  function dvFilteredLinks(){
+    var st = dvState(), tokens = dvTokens(), out = [], i, j;
+    var links = st.links || [];
+    for (i = 0; i < links.length; i++){
+      var l = links[i];
+      if (tokens.length){
+        var hay = dvNorm([l.name, l.description, l.type === 'pdf' ? 'pdf 이북 ebook' : '허브 페이지'].join(' '));
+        var ok = true;
+        for (j = 0; j < tokens.length; j++){ if (hay.indexOf(tokens[j]) < 0){ ok = false; break; } }
+        if (!ok) continue;
+      }
+      out.push(l);
+    }
+    return out;
+  }
+  function dvCardHTML(r){
+    var c = dvCat(r.categoryId);
+    var img = dvSafeImg(r.image);
+    var oils = r.oils || [];
+    var oilHTML = '';
+    for (var i = 0; i < oils.length && i < 3; i++) oilHTML += '<span class="dv-oil">' + esc(oils[i]) + '</span>';
+    if (oils.length > 3) oilHTML += '<span class="dv-oil more">외 ' + (oils.length - 3) + '</span>';
+    return '<button type="button" class="dv-card" data-dv-item="' + esc(r.id) + '">' +
+      '<span class="dv-cimg' + (img ? '' : ' noimg') + '">' +
+        (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" decoding="async">' : '') +
+        '<span class="dv-cph" aria-hidden="true">' + esc(c.ico) + '</span>' +
+      '</span>' +
+      '<span class="dv-cbody">' +
+        '<span class="dv-ctitle">' + esc(r.title || '') + '</span>' +
+        '<span class="dv-csum">' + esc(r.summary || '') + '</span>' +
+        '<span class="dv-meta">' +
+          (r.difficulty ? '<span class="dv-badge">' + esc(r.difficulty) + '</span>' : '') +
+          (r.time ? '<span class="dv-badge time">⏱ ' + esc(r.time) + '</span>' : '') +
+        '</span>' +
+        (oilHTML ? '<span class="dv-oils">' + oilHTML + '</span>' : '') +
+      '</span>' +
+    '</button>';
+  }
+  function dvLinkCardHTML(l){
+    var url = dvSafeUrl(l.url);
+    if (!url) return '';
+    var meta = l.type === 'pdf' ? ('PDF' + (l.bytes ? ' · ' + dvFmtBytes(l.bytes) : '')) : '공식 페이지';
+    return '<article class="dv-lcard">' +
+      '<h3 class="dv-lname">' + esc(l.name || '') + '</h3>' +
+      (l.description ? '<p class="dv-ldesc">' + esc(l.description) + '</p>' : '') +
+      '<p class="dv-lmeta">' + esc(meta) + '</p>' +
+      '<a class="dv-lgo" href="' + esc(url) + '" target="_blank" rel="noopener">새 창 열기 ↗</a>' +
+    '</article>';
+  }
+  function dvRenderListArea(){
+    var st = dvState();
+    var cntEl = document.getElementById('dvCount'), listEl = document.getElementById('dvList');
+    if (!cntEl || !listEl) return;
+    var i, h;
+
+    if (st.cat === 'links'){
+      if (st.linksLoad === 0){ dvLoadLinks(); return; }
+      if (st.linksLoad === 1){
+        cntEl.textContent = '';
+        listEl.innerHTML = '<div class="dv-msg"><span class="dv-spin" aria-hidden="true"></span>공식 자료를 불러오는 중…</div>';
+        return;
+      }
+      if (st.linksLoad === 3){
+        cntEl.textContent = '';
+        listEl.innerHTML = '<div class="dv-msg"><b>공식 자료 목록을 불러오지 못했어요.</b><br>인터넷 연결을 확인하고 다시 눌러 주세요.<br><button type="button" class="dv-retry" data-dv-retry="links">다시 시도</button></div>';
+        return;
+      }
+      var items = dvFilteredLinks(), total = st.links.length;
+      cntEl.textContent = (st.q ? ('검색 결과 ' + items.length + '개 · 전체 ' + total + '개') : ('허브 18 · 공식 PDF 9 · 모두 ' + total + '개'));
+      if (!items.length){ listEl.innerHTML = '<div class="dv-msg">조건에 맞는 공식 자료가 없어요.<br>다른 낱말로 찾아보세요.</div>'; return; }
+      var hubs = [], pdfs = [];
+      for (i = 0; i < items.length; i++){ if (items[i].type === 'pdf') pdfs.push(items[i]); else hubs.push(items[i]); }
+      h = '';
+      if (hubs.length){
+        h += '<div class="dv-lsec">🌐 공식 허브·모음 <span>' + hubs.length + '</span></div>';
+        for (i = 0; i < hubs.length; i++) h += dvLinkCardHTML(hubs[i]);
+      }
+      if (pdfs.length){
+        h += '<div class="dv-lsec">📄 공식 PDF·eBook <span>' + pdfs.length + '</span></div>';
+        for (i = 0; i < pdfs.length; i++) h += dvLinkCardHTML(pdfs[i]);
+      }
+      listEl.innerHTML = h;
+      return;
+    }
+
+    if (st.load === 0){ dvLoad(); return; }
+    if (st.load === 1){
+      cntEl.textContent = '';
+      listEl.innerHTML = '<div class="dv-msg"><span class="dv-spin" aria-hidden="true"></span>공식 DIY 48선을 불러오는 중…</div>';
+      return;
+    }
+    if (st.load === 3){
+      cntEl.textContent = '';
+      listEl.innerHTML = '<div class="dv-msg"><b>공식 DIY 레시피를 불러오지 못했어요.</b><br>인터넷 연결을 확인하고 다시 눌러 주세요.<br><button type="button" class="dv-retry" data-dv-retry="recipes">다시 시도</button></div>';
+      return;
+    }
+    var list = dvFiltered(), tot = st.data.length;
+    if (st.q) cntEl.textContent = '검색 결과 ' + list.length + '가지 · 전체 ' + tot + '가지';
+    else if (st.cat) cntEl.textContent = dvCat(st.cat).full + ' · ' + list.length + '가지';
+    else cntEl.textContent = '전체 ' + tot + '가지 · 도테라 본사 공식 레시피';
+    if (!list.length){ listEl.innerHTML = '<div class="dv-msg">조건에 맞는 레시피가 없어요.<br>다른 낱말이나 다른 카테고리로 찾아보세요.</div>'; return; }
+    h = '';
+    for (i = 0; i < list.length; i++) h += dvCardHTML(list[i]);
+    listEl.innerHTML = h;
+  }
+
+  /* ── 상세 화면 ── */
+  function dvDetailHTML(r){
+    var st = dvState(), c = dvCat(r.categoryId), chk = st.checks[r.id] || {};
+    var img = dvSafeImg(r.image);
+    var h = '<div class="dvd-hero-wrap' + (img ? '' : ' noimg') + '">' +
+      (img ? '<img class="dvd-hero" src="' + esc(img) + '" alt="' + esc(r.title || '') + '" decoding="async">' : '') +
+      '<span class="dvd-hero-ph" aria-hidden="true">' + esc(c.ico) + '</span></div>';
+    h += '<div class="dvd-inner">';
+    h += '<h2 class="dvd-title">' + esc(r.title || '') + '</h2>';
+    h += '<p class="dvd-sum">' + esc(r.summary || '') + '</p>';
+    h += '<div class="dvd-badges">' +
+      (r.difficulty ? '<span class="dv-badge">난이도 ' + esc(r.difficulty) + '</span>' : '') +
+      (r.time ? '<span class="dv-badge time">⏱ ' + esc(r.time) + '</span>' : '') +
+      (c.short ? '<span class="dv-badge cat">' + esc(c.short) + '</span>' : '') +
+    '</div>';
+    var ing = r.ingredients || [], i;
+    if (ing.length){
+      h += '<section class="dvd-sec"><h3 class="dvd-lab">🧺 준비물 <span class="dvd-lab-sub">눌러서 체크</span></h3>';
+      for (i = 0; i < ing.length; i++){
+        var on = !!chk[i];
+        h += '<button type="button" class="dvd-chk' + (on ? ' on' : '') + '" data-dvd-chk="' + i + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+          '<span class="dvd-box" aria-hidden="true"></span><span class="dvd-ck">' + esc(ing[i]) + '</span></button>';
+      }
+      h += '</section>';
+    }
+    var steps = r.steps || [];
+    if (steps.length){
+      h += '<section class="dvd-sec"><h3 class="dvd-lab">👐 만드는 법</h3><ol class="dvd-steps">';
+      for (i = 0; i < steps.length; i++){
+        h += '<li class="dvd-step"><span class="dvd-sn" aria-hidden="true">' + (i + 1) + '</span><span class="dvd-st">' + esc(steps[i]) + '</span></li>';
+      }
+      h += '</ol></section>';
+    }
+    if (r.tip) h += '<div class="dvd-tip"><b>💡 사용 팁</b><p>' + esc(r.tip) + '</p></div>';
+    if (r.caution) h += '<div class="dvd-caution"><b>⚠️ 주의</b><p>' + esc(r.caution) + '</p></div>';
+    var url = dvSafeUrl(r.officialUrl);
+    if (url) h += '<a class="dvd-official" href="' + esc(url) + '" target="_blank" rel="noopener">본사 공식 자료 보기 ↗</a>';
+    if (r.sourceLabel) h += '<p class="dvd-src">출처 · ' + esc(r.sourceLabel) + '</p>';
+    h += '</div>';
+    return h;
+  }
+  function dvFillDetail(r){
+    var c = dvCat(r.categoryId);
+    var eb = document.getElementById('dvdEyebrow'), tt = document.getElementById('dvdTitle'), art = document.getElementById('dvdArt');
+    if (eb) eb.textContent = '공식 DIY 48선 · ' + (c.full || c.short || '');
+    if (tt) tt.textContent = r.title || '';
+    if (art) art.innerHTML = dvDetailHTML(r);
+  }
+  function dvdOpen(id){
+    var st = dvState(), r = st.byId[id];
+    var root = document.getElementById('dvd');
+    if (!r || !root) return;
+    var wasHidden = !!root.hidden;
+    if (wasHidden){
+      var body = document.getElementById('dvBody');
+      st.scroll = body ? body.scrollTop : 0;
+    }
+    st.curId = id;
+    dvFillDetail(r);
+    root.hidden = false;
+    var b = document.getElementById('dvdBody');
+    if (b) b.scrollTop = 0;
+    if (wasHidden) navPush({ kind: 'diydetail' });
+  }
+
+  /* ── 입력 · 클릭 ── */
+  function dvOnClick(ev){
+    var t = ev && ev.target;
+    if (!t || !t.getAttribute) return;
+    var n = t;
+    while (n && n.nodeType === 1 && n !== document.documentElement){
+      if (n.hasAttribute('data-dv-open')){ ev.preventDefault(); dvOpen(n.getAttribute('data-dv-open') || ''); return; }
+      if (n.hasAttribute('data-dv-close') || n.hasAttribute('data-dvd-back') || n.hasAttribute('data-dvd-close')){ ev.preventDefault(); dvClose(); return; }
+      if (n.hasAttribute('data-dv-cat')){ ev.preventDefault(); dvSetCat(n.getAttribute('data-dv-cat') || ''); return; }
+      if (n.hasAttribute('data-dv-item')){ ev.preventDefault(); dvdOpen(n.getAttribute('data-dv-item')); return; }
+      if (n.hasAttribute('data-dv-clear')){
+        ev.preventDefault();
+        var st = dvState(); st.q = '';
+        var inp = document.getElementById('dvQ');
+        if (inp){ inp.value = ''; try { inp.focus(); } catch(e){} }
+        var wr = document.getElementById('dvSearchWrap');
+        if (wr) wr.classList.remove('has-text');
+        dvRenderListArea();
+        return;
+      }
+      if (n.hasAttribute('data-dv-retry')){
+        ev.preventDefault();
+        var which = n.getAttribute('data-dv-retry');
+        if (which === 'links'){ dvState().linksLoad = 0; dvLoadLinks(); }
+        else { dvState().load = 0; dvLoad(); }
+        return;
+      }
+      if (n.hasAttribute('data-dvd-chk')){
+        ev.preventDefault();
+        var st2 = dvState();
+        if (!st2.curId) return;
+        var k = n.getAttribute('data-dvd-chk');
+        if (!st2.checks[st2.curId]) st2.checks[st2.curId] = {};
+        var on = !st2.checks[st2.curId][k];
+        if (on) st2.checks[st2.curId][k] = 1; else delete st2.checks[st2.curId][k];
+        n.classList.toggle('on', on);
+        n.setAttribute('aria-pressed', on ? 'true' : 'false');
+        return;
+      }
+      n = n.parentNode;
+    }
+  }
+  function dvOnInput(ev){
+    var t = ev && ev.target;
+    if (!t || !t.id || t.id !== 'dvQ') return;
+    var st = dvState();
+    st.q = t.value || '';
+    var w = document.getElementById('dvSearchWrap');
+    if (w) w.classList.toggle('has-text', !!t.value);
+    dvRenderListArea();
+  }
+  function dvOnError(ev){
+    var t = ev && ev.target;
+    if (!t || t.tagName !== 'IMG' || !t.parentNode || typeof t.parentNode.className !== 'string') return;
+    var cl = t.parentNode.className;
+    if (cl.indexOf('dv-cimg') !== -1 || cl.indexOf('diyhub-thumb') !== -1 || cl.indexOf('dvd-hero-wrap') !== -1) t.parentNode.classList.add('noimg');
+  }
+  function dvInit(){
+    document.addEventListener('click', dvOnClick);
+    document.addEventListener('input', dvOnInput);
+    document.addEventListener('error', dvOnError, true);
+  }
+  dvInit();
+  window.__diy = { open: dvOpen, close: dvClose, openItem: dvdOpen, state: function(){ return dv; }, load: dvLoad, loadLinks: dvLoadLinks, cats: DV_CATS, hub: diyHubHTML };
 
   window.__bot = { osmMatch: osmMatch, OSM_ALIAS: OSM_ALIAS, osmListData: osmListData, socMatch: socMatch, compMatch: compMatch, COMP_LABELS: COMP_LABELS, COMP_CARDS: COMP_CARDS, SOC_ALIAS: SOC_ALIAS, SOC_SAFE: SOC_SAFE, SOC_LABELS: SOC_LABELS, answerFor: answerFor, findBest: findBest, KB: KB, OILS: OILS, OIL_USES: OIL_USES, AGES: AGES, reply: reply, closeBtnHTML: closeBtnHTML, cardCloseFooterHTML: cardCloseFooterHTML, closeCardRow: closeCardRow, calcData: calcData, dropsText: dropsText, TOPIC_GROUPS: TOPIC_GROUPS, WELCOME_CHIPS: WELCOME_CHIPS, QUICK_BAR: QUICK_BAR, showTopics: showTopics, openTopicsSheet: openTopicsSheet, toggleTopics: toggleTopics, closeTopics: closeTopics, topicsHTML: topicsHTML, toggleTopicAcc: toggleTopicAcc, onTopicsBoxClick: onTopicsBoxClick, resetChat: resetChat, updateResetBtn: updateResetBtn, splitGroupTitle: splitGroupTitle, buildQuery: buildQuery, extractConcepts: extractConcepts, koStemToken: koStemToken, suggestFor: suggestFor, fuzzyCandidates: fuzzyCandidates, lev: lev, choseong: choseong, toggleFav: toggleFav, isFav: isFav, getFavs: function(){ return favs.slice(); }, myOilIds: myOilIds, toggleMyOil: toggleMyOil, setMyOil: setMyOil, myOilUseCards: myOilUseCards, myProdKeys: myProdKeys, myProdKeyOfPl: myProdKeyOfPl, prodInfoByKey: prodInfoByKey, isMyProductKey: isMyProductKey, PROD_GROUPS: PROD_GROUPS, setOilCat: function(c){ oilCat = c; }, getOilCat: function(){ return oilCat; }, setUseOpen: function(v){ useOpen = !!v; }, getProdKeyMap: function(){ var m = {}; for (var i = 0; i < PL_ITEMS.length; i++){ var k = myProdKeyOfPl(PL_ITEMS[i]); if (k.indexOf('p:') !== 0) m[k] = (m[k] || 0) + 1; } return m; }, cardOilIndex: cardOilIndex, oilGroup: oilGroup, oilListHTML: oilListHTML, myOilUseHTML: myOilUseHTML, renderFavSheet: renderFavSheet, renderOilSheet: renderOilSheet, openSheet: openSheet, closeSheet: closeSheet, openFromKey: openFromKey, loadState: loadState, saveFavs: saveFavs, saveMyOils: saveMyOils, setSheetTab: function(t){ sheetTab = t; }, setOilQuery: function(q){ oilQuery = q; }, getSheetMode: function(){ return sheetMode; }, getSheetTab: function(){ return sheetTab; }, onSheetClick: onSheetClick, onSheetInput: onSheetInput, onTypeSuggest: onTypeSuggest, hideSug: hideSug, exactOil: exactOil, askByKey: askByKey, csListData: csListData, csKey: csKey, csFold: csFold, bookIndexLabel: bookIndexLabel, CS_ORDER: CS_ORDER, BOOK_RECIPE_CARDS: BOOK_RECIPE_CARDS, setOilCs: function(v){ oilCs = v; }, getOilCs: function(){ return oilCs; }, PL_ITEMS: PL_ITEMS, PL_CATS: PL_CATS, PL_BY_CAT: PL_BY_CAT, PL_Q: PL_Q, PL_IPC_RATE: PL_IPC_RATE, PL_ADDONS: PL_ADDONS, PL_KIT_INFO: PL_KIT_INFO, plTotals: plTotals, plChange: plChange, plRemove: plRemove, plClear: plClear, plCfgToggle: plCfgToggle, plCfgToggleOpen: plCfgToggleOpen, plCfgRemove: plCfgRemove, plCfgHTML: plCfgHTML, plCartText: plCartText, plCopyCart: plCopyCart, plAddonsState: function(){ return plAddons; }, plCartState: function(){ return plCart; }, plToggleIpc: plToggleIpc, plSetIpc: plSetIpc, plIsIpc: function(){ return plIpc; }, plUnit: plUnit, plFmtWon: plFmtWon, plFmtPv: plFmtPv, plListHTML: plListHTML, plSumHTML: plSumHTML, renderCartSheet: renderCartSheet, plUpdate: plUpdate };
 
