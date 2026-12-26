@@ -238,6 +238,8 @@
     white-space:pre-line;
   }
   .sec p + p{margin-top:8px}
+  .sec p.sec-step,.wn p.sec-step{margin-top:11px}
+  .sec p.sec-step:first-child,.wn p.sec-step:first-child{margin-top:0}
   /* ── 오일 카드: 활용법 10가지 ── */
   .use{list-style:none;margin:2px 0 0;padding:0}
   .use li{
@@ -13000,6 +13002,36 @@
     return s.replace(/^\s+/, '').replace(/[ \t]+$/gm, '');
   }
 
+  /* 화면 표시용: ①~⑳, 1), 1. 번호 항목 사이마다 여백이 생기도록 단락을 나눈다 */
+  function fmtTextHTML(t){
+    var s = fmtText(t);
+    var lines = s.split('\n');
+    var groups = [];
+    var cur = [];
+    var isStep = function(line){
+      return /^(?:[\u2460-\u2473]|\d{1,2}[).]\s)/.test(line.trim());
+    };
+    for (var i = 0; i < lines.length; i++){
+      var line = lines[i];
+      if (!line.trim()){
+        if (cur.length){ groups.push(cur.join('\n')); cur = []; }
+        continue;
+      }
+      if (isStep(line) && cur.length){
+        groups.push(cur.join('\n'));
+        cur = [line];
+      } else {
+        cur.push(line);
+      }
+    }
+    if (cur.length) groups.push(cur.join('\n'));
+    if (groups.length <= 1) return '<p>' + esc(s) + '</p>';
+    return groups.map(function(g, idx){
+      var cls = (idx > 0 && isStep(g)) ? ' class="sec-step"' : '';
+      return '<p' + cls + '>' + esc(g) + '</p>';
+    }).join('');
+  }
+
   /* ══════════════════════════════════════════════════════════
      📕 회원용 레시피북 v9 (2026-12-26)
      - 미리보기(9쪽 PDF)는 누구나 · 전체본(305쪽)은 회원 비밀번호로 잠금
@@ -13400,9 +13432,9 @@
     }
     if (b.v === 'rb') return recipebookBlockHTML();
     if (b.v === 'wn'){
-      return '<div class="wn"><div class="lab">⚠️ ' + esc(b.l) + '</div><p>' + esc(fmtText(b.t)) + '</p></div>';
+      return '<div class="wn"><div class="lab">⚠️ ' + esc(b.l) + '</div>' + fmtTextHTML(b.t) + '</div>';
     }
-    return '<div class="sec"><div class="lab">' + esc(b.l) + '</div><p>' + esc(fmtText(b.t)) + '</p></div>';
+    return '<div class="sec"><div class="lab">' + esc(b.l) + '</div>' + fmtTextHTML(b.t) + '</div>';
   }
 
   function cardHTML(e){
