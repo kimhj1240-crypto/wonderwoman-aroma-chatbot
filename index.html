@@ -815,6 +815,7 @@
   .bz-id{font-size:11.5px;color:#6A8375;font-weight:700;font-variant-numeric:tabular-nums}
   .bz-pwbtn{flex:0 0 auto;border:1.5px solid #2F7A4F;background:#fff;color:#17452D;border-radius:999px;padding:5px 10px;font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap}
   .bz-warn{flex:0 0 auto;padding:9px 12px;background:#FFF3C4;color:#6B4E00;font-size:12px;font-weight:700;line-height:1.5;border-bottom:1px solid #EBD98A;word-break:keep-all}
+  .bz-ok{flex:0 0 auto;padding:10px 12px;background:#E6F4EB;color:#1F5A3B;font-size:12.5px;font-weight:800;line-height:1.5;border-bottom:1px solid #BFE0CC;word-break:keep-all}
   .bz-tabs{flex:0 0 auto;display:flex;background:#fff;border-bottom:1px solid var(--line)}
   .bz-tab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:8px 4px 7px;border:0;border-bottom:3px solid transparent;background:transparent;color:#5B7567;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer;line-height:1.25;word-break:keep-all}
   .bz-tab.on{color:#17452D;border-bottom-color:#2F7A4F;background:#F2F8F3}
@@ -830,6 +831,11 @@
   .bz-in{display:block;width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #B9D3C3;border-radius:11px;background:#fff;font-family:inherit;font-size:15px;line-height:1.4;color:#173D2C;outline:none;-webkit-appearance:none;appearance:none}
   .bz-in:focus{border-color:#2F7A4F;box-shadow:0 0 0 3px rgba(47,122,79,.13)}
   .bz-in::placeholder{color:#94AAA0;font-size:13.5px}
+  .bz-pw{position:relative;display:block}
+  .bz-pw .bz-in{padding-right:76px}
+  .bz-pwtog{position:absolute;top:50%;right:6px;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;gap:3px;min-width:58px;padding:8px 9px;border:0;border-radius:9px;background:#EEF5F0;color:#2F5D46;font-family:inherit;font-size:12px;font-weight:800;line-height:1;cursor:pointer;white-space:nowrap}
+  .bz-pwtog:active{background:#DDECE2}
+  .bz-pwtog[aria-pressed="true"]{background:#DCEEE2;color:#17452D}
   textarea.bz-in{resize:vertical;min-height:84px;line-height:1.55}
   select.bz-in{background-image:linear-gradient(45deg,transparent 50%,#2F7A4F 50%),linear-gradient(135deg,#2F7A4F 50%,transparent 50%);background-position:calc(100% - 17px) 55%,calc(100% - 12px) 55%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:30px}
   .bz-btn{display:block;width:100%;box-sizing:border-box;margin-top:12px;padding:12px;border:0;border-radius:12px;background:#2F7A4F;color:#fff;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;text-align:center}
@@ -977,6 +983,7 @@
     <div class="bz-head" id="bzHead"></div>
     <div class="bz-me" id="bzMe" hidden></div>
     <div class="bz-warn" id="bzWarn" hidden></div>
+    <div class="bz-ok" id="bzPwOk" role="status" aria-live="polite" hidden></div>
     <div class="bz-tabs" id="bzTabs" hidden></div>
     <div class="bz-body" id="bzBody"></div>
     <div class="bz-toast" id="bzToast" hidden></div>
@@ -17456,6 +17463,7 @@
   var BIZ_TAGS = ['체험', '관심', '꾸준구매', '휴면', '사업자'];
   var biz = null;
   var bizToastTimer = null;
+  var bizPwOkTimer = null;
   var bizTreeTimer = null;
 
   function bizNewState(){
@@ -17466,7 +17474,7 @@
       treeQ: '', treeResults: null, treeTruncated: false, treeSearching: false,
       care: null, careFilter: '전체', careQuery: '', alarm: '',
       modal: null, modalErr: '',
-      loginBusy: false, pwBusy: false
+      loginBusy: false, pwBusy: false, pwDone: false
     };
   }
 
@@ -17557,6 +17565,11 @@
         ? '⚠️ 지금은 처음 비밀번호(회원번호)를 그대로 쓰고 있어요. <b>비밀번호 변경</b>을 눌러 새 비밀번호로 바꿔 주세요.'
         : '';
     }
+    var okEl = document.getElementById('bzPwOk');
+    if (okEl){
+      okEl.hidden = !(logged && biz.pwDone);
+      okEl.innerHTML = (logged && biz.pwDone) ? '✅ <b>비밀번호가 바뀌었어요!</b> 다음 로그인부터 새 비밀번호로 들어오세요.' : '';
+    }
     var tabs = document.getElementById('bzTabs');
     if (tabs) tabs.hidden = !logged;
     bizUpdateTabs();
@@ -17606,11 +17619,27 @@
       '<label class="bz-lab" for="bzId">회원번호</label>' +
       '<input class="bz-in" id="bzId" type="text" inputmode="numeric" autocomplete="username" placeholder="회원번호" maxlength="12">' +
       '<label class="bz-lab" for="bzPw">비밀번호</label>' +
-      '<input class="bz-in" id="bzPw" type="password" inputmode="numeric" autocomplete="current-password" placeholder="비밀번호" maxlength="64">' +
+      '<div class="bz-pw">' +
+        '<input class="bz-in" id="bzPw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="비밀번호" maxlength="64">' +
+        '<button type="button" class="bz-pwtog" data-bz="pw-tog" data-for="bzPw" data-label="비밀번호" aria-controls="bzPw" aria-label="비밀번호 보기" aria-pressed="false">👁 보기</button>' +
+      '</div>' +
       '<div class="bz-err" id="bzLoginErr" hidden></div>' +
       '<button type="button" class="bz-btn" id="bzLoginBtn" data-bz="login"' + (noApi ? ' disabled' : '') + '>로그인</button>' +
       '<p class="bz-note">처음 접속 안내: 초기 비밀번호는 본인 회원번호예요</p>' +
       '</div>';
+  }
+
+  function bizTogglePw(id, btn){
+    var el = document.getElementById(id);
+    if (!el) return;
+    var show = (el.type === 'password');
+    el.type = show ? 'text' : 'password';
+    if (btn){
+      var lb = btn.getAttribute('data-label') || '비밀번호';
+      btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+      btn.setAttribute('aria-label', lb + (show ? ' 숨기기' : ' 보기'));
+      btn.textContent = show ? '👁 숨기기' : '👁 보기';
+    }
   }
 
   function bizLoginErr(msg){
@@ -17626,6 +17655,7 @@
     var pw = pwEl ? String(pwEl.value || '') : '';
     if (!id){ bizLoginErr('회원번호를 입력해 주세요.'); if (idEl) idEl.focus(); return; }
     if (!pw){ bizLoginErr('비밀번호를 입력해 주세요.'); if (pwEl) pwEl.focus(); return; }
+    if (/\s/.test(pw)){ bizLoginErr('비밀번호에 공백이 들어 있어요. 공백 없이 입력해 주세요.'); if (pwEl) pwEl.focus(); return; }
     bizLoginErr('');
     biz.loginBusy = true;
     var btn = document.getElementById('bzLoginBtn');
@@ -18025,11 +18055,11 @@
         '<div class="bz-mh"><b>🔑 비밀번호 변경</b><button type="button" class="bz-mx" data-bz="close-modal" aria-label="닫기">✕</button></div>' +
         (biz.mustChangePw ? '<p class="bz-mnote">처음 비밀번호를 그대로 쓰고 있어요.<br>지금 비밀번호 칸에는 <b>본인 회원번호</b>를 넣으면 돼요.</p>' : '') +
         '<label class="bz-lab" for="bzOldPw">지금 비밀번호</label>' +
-        '<input class="bz-in" id="bzOldPw" type="password" autocomplete="current-password" placeholder="지금 쓰는 비밀번호" maxlength="64">' +
+        '<div class="bz-pw"><input class="bz-in" id="bzOldPw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="지금 쓰는 비밀번호" maxlength="64"><button type="button" class="bz-pwtog" data-bz="pw-tog" data-for="bzOldPw" data-label="지금 비밀번호" aria-controls="bzOldPw" aria-label="지금 비밀번호 보기" aria-pressed="false">👁 보기</button></div>' +
         '<label class="bz-lab" for="bzNewPw">새 비밀번호 (6자 이상)</label>' +
-        '<input class="bz-in" id="bzNewPw" type="password" autocomplete="new-password" placeholder="새 비밀번호" maxlength="64">' +
+        '<div class="bz-pw"><input class="bz-in" id="bzNewPw" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="새 비밀번호" maxlength="64"><button type="button" class="bz-pwtog" data-bz="pw-tog" data-for="bzNewPw" data-label="새 비밀번호" aria-controls="bzNewPw" aria-label="새 비밀번호 보기" aria-pressed="false">👁 보기</button></div>' +
         '<label class="bz-lab" for="bzNewPw2">새 비밀번호 확인</label>' +
-        '<input class="bz-in" id="bzNewPw2" type="password" autocomplete="new-password" placeholder="새 비밀번호 한 번 더" maxlength="64">' +
+        '<div class="bz-pw"><input class="bz-in" id="bzNewPw2" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="새 비밀번호 한 번 더" maxlength="64"><button type="button" class="bz-pwtog" data-bz="pw-tog" data-for="bzNewPw2" data-label="새 비밀번호 확인" aria-controls="bzNewPw2" aria-label="새 비밀번호 확인 보기" aria-pressed="false">👁 보기</button></div>' +
         '<div class="bz-err" id="bzModalErr"' + (biz.modalErr ? '' : ' hidden') + '>' + esc(biz.modalErr) + '</div>' +
         '<div class="bz-mbtns"><button type="button" class="bz-btn2" data-bz="close-modal">취소</button><button type="button" class="bz-btn" data-bz="save-pw">바꾸기</button></div>' +
         '</div>';
@@ -18135,6 +18165,8 @@
     var pw2 = (document.getElementById('bzNewPw2') || {}).value || '';
     function fail(msg){ bizModalErr(msg, 'save-pw', '바꾸기'); }
     if (!oldPw) return fail('지금 비밀번호를 입력해 주세요.');
+    if (/\s/.test(oldPw)) return fail('지금 비밀번호에 공백이 들어 있어요. 공백 없이 입력해 주세요.');
+    if (/\s/.test(pw1) || /\s/.test(pw2)) return fail('새 비밀번호에 공백이 들어 있어요. 공백 없이 입력해 주세요.');
     if (pw1.length < 6) return fail('새 비밀번호는 6자 이상으로 정해 주세요.');
     if (pw1 !== pw2) return fail('새 비밀번호 두 개가 서로 달라요.');
     if (pw1 === biz.user.id) return fail('회원번호와 다른 비밀번호로 정해 주세요.');
@@ -18142,12 +18174,20 @@
     bizApi('changePw', { token: biz.token, oldPw: oldPw, newPw: pw1 }).then(function(r){
       biz.pwBusy = false;
       if (!r || !r.ok){ fail((r && r.message) ? r.message : '바꾸지 못했어요.'); return; }
-      biz.token = r.token;
+      if (r.token) biz.token = r.token;
       biz.mustChangePw = !!r.mustChangePw;
       biz.modal = null;
       biz.modalErr = '';
+      biz.pwDone = true;
       bizRender();
-      bizToast('비밀번호를 바꿨어요');
+      bizToast('비밀번호가 바뀌었어요! 다음 로그인부터 새 비밀번호로 들어오세요.');
+      if (bizPwOkTimer) clearTimeout(bizPwOkTimer);
+      bizPwOkTimer = setTimeout(function(){
+        if (!biz || !biz.pwDone) return;
+        biz.pwDone = false;
+        var okEl = document.getElementById('bzPwOk');
+        if (okEl){ okEl.hidden = true; okEl.innerHTML = ''; }
+      }, 8000);
     }).catch(function(){
       biz.pwBusy = false;
       fail('연결이 안 돼요. 다시 시도해 주세요.');
@@ -18211,6 +18251,7 @@
           if (bz === 'save-item'){ bizSaveModalItem(); return; }
           if (bz === 'del-item'){ bizDeleteModalItem(); return; }
           if (bz === 'save-pw'){ bizDoChangePw(); return; }
+          if (bz === 'pw-tog'){ bizTogglePw(t.getAttribute('data-for'), t); return; }
         }
         var tab = t.getAttribute('data-bz-tab');
         if (tab){ bizSwitchTab(tab); return; }
