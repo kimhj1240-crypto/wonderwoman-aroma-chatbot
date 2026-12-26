@@ -314,6 +314,8 @@
   /* 2026-12-26: 🔗 바로열기 공유 바 — 카드 하단 3버튼(내용 복사 · 링크 복사 · 공유) · 공식 DIY 상세/교육 본문 상단 2버튼 */
   .card-foot.sharebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:14px}
   .card-foot.sharebar.sharetop{margin-top:8px;margin-bottom:10px}
+  .card-foot.sharebar.sb1{grid-template-columns:1fr}
+  .card-foot.sharebar.sharebot{margin-top:12px;margin-bottom:2px}
   .sharebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
   .sharebar .copy.sbtn{display:flex;align-items:center;justify-content:center;gap:3px;width:100%;min-height:44px;padding:7px 5px;box-sizing:border-box;border:0;border-radius:12px;background:#F5F3EC;color:#2E5941;font-family:inherit;font-size:12px;font-weight:800;line-height:1.3;letter-spacing:-.01em;text-align:center;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .sharebar .copy.sbtn:active{background:#EAE5D8;transform:scale(.99)}
@@ -13449,7 +13451,6 @@
       /^osm-/.test(cid) ||
       (e.b && e.b.some(function(b){ return b.v === 'bl'; }))
     );
-    if (isShareAllowed) h += cardShareFootHTML('kb', e.id, plainText(e), e.t || '', e.s || e.t || '');
     if (e.id === 'ikise') h += ikiseGallery();
     h += ownedBadgeForCard(e);
     if (e.id === 'diy-index') h += diyHubHTML();
@@ -13461,6 +13462,7 @@
       h += plPdfCardHTML();
       if (e.loginBlock) h += blockHTML(e.loginBlock);
     }
+    if (isShareAllowed) h += cardShareFootHTML('kb', e.id, plainText(e), e.t || '', e.s || e.t || '');
     h += cardCloseFooterHTML();
     h += '</div>';
     return h;
@@ -13555,7 +13557,7 @@
     } else {
       h += '<div class="card-h"><span class="ico">' + o.ico + '</span><div class="ch-t"><b>도테라 ' + esc(o.n) + '</b><span>역할 · ' + esc(o.role) + '</span></div></div>';
     }
-    h += '<!--OILSHARE-->';
+    h += '';
     if (myOils[o.id]) h += '<div class="obadge">보유 중 ✅ 내 제품 보관함에 있어요</div>';
     h += '<div class="sec"><div class="lab">🧭 쓰는 자리</div><p>' + esc(o.u) + '</p></div>';
     var us = oilUses(o);
@@ -13586,7 +13588,7 @@
     for (var ci = 0; ci < us.length; ci++){ cp += '\n' + (ci + 1) + '. ' + us[ci]; }
     if (us.length) cp += '\n';
     cp += '\n· 팁: ' + o.t + '\n· 함께: ' + o.m + '\n— 도테라 톡톡';
-    h = h.replace('<!--OILSHARE-->', cardShareFootHTML('oil', o.id, cp, '도테라 ' + o.n, '역할 · ' + (o.role || '')));
+    h += cardShareFootHTML('oil', o.id, cp, '도테라 ' + o.n, '역할 · ' + (o.role || ''));
     h += cardCloseFooterHTML() + '</div>';
     return h;
   }
@@ -20646,9 +20648,8 @@
     return '<button type="button" class="copy sbtn" data-label="🔗 링크 복사" data-share-link="' + esc(url) + '"' + a + '>🔗 링크 복사</button>';
   }
   function cardShareFootHTML(type, id, copyVal, title, text){
-    return '<div class="card-foot sharebar sb2 sharetop">' +
+    return '<div class="card-foot sharebar sb1 sharebot">' +
       '<button type="button" class="copy sbtn" data-label="📋 내용 복사" data-copy="' + encodeURIComponent(copyVal) + '">📋 내용 복사</button>' +
-      shareBtnsHTML(deepLinkKey(type, id), title, text) +
     '</div>';
   }
   function shareToast(msg){
