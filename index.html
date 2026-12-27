@@ -9,6 +9,15 @@
 <meta name="description" content="원더우먼 그룹 회원을 위한 도테라 아로마·건강기능식품 안내 챗봇. 상황을 말하면 오일 조합·방울 수·바르는 법·안전 팁과 함께 챙길 건강기능식품까지 바로 알려 드려요.">
 <meta property="og:title" content="🌿 도테라 톡톡">
 <meta property="og:description" content="잠이 안 올 때, 코가 답답할 때 — 오늘 필요한 아로마 한 가지를 바로 찾아 드려요.">
+<!-- GA4:start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M38W9QQYZQ"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-M38W9QQYZQ');
+</script>
+<!-- GA4:end -->
 <style>
   :root{
     /* 2026-12-26: 도테라 코리아 공식 앱 스타일 — 따뜻한 오프화이트/크림 + 흰 카드 + 딥 포레스트 그린 */
@@ -14656,6 +14665,7 @@
       addRow('bot', html);
     } else {
       var e = result.e;
+      ga4Card(result.type, e);
       var tagHtml = '';
       if (result.labels && result.labels.length){
         tagHtml = '<div class="mtags">🔎 ' + esc(result.labels.slice(0, 3).join(' · ')) + ' 관련</div>';
@@ -14709,6 +14719,34 @@
   /* ══════════════════════════════════════════════════════════
      8. 입력 처리
      ══════════════════════════════════════════════════════════ */
+  /* GA4:helper:start */
+  function __ga4SafeText(s){
+    s = String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+    if (!s) return '';
+    if (s.length > 60) s = s.slice(0, 60);
+    if (/\d{5,}/.test(s)) return '';
+    if (!s.replace(/[0-9\s\-+().]/g, '')) return '';
+    if (/^01[016789][\s\-]?\d{3,4}[\s\-]?\d{4}$/.test(s.replace(/\s/g, ''))) return '';
+    if (/[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/.test(s)) return '';
+    return s;
+  }
+  function __ga4Send(name, params){
+    try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
+  }
+  function ga4Search(raw){
+    var q = __ga4SafeText(raw);
+    if (!q) return;
+    __ga4Send('search', { search_term: q });
+  }
+  function ga4Card(type, e){
+    if (!e) return;
+    var id = String(e.id || '');
+    var title = String(e.t || e.n || '').slice(0, 80);
+    var ctype = (type === 'oil') ? 'oil' : ((id !== 'bk-guide' && /^bk\d*[-_]/.test(id)) ? 'recipe' : 'card');
+    __ga4Send('select_content', { content_type: ctype, content_id: id, content_title: title });
+    if (ctype === 'recipe') __ga4Send('view_recipe', { recipe_id: id, recipe_title: title });
+  }
+  /* GA4:helper:end */
   function ask(text, quiet){
     if (busy) return;
     var t = String(text || '').trim();
@@ -14756,12 +14794,14 @@
 
   form.addEventListener('submit', function(ev){
     ev.preventDefault();
+    ga4Search(input.value);
     ask(input.value);
   });
 
   input.addEventListener('keydown', function(ev){
     if (ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing){
       ev.preventDefault();
+      ga4Search(input.value);
       ask(input.value);
     }
   });
