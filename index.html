@@ -102,7 +102,10 @@ gtag('config', 'G-M38W9QQYZQ');
   .wrow.is-key .wrow-a{color:#2E5941}
   .wsec + .topics-inline{margin-top:8px}
   /* 2026-12-26: 메인 화면 하단 운영자·안내 표시 (작고 차분한 문구) */
-  .bubble.haswelcome > p.wfoot{margin:18px 2px 4px;padding:12px 8px 6px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.65;color:var(--muted);text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+  .bubble.haswelcome > p.wfoot{margin:18px 2px 4px;padding:14px 8px 6px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.65;color:var(--muted);text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+  /* 2026-12-27: 하단 푸터에 원더우먼 그룹 공식 로고(골드 WW 세로형, 투명 PNG) — 안내 문구 바로 위 가운데 정렬 */
+  .bubble.haswelcome > p.wfoot .wfoot-logo{display:block;width:148px;max-width:60%;height:auto;margin:0 auto 10px}
+  .bubble.haswelcome > p.wfoot .wfoot-tel{white-space:nowrap}
   /* ── 🎼 심포니 오브 셀즈 카드 ── */
   .ssteps{list-style:none;margin:2px 0 0;padding:0}
   .sstep{display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-bottom:1px dashed #EFF4F0;font-size:13px;color:#2A4438;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
@@ -13059,7 +13062,7 @@ gtag('config', 'G-M38W9QQYZQ');
           wr('data-biz-open="1"', '비즈니스') +
         '</div>' +
       '</section>' +
-      '<p class="wfoot">원더우먼 그룹 운영 안내 페이지 · 도테라 공식 사이트 아님 · 문의 010-3612-6787</p>';
+      '<p class="wfoot"><img class="wfoot-logo" src="assets/wonderwoman-logo-gold-vert.png" alt="원더우먼 그룹" width="600" height="324" decoding="async">원더우먼 그룹 운영 안내 페이지 · 도테라 공식 사이트 아님 · <span class="wfoot-tel">문의 010-3612-6787</span></p>';
   }
 
   function addRow(role, html, plainText){
