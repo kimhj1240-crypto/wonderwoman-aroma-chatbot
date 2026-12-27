@@ -18786,23 +18786,22 @@ gtag('config', 'G-M38W9QQYZQ');
     '</div>';
   }
 
-  /* 2026-12-26: 간단한 회원 정보 보기 — 펼친 행 아래에 붙는다 (잎 행은 이름을 누르면 열림) */
-  function bizInfoHTML(n, depth, ctx){
+  /* 2026-12-27: 간단한 회원 정보 보기 — 펼친 행 아래에 붙는다 (잎 행은 이름을 누르면 열림)
+     카드에 이미 보이는 회원번호·최고직급·회원유형은 중복이라 빼고, 카드에 없는 정보만 남긴다.
+     후원인·추천인이 서로 다르거나 한쪽만 있으면 카드 행에 이미 한 줄(bz-nrel)로 보이므로 박스를 그리지 않고,
+     같은 사람이라 행에 안 보일 때만 '후원·추천 이름 (번호)' 한 항목으로 보여 준다. 남길 내용이 없으면 박스 없음. */
+  function bizInfoHTML(n, depth, ctx, showParent){
     var ind = Math.min(depth, 4) * 12;
     var relmap = ctx ? ctx.relmap : null;
     var gen = (ctx && ctx.genmap) ? (ctx.genmap[String(n.id)] || 0) : 0;
     var gcls = bizGenClass(gen);
     var rel = bizRelOfNode(n, relmap);
-    var tl = bizTypeLabel(n.type);
+    if (!rel || !bizRelLine(rel)) return '';
+    if (showParent || !bizRelSame(rel)) return '';
     function item(l, v){ return '<span class="bz-ni"><em>' + l + '</em><b>' + esc(v) + '</b></span>'; }
-    var h = item('회원번호', String(n.id));
-    if (n.rank) h += item('최고직급', String(n.rank));
-    if (tl) h += item('회원유형', tl);
-    var sp = rel ? bizRelWho(rel.sponsorName, rel.sponsorId) : '';
-    var en = rel ? bizRelWho(rel.enrollerName, rel.enrollerId) : '';
-    if (sp) h += item('후원인', sp);
-    if (en) h += item('추천인', en);
-    if (!sp && !en) h += '<span class="bz-ni bz-ni-none">후원·추천 정보 없음</span>';
+    var who = bizRelWho(rel.sponsorName, rel.sponsorId) || bizRelWho(rel.enrollerName, rel.enrollerId);
+    if (!who) return '';
+    var h = item('후원·추천', who);
     return '<div class="bz-ninfo' + (gcls ? ' ' + gcls : '') + '" style="margin-left:' + ind + 'px" role="note">' + h + '</div>';
   }
   function bizInfoOpen(n){
@@ -18836,7 +18835,7 @@ gtag('config', 'G-M38W9QQYZQ');
     for (var i = 0; i < nodes.length; i++){
       var n = nodes[i];
       out.push(bizNodeHTML(n, depth, false, ctx));
-      if (bizInfoOpen(n)) out.push(bizInfoHTML(n, depth, ctx));
+      if (bizInfoOpen(n)){ var ih = bizInfoHTML(n, depth, ctx, false); if (ih) out.push(ih); }
       if (biz.expanded[n.id]) bizChildrenRows(n, depth + 1, out, ctx);
     }
     return out;
@@ -18854,7 +18853,7 @@ gtag('config', 'G-M38W9QQYZQ');
       var rows = [];
       for (var i = 0; i < res.length; i++){
         rows.push(bizNodeHTML(res[i], 0, true, ctx));
-        if (bizInfoOpen(res[i])) rows.push(bizInfoHTML(res[i], 0, ctx));
+        if (bizInfoOpen(res[i])){ var rih = bizInfoHTML(res[i], 0, ctx, true); if (rih) rows.push(rih); }
         if (biz.expanded[res[i].id]) bizChildrenRows(res[i], 1, rows, ctx);
       }
       var h = '<div class="bz-list">' + rows.join('') + '</div>';
