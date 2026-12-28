@@ -801,6 +801,10 @@
 .study-role{white-space:normal;word-break:keep-all;max-width:100%;}
 
 /* 가이드 탭 — 도테라 톡톡 바로 가기 링크 카드 */
+.group-note { display: none; background: #fff; border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; font-size: 14px; line-height: 1.75; color: #2f4a3a; word-break: keep-all; }
+.group-note.show { display: block; }
+.group-note p { margin: 0 0 6px; }
+.group-note p:last-child { margin-bottom: 0; }
 .guide-links { display: none; flex-direction: column; gap: 6px; margin-bottom: 10px; }
 .guide-links.show { display: flex; }
 .guide-link {
@@ -1158,6 +1162,7 @@
           <span class="guide-link-arrow">→</span>
         </a>
       </div>
+      <div class="group-note" id="groupNote"></div>
       <div class="study-list" id="studyList"></div>
       <button class="btn btn-amber" id="goQuizFromStudy" style="margin-top:12px;">퀴즈 도전하기 →</button>
     </section>
@@ -1911,6 +1916,13 @@
         const hay = [it.n, it.searchAlt || '', it.r, it.u || '', it.t || '', it.mix || '', ...(it.situations || []), ...(it.pair || []), ...(it.blends || []), profHay, emoHay, supHay, ...(it.uses || [])].join(' ').toLowerCase();
         return hay.includes(q);
       });
+      const GROUP_NOTES = {
+        "방향용 오일": "<p><b>방향용 오일</b>은 디퓨저에 넣어 향을 퍼뜨리는 오일이에요.</p><p>라벤더 피스·레몬 디톡스·오렌지 해피처럼 <b>싱글 오일과 성분은 같고</b>, 향으로만 쓰도록 이름을 다르게 낸 제품이에요.</p><p>피부에 바르지 않고 디퓨저나 분무로 공간에 퍼뜨려 사용해요.</p>"
+      };
+      const noteEl = $("groupNote");
+      const noteTxt = GROUP_NOTES[studyGroup] || "";
+      noteEl.innerHTML = noteTxt;
+      noteEl.classList.toggle("show", !!noteTxt);
       const box = $("studyList");
       if (!filtered.length) {
         box.innerHTML = `<div class="lb-empty">검색 결과가 없어요</div>`;
