@@ -1905,65 +1905,22 @@
     }
 
     function studyCardText(it) {
-      const L = [];
-      const isOil = !!(it.prof || it.emo || it.uses);
-      const topSpec = studyTopSpec(it);
-      L.push("도테라 " + it.n);
+      /* 2026-12-28: '활용법만 공유' — 활용법 번호 목록 전체만, 항목 사이 빈 줄
+         (역할·키워드·쓰는 자리·팁·스토리·성분·논문·가격·추천 조합·함께·블렌드·링크·푸터 전부 제외)
+         활용법이 없는 제품(건기식 등)은 제품명 + 핵심 안내만 간결하게 */
+      const nm = String(it.n || "").trim();
+      const base = /^도테라/.test(nm) ? nm : "도테라 " + nm;
+      if (it.uses && it.uses.length) {
+        const items = it.uses.map((u, i) => (i + 1) + ". " + u);
+        return (base + " 활용법\n\n" + items.join("\n\n")).replace(/\n{3,}/g, "\n\n").trim();
+      }
+      const L = [base];
       if (it.r) L.push(it.r);
-      if (topSpec) L.push(topSpec);
-      L.push("");
-      if (it.u) L.push("쓰는 자리: " + it.u);
-      if (isOil) {
-        if (it.uses && it.uses.length) {
-          L.push("", "활용법");
-          it.uses.forEach((u, i) => L.push((i + 1) + ". " + u));
-        }
-        if (it.t) L.push("", "팁: " + it.t);
-        if (it.story && it.story.length) L.push("", "📖 " + it.n + " 이야기", ...it.story);
-        if (it.mix) L.push("", "추천 조합: " + it.mix);
-        if (it.pair && it.pair.length) L.push("", "함께 쓰면 좋은 오일: " + it.pair.join(", "));
-        if (it.blends && it.blends.length) L.push("", (it.blends_label || "들어간 블렌드") + ": " + it.blends.join(", "));
-        if (it.emo) {
-          const e = it.emo;
-          L.push("", "감정 케어");
-          if (e.flow) L.push(e.flow);
-          if (e.kw && e.kw.length) L.push("키워드: " + e.kw.join(" · "));
-          if (e.d) L.push(e.d);
-        }
-        if (it.prof) {
-          const p = it.prof;
-          L.push("", "오일 도감 · 기본 프로필");
-          if (p.o) L.push("산지: " + p.o);
-          if (p.sp) L.push("품종:\n" + p.sp);
-          if (p.kw) L.push("키워드: " + p.kw);
-          if (p.l) L.push("학명: " + p.l);
-          if (p.p) L.push("추출 부위: " + p.p);
-          if (p.n) L.push("향: " + p.n);
-          if (p.c && p.c.length) L.push("주요 성분: " + p.c.map(x => (x[0] + " " + (x[1] || "")).trim()).join(", "));
-        }
-      } else if (it.situations && it.situations.length) {
-        L.push("", studySecLabel(it));
-        it.situations.forEach((s, i) => L.push((i + 1) + ". " + s));
+      const sits = it.situations || [];
+      if (sits.length) {
+        L.push("");
+        sits.forEach((s, i) => { if (i) L.push(""); L.push((i + 1) + ". " + s); });
       }
-      if (it.papers && it.papers.length) {
-        L.push("", "관련 연구");
-        it.papers.forEach(pt => {
-          pt = String(pt);
-          const k = pt.indexOf("): ");
-          L.push("- " + (k > 0 ? pt.slice(0, k + 1) : pt));
-        });
-      }
-      if (!isOil && it.mix) L.push("", "추천 조합: " + it.mix);
-      if (!isOil && it.t) L.push("", "팁: " + it.t);
-      if (!isOil && it.pair && it.pair.length) L.push("", "함께 쓰면 좋은 오일: " + it.pair.join(", "));
-      if (!isOil && it.blends && it.blends.length) L.push("", (it.blends_label || "들어간 블렌드") + ": " + it.blends.join(", "));
-      if (it.spec) L.push("", "용량 · 가격 · PV: " + studySpecText(it) + (it.useLabel ? " · " + it.useLabel : ""));
-      if (isOil && it.situations && it.situations.length) {
-        L.push("", studySecLabel(it));
-        it.situations.forEach((s, i) => L.push((i + 1) + ". " + s));
-      }
-      if (it.url) L.push("", "도테라 코리아 공식 페이지: " + it.url);
-      if (it.id) L.push("", "오일·제품 도감에서 보기", studyCardUrl(it.id));
       return L.join("\n").replace(/\n{3,}/g, "\n\n").trim();
     }
 
@@ -1993,17 +1950,16 @@
     }
     function shareCard(btn) {
       const it = studyCardOf(btn); if (!it) return;
-      const url = studyCardUrl(it.id);
-      const title = "도테라 " + it.n;
-      const text = "도테라 " + it.n + (it.r ? " · " + it.r : "");
+      const text = studyCardText(it);
+      const title = text.split("\n")[0] || ("도테라 " + it.n);
       if (navigator.share) {
         try {
-          const pr = navigator.share({ title: title, text: text, url: url });
-          if (pr && pr.catch) pr.catch(err => { if (err && err.name === "AbortError") return; copyCardLink(btn); });
+          const pr = navigator.share({ title: title, text: text });
+          if (pr && pr.catch) pr.catch(err => { if (err && err.name === "AbortError") return; copyCardText(btn); });
           return;
         } catch (e) {}
       }
-      copyCardLink(btn);
+      copyCardText(btn);
     }
 
     function readCardHash() {

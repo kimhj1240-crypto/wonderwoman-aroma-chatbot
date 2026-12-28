@@ -13914,14 +13914,10 @@ gtag('config', 'G-M38W9QQYZQ');
       }
       h += '</ul></details>';
     }
-    var cp = '도테라 ' + o.n + '\n· 역할: ' + o.role + (o.kw ? '\n· 키워드: ' + o.kw : '') + '\n· 쓰는 자리: ' + o.u + '\n\n· 활용법 10가지';
-    for (var ci = 0; ci < us.length; ci++){ cp += '\n' + (ci + 1) + '. ' + us[ci]; }
-    if (us.length) cp += '\n';
-    if (o.chem && o.chem.length){
-      cp += '\n\n· 주요 성분';
-      for (var hci = 0; hci < o.chem.length; hci++){ cp += '\n· ' + o.chem[hci][0] + ' ' + (o.chem[hci][1] || '') + (o.chem[hci][2] ? ' — ' + o.chem[hci][2] : ''); }
-    }
-    cp += '\n· 팁: ' + o.t + '\n· 함께: ' + o.m + (o.sp ? '\n\n· 4가지 보스웰리아\n' + o.sp : '') + '\n— 도테라 톡톡';
+    /* 2026-12-28: '활용법만 공유' — 제목 + 활용법 번호 목록만, 항목 사이 빈 줄 (역할·키워드·쓰는 자리·성분·팁·함께·보스웰리아·푸터 제외) */
+    var cpName = String(o.n || '').trim();
+    var cp = (/^도테라/.test(cpName) ? cpName : '도테라 ' + cpName) + ' 활용법';
+    for (var ci = 0; ci < us.length; ci++){ cp += '\n\n' + (ci + 1) + '. ' + us[ci]; }
     h += cardShareFootHTML('oil', o.id, cp, '도테라 ' + o.n, '역할 · ' + (o.role || ''));
     h += cardCloseFooterHTML() + '</div>';
     return h;
