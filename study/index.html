@@ -730,6 +730,42 @@
       line-height: 1.48;
     }
     .study-card.open .study-body { display: block; }
+
+    /* 2026-12-29: 카드를 누르면 목록 대신 카드 1장의 '상세 페이지'로 전환 */
+    .card-detail-bar {
+      position: fixed; top: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 520px; z-index: 70;
+      display: flex; align-items: center; gap: 10px;
+      padding: calc(8px + env(safe-area-inset-top, 0px)) 14px 8px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+    .card-back-btn {
+      flex: 0 0 auto; min-height: 44px; padding: 0 14px;
+      border-radius: 999px; border: 1.5px solid var(--accent);
+      background: var(--card); color: var(--accent);
+      font-family: inherit; font-size: 14px; font-weight: 800;
+      cursor: pointer; white-space: nowrap;
+    }
+    .card-back-btn:active { transform: scale(0.97); background: var(--bg); }
+    .card-detail-title {
+      flex: 1 1 auto; min-width: 0;
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-size: 17px; line-height: 1.2; color: var(--ink);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .card-detail-wrap .study-card {
+      cursor: default;
+      border-radius: 16px;
+      padding: 13px 14px 18px;
+      box-shadow: var(--shadow);
+    }
+    .card-detail-wrap .study-body { font-size: 14px; }
+    body.card-detail-open { padding-top: 0; }
+    body.card-detail-open .topbar,
+    body.card-detail-open .tabs,
+    body.card-detail-open .tt-back.top { display: none; }
+    body.card-detail-open .app { padding-top: calc(62px + env(safe-area-inset-top, 0px)); }
     .study-tip { color: var(--ink-soft); font-size: 12.5px; margin-top: 4px; }
 
     .s-sec { margin-top: 9px; }
@@ -1067,6 +1103,15 @@
       <button class="btn btn-amber" id="goQuizFromStudy" style="margin-top:12px;">퀴즈 도전하기 →</button>
     </section>
 
+    <!-- 2026-12-29: CARD DETAIL VIEW — 카드를 누르면 이 상세 페이지로 전환 -->
+    <div class="card-detail-bar hidden" id="cardDetailBar">
+      <button type="button" class="card-back-btn" id="cardBackBtn">← 목록으로</button>
+      <div class="card-detail-title" id="cardDetailTitle"></div>
+    </div>
+    <section class="card-detail-wrap hidden" id="cardView">
+      <div id="cardDetail"></div>
+    </section>
+
     <p class="foot-note">도테라 코리아 2026 공식 전 제품 329종 · 회원 가이드 · 퀴즈 409문제</p>
     <a class="tt-back bottom" href="../">← 도테라 톡톡으로 돌아가기</a>
   </main>
@@ -1318,6 +1363,7 @@
     }
     /* ── 2026-12-27: 뒤로 가기(history) 한 단계씩 — 도감 ↔ 퀴즈 · 로비 → 플레이 → 결과 · 카드 펼침 · 브로셔 확대 ── */
     function svNow() {
+      if (!$("cardView").classList.contains("hidden")) return "card";
       if (!$("studyView").classList.contains("hidden")) return "study";
       if (!$("playView").classList.contains("hidden")) return "play";
       if (!$("resultView").classList.contains("hidden")) return "result";
@@ -1338,12 +1384,71 @@
       const ov = document.getElementById("brochureLightbox");
       if (ov) ov.classList.remove("show");
     }
-    /* 2026-12-29: 카드 하나만 열기 · 뒤로 가기 한 번이면 도감 목록 · 돌아온 카드 위치 기억 */
+    /* 2026-12-29: 카드를 누르면 카드 1장의 '상세 페이지'로 전환 · 뒤로 가기 한 번이면 도감 목록 · 돌아온 카드 위치 기억 */
     let lastStudyCardId = "";
     let svCardPending = false;
-    function closeAllStudyCards() {
-      document.querySelectorAll(".study-card.open").forEach(c => c.classList.remove("open"));
+    let currentDetailId = "";
+
+    function setDetailMode(on) {
+      document.body.classList.toggle("card-detail-open", !!on);
+      $("cardDetailBar").classList.toggle("hidden", !on);
+      $("cardView").classList.toggle("hidden", !on);
+      $("studyView").classList.toggle("hidden", !!on);
     }
+
+    function showCardDetail(id) {
+      const it = STUDY_BY_ID[String(id || "")];
+      if (!it) return false;
+      const detail = $("cardDetail");
+      detail.innerHTML = studyCardHTML(it, true);
+      detail.querySelectorAll("details.study-brochure").forEach(d => {
+        d.addEventListener("toggle", () => { if (d.open) studyBrochureFill(d); });
+      });
+      $("cardDetailTitle").textContent = (it.ico ? it.ico + " " : "") + (it.n || "");
+      currentDetailId = String(id);
+      lastStudyCardId = String(id);
+      svCardPending = true;
+      stopTimer();
+      ["lobbyView", "playView", "resultView"].forEach(v => $(v).classList.add("hidden"));
+      setDetailMode(true);
+      $("tabStudy").classList.add("active");
+      $("tabQuiz").classList.remove("active");
+      try { window.scrollTo(0, 0); } catch (e) {}
+      return true;
+    }
+
+    function openCardDetail(id) {
+      const sid = String(id || "");
+      if (!STUDY_BY_ID[sid]) return false;
+      if (!showCardDetail(sid)) return false;
+      ga4StudyCard(sid);
+      const sc = svState();
+      if (!sc || sc.sv === "card") svReplace("card", { id: sid });
+      else svPush("card", { id: sid });
+      return true;
+    }
+
+    function displayStudyList(withCenter) {
+      setDetailMode(false);
+      renderStudy();
+      if (withCenter && lastStudyCardId) {
+        try {
+          const prev = document.querySelector('.study-card[data-card-id="' + String(lastStudyCardId).replace(/"/g, '\\"') + '"]');
+          if (prev && prev.scrollIntoView) prev.scrollIntoView({ block: "center" });
+        } catch (e) {}
+      }
+    }
+
+    function backToStudyList() {
+      const st = svState();
+      if (st && st.sv === "card") {
+        if ((typeof st.d === "number" ? st.d : 0) >= 1) { history.back(); return; }
+        svReplace("study");
+      }
+      svCardPending = false;
+      displayStudyList(true);
+    }
+
     function svRestore(st) {
       const sv = (st && typeof st.sv === "string") ? st.sv : "study";
       if (sv !== "lightbox") svCloseLightbox();
@@ -1352,35 +1457,33 @@
         $("tabStudy").classList.add("active");
         $("tabQuiz").classList.remove("active");
         ["lobbyView", "playView", "resultView"].forEach(id => $(id).classList.add("hidden"));
-        $("studyView").classList.remove("hidden");
-        renderStudy();
-        closeAllStudyCards();
-        if (sv === "card" && st.id) {
-          const el = document.querySelector('.study-card[data-card-id="' + String(st.id).replace(/"/g, '\\"') + '"]');
-          if (el) el.classList.add("open");
-          lastStudyCardId = String(st.id);
-          svCardPending = true;
-        } else if (sv === "study" && svCardPending && lastStudyCardId) {
+        if (sv === "card" && st.id && STUDY_BY_ID[String(st.id)]) {
+          if (!(currentDetailId === String(st.id) && !$("cardView").classList.contains("hidden"))) {
+            showCardDetail(String(st.id));
+          } else {
+            svCardPending = true;
+          }
+        } else {
+          displayStudyList(sv === "study" && svCardPending);
           svCardPending = false;
-          try {
-            const prev = document.querySelector('.study-card[data-card-id="' + String(lastStudyCardId).replace(/"/g, '\\"') + '"]');
-            if (prev && prev.scrollIntoView) prev.scrollIntoView({ block: "center" });
-          } catch (e) {}
         }
       } else if (sv === "lobby") {
         stopTimer();
+        setDetailMode(false);
         $("tabQuiz").classList.add("active");
         $("tabStudy").classList.remove("active");
         $("studyView").classList.add("hidden");
         renderLB("lbLobby");
         showView("lobbyView");
       } else if (sv === "play") {
+        setDetailMode(false);
         $("tabQuiz").classList.add("active");
         $("tabStudy").classList.remove("active");
         $("studyView").classList.add("hidden");
         showView("playView");
       } else if (sv === "result") {
         stopTimer();
+        setDetailMode(false);
         $("tabQuiz").classList.add("active");
         $("tabStudy").classList.remove("active");
         $("studyView").classList.add("hidden");
@@ -1754,8 +1857,21 @@
         box.innerHTML = `<div class="lb-empty">검색 결과가 없어요</div>`;
         return;
       }
-      box.innerHTML = filtered.map(it => `
-        <div class="study-card${it.img ? " has-thumb" : ""}" id="card-${escapeHTML(it.id)}" data-card-id="${escapeHTML(it.id)}">
+      box.innerHTML = filtered.map(it => studyCardHTML(it, false)).join("");
+      box.querySelectorAll(".study-card").forEach(c => {
+        c.onclick = () => {
+          openCardDetail(c.getAttribute("data-card-id") || "");
+        };
+      });
+      box.querySelectorAll("details.study-brochure").forEach(d => {
+        d.addEventListener("toggle", () => { if (d.open) studyBrochureFill(d); });
+      });
+    }
+
+    /* 2026-12-29: 카드 1장 HTML — 도감 목록(접힘)과 카드 상세 페이지(펼침)가 같은 템플릿을 쓴다 */
+    function studyCardHTML(it, forceOpen) {
+      return `
+        <div class="study-card${it.img ? " has-thumb" : ""}${forceOpen ? " open" : ""}" data-card-id="${escapeHTML(it.id)}">
           <div class="study-head">
             <div class="study-left">
               ${it.img ? `<img class="study-thumb" src="${escapeHTML(it.img)}" alt="${escapeHTML(it.n)}" width="40" height="40" loading="lazy" decoding="async" onerror="this.style.display='none'">` : ""}
@@ -1802,34 +1918,7 @@
             ${studyBrochureHTML(it)}
           </div>
         </div>
-      `).join("");
-      box.querySelectorAll(".study-card").forEach(c => {
-        c.onclick = () => {
-          const id = c.getAttribute("data-card-id") || "";
-          if (c.classList.contains("open")) {
-            const sc = svState();
-            if (sc && sc.sv === "card" && sc.id === id) { history.back(); return; }
-            c.classList.remove("open");
-            return;
-          }
-          const hadOpen = box.querySelector(".study-card.open");
-          box.querySelectorAll(".study-card.open").forEach(o => o.classList.remove("open"));
-          c.classList.add("open");
-          if (hadOpen) {
-            /* 위 카드가 접혀 올라간 만큼 방금 누른 카드가 화면 밖으로 밀리지 않게 */
-            try { if (c.getBoundingClientRect().top < 8) c.scrollIntoView({ block: "start" }); } catch (e) {}
-          }
-          lastStudyCardId = id;
-          svCardPending = true;
-          ga4StudyCard(id);
-          const sc = svState();
-          if (sc && sc.sv === "card") svReplace("card", { id: id });
-          else svPush("card", { id: id });
-        };
-      });
-      box.querySelectorAll("details.study-brochure").forEach(d => {
-        d.addEventListener("toggle", () => { if (d.open) studyBrochureFill(d); });
-      });
+      `;
     }
 
     function syncSearchWrap() {
@@ -1860,6 +1949,7 @@
     function openQuizTab() {
       $("tabQuiz").classList.add("active");
       $("tabStudy").classList.remove("active");
+      setDetailMode(false);
       $("studyView").classList.add("hidden");
       renderLB("lbLobby");
       showView("lobbyView");
@@ -1869,7 +1959,7 @@
       $("tabStudy").classList.add("active");
       $("tabQuiz").classList.remove("active");
       ["lobbyView", "playView", "resultView"].forEach(id => $(id).classList.add("hidden"));
-      $("studyView").classList.remove("hidden");
+      setDetailMode(false);
       renderStudy();
     }
     $("tabQuiz").onclick = () => { if (svNow() === "study") { openQuizTab(); svPush("lobby"); } };
@@ -1881,6 +1971,7 @@
       else openStudyTab();
     };
     $("goQuizFromStudy").onclick = () => { if (svNow() === "study") { openQuizTab(); svPush("lobby"); } };
+    $("cardBackBtn").onclick = () => backToStudyList();
     renderStudy();
 
     /* ── 2026-12-26: 도감 카드 📋 내용 복사 · 🔗 링크 복사 · 📤 공유 · #card= 바로열기 ── */
@@ -2012,31 +2103,11 @@
       const id = readCardHash();
       if (!id) { if (deepCardId) { deepCardId = ""; renderStudy(); } return false; }
       if (!STUDY_BY_ID[id]) { studyToast("이 카드를 찾을 수 없어요"); return false; }
-      deepCardId = id;
       studyGroup = "전체";
       if ($("studySearch").value) { $("studySearch").value = ""; syncSearchWrap(); }
       $("studyFilters").querySelectorAll(".pill").forEach(b => b.classList.toggle("active", b.dataset.g === "전체"));
-      openStudyTab();
-      closeAllStudyCards();
-      const el = document.querySelector('.study-card[data-card-id="' + id.replace(/"/g, '\\"') + '"]');
       deepCardId = "";
-      if (!el) return false;
-      el.classList.add("open", "dl-flash");
-      lastStudyCardId = id;
-      svCardPending = true;
-      ga4StudyCard(id);
-      const scd = svState();
-      if (!scd || scd.sv === "card") svReplace("card", { id: id });
-      else svPush("card", { id: id });
-      if (scroll) {
-        const centerNow = () => { try { el.scrollIntoView({ behavior: "auto", block: "center" }); } catch (e) { el.scrollIntoView(); } };
-        const isOff = () => { const r = el.getBoundingClientRect(); const mid = (r.top + r.bottom) / 2; return Math.abs(mid - innerHeight / 2) > innerHeight * 0.25 || r.bottom < 0 || r.top > innerHeight; };
-        const settle = () => { if (isOff()) centerNow(); };
-        setTimeout(() => { try { el.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) { centerNow(); } }, 60);
-        [700, 1200, 1800, 2600].forEach(t => setTimeout(settle, t));
-      }
-      setTimeout(() => { el.classList.remove("dl-flash"); }, 4200);
-      return true;
+      return openCardDetail(id);
     }
     window.addEventListener("hashchange", () => { if (svPopping) return; applyCardDeepLink(true); });
     if (readCardHash()) applyCardDeepLink(true);
