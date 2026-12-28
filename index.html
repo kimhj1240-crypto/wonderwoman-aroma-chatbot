@@ -13186,7 +13186,7 @@ gtag('config', 'G-M38W9QQYZQ');
           wr('data-biz-open="1"', '비즈니스') +
         '</div>' +
       '</section>' +
-      '<p class="wfoot"><img class="wfoot-logo" src="assets/wonderwoman-logo-gold-vert.png" alt="원더우먼 그룹" width="600" height="324" decoding="async">원더우먼 그룹 운영 안내 페이지 · 도테라 공식 사이트 아님 · <span class="wfoot-tel">문의 010-3612-6787</span></p>';
+      '<p class="wfoot"><img class="wfoot-logo" src="assets/wonderwoman-logo-gold-vert.png" alt="원더우먼 그룹" width="600" height="324" decoding="async">도테라 톡톡은 도테라 코리아 공식 사이트가 아닌<br>도테라 원더우먼 그룹에서 운영하는 사이트입니다.<br><span class="wfoot-tel">문의 010-3612-6787</span></p>';
   }
 
   function addRow(role, html, plainText){
@@ -19726,19 +19726,22 @@ gtag('config', 'G-M38W9QQYZQ');
 
   /* ══════════════════════════════════════════════════════════
      2026-12-26: 🎬 테라빌리지 알짜 4종 통합 — 영상·자료 / FAQ·교육
-     - terra-village/data/{videos,resources,faq,lessons}.json 을 탭을 열 때 1회 지연 로딩 + 메모리 캐시
+     - data/{videos,resources,faq,lessons,media}.json 을 탭을 열 때 1회 지연 로딩 + 메모리 캐시
      - 중복 제거(영상: url·유튜브ID / 자료실: url·제목 / FAQ: 질문 / 교육: slug·제목) 후 실측 건수를 탭에 표기
      - 뒤로가기·× 는 navStack(history.pushState/popstate) 와 같은 길로 복귀 (탭·필터·검색어·스크롤 유지)
      ══════════════════════════════════════════════════════════ */
   var TV_BASE = 'terra-village/';
+  /* 2026-12-28: 🧹 도테라 톡톡 전용 정리본(data/) — terra-village/data 원본(테라빌리지 포털용)은 그대로 두고,
+     도테라 톡톡은 테라빌리지 전용 계정·리더·별도 사이트 이용법 항목을 덜어낸 data/*.json 을 불러온다 */
+  var TV_DATA_BASE = 'data/';
   var TV_OLD = 'https://terra-garden-walk-study.kimhj1240.chatgpt.site';
   var TV_DATA_URL = {
-    videos: TV_BASE + 'data/videos.json',
-    resources: TV_BASE + 'data/resources.json',
-    faq: TV_BASE + 'data/faq.json',
-    lessons: TV_BASE + 'data/lessons.json',
-    /* 2026-12-26: 🎬 방송·셀럽 11 — 연예인·방송 아로마 사용 영상(terra-village/data/media.json, 원본 보존) */
-    celebs: TV_BASE + 'data/media.json'
+    videos: TV_DATA_BASE + 'videos.json',
+    resources: TV_DATA_BASE + 'resources.json',
+    faq: TV_DATA_BASE + 'faq.json',
+    lessons: TV_DATA_BASE + 'lessons.json',
+    /* 2026-12-26: 🎬 방송·셀럽 11 — 연예인·방송 아로마 사용 영상(media.json) */
+    celebs: TV_DATA_BASE + 'media.json'
   };
   var TV_GROUP = {
     media: { title: '영상·자료', ico: '🎬', tabs: ['videos', 'celebs', 'resources'] },
@@ -19759,7 +19762,6 @@ gtag('config', 'G-M38W9QQYZQ');
     'lrp-monthly': { status: 0, products: 1, date: 2, process: 4, receipt: 7, 'next-month': 8, checklist: 9 },
     'lrp-stop': { before: 0, skip: 6, difference: 1, paid: 1, stop: 11, deadline: 9, duplicates: 12, benefits: 10, verify: 14 },
     'payment-help': { 'first-check': 0, declined: 4, expired: 5, 'lrp-failed': 6, retry: 7, duplicates: 10, refund: 11, help: 12 },
-    'village-tools': { spaces: 0, search: 1, inventory: 2, rooms: 3, record: 4, garden: 5, atelier: 6, save: 7, notes: 10 },
     'diffuser': { model: 0, air: 1, bubble: 6, lumist: 11, myst: 16, handy: 21, sola: 26, help: 30 },
     'coconut-rollon': { coconut: 0, prepare: 2, recipe: 3, make: 4, use: 5, label: 6, help: 7, record: 12 },
     'product-list': { columns: 1, 'pv-points': 2, calculate: 3, conditions: 5 },
