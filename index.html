@@ -931,11 +931,46 @@ gtag('config', 'G-M38W9QQYZQ');
   .bz-pwbtn{flex:0 0 auto;border:1.5px solid #2F7A4F;background:#fff;color:#17452D;border-radius:999px;padding:5px 10px;font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap}
   .bz-warn{flex:0 0 auto;padding:9px 12px;background:#FFF3C4;color:#6B4E00;font-size:12px;font-weight:700;line-height:1.5;border-bottom:1px solid #EBD98A;word-break:keep-all}
   .bz-ok{flex:0 0 auto;padding:10px 12px;background:#E6F4EB;color:#1F5A3B;font-size:12.5px;font-weight:800;line-height:1.5;border-bottom:1px solid #BFE0CC;word-break:keep-all}
-  .bz-tabs{flex:0 0 auto;display:flex;background:#fff;border-bottom:1px solid var(--line)}
-  .bz-tab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:8px 4px 7px;border:0;border-bottom:3px solid transparent;background:transparent;color:#5B7567;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer;line-height:1.25;word-break:keep-all}
+  .bz-tabs{flex:0 0 auto;display:flex;align-items:stretch;background:#fff;border-bottom:1px solid var(--line)}
+  /* 2026-12-29: 📚 클래스 자료 탭 추가(3개) — 390px·큰 글씨에서도 탭 이름이 넘치지 않고 자연스럽게 줄바꿈되도록 콤팩트하게 */
+  .bz-tab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:8px 2px 7px;border:0;border-bottom:3px solid transparent;background:transparent;color:#5B7567;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;line-height:1.25;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-align:center;-webkit-tap-highlight-color:transparent}
+  .bz-tabt{display:block;max-width:100%}
   .bz-tab.on{color:#17452D;border-bottom-color:#2F7A4F;background:#F2F8F3}
-  .bz-tabn{font-size:10.5px;font-weight:800;color:#B5541B;line-height:1.3}
+  .bz-tabn{font-size:10.5px;font-weight:800;color:#B5541B;line-height:1.3;max-width:100%;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
   .bz-tabn.zero{color:#8AA095}
+  /* 2026-12-29: 📚 클래스 자료 — 사업자 전용 클래스 안내장(궁 테라피·이모셔널 테라피) */
+  .bz-cintro{margin:0 0 10px;padding:9px 11px;border-radius:11px;background:#F1F8F3;border:1px solid #D6E8DC;color:#2F5D46;font-size:12.5px;font-weight:700;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+  .bz-clist{display:flex;flex-direction:column;gap:12px}
+  .bz-ccard{background:#fff;border:1px solid #DFEAE3;border-radius:16px;padding:12px;box-shadow:0 2px 6px rgba(30,58,44,.05)}
+  .bz-cthumb{display:block;width:100%;box-sizing:border-box;margin:0;padding:8px;border:1px solid #E6E1D3;border-radius:12px;background:#F5F1E8;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .bz-cthumb:active{background:#EFEADC}
+  .bz-cthumb img{display:block;width:auto;max-width:100%;height:auto;max-height:300px;margin:0 auto;border-radius:8px;box-shadow:0 2px 10px rgba(30,58,44,.14);background:#fff}
+  .bz-cmeta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:10px}
+  .bz-ctag{display:inline-block;padding:1px 8px;border-radius:999px;background:#E3F0E8;color:#2F6A4B;font-size:11px;font-weight:800;line-height:1.6;white-space:nowrap}
+  .bz-cdate{font-size:11px;font-weight:700;color:#7A8F83;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .bz-ctitle{margin:4px 0 0;font-size:16.5px;font-weight:800;color:#173D2C;line-height:1.4;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
+  .bz-csub{margin:3px 0 0;font-size:12.5px;font-weight:600;color:#4C6C5B;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+  .bz-cbtns{display:flex;gap:6px;margin-top:11px}
+  .bz-cbtn{flex:1 1 0;min-width:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:42px;padding:9px 6px;border-radius:11px;font-family:inherit;font-size:13px;font-weight:800;line-height:1.25;text-align:center;text-decoration:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .bz-cbtn-p{border:1.5px solid #2F7A4F;background:#2F7A4F;color:#fff}
+  .bz-cbtn-p:active{background:#245F3E}
+  .bz-cbtn-a{border:1.5px solid #2F7A4F;background:#fff;color:#17452D}
+  .bz-cbtn-a:active{background:#EAF3EE}
+  .bz-cpdf{display:flex;align-items:center;justify-content:center;gap:5px;box-sizing:border-box;width:100%;min-height:38px;margin-top:6px;padding:7px 8px;border:1px solid #D6E8DC;border-radius:10px;background:#F3F9F5;color:#1F5A3B;font-size:12.5px;font-weight:800;line-height:1.25;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+  .bz-cpdf:active{background:#E6F2EA}
+  /* 2026-12-29: 📚 클래스 자료 전체화면 라이트박스 — 어두운 배경 + 고해상도 이미지 */
+  .bz-modal.lb{align-items:stretch;justify-content:center;background:#0B1610}
+  .bz-lb{flex:1 1 auto;display:flex;flex-direction:column;min-width:0;width:100%;max-height:100%;color:#fff}
+  .bz-lb-top{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px}
+  .bz-lb-title{flex:1 1 auto;min-width:0;font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bz-lb-x{flex:0 0 auto;padding:7px 12px;border:1px solid rgba(255,255,255,.5);border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-family:inherit;font-size:13px;font-weight:800;line-height:1.2;cursor:pointer;white-space:nowrap}
+  .bz-lb-x:active{background:rgba(255,255,255,.28)}
+  .bz-lb-stage{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;align-items:flex-start;justify-content:center;padding:2px 10px 10px}
+  .bz-lb-img{display:block;width:100%;max-width:760px;height:auto;border-radius:8px;background:#fff;box-shadow:0 8px 28px rgba(0,0,0,.45)}
+  .bz-lb-foot{flex:0 0 auto;display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:8px 12px calc(12px + env(safe-area-inset-bottom))}
+  .bz-lb-link{display:inline-block;padding:10px 18px;border-radius:999px;background:#fff;color:#17452D;font-size:13.5px;font-weight:800;line-height:1.2;text-decoration:none;white-space:nowrap}
+  .bz-lb-link.pdf{background:#DCEFE3;color:#123D2A}
+  .bz-lb-link:active{opacity:.85}
   .bz-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 12px calc(20px + env(safe-area-inset-bottom))}
   .bz-login{display:flex;flex-direction:column;padding:8px 6px 0}
   .bz-login-ico{text-align:center;font-size:36px;line-height:1.1}
@@ -18658,6 +18693,38 @@ gtag('config', 'G-M38W9QQYZQ');
      ══════════════════════════════════════════════════════════ */
   var BIZ_API_URL = "https://script.google.com/macros/s/AKfycbyW60g3nVcfl0yHe_-9qz8wkqI0sG27rS09fEtyWMhKeeR3tR47lTDH_uxAWg2CvyMa3g/exec";
   var BIZ_TAGS = ['체험', '관심', '꾸준구매', '휴면', '사업자'];
+  /* 2026-12-29: 📚 클래스 자료 — 사업자 전용 클래스 안내 자료 목록. 새 자료는 여기에 한 줄만 추가하면 된다 (파일은 biz-class/ 에 보관) */
+  var BIZ_CLASS_MATERIALS = [
+    {
+      id: 'gung-therapy',
+      title: '궁 테라피 만들기',
+      sub: '오일 11종 특성 · 만들기 · 사용법 · 기대 효과 (1장)',
+      tag: '원데이 · 안내장',
+      date: '2026-12-29',
+      img: './biz-class/gung-therapy.png',
+      dl: '궁테라피_만들기.png'
+    },
+    {
+      id: 'emotion-therapy-1',
+      title: '이모셔널 테라피 (1/2 · 시향·이론)',
+      sub: '나의 시향 기록표 · 향기 작용 기전 · 건강한 감정의 중심점',
+      tag: '원데이 · 유인물',
+      date: '2026-12-29',
+      img: './biz-class/emotion-therapy-1.png',
+      dl: '이모셔널_테라피_1쪽.png',
+      pdf: './biz-class/emotion-therapy.pdf'
+    },
+    {
+      id: 'emotion-therapy-2',
+      title: '이모셔널 테라피 (2/2 · 오일 10종)',
+      sub: '기분 조절 오일 4종 · 감정 오일 6종 · 일상 사용 팁',
+      tag: '원데이 · 유인물',
+      date: '2026-12-29',
+      img: './biz-class/emotion-therapy-2.png',
+      dl: '이모셔널_테라피_2쪽.png',
+      pdf: './biz-class/emotion-therapy.pdf'
+    }
+  ];
   var biz = null;
   var bizToastTimer = null;
   var bizPwOkTimer = null;
@@ -18964,8 +19031,35 @@ gtag('config', 'G-M38W9QQYZQ');
     var todayTxt = c ? ('오늘 ' + c.today + '명' + (c.overdue ? ' · 지난 ' + c.overdue + '명' : '')) : '불러오는 중';
     var cls = (c && c.today) ? '' : ' zero';
     tabs.innerHTML =
-      '<button type="button" class="bz-tab' + (biz.tab === 'tree' ? ' on' : '') + '" data-bz-tab="tree">🌳 산하 트리</button>' +
-      '<button type="button" class="bz-tab' + (biz.tab === 'care' ? ' on' : '') + '" data-bz-tab="care"><span>📝 내 명단관리</span><span class="bz-tabn' + cls + '">' + esc(todayTxt) + '</span></button>';
+      '<button type="button" class="bz-tab' + (biz.tab === 'tree' ? ' on' : '') + '" data-bz-tab="tree"><span class="bz-tabt">🌳 산하 트리</span></button>' +
+      '<button type="button" class="bz-tab' + (biz.tab === 'care' ? ' on' : '') + '" data-bz-tab="care"><span class="bz-tabt">📝 내 명단관리</span><span class="bz-tabn' + cls + '">' + esc(todayTxt) + '</span></button>' +
+      '<button type="button" class="bz-tab' + (biz.tab === 'class' ? ' on' : '') + '" data-bz-tab="class"><span class="bz-tabt">📚 클래스 자료</span></button>';
+  }
+
+  /* ── 📚 클래스 자료 (사업자 로그인 전용) ── */
+  function bizClassById(id){
+    if (!id) return null;
+    for (var i = 0; i < BIZ_CLASS_MATERIALS.length; i++) if (BIZ_CLASS_MATERIALS[i].id === id) return BIZ_CLASS_MATERIALS[i];
+    return null;
+  }
+  function bizClassBodyHTML(){
+    var h = '<div class="bz-cintro">사업자 전용 클래스 안내 자료예요. 눌러서 크게 보거나 이미지로 저장해 활용하세요.</div><div class="bz-clist">';
+    for (var i = 0; i < BIZ_CLASS_MATERIALS.length; i++){
+      var m = BIZ_CLASS_MATERIALS[i];
+      var dl = m.dl || (m.id + '.png');
+      h += '<article class="bz-ccard">' +
+        '<button type="button" class="bz-cthumb" data-bz="class-view" data-bz-id="' + esc(m.id) + '" aria-label="' + esc(m.title + ' 크게 보기') + '"><img src="' + esc(m.img) + '" alt="' + esc(m.title + ' 안내 자료 미리보기') + '" loading="lazy"></button>' +
+        '<div class="bz-cmeta"><span class="bz-ctag">' + esc(m.tag) + '</span><span class="bz-cdate">' + esc(m.date) + '</span></div>' +
+        '<h3 class="bz-ctitle">' + esc(m.title) + '</h3>' +
+        '<p class="bz-csub">' + esc(m.sub) + '</p>' +
+        '<div class="bz-cbtns">' +
+          '<button type="button" class="bz-cbtn bz-cbtn-p" data-bz="class-view" data-bz-id="' + esc(m.id) + '">크게 보기</button>' +
+          '<a class="bz-cbtn bz-cbtn-a" href="' + esc(m.img) + '" download="' + esc(dl) + '" target="_blank" rel="noopener">이미지 열기/저장</a>' +
+        '</div>' +
+        (m.pdf ? '<a class="bz-cpdf" href="' + esc(m.pdf) + '" target="_blank" rel="noopener">📄 PDF 저장/열기</a>' : '') +
+        '</article>';
+    }
+    return h + '</div>';
   }
 
   function bizRenderBody(){
@@ -18976,6 +19070,9 @@ gtag('config', 'G-M38W9QQYZQ');
       body.innerHTML = '<div class="bz-search"><span aria-hidden="true">🔍</span><input id="bzTreeQ" type="search" placeholder="" aria-label="산하 검색" autocomplete="off" value="' + esc(biz.treeQ) + '"></div>' +
         '<div class="bz-list" id="bzTreeList"></div>';
       bizRenderTreeList();
+    } else if (biz.tab === 'class'){
+      body.innerHTML = bizClassBodyHTML();
+      body.scrollTop = 0;
     } else {
       body.innerHTML = '<div id="bzAlarm"></div>' +
         '<div class="bz-tools"><button type="button" class="bz-addbtn" data-bz="add-guest">＋ 비회원 추가</button></div>' +
@@ -19611,7 +19708,7 @@ gtag('config', 'G-M38W9QQYZQ');
   function bizHideModalVisual(){
     if (biz){ biz.modal = null; biz.modalErr = ''; }
     var el = document.getElementById('bzModal');
-    if (el){ el.hidden = true; el.innerHTML = ''; }
+    if (el){ el.hidden = true; el.innerHTML = ''; el.classList.remove('lb'); }
   }
   function bizCloseModal(){
     if (navTopKind() === 'bizmodal'){ navCloseTop(); return; }
@@ -19643,12 +19740,23 @@ gtag('config', 'G-M38W9QQYZQ');
     if (!biz.modal){
       /* 2026-12-26: 저장 등으로 모달이 스스로 닫히면 뒤로가기 스택에서도 한 칸 걷어 낸다 */
       if (navTopKind() === 'bizmodal' && !navBusy) navCloseTop();
-      el.hidden = true; el.innerHTML = ''; return;
+      el.hidden = true; el.innerHTML = ''; el.classList.remove('lb'); return;
     }
     el.hidden = false;
     var m = biz.modal;
     var h = '';
-    if (m.type === 'pw'){
+    el.classList.toggle('lb', m.type === 'class-view');
+    if (m.type === 'class-view'){
+      var cm = m.item || {};
+      h = '<div class="bz-lb" role="dialog" aria-modal="true" aria-label="' + esc(cm.title || '클래스 자료') + '">' +
+        '<div class="bz-lb-top"><b class="bz-lb-title">' + esc(cm.title || '') + '</b><button type="button" class="bz-lb-x" data-bz="close-modal" aria-label="닫기">× 닫기</button></div>' +
+        '<div class="bz-lb-stage" data-bz="close-modal"><img class="bz-lb-img" src="' + esc(cm.img || '') + '" alt="' + esc((cm.title || '') + ' 안내 자료') + '"></div>' +
+        '<div class="bz-lb-foot">' +
+          '<a class="bz-lb-link" href="' + esc(cm.img || '') + '" target="_blank" rel="noopener">원본 이미지 열기</a>' +
+          (cm.pdf ? '<a class="bz-lb-link pdf" href="' + esc(cm.pdf) + '" target="_blank" rel="noopener">📄 PDF 열기</a>' : '') +
+        '</div>' +
+        '</div>';
+    } else if (m.type === 'pw'){
       h = '<div class="bz-mpanel" role="dialog" aria-modal="true" aria-label="비밀번호 변경">' +
         '<div class="bz-mh"><b>🔑 비밀번호 변경</b><button type="button" class="bz-mx" data-bz="close-modal" aria-label="닫기">✕</button></div>' +
         (biz.mustChangePw ? '<p class="bz-mnote">처음 비밀번호를 그대로 쓰고 있어요.<br>지금 비밀번호 칸에는 <b>본인 회원번호</b>를 넣으면 돼요.</p>' : '') +
@@ -19826,7 +19934,7 @@ gtag('config', 'G-M38W9QQYZQ');
   function bizHideVisual(){
     if (biz){ biz.modal = null; biz.modalErr = ''; biz.authView = 'login'; }
     var m = document.getElementById('bzModal');
-    if (m){ m.hidden = true; m.innerHTML = ''; }
+    if (m){ m.hidden = true; m.innerHTML = ''; m.classList.remove('lb'); }
     var root = document.getElementById('biz');
     if (root) root.hidden = true;
   }
@@ -19853,6 +19961,8 @@ gtag('config', 'G-M38W9QQYZQ');
     if (!root) return;
     root.addEventListener('click', function(ev){
       var t = ev && ev.target;
+      /* 2026-12-29: 라이트박스 이미지 자체를 누르면 닫히지 않게 (그 주변 어두운 배경을 누르면 닫힘) */
+      if (t && t.classList && t.classList.contains('bz-lb-img')) return;
       while (t && t !== root && t.getAttribute){
         var bz = t.getAttribute('data-bz');
         if (bz){
@@ -19864,6 +19974,7 @@ gtag('config', 'G-M38W9QQYZQ');
           if (bz === 'reset-back'){ bizCloseReset(); return; }
           if (bz === 'reset'){ bizDoReset(); return; }
           if (bz === 'add-guest'){ bizOpenModal({ type: 'new' }); return; }
+          if (bz === 'class-view'){ var cm = bizClassById(t.getAttribute('data-bz-id')); if (cm) bizOpenModal({ type: 'class-view', item: cm }); return; }
           if (bz === 'close-modal'){ bizCloseModal(); return; }
           if (bz === 'save-item'){ bizSaveModalItem(); return; }
           if (bz === 'del-item'){ bizDeleteModalItem(); return; }
@@ -19931,6 +20042,11 @@ gtag('config', 'G-M38W9QQYZQ');
         }
       });
     }
+    /* 2026-12-29: Esc 로 비즈니스 모달(클래스 자료 라이트박스 포함) 닫기 */
+    document.addEventListener('keydown', function(ev){
+      if (!ev || (ev.key !== 'Escape' && ev.key !== 'Esc')) return;
+      if (biz && biz.modal){ ev.preventDefault(); bizCloseModal(); }
+    });
   }
 
   window.__biz = {
