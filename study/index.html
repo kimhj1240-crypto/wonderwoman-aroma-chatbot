@@ -167,6 +167,16 @@
       border-color: var(--amber);
     }
 
+    /* 2026-12-29: 레벨 선택 아래 이름 + 도전 시작 한 줄 */
+    .start-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 6px;
+    }
+    .start-row .name-row { flex: 1; min-width: 0; margin-bottom: 0; }
+    .start-row .btn { width: auto; flex: 0 0 auto; padding: 0 16px; min-height: 46px; font-size: 15.5px; white-space: nowrap; }
+
     /* Filter chips */
     .chip-label {
       font-size: 12.5px;
@@ -1038,11 +1048,6 @@
 
     <!-- INTRO / LOBBY -->
     <section class="panel hidden" id="lobbyView">
-      <div class="name-row">
-        <span class="name-label">이름</span>
-        <input type="text" id="playerName" class="name-input" maxlength="10" placeholder="이름" />
-      </div>
-
       <div class="chip-label">내 레벨 고르기</div>
       <div class="pill-row" id="lvlPills">
         <button class="pill active" data-lvl="입문">🌱 입문</button>
@@ -1050,7 +1055,13 @@
         <button class="pill" data-lvl="매니아">🔥 매니아</button>
       </div>
 
-      <button class="btn btn-amber" id="startBtn" style="margin-top:6px;">도전 시작!</button>
+      <div class="start-row">
+        <div class="name-row">
+          <span class="name-label">이름</span>
+          <input type="text" id="playerName" class="name-input" maxlength="10" placeholder="이름" />
+        </div>
+        <button class="btn btn-amber" id="startBtn">도전 시작!</button>
+      </div>
 
       <div class="sec-title" style="margin-top:18px;">
         <span>🏆 TOP 10 순위표</span>
@@ -1062,7 +1073,7 @@
     <!-- PLAY VIEW -->
     <section class="panel hidden" id="playView">
       <div class="hud">
-        <div class="stat"><div class="stat-label">시간</div><div class="stat-val" id="pTime">30s</div></div>
+        <div class="stat"><div class="stat-label">시간</div><div class="stat-val" id="pTime">60s</div></div>
         <div class="stat"><div class="stat-label">점수</div><div class="stat-val" id="pScore">0</div></div>
         <div class="stat"><div class="stat-label">연속</div><div class="stat-val" id="pCombo">0</div></div>
         <div class="stat"><div class="stat-label">정답</div><div class="stat-val" id="pRight">0</div></div>
