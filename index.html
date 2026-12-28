@@ -885,12 +885,24 @@ gtag('config', 'G-M38W9QQYZQ');
   .pl-cfgp{display:block;font-size:11px;color:#3E5C4C}
   .pl-cfgtog{flex:0 0 auto;border:1.5px solid #2F7A4F;border-radius:999px;background:#fff;color:#17452D;font-family:inherit;font-size:11px;font-weight:800;padding:3px 8px;cursor:pointer;white-space:nowrap}
   .pl-cfgtog.on{background:#DDEEE2}
-  .pl-cfgtog[disabled]{opacity:.4;cursor:default}
+  .pl-cfgtog[disabled],.pl-plus[disabled],.pl-min[disabled]{opacity:.35;cursor:default}
+  .pl-cfgcap{margin:0 0 4px;padding:3px 7px;border-radius:7px;background:#FBF6EA;border:1px solid #EADFC6;color:#6B5230;font-size:11px;font-weight:700;word-break:keep-all}
+  .pl-cfgctrl{flex:0 0 auto;display:flex;align-items:center;gap:4px;white-space:nowrap}
+  .pl-cfgctrl .pl-qn{min-width:18px}
+  .pl-cfgitem.on .pl-cfgmain{min-width:0}
   .pl-caddons{margin:4px 0 0 8px;padding:4px 7px;border-left:2px solid #BBDAC8;background:#F8FBF9;border-radius:0 8px 8px 0}
   .pl-caddh{font-size:11.5px;font-weight:800;color:#245A41;margin-bottom:2px;word-break:keep-all}
-  .pl-caddon{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#3E5C4C;padding:2px 0;line-height:1.4}
-  .pl-caddon>span{flex:1 1 auto;min-width:0;word-break:keep-all}
-  .pl-cfgrm{flex:0 0 auto;border:1px solid #E2CFC4;border-radius:999px;background:#FDF6F1;color:#8A4B2E;font-family:inherit;font-size:10.5px;font-weight:800;padding:2px 7px;cursor:pointer}
+  .pl-caddon{display:flex;align-items:center;gap:5px;font-size:11.5px;color:#3E5C4C;padding:4px 0;line-height:1.4;border-top:1px dashed #E1ECE5}
+  .pl-caddon:first-of-type{border-top:0}
+  .pl-caddmain{flex:1 1 auto;min-width:0;word-break:keep-all}
+  .pl-caddnm{font-size:12px;font-weight:800;color:#1F4634;word-break:keep-all;overflow-wrap:anywhere}
+  .pl-caddnm b{color:#2F7A4F;font-weight:800}
+  .pl-caddsub{display:block;font-size:11px;color:#3E5C4C;margin-top:1px;word-break:keep-all}
+  .pl-caddctrl{flex:0 0 auto;display:flex;align-items:center;gap:4px;white-space:nowrap}
+  .pl-caddctrl .pl-min,.pl-caddctrl .pl-plus{width:24px;height:24px;font-size:13px}
+  .pl-caddctrl .pl-qn{min-width:16px}
+  .pl-caddcap{margin-top:3px;font-size:11px;font-weight:700;color:#6B5230;word-break:keep-all}
+  .pl-cfgrm{flex:0 0 auto;border:1px solid #E2CFC4;border-radius:999px;background:#FDF6F1;color:#8A4B2E;font-family:inherit;font-size:10.5px;font-weight:800;padding:2px 6px;cursor:pointer;white-space:nowrap}
   .pl-links{display:flex;flex-direction:column;gap:5px;margin-top:8px}
   .pl-linkbtn{display:block;width:100%;padding:8px 10px;border:1.5px solid #2F7A4F;border-radius:10px;background:#fff;color:#17452D;font-family:inherit;font-size:12px;font-weight:800;text-align:center;text-decoration:none;cursor:pointer;box-sizing:border-box}
   .pl-linkbtn:active{background:#DDEEE2}
@@ -12947,8 +12959,10 @@ gtag('config', 'G-M38W9QQYZQ');
       if (el.getAttribute('data-plcopy')){ plCopyCart(); return; }
       var po = el.getAttribute('data-plcfgopen');
       if (po){ plCfgToggleOpen(po); return; }
+      var cd = el.getAttribute('data-plcfgdec');
+      if (cd){ var cdpp = cd.split('|'); plCfgDec(cdpp[0], cdpp[1]); return; }
       var ca = el.getAttribute('data-plcfgadd');
-      if (ca){ var capp = ca.split('|'); plCfgToggle(capp[0], capp[1]); return; }
+      if (ca){ var capp = ca.split('|'); plCfgInc(capp[0], capp[1]); return; }
       var cr = el.getAttribute('data-plcfgrm');
       if (cr){ var crpp = cr.split('|'); plCfgRemove(crpp[0], crpp[1]); return; }
       var pa = el.getAttribute('data-pladd');
@@ -13052,8 +13066,12 @@ gtag('config', 'G-M38W9QQYZQ');
           }
           var lco = t.getAttribute('data-plcfgopen');
           if (lco){ plCfgToggleOpen(lco); return; }
+          var lcd = t.getAttribute('data-plcfgdec');
+          if (lcd){ var lcdpp = lcd.split('|'); plCfgDec(lcdpp[0], lcdpp[1]); return; }
           var lca = t.getAttribute('data-plcfgadd');
-          if (lca){ var lcapp = lca.split('|'); plCfgToggle(lcapp[0], lcapp[1]); return; }
+          if (lca){ var lcapp = lca.split('|'); plCfgInc(lcapp[0], lcapp[1]); return; }
+          var lcr = t.getAttribute('data-plcfgrm');
+          if (lcr){ var lcrpp = lcr.split('|'); plCfgRemove(lcrpp[0], lcrpp[1]); return; }
           var la = t.getAttribute('data-pladd');
           if (la){ plChange(la, 1); return; }
           var lm = t.getAttribute('data-plminus');
@@ -18180,6 +18198,16 @@ gtag('config', 'G-M38W9QQYZQ');
   }
   function plAddonSel(code){ return plAddons[code] || []; }
   function plAddonCount(code){ return plAddonSel(code).length; }
+  function plAddonQty(code, k){
+    var sel = plAddonSel(code), n = 0;
+    for (var i = 0; i < sel.length; i++){ if (sel[i] === k) n++; }
+    return n;
+  }
+  function plAddonUniq(code){
+    var sel = plAddonSel(code), out = [];
+    for (var i = 0; i < sel.length; i++){ if (out.indexOf(sel[i]) < 0) out.push(sel[i]); }
+    return out;
+  }
   function plTotals(){
     var count = 0, price0 = 0, pv0 = 0, drops = 0;
     var idx = plIndexMap();
@@ -18239,7 +18267,7 @@ gtag('config', 'G-M38W9QQYZQ');
             var arr = oa[bc], keep = [];
             if (arr && arr.length){
               for (var ai = 0; ai < arr.length && keep.length < cfg.max; ai++){
-                if (plAddonOpt(cfg, arr[ai]) && keep.indexOf(arr[ai]) < 0) keep.push(arr[ai]);
+                if (plAddonOpt(cfg, arr[ai])) keep.push(arr[ai]);
               }
             }
             if (keep.length) plAddons[bc] = keep;
@@ -18341,6 +18369,7 @@ gtag('config', 'G-M38W9QQYZQ');
   function plCfgHTML(code){
     var cfg = PL_ADDONS[code]; if (!cfg) return '';
     var sel = plAddonSel(code), max = cfg.max, open = plCfgOpenNow(code);
+    var full = sel.length >= max;
     var h = '<div class="pl-cfgbar">' +
       '<button type="button" class="pl-cfgbtn' + (open ? ' on' : '') + '" data-plcfgopen="' + esc(code) + '" aria-expanded="' + (open ? 'true' : 'false') + '">＋ 추가 구성 <b>' + sel.length + '/' + max + '</b> ' + (open ? '▾' : '▸') + '</button>' +
       (sel.length ? '<span class="pl-cfgsel">' + esc(cfg.short) + ' 추가 ' + sel.length + '개 담김</span>' : '') +
@@ -18349,35 +18378,50 @@ gtag('config', 'G-M38W9QQYZQ');
     h += '<div class="pl-cfgbox">' +
       '<div class="pl-cfgt">' + esc(cfg.title) + ' · 최대 ' + max + '개 · 선택 <b>' + sel.length + '/' + max + '</b></div>' +
       (!(plCart[code] > 0) ? '<div class="pl-cfgnote">추가 구성을 고르면 기본 팩도 함께 담겨요.</div>' : '') +
+      (full ? '<div class="pl-cfgcap">최대 ' + max + '개까지 담을 수 있어요</div>' : '') +
       '<div class="pl-cfglist">';
     for (var i = 0; i < cfg.items.length; i++){
-      var o = cfg.items[i], on = sel.indexOf(o.k) >= 0, dis = (!on && sel.length >= max);
+      var o = cfg.items[i], qn = plAddonQty(code, o.k), on = qn > 0, dis = (!on && full);
       h += '<div class="pl-cfgitem' + (on ? ' on' : '') + '">' +
         '<div class="pl-cfgmain"><span class="pl-cfgn"><b>' + esc(o.name) + '</b>' + (o.orig ? ' <s class="pl-cfgorig">' + plFmtWon(o.orig) + '원</s>' : '') + '</span>' +
         '<span class="pl-cfgp">' + plFmtWon(o.price) + '원 · PV ' + plFmtPv(o.pv) + ' · 💧' + plFmtDrop(o.drop) + '</span></div>' +
-        '<button type="button" class="pl-cfgtog' + (on ? ' on' : '') + '" data-plcfgadd="' + esc(code + '|' + o.k) + '"' + (dis ? ' disabled' : '') + '>' + (on ? '빼기' : '＋ 추가') + '</button>' +
+        (on
+          ? '<div class="pl-cfgctrl">' +
+            '<button type="button" class="pl-min" data-plcfgdec="' + esc(code + '|' + o.k) + '" aria-label="' + esc(o.name) + ' 하나 빼기">−</button>' +
+            '<b class="pl-qn">' + qn + '</b>' +
+            '<button type="button" class="pl-plus" data-plcfgadd="' + esc(code + '|' + o.k) + '" aria-label="' + esc(o.name) + ' 하나 더 담기"' + (full ? ' disabled' : '') + '>＋</button>' +
+            '</div>'
+          : '<button type="button" class="pl-cfgtog" data-plcfgadd="' + esc(code + '|' + o.k) + '"' + (dis ? ' disabled' : '') + '>＋ 추가</button>') +
       '</div>';
     }
     h += '</div></div>';
     return h;
   }
-  function plCfgToggle(code, k){
+  function plCfgInc(code, k){
     var cfg = PL_ADDONS[code]; if (!cfg) return;
     if (!(plCart[code] > 0)) plCart[code] = 1;   /* 기본 팩도 함께 담김 */
-    var sel = plAddonSel(code).slice(), at = sel.indexOf(k);
+    var sel = plAddonSel(code).slice();
+    if (!plAddonOpt(cfg, k) || sel.length >= cfg.max) return;
+    sel.push(k);
+    plAddons[code] = sel;
+    plUpdate();
+  }
+  function plCfgDec(code, k){
+    var cfg = PL_ADDONS[code]; if (!cfg) return;
+    var sel = plAddonSel(code).slice(), at = sel.lastIndexOf(k);
     if (at >= 0) sel.splice(at, 1);
-    else {
-      if (!plAddonOpt(cfg, k) || sel.length >= cfg.max) return;
-      sel.push(k);
-    }
     if (sel.length) plAddons[code] = sel; else delete plAddons[code];
     plUpdate();
   }
   function plCfgRemove(code, k){
-    var sel = plAddonSel(code).slice(), at = sel.indexOf(k);
-    if (at >= 0) sel.splice(at, 1);
-    if (sel.length) plAddons[code] = sel; else delete plAddons[code];
+    var sel = plAddonSel(code).slice(), out = [];
+    for (var i = 0; i < sel.length; i++){ if (sel[i] !== k) out.push(sel[i]); }
+    if (out.length) plAddons[code] = out; else delete plAddons[code];
     plUpdate();
+  }
+  function plCfgToggle(code, k){
+    /* 예전 이름 호환: 이미 담긴 품목이면 모두 빼기, 아니면 1개 담기 */
+    if (plAddonQty(code, k) > 0) plCfgRemove(code, k); else plCfgInc(code, k);
   }
   function plChange(code, d){
     if (plIndexMap()[code] === undefined) return;
@@ -18460,12 +18504,15 @@ gtag('config', 'G-M38W9QQYZQ');
         it[0] + (it[1] ? ' ' + it[1] : '') + ' x' + q,
         dPrefix + plFmtPv(plRound2(it[4] * q)) + 'PV · ' + plFmtWon(it[2] * q) + '원'
       ];
-      var cfg = PL_ADDONS[it[6]], sel = plAddonSel(it[6]);
+      var cfg = PL_ADDONS[it[6]], sel = plAddonSel(it[6]), seenAk = [];
       for (var ai = 0; ai < sel.length; ai++){
-        var o = plAddonOpt(cfg, sel[ai]); if (!o) continue;
-        var odPrefix = (o.drop !== null && o.drop !== undefined) ? '💧' + plFmtDrop(o.drop) + ' · ' : '';
-        lines.push('  + ' + o.name);
-        lines.push('    ' + odPrefix + plFmtPv(o.pv) + 'PV · ' + plFmtWon(o.price) + '원');
+        var ak = sel[ai], o = plAddonOpt(cfg, ak); if (!o) continue;
+        if (seenAk.indexOf(ak) >= 0) continue;
+        seenAk.push(ak);
+        var aq = plAddonQty(it[6], ak);
+        var odPrefix = (o.drop !== null && o.drop !== undefined) ? '💧' + plFmtDrop(Number(o.drop) * aq) + ' · ' : '';
+        lines.push('  + ' + o.name + (aq > 1 ? ' x' + aq : ''));
+        lines.push('    ' + odPrefix + plFmtPv(plRound2(o.pv * aq)) + 'PV · ' + plFmtWon(o.price * aq) + '원');
       }
       blocks.push(lines.join('\n'));
     }
@@ -18537,14 +18584,24 @@ gtag('config', 'G-M38W9QQYZQ');
         '</div>';
       var cfg = PL_ADDONS[it[6]], sel = plAddonSel(it[6]);
       if (cfg && sel.length){
-        var asum = 0, apv = 0;
+        var asum = 0, apv = 0, afull = sel.length >= cfg.max;
         for (var ax = 0; ax < sel.length; ax++){ var ao = plAddonOpt(cfg, sel[ax]); if (ao){ asum += ao.price; apv += ao.pv; } }
         h += '<div class="pl-caddons"><div class="pl-caddh">ㄴ ' + esc(cfg.short) + ' 추가 구성 <b>' + sel.length + '/' + cfg.max + '</b> · +' + plFmtWon(asum) + '원 · +' + plFmtPv(plRound2(apv)) + ' PV</div>';
-        for (var ai = 0; ai < sel.length; ai++){
-          var o = plAddonOpt(cfg, sel[ai]); if (!o) continue;
-          h += '<div class="pl-caddon"><span>' + esc(o.name) + ' · ' + plFmtWon(o.price) + '원 · PV ' + plFmtPv(o.pv) + ' · 💧' + plFmtDrop(o.drop) + '</span>' +
-               '<button type="button" class="pl-cfgrm" data-plcfgrm="' + esc(it[6] + '|' + o.k) + '" aria-label="추가 구성 빼기">빼기</button></div>';
+        var uniqA = plAddonUniq(it[6]);
+        for (var ai = 0; ai < uniqA.length; ai++){
+          var o = plAddonOpt(cfg, uniqA[ai]); if (!o) continue;
+          var aq = plAddonQty(it[6], uniqA[ai]);
+          h += '<div class="pl-caddon">' +
+               '<div class="pl-caddmain"><div class="pl-caddnm">' + esc(o.name) + (aq > 1 ? ' <b>×' + aq + '</b>' : '') + '</div>' +
+               '<div class="pl-caddsub">' + plFmtWon(o.price * aq) + '원 · PV ' + plFmtPv(plRound2(o.pv * aq)) + ((o.drop !== null && o.drop !== undefined) ? ' · 💧' + plFmtDrop(Number(o.drop) * aq) : '') + '</div></div>' +
+               '<div class="pl-caddctrl">' +
+                 '<button type="button" class="pl-min" data-plcfgdec="' + esc(it[6] + '|' + o.k) + '" aria-label="' + esc(o.name) + ' 하나 빼기">−</button>' +
+                 '<b class="pl-qn">' + aq + '</b>' +
+                 '<button type="button" class="pl-plus" data-plcfgadd="' + esc(it[6] + '|' + o.k) + '" aria-label="' + esc(o.name) + ' 하나 더 담기"' + (afull ? ' disabled' : '') + '>＋</button>' +
+                 '<button type="button" class="pl-cfgrm" data-plcfgrm="' + esc(it[6] + '|' + o.k) + '" aria-label="' + esc(o.name) + ' 추가 구성 빼기">빼기</button>' +
+               '</div></div>';
         }
+        if (afull) h += '<div class="pl-caddcap">최대 ' + cfg.max + '개까지 담을 수 있어요</div>';
         h += '</div>';
       }
       h += '</li>';
@@ -21322,7 +21379,7 @@ gtag('config', 'G-M38W9QQYZQ');
   dvInit();
   window.__diy = { open: dvOpen, close: dvClose, openItem: dvdOpen, state: function(){ return dv; }, load: dvLoad, loadLinks: dvLoadLinks, cats: DV_CATS, hub: diyHubHTML };
 
-  window.__bot = { osmMatch: osmMatch, OSM_ALIAS: OSM_ALIAS, osmListData: osmListData, socMatch: socMatch, compMatch: compMatch, COMP_LABELS: COMP_LABELS, COMP_CARDS: COMP_CARDS, SOC_ALIAS: SOC_ALIAS, SOC_SAFE: SOC_SAFE, SOC_LABELS: SOC_LABELS, answerFor: answerFor, findBest: findBest, KB: KB, OILS: OILS, OIL_USES: OIL_USES, AGES: AGES, reply: reply, closeBtnHTML: closeBtnHTML, cardCloseFooterHTML: cardCloseFooterHTML, closeCardRow: closeCardRow, calcData: calcData, dropsText: dropsText, TOPIC_GROUPS: TOPIC_GROUPS, WELCOME_CHIPS: WELCOME_CHIPS, QUICK_BAR: QUICK_BAR, showTopics: showTopics, openTopicsSheet: openTopicsSheet, toggleTopics: toggleTopics, closeTopics: closeTopics, topicsHTML: topicsHTML, toggleTopicAcc: toggleTopicAcc, onTopicsBoxClick: onTopicsBoxClick, resetChat: resetChat, updateResetBtn: updateResetBtn, splitGroupTitle: splitGroupTitle, buildQuery: buildQuery, extractConcepts: extractConcepts, koStemToken: koStemToken, suggestFor: suggestFor, fuzzyCandidates: fuzzyCandidates, lev: lev, choseong: choseong, toggleFav: toggleFav, isFav: isFav, getFavs: function(){ return favs.slice(); }, myOilIds: myOilIds, toggleMyOil: toggleMyOil, setMyOil: setMyOil, myOilUseCards: myOilUseCards, myProdKeys: myProdKeys, myProdKeyOfPl: myProdKeyOfPl, prodInfoByKey: prodInfoByKey, isMyProductKey: isMyProductKey, PROD_GROUPS: PROD_GROUPS, setOilCat: function(c){ oilCat = c; }, getOilCat: function(){ return oilCat; }, setUseOpen: function(v){ useOpen = !!v; }, getProdKeyMap: function(){ var m = {}; for (var i = 0; i < PL_ITEMS.length; i++){ var k = myProdKeyOfPl(PL_ITEMS[i]); if (k.indexOf('p:') !== 0) m[k] = (m[k] || 0) + 1; } return m; }, cardOilIndex: cardOilIndex, oilGroup: oilGroup, oilListHTML: oilListHTML, myOilUseHTML: myOilUseHTML, renderFavSheet: renderFavSheet, renderOilSheet: renderOilSheet, openSheet: openSheet, closeSheet: closeSheet, openFromKey: openFromKey, loadState: loadState, saveFavs: saveFavs, saveMyOils: saveMyOils, setSheetTab: function(t){ sheetTab = t; }, setOilQuery: function(q){ oilQuery = q; }, getSheetMode: function(){ return sheetMode; }, getSheetTab: function(){ return sheetTab; }, onSheetClick: onSheetClick, onSheetInput: onSheetInput, onTypeSuggest: onTypeSuggest, hideSug: hideSug, exactOil: exactOil, askByKey: askByKey, csListData: csListData, csKey: csKey, csFold: csFold, bookIndexLabel: bookIndexLabel, CS_ORDER: CS_ORDER, BOOK_RECIPE_CARDS: BOOK_RECIPE_CARDS, setOilCs: function(v){ oilCs = v; }, getOilCs: function(){ return oilCs; }, PL_ITEMS: PL_ITEMS, PL_CATS: PL_CATS, PL_BY_CAT: PL_BY_CAT, PL_Q: PL_Q, PL_IPC_RATE: PL_IPC_RATE, PL_ADDONS: PL_ADDONS, PL_KIT_INFO: PL_KIT_INFO, plTotals: plTotals, plChange: plChange, plRemove: plRemove, plClear: plClear, plCfgToggle: plCfgToggle, plCfgToggleOpen: plCfgToggleOpen, plCfgRemove: plCfgRemove, plCfgHTML: plCfgHTML, plCartText: plCartText, plCopyCart: plCopyCart, plAddonsState: function(){ return plAddons; }, plCartState: function(){ return plCart; }, plToggleIpc: plToggleIpc, plSetIpc: plSetIpc, plIsIpc: function(){ return plIpc; }, plUnit: plUnit, plFmtWon: plFmtWon, plFmtPv: plFmtPv, plListHTML: plListHTML, plSumHTML: plSumHTML, renderCartSheet: renderCartSheet, plUpdate: plUpdate };
+  window.__bot = { osmMatch: osmMatch, OSM_ALIAS: OSM_ALIAS, osmListData: osmListData, socMatch: socMatch, compMatch: compMatch, COMP_LABELS: COMP_LABELS, COMP_CARDS: COMP_CARDS, SOC_ALIAS: SOC_ALIAS, SOC_SAFE: SOC_SAFE, SOC_LABELS: SOC_LABELS, answerFor: answerFor, findBest: findBest, KB: KB, OILS: OILS, OIL_USES: OIL_USES, AGES: AGES, reply: reply, closeBtnHTML: closeBtnHTML, cardCloseFooterHTML: cardCloseFooterHTML, closeCardRow: closeCardRow, calcData: calcData, dropsText: dropsText, TOPIC_GROUPS: TOPIC_GROUPS, WELCOME_CHIPS: WELCOME_CHIPS, QUICK_BAR: QUICK_BAR, showTopics: showTopics, openTopicsSheet: openTopicsSheet, toggleTopics: toggleTopics, closeTopics: closeTopics, topicsHTML: topicsHTML, toggleTopicAcc: toggleTopicAcc, onTopicsBoxClick: onTopicsBoxClick, resetChat: resetChat, updateResetBtn: updateResetBtn, splitGroupTitle: splitGroupTitle, buildQuery: buildQuery, extractConcepts: extractConcepts, koStemToken: koStemToken, suggestFor: suggestFor, fuzzyCandidates: fuzzyCandidates, lev: lev, choseong: choseong, toggleFav: toggleFav, isFav: isFav, getFavs: function(){ return favs.slice(); }, myOilIds: myOilIds, toggleMyOil: toggleMyOil, setMyOil: setMyOil, myOilUseCards: myOilUseCards, myProdKeys: myProdKeys, myProdKeyOfPl: myProdKeyOfPl, prodInfoByKey: prodInfoByKey, isMyProductKey: isMyProductKey, PROD_GROUPS: PROD_GROUPS, setOilCat: function(c){ oilCat = c; }, getOilCat: function(){ return oilCat; }, setUseOpen: function(v){ useOpen = !!v; }, getProdKeyMap: function(){ var m = {}; for (var i = 0; i < PL_ITEMS.length; i++){ var k = myProdKeyOfPl(PL_ITEMS[i]); if (k.indexOf('p:') !== 0) m[k] = (m[k] || 0) + 1; } return m; }, cardOilIndex: cardOilIndex, oilGroup: oilGroup, oilListHTML: oilListHTML, myOilUseHTML: myOilUseHTML, renderFavSheet: renderFavSheet, renderOilSheet: renderOilSheet, openSheet: openSheet, closeSheet: closeSheet, openFromKey: openFromKey, loadState: loadState, saveFavs: saveFavs, saveMyOils: saveMyOils, setSheetTab: function(t){ sheetTab = t; }, setOilQuery: function(q){ oilQuery = q; }, getSheetMode: function(){ return sheetMode; }, getSheetTab: function(){ return sheetTab; }, onSheetClick: onSheetClick, onSheetInput: onSheetInput, onTypeSuggest: onTypeSuggest, hideSug: hideSug, exactOil: exactOil, askByKey: askByKey, csListData: csListData, csKey: csKey, csFold: csFold, bookIndexLabel: bookIndexLabel, CS_ORDER: CS_ORDER, BOOK_RECIPE_CARDS: BOOK_RECIPE_CARDS, setOilCs: function(v){ oilCs = v; }, getOilCs: function(){ return oilCs; }, PL_ITEMS: PL_ITEMS, PL_CATS: PL_CATS, PL_BY_CAT: PL_BY_CAT, PL_Q: PL_Q, PL_IPC_RATE: PL_IPC_RATE, PL_ADDONS: PL_ADDONS, PL_KIT_INFO: PL_KIT_INFO, plTotals: plTotals, plChange: plChange, plRemove: plRemove, plClear: plClear, plCfgToggle: plCfgToggle, plCfgInc: plCfgInc, plCfgDec: plCfgDec, plCfgToggleOpen: plCfgToggleOpen, plCfgRemove: plCfgRemove, plAddonQty: plAddonQty, plAddonUniq: plAddonUniq, plCfgHTML: plCfgHTML, plCartText: plCartText, plCopyCart: plCopyCart, plAddonsState: function(){ return plAddons; }, plCartState: function(){ return plCart; }, plToggleIpc: plToggleIpc, plSetIpc: plSetIpc, plIsIpc: function(){ return plIpc; }, plUnit: plUnit, plFmtWon: plFmtWon, plFmtPv: plFmtPv, plListHTML: plListHTML, plSumHTML: plSumHTML, renderCartSheet: renderCartSheet, plUpdate: plUpdate };
 
   /* ══════════════════════════════════════════════════════════
      2026-12-26: 🔗 바로열기 공유 링크 (#open=...) · 공유 바 · 📄 제품 브로셔 (20)
