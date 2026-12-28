@@ -948,6 +948,13 @@ gtag('config', 'G-M38W9QQYZQ');
   .bz-btn3{flex:0 0 auto;padding:11px 12px;border:1px solid #E7CFC4;border-radius:12px;background:#FDF6F1;color:#8A4B2E;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
   .bz-note{margin:10px 0 0;padding:9px 11px;border-radius:11px;background:#FDF3E9;color:#8A5320;font-size:12px;font-weight:700;line-height:1.55;text-align:center;word-break:keep-all}
   .bz-err{margin-top:9px;padding:8px 10px;border-radius:10px;background:#FDECEA;color:#9C3B2E;font-size:12.5px;font-weight:700;line-height:1.5;word-break:keep-all}
+  /* 2026-12-28: 🔑 비밀번호 셀프 초기화 — 로그인 화면 아래 보조 링크 · 초기화 폼 · 초록 안내 */
+  .bz-forgot{display:block;width:100%;box-sizing:border-box;margin:6px 0 0;padding:10px 6px;border:0;border-radius:10px;background:transparent;color:#17452D;font-family:inherit;font-size:13.5px;font-weight:800;line-height:1.4;text-align:center;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .bz-forgot:active{background:#EDF5EF}
+  .bz-okmsg{margin-top:9px;padding:9px 11px;border-radius:10px;background:#E6F4EB;border:1px solid #BFE0CC;color:#1F5A3B;font-size:12.5px;font-weight:800;line-height:1.55;word-break:keep-all}
+  .bz-reset-msg{margin:4px 0 10px;padding:10px 11px;border-radius:11px;background:#FDF9F2;border:1px solid #E6DBC8;color:#5A4A2E;font-size:13px;font-weight:700;line-height:1.55;text-align:center;word-break:keep-all}
+  .bz-backbtn{display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:11px;border:1.5px solid #C9DFD2;border-radius:12px;background:#fff;color:#17452D;font-family:inherit;font-size:14px;font-weight:800;line-height:1.3;text-align:center;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .bz-backbtn:active{background:#EDF5EF}
   .bz-search{display:flex;align-items:center;gap:6px;padding:9px 11px;border:1.5px solid #2F7A4F;border-radius:12px;background:#fff;box-shadow:0 1px 3px rgba(35,96,56,.10)}
   .bz-search>span{flex:0 0 auto;font-size:15px;line-height:1}
   .bz-search input{flex:1 1 auto;min-width:0;border:0;outline:none;background:transparent;font-family:inherit;font-size:14.5px;color:#173D2C;padding:2px 0;-webkit-appearance:none;appearance:none}
@@ -12418,6 +12425,8 @@ gtag('config', 'G-M38W9QQYZQ');
       bizHideVisual();
     } else if (entry.kind === 'biztab'){
       if (!skipRestore && entry.tab && typeof biz !== 'undefined' && biz){ biz.tab = entry.tab; bizUpdateTabs(); bizRenderBody(); }
+    } else if (entry.kind === 'bizreset'){
+      if (!skipRestore && typeof biz !== 'undefined' && biz){ biz.authView = 'login'; bizRenderBody(); }
     } else if (entry.kind === 'bizmodal'){
       bizHideModalVisual();
     } else if (entry.kind === 'rbview'){
@@ -18612,7 +18621,9 @@ gtag('config', 'G-M38W9QQYZQ');
       treeQ: '', treeResults: null, treeTruncated: false, treeSearching: false,
       care: null, careFilter: '전체', careQuery: '', alarm: '',
       modal: null, modalErr: '',
-      loginBusy: false, pwBusy: false, pwDone: false
+      loginBusy: false, pwBusy: false, pwDone: false,
+      authView: 'login', prefillId: '', loginOk: '',
+      resetErr: '', resetBusy: false, resetId: '', resetName: '', resetUpline: ''
     };
   }
 
@@ -18907,7 +18918,7 @@ gtag('config', 'G-M38W9QQYZQ');
   function bizRenderBody(){
     var body = document.getElementById('bzBody');
     if (!body) return;
-    if (!bizLogged()){ body.innerHTML = bizLoginHTML(); return; }
+    if (!bizLogged()){ body.innerHTML = (biz.authView === 'reset') ? bizResetHTML() : bizLoginHTML(); return; }
     if (biz.tab === 'tree'){
       body.innerHTML = '<div class="bz-search"><span aria-hidden="true">🔍</span><input id="bzTreeQ" type="search" placeholder="" aria-label="산하 검색" autocomplete="off" value="' + esc(biz.treeQ) + '"></div>' +
         '<div class="bz-list" id="bzTreeList"></div>';
@@ -18933,16 +18944,105 @@ gtag('config', 'G-M38W9QQYZQ');
       '<p class="bz-login-sub">원더우먼 그룹 사업자 전용<br>산하 트리 · 내 명단관리 · 연락 알람</p>' +
       (noApi ? '<div class="bz-noapi">🔧 아직 서버 주소가 연결되지 않았어요.<br>Apps Script 배포가 끝나면 열려요.</div>' : '') +
       '<label class="bz-lab" for="bzId">회원번호</label>' +
-      '<input class="bz-in" id="bzId" type="text" inputmode="numeric" autocomplete="username" placeholder="회원번호" maxlength="12">' +
+      '<input class="bz-in" id="bzId" type="text" inputmode="numeric" autocomplete="username" placeholder="회원번호" maxlength="12" value="' + esc(biz.prefillId || '') + '">' +
       '<label class="bz-lab" for="bzPw">비밀번호</label>' +
       '<div class="bz-pw">' +
         '<input class="bz-in" id="bzPw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="비밀번호" maxlength="64">' +
         '<button type="button" class="bz-pwtog" data-bz="pw-tog" data-for="bzPw" data-label="비밀번호" aria-controls="bzPw" aria-label="비밀번호 보기" aria-pressed="false">👁 보기</button>' +
       '</div>' +
+      '<div class="bz-okmsg" id="bzLoginOk"' + (biz.loginOk ? '' : ' hidden') + '>' + esc(biz.loginOk || '') + '</div>' +
       '<div class="bz-err" id="bzLoginErr" hidden></div>' +
       '<button type="button" class="bz-btn" id="bzLoginBtn" data-bz="login"' + (noApi ? ' disabled' : '') + '>로그인</button>' +
+      '<button type="button" class="bz-forgot" id="bzForgotBtn" data-bz="forgot">비밀번호를 잊으셨나요?</button>' +
       '<p class="bz-note">처음 접속 안내: 초기 비밀번호는 본인 회원번호예요<br>도테라 공식 계정 비밀번호가 아닌 원더우먼 그룹 전용 비밀번호예요</p>' +
       '</div>';
+  }
+
+  /* 2026-12-28: 🔑 비밀번호 셀프 초기화 폼 — 회원번호 · 본인 성명 · 후원인(또는 추천인) 이름 */
+  function bizResetHTML(){
+    var noApi = !BIZ_API_URL;
+    return '<div class="bz-login bz-reset">' +
+      '<div class="bz-login-ico" aria-hidden="true">🔑</div>' +
+      '<h2>비밀번호 초기화</h2>' +
+      '<p class="bz-reset-msg">본인 확인이 맞으면 초기 비밀번호(회원번호)로 되돌려 드려요.</p>' +
+      (noApi ? '<div class="bz-noapi">🔧 아직 서버 주소가 연결되지 않았어요.<br>Apps Script 배포가 끝나면 열려요.</div>' : '') +
+      '<label class="bz-lab" for="bzRstId">회원번호</label>' +
+      '<input class="bz-in" id="bzRstId" type="text" inputmode="numeric" autocomplete="username" placeholder="회원번호" maxlength="12" value="' + esc(biz.resetId || '') + '">' +
+      '<label class="bz-lab" for="bzRstName">본인 성명</label>' +
+      '<input class="bz-in" id="bzRstName" type="text" autocomplete="name" placeholder="회원번호에 등록된 성명" maxlength="30" value="' + esc(biz.resetName || '') + '">' +
+      '<label class="bz-lab" for="bzRstUpline">후원인 또는 추천인 이름</label>' +
+      '<input class="bz-in" id="bzRstUpline" type="text" placeholder="후원인 또는 추천인 한 분의 이름" maxlength="30" value="' + esc(biz.resetUpline || '') + '">' +
+      '<div class="bz-err" id="bzResetErr"' + (biz.resetErr ? '' : ' hidden') + '>' + esc(biz.resetErr || '') + '</div>' +
+      '<button type="button" class="bz-btn" id="bzResetBtn" data-bz="reset"' + (noApi ? ' disabled' : '') + '>초기화하기</button>' +
+      '<button type="button" class="bz-backbtn" id="bzResetBack" data-bz="reset-back">로그인으로 돌아가기</button>' +
+      '</div>';
+  }
+
+  function bizResetErr(msg){
+    biz.resetErr = msg || '';
+    var el = document.getElementById('bzResetErr');
+    if (el){ el.textContent = msg || ''; el.hidden = !msg; }
+  }
+
+  function bizOpenReset(){
+    if (!biz) biz = bizNewState();
+    var cur = document.getElementById('bzId');
+    var curId = cur ? String(cur.value || '').replace(/[^0-9]/g, '') : '';
+    biz.authView = 'reset';
+    biz.resetErr = '';
+    biz.resetId = curId;
+    biz.resetName = '';
+    biz.resetUpline = '';
+    if (navTopKind() !== 'bizreset') navPush({ kind: 'bizreset' });
+    bizRenderBody();
+    var el = document.getElementById('bzRstId');
+    if (el){ try { el.focus(); } catch (e) {} }
+  }
+
+  function bizCloseReset(){
+    if (!biz) biz = bizNewState();
+    biz.authView = 'login';
+    biz.resetErr = '';
+    if (navTopKind() === 'bizreset'){ navCloseTop(); return; }
+    bizRenderBody();
+  }
+
+  function bizDoReset(){
+    if (!biz || biz.resetBusy) return;
+    var idEl = document.getElementById('bzRstId'), nmEl = document.getElementById('bzRstName'), upEl = document.getElementById('bzRstUpline');
+    var id = idEl ? String(idEl.value || '').replace(/[^0-9]/g, '') : '';
+    var nm = nmEl ? String(nmEl.value || '').trim() : '';
+    var up = upEl ? String(upEl.value || '').trim() : '';
+    if (!id){ bizResetErr('회원번호를 입력해 주세요.'); if (idEl) idEl.focus(); return; }
+    if (!nm){ bizResetErr('본인 성명을 입력해 주세요.'); if (nmEl) nmEl.focus(); return; }
+    if (!up){ bizResetErr('후원인 또는 추천인 이름을 입력해 주세요.'); if (upEl) upEl.focus(); return; }
+    bizResetErr('');
+    biz.resetBusy = true;
+    var btn = document.getElementById('bzResetBtn');
+    if (btn){ btn.disabled = true; btn.textContent = '확인 중…'; }
+    bizApi('resetPw', { id: id, name: nm, uplineName: up }).then(function(r){
+      biz.resetBusy = false;
+      if (!r || !r.ok){
+        var msg = (r && r.message) ? r.message : '초기화하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+        bizResetErr(msg);
+        if (btn){ btn.disabled = false; btn.textContent = '초기화하기'; }
+        return;
+      }
+      var okMsg = r.message || '초기화됐어요! 초기 비밀번호(본인 회원번호)로 로그인한 뒤 새 비밀번호로 바꿔 주세요.';
+      biz.authView = 'login';
+      biz.resetErr = '';
+      biz.resetId = ''; biz.resetName = ''; biz.resetUpline = '';
+      biz.prefillId = id;
+      biz.loginOk = okMsg;
+      bizRenderBody();
+      if (navTopKind() === 'bizreset') navCloseTop();
+      var pwEl = document.getElementById('bzPw');
+      if (pwEl){ try { pwEl.focus(); } catch (e) {} }
+    }).catch(function(){
+      biz.resetBusy = false;
+      bizResetErr('연결이 안 돼요. 잠시 뒤 다시 시도해 주세요.');
+      if (btn){ btn.disabled = false; btn.textContent = '초기화하기'; }
+    });
   }
 
   function bizTogglePw(id, btn){
@@ -18973,6 +19073,11 @@ gtag('config', 'G-M38W9QQYZQ');
     if (!pw){ bizLoginErr('비밀번호를 입력해 주세요.'); if (pwEl) pwEl.focus(); return; }
     if (/\s/.test(pw)){ bizLoginErr('비밀번호에 공백이 들어 있어요. 공백 없이 입력해 주세요.'); if (pwEl) pwEl.focus(); return; }
     bizLoginErr('');
+    if (biz.loginOk){
+      biz.loginOk = '';
+      var okEl0 = document.getElementById('bzLoginOk');
+      if (okEl0){ okEl0.hidden = true; okEl0.textContent = ''; }
+    }
     biz.loginBusy = true;
     var btn = document.getElementById('bzLoginBtn');
     if (btn){ btn.disabled = true; btn.textContent = '로그인 중…'; }
@@ -19660,13 +19765,13 @@ gtag('config', 'G-M38W9QQYZQ');
       if (!biz.rootLoaded) bizLoadRoot();
       if (!biz.care) bizLoadCare();
     } else {
-      var idEl = document.getElementById('bzId');
+      var idEl = document.getElementById(biz.authView === 'reset' ? 'bzRstId' : 'bzId');
       if (idEl){ try { idEl.focus(); } catch (e) {} }
     }
   }
 
   function bizHideVisual(){
-    if (biz){ biz.modal = null; biz.modalErr = ''; }
+    if (biz){ biz.modal = null; biz.modalErr = ''; biz.authView = 'login'; }
     var m = document.getElementById('bzModal');
     if (m){ m.hidden = true; m.innerHTML = ''; }
     var root = document.getElementById('biz');
@@ -19675,6 +19780,7 @@ gtag('config', 'G-M38W9QQYZQ');
 
   function bizClose(){
     if (navTopKind() === 'bizmodal'){ navCloseTop(); return; }
+    if (navTopKind() === 'bizreset'){ navCollapseTop('bizreset'); biz.authView = 'login'; bizClose(); return; }
     if (navTopKind() === 'biz'){ navCloseTop(); return; }
     bizHideVisual();
   }
@@ -19701,6 +19807,9 @@ gtag('config', 'G-M38W9QQYZQ');
           if (bz === 'logout'){ bizLogout('로그아웃했어요'); return; }
           if (bz === 'pw'){ bizOpenModal({ type: 'pw' }); return; }
           if (bz === 'login'){ bizDoLogin(); return; }
+          if (bz === 'forgot'){ bizOpenReset(); return; }
+          if (bz === 'reset-back'){ bizCloseReset(); return; }
+          if (bz === 'reset'){ bizDoReset(); return; }
           if (bz === 'add-guest'){ bizOpenModal({ type: 'new' }); return; }
           if (bz === 'close-modal'){ bizCloseModal(); return; }
           if (bz === 'save-item'){ bizSaveModalItem(); return; }
@@ -19738,6 +19847,9 @@ gtag('config', 'G-M38W9QQYZQ');
       if (!t || !t.id) return;
       if (t.id === 'bzTreeQ'){ bizTreeSearch(t.value); return; }
       if (t.id === 'bzCareQ'){ biz.careQuery = t.value || ''; bizRenderCareList(); return; }
+      if (t.id === 'bzRstId'){ biz.resetId = t.value || ''; return; }
+      if (t.id === 'bzRstName'){ biz.resetName = t.value || ''; return; }
+      if (t.id === 'bzRstUpline'){ biz.resetUpline = t.value || ''; return; }
     });
     root.addEventListener('keydown', function(ev){
       var t = ev && ev.target;
@@ -19749,6 +19861,9 @@ gtag('config', 'G-M38W9QQYZQ');
       if (ev.key === 'Enter' && !ev.isComposing){
         if (t.id === 'bzId'){ ev.preventDefault(); var p = document.getElementById('bzPw'); if (p) p.focus(); return; }
         if (t.id === 'bzPw'){ ev.preventDefault(); bizDoLogin(); return; }
+        if (t.id === 'bzRstId'){ ev.preventDefault(); var rn = document.getElementById('bzRstName'); if (rn) rn.focus(); return; }
+        if (t.id === 'bzRstName'){ ev.preventDefault(); var ru = document.getElementById('bzRstUpline'); if (ru) ru.focus(); return; }
+        if (t.id === 'bzRstUpline'){ ev.preventDefault(); bizDoReset(); return; }
         if (t.id === 'bzOldPw'){ ev.preventDefault(); var n1 = document.getElementById('bzNewPw'); if (n1) n1.focus(); return; }
         if (t.id === 'bzNewPw'){ ev.preventDefault(); var n2 = document.getElementById('bzNewPw2'); if (n2) n2.focus(); return; }
       }
