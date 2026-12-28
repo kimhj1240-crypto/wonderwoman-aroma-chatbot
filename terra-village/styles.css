@@ -127,6 +127,7 @@ a.card:hover{transform:translateY(-2px);border-color:var(--green-2)}
 .article strong{font-weight:700}
 .article figure{margin:14px 0;background:var(--soft);border-radius:12px;padding:12px;font-size:14px;color:var(--ink-soft)}
 .article figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.article img{display:block;width:auto;max-width:100%;height:auto;max-height:240px;object-fit:contain;margin:0 auto;border-radius:8px}
 .article table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0;display:block;overflow-x:auto}
 .article th,.article td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 .article th{background:var(--soft)}
