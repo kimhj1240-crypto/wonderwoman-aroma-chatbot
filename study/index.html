@@ -1136,9 +1136,9 @@
         <button class="pill" data-g="LRP 키트">LRP 키트</button>
         <button class="pill" data-g="신규 등록">신규 등록</button>
         <button class="pill" data-g="선물 세트">선물 세트</button>
+        <button class="pill" data-g="온가드 제품군">온가드 제품군</button>
         <button class="pill" data-g="디퓨저">디퓨저</button>
         <button class="pill" data-g="액세서리">액세서리</button>
-        <button class="pill" data-g="온가드 제품군">온가드 제품군</button>
         <button class="pill" data-g="기타">기타</button>
       </div>
       <div class="guide-links" id="guideLinks">
@@ -1906,7 +1906,7 @@
         if (studyGroup === "전체" && it.g === "회원가이드" && !q) return false;
         if (studyGroup === "회원가이드" && it.g !== "회원가이드") return false;
         if (studyGroup === "기본" && it.g !== "기본") return false;
-        if (["싱글","블렌드","방향용 오일","터치","건기식","화장품","헤어케어","바디케어","베이비·키즈","키트","선물 세트","LRP 키트","신규 등록","디퓨저","액세서리","온가드 제품군","기타"].includes(studyGroup) && it.cat2 !== studyGroup && it.g !== studyGroup) return false;
+        if (["싱글","블렌드","방향용 오일","터치","건기식","화장품","헤어케어","바디케어","베이비·키즈","키트","선물 세트","온가드 제품군","LRP 키트","신규 등록","디퓨저","액세서리","기타"].includes(studyGroup) && it.cat2 !== studyGroup && it.g !== studyGroup) return false;
         if (!q) return true;
         const profHay = it.prof ? [it.prof.o || "", it.prof.sp || "", it.prof.kw || "", it.prof.l || "", it.prof.p || "", it.prof.n || "", (it.prof.c || []).map(x => x.join(" ")).join(" ")].join(" ") : "";
         const emoHay = it.emo ? [(it.emo.flow || ""), (it.emo.d || ""), (it.emo.kw || []).join(" ")].join(" ") : "";
