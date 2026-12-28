@@ -1050,12 +1050,6 @@
         <button class="pill" data-lvl="매니아">🔥 매니아</button>
       </div>
 
-      <div class="chip-label">제한 시간 (맞추면 +1초!)</div>
-      <div class="pill-row two" id="timePills">
-        <button class="pill active" data-sec="60">⏱️ 60초</button>
-        <button class="pill" data-sec="90">😌 90초 (여유)</button>
-      </div>
-
       <button class="btn btn-amber" id="startBtn" style="margin-top:6px;">도전 시작!</button>
 
       <div class="sec-title" style="margin-top:18px;">
@@ -1413,13 +1407,6 @@
         selLvl = btn.dataset.lvl;
       };
     });
-    $("timePills").querySelectorAll(".pill").forEach(btn => {
-      btn.onclick = () => {
-        $("timePills").querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        selSec = parseInt(btn.dataset.sec, 10);
-      };
-    });
 
     function showView(v) {
       ["lobbyView", "playView", "resultView"].forEach(id => $(id).classList.toggle("hidden", id !== v));
@@ -1681,8 +1668,8 @@
       sfxWin();
       if (LB_API_URL && score > 0) submitSharedLB(entry);
 
-      const target3 = selSec === 90 ? 2800 : 1800;
-      const target2 = selSec === 90 ? 1500 : 900;
+      const target3 = 1800;
+      const target2 = 900;
       const stars = score >= target3 ? "⭐⭐⭐" : score >= target2 ? "⭐⭐" : "⭐";
 
       $("rStars").textContent = isNo1 ? "👑" : stars;
