@@ -19744,8 +19744,8 @@ gtag('config', 'G-M38W9QQYZQ');
     media: { title: '영상·자료', ico: '🎬', tabs: ['videos', 'celebs', 'resources'] },
     faq:   { title: '궁금해요 도테라', ico: '❓', tabs: ['faq', 'lessons'] }
   };
-  var TV_NAME = { videos: '영상', resources: '자료실', celebs: '방송·셀럽', faq: '자주 묻는 질문', lessons: '교육' };
-  var TV_UNIT = { videos: '편', resources: '건', celebs: '편', faq: '개', lessons: '강' };
+  var TV_NAME = { videos: '영상', resources: '자료실', celebs: '방송·셀럽', faq: '자주 묻는 질문', lessons: '꼭 읽어보기' };
+  var TV_UNIT = { videos: '편', resources: '건', celebs: '편', faq: '개', lessons: '편' };
   var TV_FAQ_ALIAS = { account: 'login-account', promo: 'promotions', 'monthly-lrp': 'lrp-monthly', rollon: 'coconut-rollon', renewal: 'member-renewal' };
   /* FAQ 앵커 → 해당 교육의 h2/h3 순서(0부터). lessons.json html 에는 id 가 없어 화면에서 제목에 표시를 붙인다 */
   var TV_ANCHOR = {
@@ -20079,7 +20079,7 @@ gtag('config', 'G-M38W9QQYZQ');
   /* ── 탭 · 패널 렌더 ── */
   function tvTabLabel(k){
     var st = tvState();
-    if (st.load[k] === 2) return TV_NAME[k] + ' ' + st.count[k] + (k === 'lessons' ? '강' : '');
+    if (st.load[k] === 2) return TV_NAME[k] + ' ' + st.count[k] + (k === 'lessons' ? TV_UNIT[k] : '');
     return TV_NAME[k];
   }
   function tvRenderTabs(){
@@ -20220,7 +20220,7 @@ gtag('config', 'G-M38W9QQYZQ');
     var items = tvFiltered(k), total = st.count[k];
     if (cntEl) cntEl.textContent = tvHasFilter(k) ? ('검색 결과 ' + items.length + TV_UNIT[k] + ' · 전체 ' + total + TV_UNIT[k]) : ('전체 ' + total + TV_UNIT[k]);
     if (!items.length){
-      listEl.innerHTML = '<div class="tv-msg">조건에 맞는 ' + TV_NAME[k] + '이 없어요.<br>다른 낱말이나 다른 분류로 찾아보세요.</div>';
+      listEl.innerHTML = '<div class="tv-msg">조건에 맞는 ' + TV_NAME[k] + (k === 'lessons' ? '가' : '이') + ' 없어요.<br>다른 낱말이나 다른 분류로 찾아보세요.</div>';
       return;
     }
     if (k === 'videos') listEl.innerHTML = tvVideosHTML(items);
@@ -20353,7 +20353,7 @@ gtag('config', 'G-M38W9QQYZQ');
     if (!st.bySlug[f.lesson]){
       st.pending = { slug: f.lesson, anchor: f.anchor || '', q: f.q || '' };
       var cnt = document.getElementById('tvCount');
-      if (cnt) cnt.textContent = '교육 본문을 불러오는 중…';
+      if (cnt) cnt.textContent = '꼭 읽어보기 본문을 불러오는 중…';
       tvLoadTab('lessons');
       return;
     }
@@ -20603,7 +20603,7 @@ gtag('config', 'G-M38W9QQYZQ');
     if (tt) tt.textContent = l.title || '';
     if (art) art.innerHTML = built.html;
     var sbar = document.getElementById('tvrShare');
-    if (sbar) sbar.innerHTML = shareBtnsHTML('lesson:' + slug + (anchor ? ':' + anchor : ''), l.title || '', String(l.headline || l.desc || ('회원 교육 ' + (l.no || '') + '편')).slice(0, 70));
+    if (sbar) sbar.innerHTML = shareBtnsHTML('lesson:' + slug + (anchor ? ':' + anchor : ''), l.title || '', String(l.headline || l.desc || ('꼭 읽어보기 ' + (l.no || '') + '편')).slice(0, 70));
     root.hidden = false;
     if (wasHidden) navPush({ kind: 'tvlesson' });
     if (tbody) tbody.scrollTop = 0;
