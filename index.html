@@ -1374,6 +1374,34 @@ gtag('config', 'G-M38W9QQYZQ');
   .br-link{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:9px 14px;border-radius:10px;background:#2F7A4F;color:#fff;font-size:14px;font-weight:800;line-height:1.3;text-decoration:none;white-space:nowrap}
   .br-link:active{background:#276A44}
 
+  /* ── 2026-12-28: 🫶 친구에게 QR로 공유하기 — 메인 하단(.wfoot 바로 위) 버튼 + 중앙 QR 모달 (도테라 코리아 공식 앱 스타일) ── */
+  .wqrs{display:flex;justify-content:center;margin:16px 0 0}
+  .wqr-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;margin:0;padding:11px 20px 11px 17px;box-sizing:border-box;border:1px solid #DCE7DE;border-radius:999px;background:#FFFFFF;color:#1E4D36;font-family:inherit;font-size:14.5px;font-weight:800;line-height:1.3;letter-spacing:-.01em;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;box-shadow:0 1px 2px rgba(30,77,54,.06),0 4px 14px rgba(30,77,54,.08);word-break:keep-all}
+  .wqr-btn:active{background:#F2F6F2}
+  .wqr-btn .wqr-ico{flex:0 0 auto;width:19px;height:19px}
+  .qrm{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:22px}
+  .qrm[hidden]{display:none}
+  .qrm-bg{position:absolute;inset:0;background:rgba(18,38,28,.5)}
+  .qrm-card{position:relative;width:100%;max-width:322px;max-height:calc(100% - 12px);overflow-y:auto;padding:24px 20px 18px;box-sizing:border-box;border-radius:24px;background:#FFFDF8;box-shadow:0 14px 44px rgba(18,38,28,.3);text-align:center;color:#1F3329;animation:qrmUp .18s ease-out}
+  .qrm-card:focus{outline:none}
+  .qrm-x{position:absolute;top:10px;right:10px;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:#F3EEE3;color:#5C6F63;font-family:inherit;font-size:15px;font-weight:700;line-height:1;cursor:pointer}
+  .qrm-x:active{background:#E9E2D3}
+  .qrm-t{margin:2px 26px 0;font-size:18px;font-weight:800;line-height:1.35;letter-spacing:-.02em;color:#1E4D36;word-break:keep-all}
+  .qrm-s{margin:6px 0 0;font-size:13px;font-weight:500;line-height:1.5;color:#6F8177;word-break:keep-all}
+  .qrm-code{display:flex;justify-content:center;margin:16px auto 0;padding:10px;box-sizing:border-box;width:242px;max-width:100%;border-radius:18px;background:#FFFFFF;border:1px solid #E9E3D5;box-shadow:0 1px 2px rgba(30,77,54,.04)}
+  .qrm-code .qrm-svg{display:block;width:220px;max-width:100%;height:auto;aspect-ratio:1/1}
+  .qrm-url{margin:10px 2px 0;font-size:11px;line-height:1.55;color:#8A978D;text-align:center;-webkit-user-select:text;user-select:text}
+  .qrm-url .qrm-url-l{display:inline-block;white-space:nowrap}
+  .qrm-btns{display:flex;gap:8px;margin-top:16px}
+  .qrm-btn{flex:1 1 0;min-width:0;min-height:48px;margin:0;padding:11px 10px;box-sizing:border-box;border-radius:14px;font-family:inherit;font-size:15px;font-weight:800;line-height:1.3;letter-spacing:-.01em;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;white-space:nowrap;word-break:keep-all}
+  .qrm-copy{border:1px solid #1E4D36;background:#1E4D36;color:#FFFFFF}
+  .qrm-copy:active{background:#173E2B}
+  .qrm-copy.is-ok{border-color:#2F7A4F;background:#2F7A4F}
+  .qrm-close{border:1px solid #DDD5C4;background:#FFFFFF;color:#1E4D36}
+  .qrm-close:active{background:#F5F1E7}
+  @keyframes qrmUp{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){.qrm-card{animation:none}}
+
 </style>
 </head>
 <body>
@@ -1503,6 +1531,23 @@ gtag('config', 'G-M38W9QQYZQ');
       <div class="br-count" id="brCount"></div>
       <div class="br-list" id="brList"></div>
     </div>
+  </div>
+
+  <!-- 2026-12-28: 🫶 친구에게 QR로 공유하기 모달 — 메인 하단 버튼(data-qr-open)으로 열림. QR 은 외부 CDN 없이 인라인 SVG(딥그린 #1E4D36) -->
+  <div class="qrm" id="qrModal" hidden>
+    <div class="qrm-bg" data-qr-close="1"></div>
+    <section class="qrm-card" id="qrCard" role="dialog" aria-modal="true" aria-labelledby="qrTitle" aria-describedby="qrSub" tabindex="-1">
+      <button type="button" class="qrm-x" data-qr-close="1" aria-label="닫기">✕</button>
+      <h2 class="qrm-t" id="qrTitle">도테라 톡톡 QR 코드</h2>
+      <p class="qrm-s" id="qrSub">카메라로 찍으면 바로 열려요</p>
+      <div class="qrm-code"><svg class="qrm-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 49 49" shape-rendering="crispEdges" role="img" aria-label="도테라 톡톡 주소 QR 코드"><rect width="49" height="49" fill="#FFFFFF"/><path fill="#1E4D36" d="M4 4h7v1h-7zM12 4h2v1h-2zM15 4h1v1h-1zM19 4h2v1h-2zM22 4h2v1h-2zM25 4h1v1h-1zM27 4h3v1h-3zM32 4h1v1h-1zM34 4h2v1h-2zM38 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h3v1h-3zM18 5h7v1h-7zM26 5h1v1h-1zM28 5h5v1h-5zM34 5h1v1h-1zM38 5h1v1h-1zM44 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM14 6h1v1h-1zM17 6h1v1h-1zM19 6h1v1h-1zM22 6h1v1h-1zM24 6h2v1h-2zM27 6h1v1h-1zM29 6h1v1h-1zM31 6h2v1h-2zM35 6h2v1h-2zM38 6h1v1h-1zM40 6h3v1h-3zM44 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM14 7h4v1h-4zM23 7h1v1h-1zM28 7h1v1h-1zM30 7h1v1h-1zM34 7h3v1h-3zM38 7h1v1h-1zM40 7h3v1h-3zM44 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM17 8h4v1h-4zM22 8h3v1h-3zM28 8h1v1h-1zM32 8h2v1h-2zM35 8h2v1h-2zM38 8h1v1h-1zM40 8h3v1h-3zM44 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h2v1h-2zM17 9h1v1h-1zM22 9h6v1h-6zM31 9h1v1h-1zM33 9h2v1h-2zM36 9h1v1h-1zM38 9h1v1h-1zM44 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h1v1h-1zM36 10h1v1h-1zM38 10h7v1h-7zM13 11h10v1h-10zM24 11h4v1h-4zM30 11h1v1h-1zM32 11h1v1h-1zM5 12h7v1h-7zM13 12h2v1h-2zM16 12h1v1h-1zM19 12h1v1h-1zM23 12h1v1h-1zM29 12h1v1h-1zM32 12h2v1h-2zM35 12h1v1h-1zM39 12h2v1h-2zM44 12h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM12 13h2v1h-2zM19 13h2v1h-2zM22 13h3v1h-3zM26 13h5v1h-5zM34 13h7v1h-7zM42 13h3v1h-3zM9 14h2v1h-2zM12 14h1v1h-1zM15 14h2v1h-2zM18 14h1v1h-1zM20 14h3v1h-3zM24 14h2v1h-2zM27 14h1v1h-1zM31 14h1v1h-1zM36 14h1v1h-1zM38 14h2v1h-2zM4 15h5v1h-5zM12 15h3v1h-3zM18 15h2v1h-2zM21 15h5v1h-5zM28 15h1v1h-1zM30 15h1v1h-1zM34 15h3v1h-3zM38 15h4v1h-4zM43 15h1v1h-1zM5 16h1v1h-1zM8 16h4v1h-4zM15 16h2v1h-2zM22 16h1v1h-1zM27 16h4v1h-4zM32 16h2v1h-2zM35 16h1v1h-1zM37 16h1v1h-1zM41 16h2v1h-2zM5 17h1v1h-1zM8 17h2v1h-2zM11 17h1v1h-1zM13 17h1v1h-1zM16 17h2v1h-2zM19 17h3v1h-3zM23 17h1v1h-1zM26 17h1v1h-1zM31 17h1v1h-1zM33 17h2v1h-2zM36 17h2v1h-2zM39 17h2v1h-2zM43 17h2v1h-2zM4 18h2v1h-2zM7 18h5v1h-5zM13 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM19 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM25 18h4v1h-4zM31 18h2v1h-2zM35 18h1v1h-1zM37 18h1v1h-1zM40 18h1v1h-1zM42 18h1v1h-1zM4 19h2v1h-2zM9 19h1v1h-1zM12 19h6v1h-6zM19 19h1v1h-1zM21 19h2v1h-2zM24 19h4v1h-4zM30 19h2v1h-2zM35 19h2v1h-2zM38 19h4v1h-4zM43 19h2v1h-2zM6 20h1v1h-1zM8 20h1v1h-1zM10 20h2v1h-2zM14 20h2v1h-2zM19 20h7v1h-7zM27 20h3v1h-3zM31 20h1v1h-1zM33 20h1v1h-1zM35 20h1v1h-1zM37 20h1v1h-1zM39 20h1v1h-1zM41 20h2v1h-2zM44 20h1v1h-1zM6 21h4v1h-4zM12 21h3v1h-3zM19 21h1v1h-1zM22 21h1v1h-1zM27 21h1v1h-1zM32 21h5v1h-5zM38 21h4v1h-4zM44 21h1v1h-1zM4 22h1v1h-1zM10 22h1v1h-1zM16 22h2v1h-2zM20 22h1v1h-1zM26 22h1v1h-1zM28 22h1v1h-1zM31 22h3v1h-3zM36 22h1v1h-1zM38 22h1v1h-1zM40 22h1v1h-1zM4 23h1v1h-1zM6 23h1v1h-1zM8 23h2v1h-2zM15 23h2v1h-2zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM26 23h1v1h-1zM28 23h1v1h-1zM30 23h1v1h-1zM32 23h3v1h-3zM38 23h1v1h-1zM40 23h2v1h-2zM44 23h1v1h-1zM4 24h2v1h-2zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM16 24h6v1h-6zM24 24h5v1h-5zM37 24h1v1h-1zM42 24h2v1h-2zM6 25h1v1h-1zM8 25h2v1h-2zM12 25h1v1h-1zM14 25h3v1h-3zM22 25h2v1h-2zM25 25h1v1h-1zM27 25h1v1h-1zM30 25h1v1h-1zM33 25h6v1h-6zM40 25h1v1h-1zM43 25h2v1h-2zM7 26h5v1h-5zM14 26h1v1h-1zM22 26h1v1h-1zM29 26h1v1h-1zM31 26h1v1h-1zM34 26h1v1h-1zM36 26h1v1h-1zM38 26h1v1h-1zM40 26h1v1h-1zM42 26h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM15 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM25 27h3v1h-3zM35 27h2v1h-2zM38 27h4v1h-4zM4 28h1v1h-1zM7 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM16 28h1v1h-1zM18 28h1v1h-1zM24 28h3v1h-3zM28 28h2v1h-2zM31 28h1v1h-1zM33 28h1v1h-1zM39 28h1v1h-1zM42 28h1v1h-1zM44 28h1v1h-1zM4 29h2v1h-2zM9 29h1v1h-1zM16 29h5v1h-5zM22 29h3v1h-3zM26 29h5v1h-5zM32 29h4v1h-4zM37 29h5v1h-5zM44 29h1v1h-1zM5 30h2v1h-2zM10 30h1v1h-1zM12 30h1v1h-1zM14 30h1v1h-1zM16 30h1v1h-1zM18 30h4v1h-4zM24 30h1v1h-1zM26 30h1v1h-1zM28 30h4v1h-4zM34 30h1v1h-1zM36 30h1v1h-1zM38 30h1v1h-1zM5 31h1v1h-1zM7 31h2v1h-2zM11 31h2v1h-2zM14 31h2v1h-2zM20 31h1v1h-1zM23 31h1v1h-1zM28 31h1v1h-1zM30 31h2v1h-2zM34 31h5v1h-5zM40 31h2v1h-2zM5 32h1v1h-1zM7 32h1v1h-1zM10 32h1v1h-1zM13 32h2v1h-2zM16 32h1v1h-1zM20 32h1v1h-1zM23 32h1v1h-1zM26 32h1v1h-1zM29 32h1v1h-1zM33 32h1v1h-1zM35 32h2v1h-2zM38 32h2v1h-2zM41 32h3v1h-3zM4 33h2v1h-2zM8 33h1v1h-1zM11 33h2v1h-2zM14 33h2v1h-2zM18 33h1v1h-1zM20 33h1v1h-1zM22 33h2v1h-2zM28 33h2v1h-2zM31 33h2v1h-2zM37 33h1v1h-1zM39 33h2v1h-2zM42 33h3v1h-3zM4 34h1v1h-1zM6 34h5v1h-5zM13 34h3v1h-3zM19 34h1v1h-1zM24 34h3v1h-3zM30 34h1v1h-1zM34 34h1v1h-1zM36 34h3v1h-3zM40 34h2v1h-2zM4 35h1v1h-1zM7 35h2v1h-2zM11 35h4v1h-4zM19 35h4v1h-4zM24 35h2v1h-2zM28 35h1v1h-1zM30 35h1v1h-1zM32 35h1v1h-1zM37 35h2v1h-2zM40 35h2v1h-2zM44 35h1v1h-1zM4 36h1v1h-1zM6 36h1v1h-1zM9 36h3v1h-3zM14 36h1v1h-1zM16 36h1v1h-1zM18 36h3v1h-3zM22 36h1v1h-1zM24 36h2v1h-2zM28 36h3v1h-3zM33 36h1v1h-1zM36 36h7v1h-7zM44 36h1v1h-1zM12 37h2v1h-2zM17 37h2v1h-2zM22 37h1v1h-1zM25 37h3v1h-3zM29 37h1v1h-1zM32 37h1v1h-1zM36 37h1v1h-1zM40 37h2v1h-2zM43 37h2v1h-2zM4 38h7v1h-7zM12 38h2v1h-2zM15 38h2v1h-2zM20 38h2v1h-2zM25 38h1v1h-1zM29 38h3v1h-3zM34 38h3v1h-3zM38 38h1v1h-1zM40 38h2v1h-2zM4 39h1v1h-1zM10 39h1v1h-1zM12 39h1v1h-1zM14 39h1v1h-1zM17 39h2v1h-2zM23 39h1v1h-1zM25 39h5v1h-5zM35 39h2v1h-2zM40 39h2v1h-2zM4 40h1v1h-1zM6 40h3v1h-3zM10 40h1v1h-1zM12 40h1v1h-1zM14 40h1v1h-1zM16 40h1v1h-1zM20 40h1v1h-1zM25 40h1v1h-1zM30 40h2v1h-2zM34 40h1v1h-1zM36 40h7v1h-7zM44 40h1v1h-1zM4 41h1v1h-1zM6 41h3v1h-3zM10 41h1v1h-1zM12 41h1v1h-1zM16 41h4v1h-4zM21 41h1v1h-1zM23 41h1v1h-1zM26 41h2v1h-2zM32 41h2v1h-2zM35 41h1v1h-1zM37 41h1v1h-1zM39 41h1v1h-1zM41 41h2v1h-2zM44 41h1v1h-1zM4 42h1v1h-1zM6 42h3v1h-3zM10 42h1v1h-1zM12 42h1v1h-1zM15 42h1v1h-1zM19 42h1v1h-1zM22 42h4v1h-4zM30 42h3v1h-3zM35 42h9v1h-9zM4 43h1v1h-1zM10 43h1v1h-1zM12 43h2v1h-2zM15 43h1v1h-1zM17 43h4v1h-4zM22 43h2v1h-2zM25 43h1v1h-1zM27 43h1v1h-1zM31 43h2v1h-2zM36 43h1v1h-1zM38 43h1v1h-1zM40 43h2v1h-2zM43 43h1v1h-1zM4 44h7v1h-7zM16 44h6v1h-6zM24 44h2v1h-2zM27 44h1v1h-1zM29 44h1v1h-1zM31 44h1v1h-1zM33 44h1v1h-1zM35 44h1v1h-1zM37 44h6v1h-6z"/></svg></div>
+      <p class="qrm-url" id="qrUrlText"><span class="qrm-url-l">https://kimhj1240-crypto.github.io/</span><span class="qrm-url-l">wonderwoman-aroma-chatbot/</span></p>
+      <div class="qrm-btns">
+        <button type="button" class="qrm-btn qrm-copy" id="qrCopy" data-qr-copy="1" data-qr-url="https://kimhj1240-crypto.github.io/wonderwoman-aroma-chatbot/">주소 복사</button>
+        <button type="button" class="qrm-btn qrm-close" data-qr-close="1">닫기</button>
+      </div>
+      <span class="qrm-live" id="qrLive" role="status" aria-live="polite" hidden></span>
+    </section>
   </div>
 
   <div class="st-toast" id="stToast" role="status" aria-live="polite" hidden></div>
@@ -13186,6 +13231,11 @@ gtag('config', 'G-M38W9QQYZQ');
           wr('data-biz-open="1"', '비즈니스') +
         '</div>' +
       '</section>' +
+      /* 2026-12-28: 하단 푸터 바로 위 '친구에게 QR로 공유하기' 버튼 → 중앙 QR 모달 */
+      '<div class="wqrs"><button type="button" class="wqr-btn" data-qr-open="1" aria-haspopup="dialog" aria-controls="qrModal">' +
+        '<svg class="wqr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1"></rect><rect width="5" height="5" x="16" y="3" rx="1"></rect><rect width="5" height="5" x="3" y="16" rx="1"></rect><path d="M21 16h-3a2 2 0 0 0-2 2v3"></path><path d="M21 21v.01"></path><path d="M12 7v3a2 2 0 0 1-2 2H7"></path><path d="M3 12h.01"></path><path d="M12 3h.01"></path><path d="M12 16v.01"></path><path d="M16 12h1"></path><path d="M21 12v.01"></path><path d="M12 21v-1"></path></svg>' +
+        '<span>친구에게 QR로 공유하기</span>' +
+      '</button></div>' +
       '<p class="wfoot"><img class="wfoot-logo" src="assets/wonderwoman-logo-gold-vert.png" alt="원더우먼 그룹" width="600" height="324" decoding="async">도테라 톡톡은 도테라 코리아 공식 사이트가 아닌<br>도테라 원더우먼 그룹에서 운영하는 사이트입니다.<br><span class="wfoot-tel">문의 010-3612-6787</span></p>';
   }
 
@@ -21569,6 +21619,95 @@ gtag('config', 'G-M38W9QQYZQ');
     bar.querySelector(".kakao-bar-close").onclick = function () { bar.remove(); };
     app.insertBefore(bar, app.firstChild);
   })();
+})();
+</script>
+
+<!-- 2026-12-28: 🫶 친구에게 QR로 공유하기 — 하단 버튼으로 중앙 QR 모달 열기 / 주소 복사 / 닫기 -->
+<script>
+(function(){
+  'use strict';
+  var URL_TOKTOK = 'https://kimhj1240-crypto.github.io/wonderwoman-aroma-chatbot/';
+  var modal = document.getElementById('qrModal');
+  if (!modal) return;
+  var card = document.getElementById('qrCard');
+  var copyBtn = document.getElementById('qrCopy');
+  var live = document.getElementById('qrLive');
+  var lastOpener = null;
+  var copyTimer = null;
+
+  function isOpen(){ return !modal.hidden; }
+  function resetCopy(){
+    if (copyTimer){ clearTimeout(copyTimer); copyTimer = null; }
+    if (copyBtn){
+      copyBtn.textContent = '주소 복사';
+      copyBtn.classList.remove('is-ok');
+    }
+    if (live) live.textContent = '';
+  }
+  function openModal(opener){
+    lastOpener = opener || null;
+    resetCopy();
+    modal.hidden = false;
+    try { card.focus({ preventScroll: true }); } catch (e) { try { card.focus(); } catch (e2) {} }
+  }
+  function closeModal(){
+    if (modal.hidden) return;
+    modal.hidden = true;
+    resetCopy();
+    if (lastOpener && lastOpener.focus){
+      try { lastOpener.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+  function copyFallback(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (err) { return false; }
+  }
+  function copyDone(ok){
+    if (!ok){
+      if (copyBtn) copyBtn.textContent = '복사 안 됨';
+      if (live) live.textContent = '주소를 복사하지 못했어요. 화면의 주소를 길게 눌러 복사해 주세요.';
+      copyTimer = setTimeout(resetCopy, 2200);
+      return;
+    }
+    if (copyBtn){
+      copyBtn.textContent = '복사됐어요!';
+      copyBtn.classList.add('is-ok');
+    }
+    if (live) live.textContent = '주소가 복사됐어요.';
+    copyTimer = setTimeout(resetCopy, 1800);
+  }
+  function onCopy(){
+    var url = (copyBtn && copyBtn.getAttribute('data-qr-url')) || URL_TOKTOK;
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ copyDone(true); }, function(){ copyDone(copyFallback(url)); });
+    } else {
+      copyDone(copyFallback(url));
+    }
+  }
+  document.addEventListener('click', function(ev){
+    var t = ev && ev.target;
+    var el = (t && t.closest) ? t.closest('[data-qr-open],[data-qr-close],[data-qr-copy]') : null;
+    if (!el) return;
+    if (el.hasAttribute('data-qr-open')){ ev.preventDefault(); openModal(el); return; }
+    if (el.hasAttribute('data-qr-close')){ ev.preventDefault(); closeModal(); return; }
+    if (el.hasAttribute('data-qr-copy')){ ev.preventDefault(); onCopy(); return; }
+  });
+  document.addEventListener('keydown', function(ev){
+    if (!isOpen()) return;
+    if (ev.key === 'Escape' || ev.key === 'Esc'){ ev.preventDefault(); closeModal(); }
+  });
 })();
 </script>
 </body>
