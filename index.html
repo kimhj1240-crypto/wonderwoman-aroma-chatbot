@@ -662,7 +662,7 @@ gtag('config', 'G-M38W9QQYZQ');
   .ob{display:inline-block;margin-top:2px;padding:1px 7px;border-radius:999px;background:#E4F3E8;border:1px solid #C8E4D2;color:#1F6A42;font-size:10px;font-weight:800;line-height:1.45}
   .mtags{display:inline-block;margin:0 0 7px;padding:3px 10px;border-radius:999px;background:#EAF4EC;color:#2F6B4F;font-size:11.5px;font-weight:800;line-height:1.45;word-break:keep-all}
 
-  .sheet{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;justify-content:flex-end}
+  .sheet{position:absolute;inset:0;z-index:95;display:flex;flex-direction:column;justify-content:flex-end}
   .sheet[hidden]{display:none}
   .sheet-bg{position:absolute;inset:0;background:rgba(20,40,30,.42)}
   .sheet-panel{position:relative;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -8px 28px rgba(20,40,30,.2);max-height:86%;display:flex;flex-direction:column;overflow:hidden}
@@ -1484,6 +1484,57 @@ gtag('config', 'G-M38W9QQYZQ');
   @keyframes qrmUp{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
   @media(prefers-reduced-motion:reduce){.qrm-card{animation:none}}
 
+  /* ══════ 2026-12-29: 🛍️ 전 제품 리스트 · 주요 메뉴 페이지 전용 전체 화면 (#kbv) ══════ */
+  #app.kbv-open > header,#app.kbv-open > .topdock,#app.kbv-open > #log{visibility:hidden}
+  .kbv{position:absolute;inset:0;z-index:70;display:flex;flex-direction:column;background:#F7F5F0}
+  .kbv[hidden]{display:none!important}
+  .kbv [hidden]{display:none!important}
+  .kbv-head{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:calc(7px + env(safe-area-inset-top)) 10px 7px;background:linear-gradient(158deg,#234634 0%,#2E5941 55%,#3A684E 100%);color:#fff;box-shadow:0 2px 10px rgba(30,58,44,.14)}
+  .kbv-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;font-family:inherit;font-size:17px;font-weight:800;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .kbv-btn:active{background:rgba(255,255,255,.34)}
+  .kbv-htxt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .kbv-eyebrow{display:block;font-size:10.5px;font-weight:700;color:rgba(255,255,255,.78);line-height:1.25;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kbv-title{display:block;font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kbv-cartb{width:auto;min-width:46px;padding:0 10px;border-radius:999px;gap:4px;font-size:15px}
+  .kbv-cartn{display:inline-block;min-width:17px;padding:1px 5px;border-radius:999px;background:#E4F1E8;color:#1B4A32;font-size:10.5px;font-weight:800;line-height:1.3;text-align:center;font-variant-numeric:tabular-nums}
+  .kbv-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:10px 12px calc(30px + env(safe-area-inset-bottom))}
+  .kbv-inner{max-width:100%}
+  .kbv .card-tools,.kbv .card-close-btn{display:none!important}
+  .kbv .chips{margin-top:10px}
+  .kbv .cslist-head p{font-size:14.5px;line-height:1.55;color:#24402F}
+  .kbv .cslist-head b{color:#17452D}
+  .kbv .cslist-head .tiny{font-size:12px;color:#5B7567}
+  .kbv-listcard{padding:14px 12px 6px;border:1px solid #DFEAE3;border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(30,58,44,.05)}
+  .kbv .tiny{color:#5B7567}
+  /* 전 제품 리스트 전용 화면 */
+  .plv-searchwrap{position:sticky;top:0;z-index:6;margin:-10px -12px 8px;padding:10px 12px 8px;background:#F7F5F0}
+  .plv-searchwrap .pl-searchbox{margin:0}
+  .plv-searchwrap .pl-sbar{padding:8px 12px;border-color:#2F7A4F}
+  .plv-searchwrap .pl-sinput{font-size:15px;padding:4px 0}
+  .plv-searchwrap .pl-sico{font-size:15px}
+  .plv-searchwrap .pl-sclr{width:26px;height:26px;font-size:15px}
+  .plv-lab{margin:6px 2px 8px;font-size:13px;font-weight:800;color:#4B6B5A;line-height:1.4}
+  .plv-tip{margin:10px 2px 0;font-size:12px;font-weight:600;color:#6E8578;text-align:center}
+  .plv-res{padding:6px 12px 8px;border:1px solid #DDEBE2;border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(30,58,44,.05)}
+  .plv-res .pl-row{padding:8px 0}
+  .plv-res .pl-shint{padding:4px 2px 6px;font-size:12px}
+  .kbv .pl-name{font-size:14.5px;line-height:1.3}
+  .kbv .pl-vol{font-size:12px}
+  .kbv .pl-meta{font-size:12px;margin-top:2px;gap:0 6px}
+  .kbv .pl-thumb{width:36px;height:36px;border-radius:8px}
+  .kbv .pl-row{gap:8px;padding:7px 0}
+  .kbv .pl-add{font-size:12px;padding:4px 10px}
+  .kbv .pl-plus,.kbv .pl-min{width:28px;height:28px;font-size:16px}
+  .kbv .pl-qn{font-size:14px}
+  .kbv .pl-pill{font-size:12.5px;padding:6px 11px}
+  .kbv .pl-back{font-size:12.5px;padding:6px 10px}
+  .kbv .pl-kit{font-size:13px}
+  .kbv .pl-kit>summary{font-size:12.5px}
+  .kbv .pl-ipc{font-size:13.5px}
+  .kbv .pl-sumline{font-size:13px;gap:3px 12px}
+  .kbv .plopen{font-size:13.5px;min-height:42px}
+  .kbv .pl-cfgbtn{font-size:12.5px;padding:5px 11px}
+
 </style>
 </head>
 <body>
@@ -1613,6 +1664,20 @@ gtag('config', 'G-M38W9QQYZQ');
       <div class="br-count" id="brCount"></div>
       <div class="br-list" id="brList"></div>
     </div>
+  </div>
+
+  <!-- 2026-12-29: 🛍️ 전 제품 리스트 · 주요 메뉴 페이지 전용 전체 화면 — 상단 #topdock 검색창·#log 위를 덮고, 화면 안 검색창은 하나만 -->
+  <div class="kbv" id="kbv" hidden>
+    <div class="kbv-head">
+      <button type="button" class="kbv-btn" id="kbvBack" data-kbv-back="1" aria-label="뒤로 가기">←</button>
+      <div class="kbv-htxt">
+        <small class="kbv-eyebrow" id="kbvEyebrow">도테라 톡톡</small>
+        <b class="kbv-title" id="kbvTitle">전 제품 리스트</b>
+      </div>
+      <button type="button" class="kbv-btn kbv-cartb" id="kbvCart" data-kbv-cart="1" aria-label="장바구니 합계 열기" hidden>🛒<span class="kbv-cartn" id="kbvCartCnt">0</span></button>
+      <button type="button" class="kbv-btn" id="kbvClose" data-kbv-close="1" aria-label="닫기">✕</button>
+    </div>
+    <div class="kbv-body" id="kbvBody"></div>
   </div>
 
   <!-- 2026-12-28: 🫶 친구에게 도테라 톡톡 공유하기 모달 — 메인 하단 버튼(data-qr-open)으로 열림. QR 은 외부 CDN 없이 인라인 SVG(딥그린 #1E4D36) -->
@@ -12375,6 +12440,7 @@ gtag('config', 'G-M38W9QQYZQ');
   var navStack = [];
   var navBusy = false;
   var navIgnoreHash = false;
+  var navLastPushChat = false;
   function navTop(){ return navStack.length ? navStack[navStack.length - 1] : null; }
   function navTopKind(){ var t = navTop(); return t ? t.kind : ''; }
   function navOnSheetKind(k){ return k === 'sheet' || k === 'sheettab'; }
@@ -12391,6 +12457,7 @@ gtag('config', 'G-M38W9QQYZQ');
   }
   function navPush(entry){
     navStack.push(entry);
+    navLastPushChat = (entry.kind === 'chat');
     if (typeof history === 'undefined' || !history.pushState) return;
     try { history.pushState({ ttView: entry.kind, ttDepth: navStack.length }, ''); } catch(e){}
   }
@@ -12535,6 +12602,10 @@ gtag('config', 'G-M38W9QQYZQ');
       if (!skipRestore && belowDiy && belowDiy.kind === 'diy') dvRestoreScrollSoon();
     } else if (entry.kind === 'brochure'){
       brHideVisual();
+    } else if (entry.kind === 'kbv'){
+      kbvHideVisual();
+    } else if (entry.kind === 'kbvstep'){
+      if (!skipRestore) kbvPopVisual();
     }
   }
   function navUndoTo(depth){
@@ -12591,6 +12662,7 @@ gtag('config', 'G-M38W9QQYZQ');
   if (typeof window !== 'undefined' && window.addEventListener){
     window.addEventListener('popstate', function(ev){
       navBusy = false;
+      navLastPushChat = false;
       /* 뒤로 가기로 주소의 해시(#media-celebs 등)가 바뀌어도 hashchange 가 화면을 다시 열지 않게 */
       navIgnoreHash = true;
       if (typeof setTimeout === 'function') setTimeout(function(){ navIgnoreHash = false; }, 160);
@@ -13273,16 +13345,21 @@ gtag('config', 'G-M38W9QQYZQ');
     for (var i=0;i<nodes.length;i++){
       nodes[i].addEventListener('click', function(){
         if (busy) return;
+        var askText = this.getAttribute('data-ask');
+        /* 2026-12-29: 메뉴 페이지(전 제품 리스트 등)로 바로 가는 검색은 전용 전체 화면으로 연다 */
+        if (kbvQuickAsk(askText)) return;
         pendingListRow = listRowOf(this);
-        ask(this.getAttribute('data-ask'), true);
+        ask(askText, true);
       });
     }
     var knodes = root.querySelectorAll('[data-openkey]');
     for (var ki=0;ki<knodes.length;ki++){
       knodes[ki].addEventListener('click', function(){
         if (busy) return;
+        var openKey = this.getAttribute('data-openkey') || '';
+        if (kbvQuickKey(openKey)) return;
         pendingListRow = listRowOf(this);
-        askByKey(this.getAttribute('data-openlabel') || '', this.getAttribute('data-openkey') || '');
+        askByKey(this.getAttribute('data-openlabel') || '', openKey);
       });
     }
     /* 환영 카드의 '📚 전체 주제 보기' — 같은 버튼으로 열고 닫는 인라인 토글 */
@@ -13915,6 +13992,8 @@ gtag('config', 'G-M38W9QQYZQ');
           var pit = PL_ITEMS[plix[pk]];
           out += '· ' + pit[0] + (pit[1] ? ' ' + pit[1] : '') + ' — 회원가 ' + plFmtWon(pit[2]) + '원' + ((pit[3] !== null && pit[3] !== undefined) ? ' · 소비자가 ' + plFmtWon(pit[3]) + '원' : '') + ' · PV ' + plFmtPv(pit[4]) + ((pit[5] !== null && pit[5] !== undefined) ? ' · 골라담기 ' + plFmtDrop(pit[5]) : '') + '\n';
         }
+      } else if (b.v === 'plsearch'){
+        /* 검색창 블록은 복사 텍스트에서 제외 */
       } else if (b.v === 'plsum'){
         var pts = plTotals();
         out += '\n[장바구니 합계] 담은 ' + pts.count + '개 · 총 PV ' + plFmtPv(pts.pv) + ' · 총 금액 ' + plFmtWon(pts.price) + '원 (회원가 기준' + (plIpc ? ', IPC 5% 할인 적용' : '') + ')\n';
@@ -14884,6 +14963,12 @@ gtag('config', 'G-M38W9QQYZQ');
     var pRow = pendingListRow;
     pendingListRow = null;
     var html = '', plain = '';
+    /* 2026-12-29: 전 제품 리스트 · 주요 메뉴 페이지는 말풍선 카드 대신 전용 전체 화면으로 연다 */
+    if (result && result.kind === 'hit' && result.type === 'kb' && result.e && isDedicatedKbId(result.e.id)){
+      ga4Card(result.type, result.e);
+      kbvOpenFromReply(result.e);
+      return null;
+    }
     if (result.kind === 'hello'){
       if (typeof stripDeepLinkUrl === 'function' && /^#open=/i.test(location.hash || '')) stripDeepLinkUrl();
       html = welcomeHTML();
@@ -19015,9 +19100,10 @@ gtag('config', 'G-M38W9QQYZQ');
   }
   function plSearchBoxHTML(where){
     var isSheet = (where === 'sheet');
-    var iid = isSheet ? 'plSearchSheet' : 'plSearchCard';
-    var rid = isSheet ? 'plSearchSheetRes' : 'plSearchCardRes';
-    var cid = isSheet ? 'plSearchSheetClr' : 'plSearchCardClr';
+    var isMain = (where === 'main');
+    var iid = isSheet ? 'plSearchSheet' : (isMain ? 'plSearchMain' : 'plSearchCard');
+    var rid = isSheet ? 'plSearchSheetRes' : (isMain ? 'plSearchMainRes' : 'plSearchCardRes');
+    var cid = isSheet ? 'plSearchSheetClr' : (isMain ? 'plSearchMainClr' : 'plSearchCardClr');
     var hasQ = !!String(plSearchQ || '').trim();
     var box = '<div class="pl-searchbox">' +
       '<div class="pl-sbar">' +
@@ -19025,16 +19111,28 @@ gtag('config', 'G-M38W9QQYZQ');
         '<input type="search" class="pl-sinput" id="' + iid + '" value="' + esc(plSearchQ) + '" placeholder="제품명·코드로 검색해 바로 담기" autocomplete="off" enterkeyhint="search" aria-label="전 제품 검색">' +
         '<button type="button" class="pl-sclr" id="' + cid + '" data-plsearchclr="' + where + '" aria-label="검색어 지우기"' + (hasQ ? '' : ' hidden') + '>×</button>' +
       '</div>' +
-      '<div class="pl-sres" id="' + rid + '"' + (hasQ ? '' : ' hidden') + '>' + (hasQ ? plSearchResHTML(plSearchQ) : '') + '</div>' +
+      (isMain ? '' : '<div class="pl-sres" id="' + rid + '"' + (hasQ ? '' : ' hidden') + '>' + (hasQ ? plSearchResHTML(plSearchQ) : '') + '</div>') +
     '</div>';
-    return isSheet ? box : '<div class="sec">' + box + '</div>';
+    return (isSheet || isMain) ? box : '<div class="sec">' + box + '</div>';
   }
   function plSetSearch(q, where){
     plSearchQ = q || '';
     var hasQ = !!String(plSearchQ).trim();
-    var targets = ['card', 'sheet'];
+    var targets = ['card', 'sheet', 'main'];
     for (var i = 0; i < targets.length; i++){
       var w = targets[i];
+      if (w === 'main'){
+        /* 전용 전체 화면(#kbv) — 검색창은 그대로 두고 아래 내용(결과 목록)만 다시 그린다 */
+        var clrM = document.getElementById('plSearchMainClr');
+        if (clrM) clrM.hidden = !hasQ;
+        var pc = document.getElementById('plvContent');
+        if (pc) pc.innerHTML = plvContentHTML(kbvPlCat());
+        if (where !== 'main'){
+          var inpM = document.getElementById('plSearchMain');
+          if (inpM && inpM.value !== plSearchQ) inpM.value = plSearchQ;
+        }
+        continue;
+      }
       var rid = (w === 'sheet') ? 'plSearchSheetRes' : 'plSearchCardRes';
       var cid = (w === 'sheet') ? 'plSearchSheetClr' : 'plSearchCardClr';
       var iid = (w === 'sheet') ? 'plSearchSheet' : 'plSearchCard';
@@ -19050,7 +19148,7 @@ gtag('config', 'G-M38W9QQYZQ');
   }
   function plClearSearch(where){
     plSetSearch('', '');
-    var iid = (where === 'sheet') ? 'plSearchSheet' : 'plSearchCard';
+    var iid = (where === 'sheet') ? 'plSearchSheet' : (where === 'main' ? 'plSearchMain' : 'plSearchCard');
     var inp = document.getElementById(iid);
     if (inp && inp.focus) inp.focus();
   }
@@ -19183,6 +19281,8 @@ gtag('config', 'G-M38W9QQYZQ');
     }
     var bar = document.getElementById('cartBar');
     if (bar) bar.hidden = (s.count === 0);
+    var kcnt = document.getElementById('kbvCartCnt');
+    if (kcnt) kcnt.textContent = String(s.count);
     var bc = document.getElementById('cbCnt'); if (bc) bc.textContent = s.count + '개';
     var bd = document.getElementById('cbDrop'); if (bd) bd.textContent = plFmtDrop(s.drops);
     var bp = document.getElementById('cbPv');
@@ -19191,27 +19291,27 @@ gtag('config', 'G-M38W9QQYZQ');
     if (br) br.innerHTML = plIpc ? '<s class="pl-strike">' + plFmtWon(s.price0) + '원</s> → ' + plFmtWon(s.price) + '원' : plFmtWon(s.price) + '원';
     var bi = document.getElementById('cbIpc'); if (bi) bi.checked = plIpc;
     if (document.querySelectorAll){
-      var nodes = document.querySelectorAll('#log [data-plprice]');
+      var nodes = document.querySelectorAll('#log [data-plprice], #kbv [data-plprice]');
       for (var i = 0; i < nodes.length; i++){
         var el = nodes[i], idx = plIndexMap()[el.getAttribute('data-plprice')];
         if (idx !== undefined) el.innerHTML = plPriceHTML(PL_ITEMS[idx]);
       }
-      var pvs = document.querySelectorAll('#log [data-plpv]');
+      var pvs = document.querySelectorAll('#log [data-plpv], #kbv [data-plpv]');
       for (var j = 0; j < pvs.length; j++){
         var pe = pvs[j], pidx = plIndexMap()[pe.getAttribute('data-plpv')];
         if (pidx !== undefined) pe.innerHTML = plPvHTML(PL_ITEMS[pidx]);
       }
-      var acts = document.querySelectorAll('#log [data-plact]');
+      var acts = document.querySelectorAll('#log [data-plact], #kbv [data-plact]');
       for (var k = 0; k < acts.length; k++){
         var ae = acts[k];
         ae.innerHTML = plActHTML(ae.getAttribute('data-plact'));
       }
-      var cfgs = document.querySelectorAll('#log [data-plcfg]');
+      var cfgs = document.querySelectorAll('#log [data-plcfg], #kbv [data-plcfg]');
       for (var ci = 0; ci < cfgs.length; ci++){
         var ce = cfgs[ci];
         ce.innerHTML = plCfgHTML(ce.getAttribute('data-plcfg'));
       }
-      var sums = document.querySelectorAll('#log [data-plsum]');
+      var sums = document.querySelectorAll('#log [data-plsum], #kbv [data-plsum]');
       for (var m = 0; m < sums.length; m++){
         if (sums[m].parentNode) sums[m].parentNode.innerHTML = plSumHTML();
       }
@@ -22458,6 +22558,8 @@ gtag('config', 'G-M38W9QQYZQ');
     if (!e) return false;
     var t = (type === 'oil') ? 'oil' : 'kb';
     deepLinkOpen = true;
+    /* 2026-12-29: 전 제품 리스트 · 주요 메뉴 페이지 딥링크는 전용 전체 화면으로 바로 연다 */
+    if (t === 'kb' && isDedicatedKbId(id)){ kbvOpenRoot(kbvModeOfKbId(id)); return true; }
     navPush({ kind: 'card', rows: [], deeplink: true });
     var row = reply({ kind: 'hit', type: t, e: e, related: [], labels: [] });
     if (!row){
@@ -22649,15 +22751,397 @@ gtag('config', 'G-M38W9QQYZQ');
   document.addEventListener('click', brOnClick);
   document.addEventListener('input', brOnInput);
 
+  /* ══════════════════════════════════════════════════════════
+     2026-12-29: 🛍️ 전 제품 리스트 · 주요 메뉴 페이지 전용 전체 화면 (#kbv)
+     - 상단 #topdock 검색창·#log 대화 화면을 완전히 덮고, 화면 안 검색창은 딱 하나만 보인다.
+     - 전 제품 리스트(price-list-index) · 카테고리(pl-*)는 pl 모드로,
+       주요 메뉴 페이지(증상별 레시피 · 회사 이야기 · 회원 혜택 · 레시피북 · 심포니 · DIY ·
+       펫 테라피 · 보상 플랜 · 오일 전체 목록 · 건강기능식품 · 스킨케어 · 온가드 · 방향 오일 ·
+       건강 상태별 레시피)는 kb 모드로 연다.
+     - 화면 안에서 오일·제품 상세, 초성 목록 등으로 이어 들어가면 스택에 쌓고,
+       ← · 폰 뒤로가기(popstate)로 한 칸씩 돌아온다. 맨 아래에서 한 번 더 뒤로 가면 메인.
+     ══════════════════════════════════════════════════════════ */
+  var KBV_IDS = {
+    'price-list-index': 1, 'bk-guide': 1, 'oillist': 1, 'supplements': 1, 'skin-index': 1,
+    'diy-index': 1, 'home-index': 1, 'company-index': 1, 'pet-index': 1, 'member-index': 1,
+    'recipebook-index': 1, 'soc-index': 1, 'comp-index': 1, 'osm-index': 1, 'diffuser-oils': 1
+  };
+  var kbvStack = [];
+
+  function kbvPlCatEntry(id){
+    for (var i = 0; i < PL_CATS.length; i++){ if (PL_CATS[i].id === id) return PL_CATS[i]; }
+    return null;
+  }
+  function isDedicatedKbId(id){
+    id = String(id || '');
+    if (!id) return false;
+    if (id === 'price-list-index') return true;
+    if (kbvPlCatEntry(id)) return true;
+    return !!KBV_IDS[id];
+  }
+  function kbvModeOfKbId(id){
+    id = String(id || '');
+    if (id === 'price-list-index') return { mode: 'pl', cat: '' };
+    if (kbvPlCatEntry(id)) return { mode: 'pl', cat: id };
+    return { mode: 'kb', id: id };
+  }
+  function kbvTop(){ return kbvStack.length ? kbvStack[kbvStack.length - 1] : null; }
+  function kbvTopMode(){ var t = kbvTop(); return t ? t.mode : ''; }
+  function kbvPlCat(){ var t = kbvTop(); return (t && t.mode === 'pl') ? (t.cat || '') : ''; }
+  function kbvIsOpen(){
+    var root = document.getElementById('kbv');
+    return !!(root && !root.hidden);
+  }
+
+  /* ── 전 제품 리스트(pl 모드) 화면 ── */
+  function plvFootHTML(id){
+    var e = entryByKey('kb', id);
+    if (!e) return '';
+    var txt = '';
+    try { txt = plainText(e); } catch(err){ txt = (e.t || '') + '\n' + (e.s || ''); }
+    return cardShareFootHTML('kb', id, txt, e.t || '도테라 전 제품 리스트', e.s || '도테라 제품 가격 · PV · 장바구니');
+  }
+  function plvContentHTML(cat){
+    var q = String(plSearchQ || '').trim();
+    var h = '';
+    if (q){
+      h += '<div class="plv-res">' + plSearchResHTML(q) + '</div>';
+      h += '<p class="plv-tip">검색어를 지우면 카테고리 목록으로 돌아가요.</p>';
+      return h;
+    }
+    if (!cat){
+      var chips = [], i;
+      for (i = 0; i < PL_CATS.length; i++){
+        var c = PL_CATS[i];
+        chips.push([c.chip, c.ask, 'kb:' + c.id]);
+      }
+      h += '<div class="plv-lab">카테고리로 찾기</div>';
+      h += chipsHTML(chips, 'tiles');
+      h += plSumHTML();
+      h += plvFootHTML('price-list-index');
+      h += plPdfCardHTML();
+      h += '<div class="sec"><a class="pl-loginbtn" href="https://www.doterra.com/KR/ko_KR" target="_blank" rel="noopener noreferrer">🔐 도테라 코리아 로그인 · 주문하러 가기 (공식 쇼핑몰로 이동)</a></div>';
+    } else {
+      h += plListHTML(cat);
+      h += plSumHTML();
+      h += plvFootHTML(cat);
+    }
+    return h;
+  }
+  function plvHTML(cat){
+    return '<div class="plv-searchwrap">' + plSearchBoxHTML('main') + '</div>' +
+           '<div class="plv-content" id="plvContent">' + plvContentHTML(cat) + '</div>';
+  }
+
+  /* ── 화면 채우기 · 열기 · 닫기 ── */
+  function kbvAttachCartBar(){
+    var root = document.getElementById('kbv');
+    var cb = document.getElementById('cartBar');
+    if (root && cb && cb.parentNode !== root) root.appendChild(cb);
+  }
+  function kbvDetachCartBar(){
+    var root = document.getElementById('kbv');
+    var app = document.getElementById('app');
+    var sheet = document.getElementById('sheet');
+    var cb = document.getElementById('cartBar');
+    if (root && app && cb && cb.parentNode === root) app.insertBefore(cb, sheet || null);
+  }
+  function kbvSyncHash(){
+    var top = kbvTop();
+    if (!top) return;
+    var want = '';
+    if (top.mode === 'pl') want = '#open=kb:' + encodeURIComponent(top.cat || 'price-list-index');
+    else if (top.mode === 'kb') want = '#open=kb:' + encodeURIComponent(top.id);
+    else if (top.mode === 'oil') want = '#open=oil:' + encodeURIComponent(top.id);
+    if (!want) return;
+    try {
+      if (location.hash === want || typeof history === 'undefined' || !history.replaceState) return;
+      navIgnoreHash = true;
+      history.replaceState(history.state || { ttView: navTopKind() || 'kbv', ttDepth: navStack.length }, '', location.pathname + location.search + want);
+      if (typeof setTimeout === 'function') setTimeout(function(){ navIgnoreHash = false; }, 120); else navIgnoreHash = false;
+    } catch(e){ navIgnoreHash = false; }
+  }
+  function kbvClearHash(){
+    try {
+      if (!/^#open=/i.test(location.hash || '')) return;
+      if (typeof history === 'undefined' || !history.replaceState) return;
+      history.replaceState(history.state || { ttView: navTopKind() || 'main', ttDepth: navStack.length }, '', location.pathname + location.search);
+    } catch(e){}
+  }
+  function kbvRender(resetScroll){
+    var body = document.getElementById('kbvBody');
+    if (!body) return;
+    var top = kbvTop();
+    if (!top) return;
+    var titleEl = document.getElementById('kbvTitle');
+    var eyeEl = document.getElementById('kbvEyebrow');
+    var cartBtn = document.getElementById('kbvCart');
+    var isPl = (top.mode === 'pl');
+    if (cartBtn) cartBtn.hidden = !isPl;
+    var h = '';
+    if (isPl){
+      var cat = top.cat || '';
+      if (titleEl) titleEl.textContent = cat ? plCatName(cat) : '전 제품 리스트';
+      if (eyeEl) eyeEl.textContent = '도테라 쇼핑 · 전 제품 리스트';
+      h = plvHTML(cat);
+    } else if (top.mode === 'kb'){
+      var e = entryByKey('kb', top.id);
+      if (!e){ kbvDropMissing(); return; }
+      if (titleEl) titleEl.textContent = e.t || '도테라 톡톡';
+      if (eyeEl) eyeEl.textContent = '도테라 톡톡';
+      h = '<div class="kbv-inner">' + cardHTML(e) + (e.f && e.f.length ? chipsHTML(e.f) : '') + '</div>';
+    } else if (top.mode === 'oil'){
+      var o = entryByKey('oil', top.id);
+      if (!o){ kbvDropMissing(); return; }
+      if (titleEl) titleEl.textContent = '도테라 ' + (o.n || '오일');
+      if (eyeEl) eyeEl.textContent = '도테라 에센셜 오일';
+      h = '<div class="kbv-inner">' + oilHTML(o) + '</div>';
+    } else if (top.mode === 'cslist'){
+      var csItems = csListData(top.type, top.letter);
+      var csWho = (top.type === 'symptom') ? '증상' : '오일';
+      if (titleEl) titleEl.textContent = (top.type === 'symptom' ? '증상별 레시피' : '오일 전체 목록') + ' · ' + top.letter;
+      if (eyeEl) eyeEl.textContent = csWho + ' 초성 ' + top.letter;
+      h = '<div class="kbv-inner kbv-listcard"><div class="cslist-head"><p><strong>' + esc(top.letter) + '</strong>으로 시작하는 ' + csWho + ' <b>' + csItems.length + '개</b>예요.<br><span class="tiny">이름을 누르면 바로 카드가 열려요.</span></p></div>' +
+          (csItems.length ? chipsHTML(csItems, 'cslist') : '<p class="tiny">해당하는 목록이 아직 없어요.</p>') + '</div>';
+    } else if (top.mode === 'osmlist'){
+      var olItems = osmListData(top.letter);
+      if (titleEl) titleEl.textContent = '건강 상태별 레시피 · ' + top.letter;
+      if (eyeEl) eyeEl.textContent = '건강 레시피 초성 ' + top.letter;
+      h = '<div class="kbv-inner kbv-listcard"><div class="cslist-head"><p><strong>' + esc(top.letter) + '</strong>으로 시작하는 건강 상태 <b>' + olItems.length + '개</b>예요.<br><span class="tiny">이름을 누르면 바로 레시피 카드가 열려요.</span></p></div>' +
+          (olItems.length ? chipsHTML(olItems, 'cslist') : '<p class="tiny">해당하는 목록이 아직 없어요.</p>') + '</div>';
+    }
+    body.innerHTML = h;
+    if (isPl) kbvAttachCartBar(); else kbvDetachCartBar();
+    var sc = resetScroll ? 0 : (top.scroll || 0);
+    body.scrollTop = sc;
+    if (resetScroll) top.scroll = 0;
+    kbvSyncHash();
+    try { initCalcs(body); } catch(e){}
+    if (isPl){ try { plUpdate(); } catch(e){} }
+  }
+  function kbvDropMissing(){
+    if (kbvStack.length > 1){ kbvStack.pop(); kbvRender(false); return; }
+    kbvCloseAll();
+  }
+  function kbvOpenRoot(item){
+    var root = document.getElementById('kbv');
+    if (!root) return;
+    var wasOpen = !root.hidden;
+    kbvStack = [item];
+    if (!wasOpen){
+      root.hidden = false;
+      var app = document.getElementById('app');
+      if (app && app.classList) app.classList.add('kbv-open');
+      try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch(e){}
+      navPush({ kind: 'kbv' });
+    }
+    kbvRender(true);
+  }
+  function kbvPush(item){
+    var body = document.getElementById('kbvBody');
+    var cur = kbvTop();
+    if (cur && body) cur.scroll = body.scrollTop;
+    kbvStack.push(item);
+    navPush({ kind: 'kbvstep' });
+    kbvRender(true);
+  }
+  function kbvPopVisual(){
+    if (kbvStack.length > 1) kbvStack.pop();
+    kbvRender(false);
+  }
+  function kbvHideVisual(){
+    kbvStack = [];
+    var root = document.getElementById('kbv');
+    kbvDetachCartBar();
+    if (root) root.hidden = true;
+    var app = document.getElementById('app');
+    if (app && app.classList) app.classList.remove('kbv-open');
+    var body = document.getElementById('kbvBody');
+    if (body) body.innerHTML = '';
+    plSearchQ = '';
+    kbvClearHash();
+  }
+  function kbvCloseAll(){
+    var n = 0;
+    while (navStack.length && (navTopKind() === 'kbv' || navTopKind() === 'kbvstep')){ navStack.pop(); n++; }
+    kbvHideVisual();
+    if (n > 0){
+      try {
+        if (navHistDepth() >= n && history && history.go){ history.go(-n); return; }
+      } catch(e){}
+      navReplaceState();
+    }
+    if (!navStack.length) onNavZero();
+  }
+  function kbvSwitchPl(cat){
+    var top = kbvTop();
+    if (!top || top.mode !== 'pl') return;
+    top.cat = cat || '';
+    top.scroll = 0;
+    plSearchQ = '';
+    kbvRender(true);
+  }
+  function kbvGoKey(key){
+    var p = String(key || '').split(':');
+    if (p.length < 2) return;
+    var type = p[0], id = p.slice(1).join(':');
+    if (type === 'kb' && isDedicatedKbId(id)){
+      var item = kbvModeOfKbId(id);
+      if (item.mode === 'pl'){
+        if (kbvTopMode() === 'pl'){ kbvSwitchPl(item.cat); return; }
+        kbvPush(item); return;
+      }
+      if (kbvTopMode() === 'kb' && kbvTop().id === item.id) return;
+      kbvPush(item); return;
+    }
+    if ((type === 'kb' || type === 'oil') && entryByKey(type, id)){
+      if (kbvTopMode() === (type === 'oil' ? 'oil' : 'kb') && kbvTop().id === id) return;
+      kbvPush({ mode: (type === 'oil') ? 'oil' : 'kb', id: id });
+    }
+  }
+  function kbvAsk(text){
+    var res = null;
+    try { res = answerFor(text); } catch(e){ res = null; }
+    if (!res) return;
+    if (res.kind === 'hit' && res.e){
+      if (res.type === 'kb' && isDedicatedKbId(res.e.id)){
+        var it = kbvModeOfKbId(res.e.id);
+        if (it.mode === 'pl' && kbvTopMode() === 'pl'){ kbvSwitchPl(it.cat); return; }
+        kbvPush(it); return;
+      }
+      kbvPush({ mode: (res.type === 'oil') ? 'oil' : 'kb', id: res.e.id });
+      return;
+    }
+    if (res.kind === 'cslist'){ kbvPush({ mode: 'cslist', type: res.type, letter: res.letter }); return; }
+    if (res.kind === 'osmlist'){ kbvPush({ mode: 'osmlist', letter: res.letter }); return; }
+    /* 카드가 아닌 답(인사·대체 안내 등)은 채팅 화면에서 이어서 답한다 */
+    kbvBackToChatAsk(text);
+  }
+  function kbvBackToChatAsk(text){
+    kbvCloseAll();
+    if (typeof setTimeout === 'function') setTimeout(function(){ ask(text, true); }, 90);
+  }
+  /* bindChips 에서 쓰는 즉시 열기 — 전용 화면 대상이면 이쪽으로 */
+  function kbvQuickKey(key){
+    var p = String(key || '').split(':');
+    if (p.length < 2) return false;
+    var id = p.slice(1).join(':');
+    if (p[0] === 'kb' && isDedicatedKbId(id)){ kbvOpenRoot(kbvModeOfKbId(id)); return true; }
+    return false;
+  }
+  function kbvQuickAsk(text){
+    var res = null;
+    try { res = answerFor(text); } catch(e){ return false; }
+    if (res && res.kind === 'hit' && res.type === 'kb' && res.e && isDedicatedKbId(res.e.id)){
+      kbvOpenRoot(kbvModeOfKbId(res.e.id));
+      return true;
+    }
+    return false;
+  }
+  function kbvTakeOverSheet(){
+    var changed = false;
+    while (navStack.length && navOnSheetKind(navTopKind())){ navStack.pop(); changed = true; }
+    var sh = document.getElementById('sheet');
+    if (sheetMode || (sh && !sh.hidden)) hideSheetVisual();
+    if (changed) navReplaceState();
+  }
+  function kbvOpenFromReply(e){
+    kbvTakeOverSheet();
+    if (navLastPushChat && navTopKind() === 'chat'){ navLastPushChat = false; navStack.pop(); navReplaceState(); }
+    if (log && log.lastElementChild && hasRowClass(log.lastElementChild, 'me')){ log.removeChild(log.lastElementChild); updateResetBtn(); }
+    var item = kbvModeOfKbId(e.id);
+    if (kbvIsOpen()){ kbvPush(item); return; }
+    kbvOpenRoot(item);
+  }
+  function kbvCopyBtn(btn){
+    if (!btn) return;
+    var text = '';
+    try { text = decodeURIComponent(btn.getAttribute('data-copy') || ''); } catch(e){ text = btn.getAttribute('data-copy') || ''; }
+    var label = btn.getAttribute('data-label') || btn.textContent;
+    copyText(text, function(ok){
+      btn.textContent = ok ? '✅ 복사됨' : '복사 실패';
+      setTimeout(function(){ btn.textContent = label; }, 1600);
+    });
+  }
+  function kbvOnClick(ev){
+    var t = ev && ev.target, root = document.getElementById('kbv');
+    while (t && t.nodeType === 1 && t !== root && t !== document.documentElement){
+      if (t.hasAttribute){
+        if (t.hasAttribute('data-kbv-back')){ ev.preventDefault(); navCloseTop(); return; }
+        if (t.hasAttribute('data-kbv-close')){ ev.preventDefault(); kbvCloseAll(); return; }
+        if (t.hasAttribute('data-kbv-cart')){ ev.preventDefault(); openSheet('cart'); return; }
+        if (t.hasAttribute('data-openkey')){ ev.preventDefault(); kbvGoKey(t.getAttribute('data-openkey')); return; }
+        if (t.hasAttribute('data-ask')){ ev.preventDefault(); kbvAsk(t.getAttribute('data-ask')); return; }
+        if (t.hasAttribute('data-card-close')){ ev.preventDefault(); if (kbvStack.length > 1) navCloseTop(); else kbvCloseAll(); return; }
+        if (t.hasAttribute('data-copy')){ ev.preventDefault(); kbvCopyBtn(t); return; }
+        if (t.hasAttribute('data-fav')){ ev.preventDefault(); var fk = String(t.getAttribute('data-fav') || '').split(':'); if (fk.length === 2) toggleFav(fk[0], fk[1]); return; }
+        if (t.hasAttribute('data-plopen')){ ev.preventDefault(); openSheet('cart'); return; }
+        if (t.hasAttribute('data-pladd')){ ev.preventDefault(); plChange(t.getAttribute('data-pladd'), 1); return; }
+        if (t.hasAttribute('data-plminus')){ ev.preventDefault(); plChange(t.getAttribute('data-plminus'), -1); return; }
+        if (t.hasAttribute('data-pldel')){ ev.preventDefault(); plRemove(t.getAttribute('data-pldel')); return; }
+        if (t.hasAttribute('data-plclear')){ ev.preventDefault(); plClear(); return; }
+        if (t.hasAttribute('data-plsearchclr')){ ev.preventDefault(); plClearSearch(t.getAttribute('data-plsearchclr')); return; }
+        if (t.hasAttribute('data-plcfgopen')){ ev.preventDefault(); plCfgToggleOpen(t.getAttribute('data-plcfgopen')); return; }
+        if (t.hasAttribute('data-plcfgdec')){ ev.preventDefault(); var cd = String(t.getAttribute('data-plcfgdec')).split('|'); plCfgDec(cd[0], cd[1]); return; }
+        if (t.hasAttribute('data-plcfgadd')){ ev.preventDefault(); var ca = String(t.getAttribute('data-plcfgadd')).split('|'); plCfgInc(ca[0], ca[1]); return; }
+        if (t.hasAttribute('data-plcfgrm')){ ev.preventDefault(); var cr = String(t.getAttribute('data-plcfgrm')).split('|'); plCfgRemove(cr[0], cr[1]); return; }
+        if (t.hasAttribute('data-ipctoggle')){ ev.preventDefault(); plToggleIpc(); return; }
+        if (t.hasAttribute('data-plcopy')){ ev.preventDefault(); plCopyCart(); return; }
+        if (t.hasAttribute('data-rb-go')){ ev.preventDefault(); rbTryUnlock(t); return; }
+        if (t.hasAttribute('data-rb-openbook')){ ev.preventDefault(); rbOpenViewer(rbWrapOf(t)); return; }
+        if (t.hasAttribute('data-rb-vclose')){ ev.preventDefault(); rbCloseViewer(rbWrapOf(t)); return; }
+        if (t.hasAttribute('data-rb-prev')){ ev.preventDefault(); rbStepPage(rbWrapOf(t), -1); return; }
+        if (t.hasAttribute('data-rb-next')){ ev.preventDefault(); rbStepPage(rbWrapOf(t), 1); return; }
+        if (t.hasAttribute('data-rb-jump')){ ev.preventDefault(); rbJumpNum(rbWrapOf(t)); return; }
+      }
+      t = t.parentNode;
+    }
+  }
+  function kbvOnInput(ev){
+    var t = ev && ev.target;
+    if (!t || !t.getAttribute) return;
+    if (t.id === 'plSearchMain'){ plSetSearch(t.value || '', 'main'); return; }
+    if (t.getAttribute('data-rb-range') !== null){ rbRangePreview(t); }
+  }
+  function kbvOnChange(ev){
+    var t = ev && ev.target;
+    if (!t || !t.getAttribute) return;
+    if (t.getAttribute('data-ipc') !== null){ plSetIpc(t.checked); return; }
+    if (t.getAttribute('data-rb-range') !== null){ rbShowPage(rbWrapOf(t), t.value); }
+  }
+  function kbvOnKeydown(ev){
+    var t = ev && ev.target;
+    if (!t || !t.getAttribute) return;
+    if (t.getAttribute('data-rb-num') !== null){
+      if (ev.key === 'Enter' && !ev.isComposing){ ev.preventDefault(); rbJumpNum(rbWrapOf(t)); }
+      return;
+    }
+    if (t.getAttribute('data-rb-in') === null) return;
+    if (ev.key === 'Enter' && !ev.isComposing){ ev.preventDefault(); rbTryUnlock(t); }
+  }
+  (function(){
+    var root = document.getElementById('kbv');
+    if (!root || !root.addEventListener) return;
+    root.addEventListener('click', kbvOnClick);
+    root.addEventListener('input', kbvOnInput);
+    root.addEventListener('change', kbvOnChange);
+    root.addEventListener('keydown', kbvOnKeydown);
+    root.addEventListener('contextmenu', function(ev){ var t = ev && ev.target; if (t && t.getAttribute && rbWrapOf(t)){ ev.preventDefault(); return false; } });
+    root.addEventListener('dragstart', function(ev){ var t = ev && ev.target; if (t && t.getAttribute && rbWrapOf(t)){ ev.preventDefault(); return false; } });
+  })();
+  window.__kbv = { open: kbvOpenRoot, closeAll: kbvCloseAll, pop: kbvPopVisual, stack: function(){ return kbvStack.slice(); }, isOpen: kbvIsOpen, ids: KBV_IDS };
+
   boot();
 
   /* 2026-12-26: 오일·제품 도감 가이드 탭 바로열기 — #company(도테라 회사 이야기) · #member(회원 혜택) */
   function openHashCard(){
     var h = (location.hash || '').replace(/^#/, '').toLowerCase();
     if (h !== 'company' && h !== 'member') return;
-    var he = entryByKey('kb', h === 'company' ? 'company-index' : 'member-index');
+    var hid = (h === 'company') ? 'company-index' : 'member-index';
+    var he = entryByKey('kb', hid);
     if (he){
       deepLinkOpen = true;
+      if (isDedicatedKbId(hid)){ kbvOpenRoot(kbvModeOfKbId(hid)); return; }
       navPush({ kind: 'card', rows: [], deeplink: true });
       reply({ kind: 'hit', type: 'kb', e: he, related: [], labels: [] });
     }
