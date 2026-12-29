@@ -12677,8 +12677,16 @@ gtag('config', 'G-M38W9QQYZQ');
       var st = ev && ev.state;
       var d = (st && typeof st.ttDepth === 'number') ? st.ttDepth : 0;
       if (d > navStack.length){ navReplaceState(); return; }
+      /* 2026-12-29: 검색을 지운 단계처럼 바로 아래 화면과 똑같아진 pl 화면을 지날 때는
+         같은 화면을 한 번 더 보여주지 않고 그 아래 '다른 화면'까지 한 번에 되돌린다. */
+      var sameKbv = (navTopKind() === 'kbvstep' && kbvTopMode() === 'pl') ? kbvPlScreenKey() : null;
       navUndoTo(d);
-      if (!navStack.length) onNavZero();
+      if (!navStack.length){ onNavZero(); return; }
+      if (sameKbv !== null && kbvIsOpen() && kbvTopMode() === 'pl' && kbvPlScreenKey() === sameKbv
+          && (navTopKind() === 'kbv' || navTopKind() === 'kbvstep') && !navBusy){
+        navBusy = true;
+        try { history.back(); return; } catch(e){ navBusy = false; }
+      }
     });
     /* 새로고침으로 열린 화면은 항상 메인 — 남아 있는 옛 history 깊이를 0 으로 맞춘다 */
     if (navHistDepth() !== 0) navReplaceState();
@@ -19130,8 +19138,26 @@ gtag('config', 'G-M38W9QQYZQ');
     return (isSheet || isMain) ? box : '<div class="sec">' + box + '</div>';
   }
   function plSetSearch(q, where){
+    var hadQ = !!String(plSearchQ || '').trim();
     plSearchQ = q || '';
     var hasQ = !!String(plSearchQ).trim();
+    /* 2026-12-29: 전용 전체 화면(#kbv pl) 안에서 검색은 '한 단계' —
+       빈 검색창에 처음 글자가 들어올 때만 history 한 칸을 쌓고(뒤로가기 → 검색 전 목록),
+       이어 치기·× 지우기는 같은 칸의 검색어만 바꾼다(스택이 늘지 않음). */
+    if (kbvIsOpen() && kbvTopMode() === 'pl'){
+      var kt = kbvTop();
+      if (kt){
+        var onKbvTop = (navTopKind() === 'kbv' || navTopKind() === 'kbvstep');
+        if (where === 'main' && onKbvTop && !hadQ && hasQ){
+          var kbody = document.getElementById('kbvBody');
+          if (kbody) kt.scroll = kbody.scrollTop;
+          kbvStack.push({ mode: 'pl', cat: kt.cat || '', q: plSearchQ, scroll: 0 });
+          navPush({ kind: 'kbvstep' });
+        } else {
+          kt.q = plSearchQ;
+        }
+      }
+    }
     var targets = ['card', 'sheet', 'main'];
     for (var i = 0; i < targets.length; i++){
       var w = targets[i];
@@ -22802,8 +22828,8 @@ gtag('config', 'G-M38W9QQYZQ');
   }
   function kbvModeOfKbId(id){
     id = String(id || '');
-    if (id === 'price-list-index') return { mode: 'pl', cat: '' };
-    if (kbvPlCatEntry(id)) return { mode: 'pl', cat: id };
+    if (id === 'price-list-index') return { mode: 'pl', cat: '', q: '' };
+    if (kbvPlCatEntry(id)) return { mode: 'pl', cat: id, q: '' };
     return { mode: 'kb', id: id };
   }
   function kbvTop(){ return kbvStack.length ? kbvStack[kbvStack.length - 1] : null; }
@@ -22902,6 +22928,8 @@ gtag('config', 'G-M38W9QQYZQ');
     var h = '';
     if (isPl){
       var cat = top.cat || '';
+      /* 2026-12-29: 단계별 pl 상태가 가진 검색어를 화면에 반영 — 뒤로가기 때 검색 전 목록으로 복귀 */
+      plSearchQ = top.q || '';
       if (titleEl) titleEl.textContent = cat ? plCatName(cat) : '전 제품 리스트';
       if (eyeEl) eyeEl.textContent = '도테라 쇼핑 · 전 제품 리스트';
       h = plvHTML(cat);
@@ -22997,10 +23025,47 @@ gtag('config', 'G-M38W9QQYZQ');
   function kbvSwitchPl(cat){
     var top = kbvTop();
     if (!top || top.mode !== 'pl') return;
-    top.cat = cat || '';
-    top.scroll = 0;
-    plSearchQ = '';
+    cat = cat || '';
+    /* 2026-12-29: 카테고리 이동도 history '한 단계'로 쌓는다 —
+       뒤로가기 때 직전 카테고리·스크롤·검색어 그대로 복귀. 같은 화면이면 아무것도 쌓지 않는다. */
+    if ((top.cat || '') === cat && !String(top.q || '').trim()) return;
+    var body = document.getElementById('kbvBody');
+    if (body) top.scroll = body.scrollTop;
+    kbvStack.push({ mode: 'pl', cat: cat, q: '', scroll: 0 });
+    navPush({ kind: 'kbvstep' });
     kbvRender(true);
+  }
+  /* 2026-12-29: '← 전체 목록' — 스택 아래에 전체 목록 상태가 있으면 그리로 되돌아가고(뒤로가기와 같은 길),
+     카테고리로 바로 열린 경우처럼 없으면 전체 목록을 한 단계 새로 연다. */
+  function kbvPlBackToList(){
+    var top = kbvTop();
+    if (!top || top.mode !== 'pl') return;
+    if (!top.cat && !String(top.q || '').trim()) return;
+    var k = -1;
+    for (var i = kbvStack.length - 2; i >= 0; i--){
+      var it = kbvStack[i];
+      if (it && it.mode === 'pl' && !it.cat) { k = i; break; }
+    }
+    if (k < 0){ kbvSwitchPl(''); return; }
+    var n = kbvStack.length - 1 - k;
+    if (n === 1){ navCloseTop(); return; }
+    if (typeof history !== 'undefined' && history.go && !navBusy && navHistDepth() >= navStack.length){
+      navBusy = true;
+      try { history.go(-n); return; } catch(e){ navBusy = false; }
+    }
+    navUndoTo(navStack.length - n);
+    navReplaceState();
+    if (!navStack.length) onNavZero();
+  }
+  function kbvGoPl(cat){
+    cat = cat || '';
+    if (cat) kbvSwitchPl(cat); else kbvPlBackToList();
+  }
+  /* 2026-12-29: 지금 보이는 pl 화면의 '내용 키' — 카테고리 + 검색어 */
+  function kbvPlScreenKey(){
+    var t = kbvTop();
+    if (!t || t.mode !== 'pl') return '';
+    return (t.cat || '') + '\u0001' + String(t.q || '').trim();
   }
   function kbvGoKey(key){
     var p = String(key || '').split(':');
@@ -23009,7 +23074,7 @@ gtag('config', 'G-M38W9QQYZQ');
     if (type === 'kb' && isDedicatedKbId(id)){
       var item = kbvModeOfKbId(id);
       if (item.mode === 'pl'){
-        if (kbvTopMode() === 'pl'){ kbvSwitchPl(item.cat); return; }
+        if (kbvTopMode() === 'pl'){ kbvGoPl(item.cat); return; }
         kbvPush(item); return;
       }
       if (kbvTopMode() === 'kb' && kbvTop().id === item.id) return;
@@ -23027,7 +23092,7 @@ gtag('config', 'G-M38W9QQYZQ');
     if (res.kind === 'hit' && res.e){
       if (res.type === 'kb' && isDedicatedKbId(res.e.id)){
         var it = kbvModeOfKbId(res.e.id);
-        if (it.mode === 'pl' && kbvTopMode() === 'pl'){ kbvSwitchPl(it.cat); return; }
+        if (it.mode === 'pl' && kbvTopMode() === 'pl'){ kbvGoPl(it.cat); return; }
         kbvPush(it); return;
       }
       kbvPush({ mode: (res.type === 'oil') ? 'oil' : 'kb', id: res.e.id });
