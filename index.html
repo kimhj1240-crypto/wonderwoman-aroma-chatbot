@@ -864,9 +864,8 @@ gtag('config', 'G-M38W9QQYZQ');
   .cb-info b{font-size:12px;font-weight:800;white-space:nowrap}
   .cb-sub{font-size:10.5px;color:#D6E8DC;font-weight:600;white-space:nowrap}
   .cb-sub b{font-size:11px;color:#fff;font-weight:800}
-  .cb-go{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#CFE6D8;white-space:nowrap}
-  .cb-ipc{flex:0 0 auto;display:flex;align-items:center;gap:4px;padding:4px 7px;border:1px solid rgba(255,255,255,.4);border-radius:999px;font-size:10.5px;font-weight:800;color:#fff;white-space:nowrap;cursor:pointer}
-  .cb-ipc input{width:14px;height:14px;margin:0;accent-color:#FFE29A}
+  .cb-go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;padding:7px 11px;border-radius:999px;background:#F2F8F3;color:#1F4A33;font-size:11.5px;font-weight:800;line-height:1.1;letter-spacing:-.2px;white-space:nowrap;box-shadow:0 1px 0 rgba(0,0,0,.12)}
+  .cb-main:active .cb-go{background:#DCEBE0}
   /* 장바구니 시트 */
   .pl-ipcbtn{display:block;width:100%;margin:2px 0 6px;padding:9px 10px;border:1.5px solid #BBDAC8;border-radius:10px;background:#F4FAF7;color:#245A41;font-family:inherit;font-size:12.5px;font-weight:800;text-align:left;cursor:pointer;word-break:keep-all}
   .pl-ipcbtn.on{border-color:#2F7A4F;background:#DDEEE2;color:#17452D}
@@ -1577,12 +1576,11 @@ gtag('config', 'G-M38W9QQYZQ');
   <main id="log" role="log" aria-live="polite" aria-label="대화"></main>
 
   <div class="cartbar" id="cartBar" hidden>
-    <button type="button" class="cb-main" id="cartBarOpen" aria-label="장바구니 합계 열기">
+    <button type="button" class="cb-main" id="cartBarOpen" aria-label="장바구니 보기">
       <span class="cb-ico" aria-hidden="true">🛒</span>
       <span class="cb-info"><b id="cbCnt">0개</b><span class="cb-sub">💧<b id="cbDrop">0</b> · <b id="cbPv">0.00</b>PV</span><span class="cb-sub"><b id="cbPrice">0원</b></span></span>
-      <span class="cb-go">합계 보기 ›</span>
+      <span class="cb-go">장바구니 보기 ›</span>
     </button>
-    <label class="cb-ipc"><input type="checkbox" id="cbIpc"><span>IPC 5%</span></label>
   </div>
 
   <div class="sheet" id="sheet" hidden>
@@ -13205,8 +13203,6 @@ gtag('config', 'G-M38W9QQYZQ');
     if (ctb) ctb.addEventListener('click', function(){ openSheet('cart'); });
     var cbo = document.getElementById('cartBarOpen');
     if (cbo) cbo.addEventListener('click', function(){ openSheet('cart'); });
-    var cbi = document.getElementById('cbIpc');
-    if (cbi) cbi.addEventListener('change', function(){ plSetIpc(this.checked); });
     var sc = document.getElementById('sheetClose');
     if (sc) sc.addEventListener('click', closeSheet);
     var sb = document.getElementById('sheetPanel') || document.getElementById('sheetBody');
@@ -19329,7 +19325,6 @@ gtag('config', 'G-M38W9QQYZQ');
     if (bp) bp.innerHTML = plIpc ? '<s class="pl-strike">' + plFmtPv(s.pv0) + '</s> → ' + plFmtPv(s.pv) : plFmtPv(s.pv);
     var br = document.getElementById('cbPrice');
     if (br) br.innerHTML = plIpc ? '<s class="pl-strike">' + plFmtWon(s.price0) + '원</s> → ' + plFmtWon(s.price) + '원' : plFmtWon(s.price) + '원';
-    var bi = document.getElementById('cbIpc'); if (bi) bi.checked = plIpc;
     if (document.querySelectorAll){
       var nodes = document.querySelectorAll('#log [data-plprice], #kbv [data-plprice]');
       for (var i = 0; i < nodes.length; i++){
