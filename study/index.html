@@ -1902,16 +1902,33 @@
 
     function renderStudy() {
       const q = ($("studySearch").value || "").trim().toLowerCase();
-      const filtered = STUDY_DATA.filter(it => {
-        if (deepCardId && it.id === deepCardId) return true;
-        if (["싱글","블렌드","방향용 오일","터치","건기식","화장품","헤어케어","바디케어","베이비·키즈","키트","선물 세트","온가드 제품군","LRP 키트","신규 등록","디퓨저","액세서리","책자"].includes(studyGroup) && it.cat2 !== studyGroup && it.g !== studyGroup) return false;
-        if (!q) return true;
-        const profHay = it.prof ? [it.prof.o || "", it.prof.sp || "", it.prof.kw || "", it.prof.l || "", it.prof.p || "", it.prof.n || "", (it.prof.c || []).map(x => x.join(" ")).join(" ")].join(" ") : "";
-        const emoHay = it.emo ? [(it.emo.flow || ""), (it.emo.d || ""), (it.emo.kw || []).join(" ")].join(" ") : "";
-        const supHay = it.sup ? [it.sup.sum || "", (it.sup.comp || []).map(x => Array.isArray(x) ? x.join(" ") : x).join(" "), it.sup.func || "", (it.sup.defs || []).map(x => x.join(" ")).join(" "), (it.sup.need || []).map(x => x.join(" ")).join(" "), (it.sup.point || []).map(x => x.join(" ")).join(" "), (it.sup.who || []).join(" "), it.sup.chain || "", it.sup.story || "", (it.sup.full || []).map(x => x.join(" ")).join(" "), (it.sup.ing || []).join(" "), (it.sup.plant || []).map(x => x.join(" ")).join(" "), it.sup.fit || "", it.sup.how || "", (it.sup.label || []).map(x => x.join(" ")).join(" "), it.sup.tip || ""].join(" ") : "";
-        const hay = [it.n, it.searchAlt || '', it.r, it.u || '', it.t || '', it.mix || '', ...(it.situations || []), ...(it.pair || []), ...(it.blends || []), profHay, emoHay, supHay, ...(it.uses || [])].join(' ').toLowerCase();
-        return hay.includes(q);
-      });
+      const qn = q.replace(/\s+/g, "");
+      const scored = [];
+      for (let i = 0; i < STUDY_DATA.length; i++) {
+        const it = STUDY_DATA[i];
+        if (deepCardId && it.id === deepCardId) { scored.push([0, i, it]); continue; }
+        if (["싱글","블렌드","방향용 오일","터치","건기식","화장품","헤어케어","바디케어","베이비·키즈","키트","선물 세트","온가드 제품군","LRP 키트","신규 등록","디퓨저","액세서리","책자"].includes(studyGroup) && it.cat2 !== studyGroup && it.g !== studyGroup) continue;
+        if (!q) { scored.push([0, i, it]); continue; }
+        const nm = (it.n || "").toLowerCase();
+        const nmN = nm.replace(/\s+/g, "");
+        const altN = (it.searchAlt || "").toLowerCase().replace(/\s+/g, "");
+        const metaN = [it.r || "", it.u || "", it.t || "", ...(it.situations || [])].join(" ").toLowerCase().replace(/\s+/g, "");
+        let rank = -1;
+        if (nm === q || nmN === qn) rank = 0;
+        else if (nm.startsWith(q) || nmN.startsWith(qn)) rank = 1;
+        else if (nm.includes(q) || nmN.includes(qn) || altN.includes(qn)) rank = 2;
+        else if (metaN.includes(qn)) rank = 3;
+        else {
+          const profHay = it.prof ? [it.prof.o || "", it.prof.sp || "", it.prof.kw || "", it.prof.l || "", it.prof.p || "", it.prof.n || "", (it.prof.c || []).map(x => x.join(" ")).join(" ")].join(" ") : "";
+          const emoHay = it.emo ? [(it.emo.flow || ""), (it.emo.d || ""), (it.emo.kw || []).join(" ")].join(" ") : "";
+          const supHay = it.sup ? [it.sup.sum || "", (it.sup.comp || []).map(x => Array.isArray(x) ? x.join(" ") : x).join(" "), it.sup.func || "", (it.sup.defs || []).map(x => x.join(" ")).join(" "), (it.sup.need || []).map(x => x.join(" ")).join(" "), (it.sup.point || []).map(x => x.join(" ")).join(" "), (it.sup.who || []).join(" "), it.sup.chain || "", it.sup.story || "", (it.sup.full || []).map(x => x.join(" ")).join(" "), (it.sup.ing || []).join(" "), (it.sup.plant || []).map(x => x.join(" ")).join(" "), it.sup.fit || "", it.sup.how || "", (it.sup.label || []).map(x => x.join(" ")).join(" "), it.sup.tip || ""].join(" ") : "";
+          const bodyHay = [it.mix || "", ...(it.pair || []), ...(it.blends || []), profHay, emoHay, supHay, ...(it.uses || [])].join(" ").toLowerCase().replace(/\s+/g, "");
+          if (bodyHay.includes(qn)) rank = 4;
+        }
+        if (rank >= 0) scored.push([rank, i, it]);
+      }
+      if (q) scored.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+      const filtered = scored.map(x => x[2]);
       const GROUP_NOTES = {
         "방향용 오일": "<p><b>방향용 오일</b>은 디퓨저에 넣어 향을 퍼뜨리는 오일입니다.</p><p>라벤더 피스·레몬 디톡스·오렌지 해피처럼 <b>싱글 오일과 성분은 같고</b>, 향으로만 쓰도록 이름을 다르게 낸 오일이 있습니다. 이지에어·온가드·세레니티·테라쉴드처럼 기존 블렌드와 같은 배합도 있습니다.</p><p>피부에 바르지 않고 디퓨저나 분무로 공간에 퍼뜨려 사용합니다. 아래 목록은 성분이 같은 오일부터 묶어 두었습니다.</p>"
       };
@@ -1924,7 +1941,8 @@
         box.innerHTML = `<div class="lb-empty">검색 결과가 없습니다</div>`;
         return;
       }
-      box.innerHTML = filtered.map(it => studyCardHTML(it, false)).join("");
+      const head = q ? `<div style="font-size:12px;font-weight:700;color:#4a6355;padding:2px 4px 8px;">'${escapeHTML(($("studySearch").value || "").trim())}' 검색 결과 ${filtered.length}개 · 이름 일치 순</div>` : "";
+      box.innerHTML = head + filtered.map(it => studyCardHTML(it, false)).join("");
       box.querySelectorAll(".study-card").forEach(c => {
         c.onclick = () => {
           openCardDetail(c.getAttribute("data-card-id") || "");
