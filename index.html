@@ -824,6 +824,18 @@ gtag('config', 'G-M38W9QQYZQ');
   .pl-retail{font-size:10.5px;font-weight:500;color:#82998C}
   .pl-strike{color:#98ABA0;font-weight:600;text-decoration:line-through}
   .pl-act{flex:0 0 auto;display:flex;align-items:center;gap:4px;margin-left:auto}
+  .pl-searchbox{margin:0 0 10px}
+  .pl-sbar{display:flex;align-items:center;gap:6px;padding:6px 10px;border:1.5px solid #9BC4AC;border-radius:999px;background:#fff;box-shadow:0 1px 4px rgba(31,70,52,.05)}
+  .pl-sbar:focus-within{border-color:#2F7A4F;box-shadow:0 0 0 3px rgba(47,122,79,.12)}
+  .pl-sico{flex:0 0 auto;font-size:13px;line-height:1;opacity:.8}
+  .pl-sinput{flex:1 1 auto;min-width:0;border:0;outline:0;background:transparent;font-family:inherit;font-size:13px;font-weight:600;color:#1F4634;padding:2px 0}
+  .pl-sinput::placeholder{color:#8AA093;font-weight:500}
+  .pl-sclr{flex:0 0 auto;width:22px;height:22px;padding:0;border:0;border-radius:50%;background:#EAF2EC;color:#2E5942;font-size:13px;font-weight:800;line-height:1;cursor:pointer}
+  .pl-sclr[hidden]{display:none}
+  .pl-sres{margin-top:6px;padding:4px 8px;border:1px solid #DDEBE2;border-radius:12px;background:#FBFDFC;max-height:260px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .pl-sres[hidden]{display:none}
+  .pl-shint{padding:3px 2px 5px;font-size:11px;font-weight:700;color:#5E7C6C}
+  .pl-sempty{padding:10px 4px;text-align:center;font-size:12px;color:#6E8578}
   .pl-add,.pl-plus,.pl-min{border:1.5px solid #2F7A4F;background:#F2F8F3;color:#17452D;font-family:inherit;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .pl-add{padding:2px 7px;border-radius:999px;font-size:10.5px;line-height:1.25;white-space:nowrap}
   .pl-plus,.pl-min{width:24px;height:24px;padding:0;border-radius:50%;font-size:14px;line-height:1}
@@ -13035,6 +13047,8 @@ gtag('config', 'G-M38W9QQYZQ');
       if (pd){ plRemove(pd); return; }
       var pc = el.getAttribute('data-plclear');
       if (pc){ plClear(); return; }
+      var psc = el.getAttribute('data-plsearchclr');
+      if (psc){ plClearSearch(psc); return; }
       el = el.parentNode;
     }
   }
@@ -13052,6 +13066,8 @@ gtag('config', 'G-M38W9QQYZQ');
       cardShown = CARD_PAGE;
       var list2 = document.getElementById('oilList');
       if (list2) list2.innerHTML = cardListHTML();
+    } else if (t.id === 'plSearchSheet'){
+      plSetSearch(t.value || '', 'sheet');
     }
   }
   function hideSug(){
@@ -13140,6 +13156,8 @@ gtag('config', 'G-M38W9QQYZQ');
           if (lm){ plChange(lm, -1); return; }
           var lo = t.getAttribute('data-plopen');
           if (lo){ openSheet('cart'); return; }
+          var psc = t.getAttribute('data-plsearchclr');
+          if (psc){ plClearSearch(psc); return; }
           if (t.getAttribute('data-rb-go') !== null){ rbTryUnlock(t); return; }
           if (t.getAttribute('data-rb-openbook') !== null){ rbOpenViewer(rbWrapOf(t)); return; }
           if (t.getAttribute('data-rb-vclose') !== null){ rbCloseViewer(rbWrapOf(t)); return; }
@@ -13148,6 +13166,10 @@ gtag('config', 'G-M38W9QQYZQ');
           if (t.getAttribute('data-rb-jump') !== null){ rbJumpNum(rbWrapOf(t)); return; }
           t = t.parentNode;
         }
+      });
+      log.addEventListener('input', function(ev){
+        var t = ev && ev.target;
+        if (t && t.id === 'plSearchCard') plSetSearch(t.value || '', 'card');
       });
       log.addEventListener('change', function(ev){
         var t = ev && ev.target;
@@ -13776,6 +13798,7 @@ gtag('config', 'G-M38W9QQYZQ');
       }).join('') + '</div></div>';
     }
     if (b.v === 'pllist') return plListHTML(b.cat);
+    if (b.v === 'plsearch') return plSearchBoxHTML('card');
     if (b.v === 'plsum') return plSumHTML();
     if (b.v === 'pllogin') return '<div class="sec"><a class="pl-loginbtn" href="https://www.doterra.com/KR/ko_KR" target="_blank" rel="noopener noreferrer">' + esc(b.l || '🔐 도테라 코리아 로그인 · 주문하러 가기 (공식 쇼핑몰로 이동)') + '</a></div>';
     if (b.v === 'img'){
@@ -18956,6 +18979,81 @@ gtag('config', 'G-M38W9QQYZQ');
       '</div></details>';
     return h;
   }
+  var plSearchQ = '';
+  function plMatchItems(q){
+    var s = String(q || '').toLowerCase().replace(/\s+/g, '');
+    if (!s) return [];
+    var out = [];
+    for (var i = 0; i < PL_ITEMS.length; i++){
+      var it = PL_ITEMS[i];
+      var hay = (it[0] + ' ' + (it[1] || '') + ' ' + (it[6] || '') + ' ' + plShortCat(plCatTitle(it[8]))).toLowerCase().replace(/\s+/g, '');
+      if (hay.indexOf(s) !== -1) out.push(it);
+    }
+    return out;
+  }
+  function plSearchResHTML(q){
+    var trimmed = String(q || '').trim();
+    if (!trimmed) return '';
+    var hits = plMatchItems(trimmed);
+    if (!hits.length) return '<div class="pl-sempty">"' + esc(trimmed) + '" 검색 결과가 없어요.</div>';
+    var max = 30, shown = hits.slice(0, max);
+    var h = '<div class="pl-shint">검색 결과 ' + hits.length + '개' + (hits.length > max ? ' (상위 ' + max + '개 표시)' : '') + '</div>';
+    for (var k = 0; k < shown.length; k++){
+      var it = shown[k], code = it[6], nm = esc(it[0]);
+      var th = PL_IMG[code] || '';
+      h += '<div class="pl-row" data-plrow="' + esc(code) + '">' +
+        (th ? '<img class="pl-thumb" src="' + esc(th) + '" alt="" width="28" height="28" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">' : '<span class="pl-thumb ph"></span>') +
+        '<div class="pl-main">' +
+          '<div class="pl-top"><span class="pl-name">' + nm + '</span>' + (it[1] ? '<span class="pl-vol">' + esc(it[1]) + '</span>' : '') + '</div>' +
+          '<div class="pl-meta"><span class="pl-pv" data-plpv="' + esc(code) + '">' + plPvHTML(it) + '</span>' +
+            '<span class="pl-price" data-plprice="' + esc(code) + '">' + plPriceHTML(it) + '</span></div>' +
+        '</div>' +
+        '<div class="pl-act" data-plact="' + esc(code) + '">' + plActHTML(code) + '</div>' +
+      '</div>';
+    }
+    return h;
+  }
+  function plSearchBoxHTML(where){
+    var isSheet = (where === 'sheet');
+    var iid = isSheet ? 'plSearchSheet' : 'plSearchCard';
+    var rid = isSheet ? 'plSearchSheetRes' : 'plSearchCardRes';
+    var cid = isSheet ? 'plSearchSheetClr' : 'plSearchCardClr';
+    var hasQ = !!String(plSearchQ || '').trim();
+    var box = '<div class="pl-searchbox">' +
+      '<div class="pl-sbar">' +
+        '<span class="pl-sico" aria-hidden="true">🔍</span>' +
+        '<input type="search" class="pl-sinput" id="' + iid + '" value="' + esc(plSearchQ) + '" placeholder="제품명·코드로 검색해 바로 담기" autocomplete="off" enterkeyhint="search" aria-label="전 제품 검색">' +
+        '<button type="button" class="pl-sclr" id="' + cid + '" data-plsearchclr="' + where + '" aria-label="검색어 지우기"' + (hasQ ? '' : ' hidden') + '>×</button>' +
+      '</div>' +
+      '<div class="pl-sres" id="' + rid + '"' + (hasQ ? '' : ' hidden') + '>' + (hasQ ? plSearchResHTML(plSearchQ) : '') + '</div>' +
+    '</div>';
+    return isSheet ? box : '<div class="sec">' + box + '</div>';
+  }
+  function plSetSearch(q, where){
+    plSearchQ = q || '';
+    var hasQ = !!String(plSearchQ).trim();
+    var targets = ['card', 'sheet'];
+    for (var i = 0; i < targets.length; i++){
+      var w = targets[i];
+      var rid = (w === 'sheet') ? 'plSearchSheetRes' : 'plSearchCardRes';
+      var cid = (w === 'sheet') ? 'plSearchSheetClr' : 'plSearchCardClr';
+      var iid = (w === 'sheet') ? 'plSearchSheet' : 'plSearchCard';
+      var resEl = document.getElementById(rid);
+      if (resEl){ resEl.hidden = !hasQ; resEl.innerHTML = hasQ ? plSearchResHTML(plSearchQ) : ''; }
+      var clrEl = document.getElementById(cid);
+      if (clrEl) clrEl.hidden = !hasQ;
+      if (w !== where){
+        var inp = document.getElementById(iid);
+        if (inp && inp.value !== plSearchQ) inp.value = plSearchQ;
+      }
+    }
+  }
+  function plClearSearch(where){
+    plSetSearch('', '');
+    var iid = (where === 'sheet') ? 'plSearchSheet' : 'plSearchCard';
+    var inp = document.getElementById(iid);
+    if (inp && inp.focus) inp.focus();
+  }
   function plListHTML(cat){
     var ix = PL_BY_CAT[cat] || [];
     var h = plNavHTML(cat) + '<div class="sec"><div class="pl-list">';
@@ -19183,10 +19281,15 @@ gtag('config', 'G-M38W9QQYZQ');
     if (typeof document === 'undefined') return;
     var title = document.getElementById('sheetTitle'), body = document.getElementById('sheetBody');
     if (!title || !body) return;
+    var actEl = document.activeElement;
+    var keepFocus = actEl && actEl.id === 'plSearchSheet';
+    var selStart = keepFocus ? actEl.selectionStart : 0;
+    var selEnd = keepFocus ? actEl.selectionEnd : 0;
     var s = plTotals();
     title.textContent = '🛒 장바구니 합계 (' + s.count + '개)';
     var h = '<p class="sheet-note">합계 계산용 장바구니예요. 실제 주문·결제는 되지 않아요.</p>';
     h += '<button type="button" class="pl-ipcbtn' + (plIpc ? ' on' : '') + '" data-ipctoggle="1" aria-pressed="' + (plIpc ? 'true' : 'false') + '">' + (plIpc ? '✅ 사업자 회원(IPC) 5% 할인 켜짐' : '⬜ 사업자 회원(IPC) 5% 할인') + '</button>';
+    h += plSearchBoxHTML('sheet');
     if (!s.count){
       h += '<div class="sheet-empty"><b>아직 담은 제품이 없어요.</b><br>전 제품 리스트에서 <b>＋ 담기</b>를 누르면 여기에 모여요.</div>';
       body.innerHTML = h;
@@ -19248,6 +19351,10 @@ gtag('config', 'G-M38W9QQYZQ');
       '<div class="pl-toast" id="plToast" hidden></div>';
     h += '<button type="button" class="pl-clear" data-plclear="1">전체 비우기</button>';
     body.innerHTML = h;
+    if (keepFocus){
+      var nf = document.getElementById('plSearchSheet');
+      if (nf && nf.focus){ nf.focus(); try { nf.setSelectionRange(selStart, selEnd); } catch(e){} }
+    }
   }
   /* 전 제품 리스트 카드 (index + 카테고리 카드 10장) */
   var PL_CARDS = (function(){
@@ -19271,6 +19378,7 @@ gtag('config', 'G-M38W9QQYZQ');
       q: ['전 제품 리스트', '전 제품', '전제품', '제품 리스트', '전제품 리스트', '가격표', '도테라 가격표', '도테라 가격', '가격', 'PV', '피브이', '전 제품 가격표', '전제품 가격표', '가격 리스트', '제품 가격', '도테라 제품 리스트', '도테라 전제품', '가격 PV', '장바구니'],
       p: 1,
       b: [
+        {v: 'plsearch'},
         {v: 'chipsflat', tiles: 1, a: chips},
         {v: 'plsum'}
       ],
