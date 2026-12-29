@@ -511,9 +511,11 @@ gtag('config', 'G-M38W9QQYZQ');
   /* 2026-12-26: '제품 문의' — 닫기와 구분되는 딥그린 포인트 버튼(흰 글씨) */
   .chip.chip-cta{flex:1 1 100%;display:flex;align-items:center;justify-content:center;min-height:46px;padding:11px 16px;border:1px solid #2E5941;border-radius:12px;background:#2E5941;color:#fff;font-size:14px;font-weight:800;letter-spacing:-.01em;line-height:1.3;white-space:normal;word-break:keep-all;box-shadow:0 2px 6px rgba(46,89,65,.22)}
   .chip.chip-cta:active{background:#234634;border-color:#234634;transform:scale(.985)}
-  .chips.tiles{display:flex;flex-direction:column;gap:9px;margin-top:4px}
-  .chips.tiles .chip{white-space:normal;width:100%;text-align:left;padding:14px 16px;border-radius:14px;font-size:15.5px;font-weight:800;line-height:1.4;color:#111;background:#FFF;border:1.5px solid #9CC9B0;box-shadow:0 2px 3px rgba(47,93,70,.08);word-break:keep-all;overflow-wrap:anywhere}
-  .chips.tiles .chip::after{content:' \203A';color:#111;font-weight:800}
+  /* 2026-12-29: 카테고리 버튼 2열 그리드 (스크롤이 짧아지도록) — 홀수 마지막 항목은 가로 전체 폭 */
+  .chips.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:4px}
+  .chips.tiles .chip{display:flex;align-items:center;justify-content:space-between;gap:5px;white-space:normal;width:100%;min-width:0;min-height:50px;box-sizing:border-box;text-align:left;padding:10px 11px;border-radius:13px;font-size:13.5px;font-weight:800;line-height:1.35;color:#1E4D35;background:#FFF;border:1.5px solid #9CC9B0;box-shadow:0 1px 2px rgba(47,93,70,.07);word-break:keep-all;overflow-wrap:anywhere}
+  .chips.tiles .chip::after{content:'\203A';flex:0 0 auto;color:#2F7A4F;font-weight:800;font-size:15px;line-height:1}
+  .chips.tiles .chip:last-child:nth-child(odd){grid-column:1 / -1}
 
   /* ── typing ── */
   .typing{display:flex;gap:4px;padding:4px 2px}
@@ -807,10 +809,14 @@ gtag('config', 'G-M38W9QQYZQ');
   .pl-pill.on{background:#2F7A4F;border-color:#2F7A4F;color:#fff}
   .pl-drop{font-size:11px;font-weight:700;color:#2A6482;white-space:nowrap}
   .pl-list{margin-top:2px}
-  .pl-row{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;padding:3px 0;border-bottom:1px dashed #EFF4F0}
+  .pl-row{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;padding:3px 5px;border-bottom:1px dashed #EFF4F0}
   .pl-thumb{flex:0 0 auto;width:28px;height:28px;object-fit:contain;border-radius:6px;background:#F7FAF8;border:1px solid #E6EFE9;padding:1px;box-sizing:border-box}
   .pl-thumb.ph{display:block}
   .pl-row:last-child{border-bottom:0;padding-bottom:3px}
+  /* 2026-12-29: 🛒 장바구니에 담긴 제품 행 강조 + '✓ N개 담김' 배지 */
+  .pl-row.is-in-cart{background:#EAF6EE;border-radius:10px;border-bottom-color:transparent;box-shadow:inset 0 0 0 1.5px #9CCBAB,inset 4px 0 0 #2F7A4F}
+  .pl-cartbadge{display:inline-flex;align-items:center;align-self:center;padding:1px 7px;border-radius:999px;background:#2F7A4F;color:#fff;font-size:10px;font-weight:800;line-height:1.45;letter-spacing:-.01em;white-space:nowrap}
+  .pl-cartbadge:empty{display:none}
   .pl-main{flex:1 1 auto;min-width:0}
   .pl-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 5px;min-width:0}
   .pl-name{font-family:inherit;font-size:12.5px;font-weight:700;line-height:1.25;color:#1F4634;word-break:keep-all;overflow-wrap:anywhere;text-align:left;background:none;border:0;padding:0}
@@ -1517,16 +1523,17 @@ gtag('config', 'G-M38W9QQYZQ');
   .plv-lab{margin:6px 2px 8px;font-size:13px;font-weight:800;color:#4B6B5A;line-height:1.4}
   .plv-tip{margin:10px 2px 0;font-size:12px;font-weight:600;color:#6E8578;text-align:center}
   .plv-res{padding:6px 12px 8px;border:1px solid #DDEBE2;border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(30,58,44,.05)}
-  .plv-res .pl-row{padding:8px 0}
+  .plv-res .pl-row{padding:8px 5px}
   .plv-res .pl-shint{padding:4px 2px 6px;font-size:12px}
   .kbv .pl-name{font-size:14.5px;line-height:1.3}
   .kbv .pl-vol{font-size:12px}
   .kbv .pl-meta{font-size:12px;margin-top:2px;gap:0 6px}
   .kbv .pl-thumb{width:36px;height:36px;border-radius:8px}
-  .kbv .pl-row{gap:8px;padding:7px 0}
+  .kbv .pl-row{gap:8px;padding:7px 5px}
   .kbv .pl-add{font-size:12px;padding:4px 10px}
   .kbv .pl-plus,.kbv .pl-min{width:28px;height:28px;font-size:16px}
   .kbv .pl-qn{font-size:14px}
+  .kbv .pl-cartbadge{font-size:11.5px;padding:1px 8px}
   .kbv .pl-pill{font-size:12.5px;padding:6px 11px}
   .kbv .pl-back{font-size:12.5px;padding:6px 10px}
   .kbv .pl-kit{font-size:13px}
@@ -18502,12 +18509,12 @@ gtag('config', 'G-M38W9QQYZQ');
     {id:"pl-baby-kids",ico:"👶",t:"베이비·키즈 가격표",short:"베이비·키즈",s:"11종 · 베이비 · 아이용 제품",chip:"👶 베이비·키즈 (11)",ask:"베이비 키즈 가격",qs:["베이비 키즈 가격", "베이비·키즈 가격표", "베이비 가격", "키즈 가격", "아이 제품 가격"],desc:"베이비와 아이를 위한 제품입니다."},
     {id:"pl-kits",ico:"🎁",t:"키트 가격표",short:"키트",s:"10종 · 키트 · 콜렉션 · 추천 조합",chip:"🎁 키트 (10)",ask:"키트 가격",qs:["키트 가격", "키트 가격표", "키트 세트 가격", "키트세트 가격"],desc:"콜렉션 키트와 추천 조합 키트입니다. 이름을 누르면 상세 카드가 열립니다."},
     {id:"pl-lrp-kits",ico:"🔁",t:"LRP 키트",short:"LRP 키트",s:"11종 · LRP 전용 키트",chip:"🔁 LRP 키트 (11)",ask:"LRP 키트",qs:["LRP 키트", "LRP 키트 가격", "LRP키트 가격", "LRP 가격표", "LRP 전용 키트", "평생활력 LLV팩", "평생활력LLV팩", "평생활력", "나만의 맞춤 건강팩", "맞춤 건강팩"],desc:"LRP 주문으로 구매하는 전용 키트입니다."},
-    {id:"pl-enrollment-kits",ico:"🆕",t:"신규 등록 키트",short:"신규 등록",s:"16종 · 신규 가입 키트 · 신규 등록 패킷",chip:"🆕 신규 등록 키트 (16)",ask:"신규 등록 키트",qs:["신규 등록 키트", "신규등록키트", "신규 가입 키트", "신규가입키트", "등록 키트", "신규 등록 패킷", "신규등록패킷", "등록 패킷"],desc:"신규 회원 가입 때 고르는 키트입니다."},
     {id:"pl-gift-sets",ico:"🎀",t:"선물 세트 가격표",short:"선물 세트",s:"5종 · 선물용 세트",chip:"🎀 선물 세트 (5)",ask:"선물 세트 가격",qs:["선물 세트 가격", "선물세트 가격", "선물 세트 가격표", "선물 가격"],desc:"선물로 골라 담는 선물 세트입니다."},
     {id:"pl-onguard",ico:"🧽",t:"온가드 제품군 가격표",short:"온가드 제품군",s:"11종 · 치약 · 세탁세제 · 핸드워시",chip:"🧽 온가드 제품군 (11)",ask:"온가드 제품군 가격",qs:["온가드 제품군 가격", "온가드 제품군 가격표", "온가드 가격", "온가드 제품 가격", "온가드 제품군"],desc:"온가드 치약 · 칫솔 · 세탁세제 · 핸드워시 같은 온가드 제품군입니다."},
     {id:"pl-diffusers",ico:"🕯️",t:"디퓨저 가격표",short:"디퓨저",s:"6종 · 디퓨저 · 디퓨저 키트",chip:"🕯️ 디퓨저 (6)",ask:"디퓨저 가격",qs:["디퓨저 가격", "디퓨저 가격표", "디퓨저 키트 가격"],desc:"도테라 디퓨저 기기와 디퓨저 키트입니다."},
     {id:"pl-accessories",ico:"🎒",t:"액세서리 가격표",short:"액세서리",s:"44종 · 공병 · 케이스 · 쇼핑백",chip:"🎒 액세서리 (44)",ask:"액세서리 가격",qs:["액세서리 가격", "액세서리 가격표", "소품 가격", "공병 가격", "오일 케이스 가격"],desc:"스포이드 공병 · 오일 케이스 · 파우치 · 쇼핑백 같은 소품입니다."},
     {id:"pl-etc",ico:"📘",t:"책자 가격표",short:"책자",s:"6종 · 사업 가이드북 · 보상플랜 책자 · 뉴트리션 가이드 · 제품 리스트",chip:"📘 책자 (6)",ask:"책자 가격",qs:["책자 가격", "책자 가격표", "사업 가이드북 가격", "보상플랜 책자 가격", "뉴트리션 가이드 가격", "제품 리스트 가격"],desc:"사업자들이 쓰는 가이드북 · 보상플랜 책자 · 뉴트리션 가이드 · 제품 리스트입니다."},
+    {id:"pl-enrollment-kits",ico:"🆕",t:"신규 등록 키트",short:"신규 등록",s:"16종 · 신규 가입 키트 · 신규 등록 패킷",chip:"🆕 신규 등록 키트 (16)",ask:"신규 등록 키트",qs:["신규 등록 키트", "신규등록키트", "신규 가입 키트", "신규가입키트", "등록 키트", "신규 등록 패킷", "신규등록패킷", "등록 패킷"],desc:"신규 회원 가입 때 고르는 키트입니다."},
   ];
   var PL_ITEMS = [
     ["라벤더", "15mL", 40000, 53000, 31.5, 1.0, "30111409", "oil:lavender", "pl-singles"],
@@ -19032,6 +19039,12 @@ gtag('config', 'G-M38W9QQYZQ');
     }
     return '<button type="button" class="pl-add" data-pladd="' + esc(code) + '">＋ 담기</button>';
   }
+  /* 2026-12-29: 🛒 담김 상태 — 행 강조·배지 표시용 */
+  function plInCart(code){ return (plCart[code] || 0) > 0; }
+  function plBadgeHTML(code){
+    var q = plCart[code] || 0;
+    return q > 0 ? '✓ ' + q + '개 담김' : '';
+  }
   function plShortCat(t){
     for (var i = 0; i < PL_CATS.length; i++){ if (PL_CATS[i].t === t && PL_CATS[i].short) return PL_CATS[i].short; }
     return t.replace(' 가격표', '').replace('건강기능식품', '건기식');
@@ -19087,10 +19100,10 @@ gtag('config', 'G-M38W9QQYZQ');
     for (var k = 0; k < shown.length; k++){
       var it = shown[k], code = it[6], nm = esc(it[0]);
       var th = PL_IMG[code] || '';
-      h += '<div class="pl-row" data-plrow="' + esc(code) + '">' +
+      h += '<div class="pl-row' + (plInCart(code) ? ' is-in-cart' : '') + '" data-plrow="' + esc(code) + '">' +
         (th ? '<img class="pl-thumb" src="' + esc(th) + '" alt="" width="28" height="28" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">' : '<span class="pl-thumb ph"></span>') +
         '<div class="pl-main">' +
-          '<div class="pl-top"><span class="pl-name">' + nm + '</span>' + (it[1] ? '<span class="pl-vol">' + esc(it[1]) + '</span>' : '') + '</div>' +
+          '<div class="pl-top"><span class="pl-name">' + nm + '</span>' + (it[1] ? '<span class="pl-vol">' + esc(it[1]) + '</span>' : '') + '<span class="pl-cartbadge" data-plbadge="' + esc(code) + '">' + plBadgeHTML(code) + '</span></div>' +
           '<div class="pl-meta"><span class="pl-pv" data-plpv="' + esc(code) + '">' + plPvHTML(it) + '</span>' +
             '<span class="pl-price" data-plprice="' + esc(code) + '">' + plPriceHTML(it) + '</span></div>' +
         '</div>' +
@@ -19164,10 +19177,10 @@ gtag('config', 'G-M38W9QQYZQ');
         ? '<button type="button" class="pl-name link" data-openkey="' + esc(it[7]) + '" data-openlabel="' + nm + '">' + nm + '</button>'
         : '<span class="pl-name">' + nm + '</span>';
       var th = PL_IMG[code] || '';
-      h += '<div class="pl-row" data-plrow="' + esc(code) + '">' +
+      h += '<div class="pl-row' + (plInCart(code) ? ' is-in-cart' : '') + '" data-plrow="' + esc(code) + '">' +
              (th ? '<img class="pl-thumb" src="' + esc(th) + '" alt="" width="38" height="38" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">' : '<span class="pl-thumb ph"></span>') +
              '<div class="pl-main">' +
-               '<div class="pl-top">' + nameHtml + (it[1] ? '<span class="pl-vol">' + esc(it[1]) + '</span>' : '') + '</div>' +
+               '<div class="pl-top">' + nameHtml + (it[1] ? '<span class="pl-vol">' + esc(it[1]) + '</span>' : '') + '<span class="pl-cartbadge" data-plbadge="' + esc(code) + '">' + plBadgeHTML(code) + '</span></div>' +
                '<div class="pl-meta"><span class="pl-pv" data-plpv="' + esc(code) + '">' + plPvHTML(it) + '</span>' +
                  '<span class="pl-price" data-plprice="' + esc(code) + '">' + plPriceHTML(it) + '</span></div>' +
              '</div>' +
@@ -19306,6 +19319,13 @@ gtag('config', 'G-M38W9QQYZQ');
       for (var k = 0; k < acts.length; k++){
         var ae = acts[k];
         ae.innerHTML = plActHTML(ae.getAttribute('data-plact'));
+      }
+      var rws = document.querySelectorAll('#log [data-plrow], #kbv [data-plrow], #sheet [data-plrow]');
+      for (var ri = 0; ri < rws.length; ri++){
+        var re = rws[ri], rcode = re.getAttribute('data-plrow'), inC = plInCart(rcode);
+        if (re.classList){ if (inC) re.classList.add('is-in-cart'); else re.classList.remove('is-in-cart'); }
+        var bd = re.querySelector ? re.querySelector('[data-plbadge]') : null;
+        if (bd) bd.textContent = plBadgeHTML(rcode);
       }
       var cfgs = document.querySelectorAll('#log [data-plcfg], #kbv [data-plcfg]');
       for (var ci = 0; ci < cfgs.length; ci++){
