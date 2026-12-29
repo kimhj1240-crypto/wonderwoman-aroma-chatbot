@@ -679,53 +679,7 @@
       line-height: 1.4;
       word-break: keep-all;
     }
-    /* 2026-12-29: 검색 시 본문·짝꿍 오일 언급(rank 4)은 '더 보기'로 접기 */
-    .study-more {
-      margin-top: 6px;
-      border-radius: 14px;
-      border: 1px solid #dcd3c1;
-      background: #faf6ec;
-      overflow: hidden;
-    }
-    .study-more > summary {
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      min-height: 46px;
-      padding: 10px 14px;
-      font-size: 13px;
-      font-weight: 800;
-      color: #234634;
-      line-height: 1.4;
-      word-break: keep-all;
-      cursor: pointer;
-      -webkit-user-select: none;
-      user-select: none;
-    }
-    .study-more > summary::-webkit-details-marker { display: none; }
-    .study-more > summary:active { background: #f2ecdd; }
-    .study-more-txt { flex: 1 1 auto; min-width: 0; }
-    .study-more-chev {
-      flex: 0 0 auto;
-      font-size: 16px;
-      font-weight: 900;
-      line-height: 1;
-      color: #2e5941;
-      transition: transform 0.15s ease;
-    }
-    .study-more[open] .study-more-chev { transform: rotate(180deg); }
-    .study-more-close-t { display: none; }
-    .study-more[open] .study-more-open-t { display: none; }
-    .study-more[open] .study-more-close-t { display: inline; }
-    .study-more-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding: 8px 8px 8px;
-      border-top: 1px dashed #dcd3c1;
-    }
+    /* 2026-12-29: 검색 시 이름·대체어 일치(rank 0~2)만 노출. 이름 일치가 없을 때만 효능·본문 언급(rank 3~4)을 대신 보여 줌 */
     .study-card {
       background: #ffffff;
       border: 1px solid #e2dbd0;
@@ -1785,8 +1739,6 @@
     const STUDY_ADDONS = {"60204799": {"max": 3, "short": "평생활력 LLV팩", "title": "평생활력 LLV팩 추가 구성", "items": [{"k": "ddr", "name": "디디알 프라임 소프트젤", "price": 38000, "pv": 12, "drop": 0.5, "orig": 84000}, {"k": "mvp", "name": "마이크로플렉스 MVP", "price": 38000, "pv": 12, "drop": 0.5, "orig": 64000}, {"k": "o3", "name": "에센셜 오메가", "price": 38000, "pv": 12, "drop": 0.5, "orig": 86000}, {"k": "dba", "name": "딥블루 액티브", "price": 38000, "pv": 12, "drop": 0.5, "orig": 86000}, {"k": "pb", "name": "피비 어시스트", "price": 38000, "pv": 12, "drop": 0.5, "orig": 50000}, {"k": "cp", "name": "씨피 소프트캡슐", "price": 38000, "pv": 12, "drop": 0.5, "orig": 58000}, {"k": "mpa", "name": "메타파워 어드밴티지", "price": 67000, "pv": 22, "drop": 1.0, "orig": 128000}]}, "60233472": {"max": 4, "short": "파운데이셔널 웰니스 번들", "title": "파운데이셔널 웰니스 번들(LRP 전용) 추가 구성", "items": [{"k": "ddr", "name": "디디알 프라임 소프트젤", "price": 38000, "pv": 12, "drop": 0.5, "orig": 84000}, {"k": "dba", "name": "딥블루 액티브", "price": 38000, "pv": 12, "drop": 0.5, "orig": 86000}, {"k": "pb", "name": "피비 어시스트", "price": 38000, "pv": 12, "drop": 0.5, "orig": 50000}, {"k": "tz", "name": "테라지", "price": 38000, "pv": 12, "drop": 0.5, "orig": 49000}, {"k": "eo", "name": "이오 메가 리퀴드", "price": 40000, "pv": 12, "drop": 0.5, "orig": 83000}, {"k": "vmv", "name": "브이엠브이플러스", "price": 67000, "pv": 22, "drop": 1.0, "orig": 136000}, {"k": "acrs", "name": "알파 씨알에스 플러스", "price": 67000, "pv": 22, "drop": 1.0, "orig": 113000}, {"k": "mpa", "name": "메타파워 어드밴티지", "price": 67000, "pv": 22, "drop": 1.0, "orig": 128000}]}, "60216173": {"max": 2, "short": "프리미엄 뷰티 킷", "title": "LRP 전용 프리미엄 뷰티 킷 추가 구성", "items": [{"k": "wm", "name": "화이트닝 모이스처 미스트", "price": 13000, "pv": 7, "drop": 0.3, "orig": 17000}, {"k": "pwm", "name": "퓨어 화이트닝 마스크", "price": 13000, "pv": 7, "drop": 0.3, "orig": 15000}, {"k": "bo", "name": "브라이트닝 딥 폼인 오일", "price": 13000, "pv": 7, "drop": 0.3, "orig": 30000}]}};
     let studyGroup = "전체";
     let deepCardId = "";
-    let studyFoldQuery = "";
-    let studyFoldOpen = false;
 
     function studySecLabel(it) {
       const s0 = (it.situations && it.situations[0]) || "";
@@ -2008,37 +1960,25 @@
         });
       };
       if (!q) {
-        studyFoldQuery = "";
-        studyFoldOpen = false;
         box.innerHTML = scored.map(x => studyCardHTML(x[2], false)).join("");
         bindStudyList(box);
         return;
       }
-      if (q !== studyFoldQuery) { studyFoldQuery = q; studyFoldOpen = false; }
       const qLabel = escapeHTML(($("studySearch").value || "").trim());
-      const primary = scored.filter(x => x[0] <= 3).map(x => x[2]);
-      const extra = scored.filter(x => x[0] === 4).map(x => x[2]);
+      const primary = scored.filter(x => x[0] <= 2).map(x => x[2]);
+      const extra = scored.filter(x => x[0] >= 3).map(x => x[2]);
       let head = "", listHTML = "";
       if (primary.length > 0) {
+        // 제품명·대체어 일치만 보여 주고, 설명·본문 언급은 숨김 (더 보기 없음)
         head = `<div class="study-result-head">'${qLabel}' 검색 결과 ${primary.length}개</div>`;
         listHTML = primary.map(it => studyCardHTML(it, false)).join("");
-        if (extra.length > 0) {
-          listHTML += `<details class="study-more"${studyFoldOpen ? " open" : ""}>
-            <summary class="study-more-sum">
-              <span class="study-more-txt"><span class="study-more-open-t">본문·짝꿍 오일 언급 ${extra.length}개 더 보기</span><span class="study-more-close-t">본문·짝꿍 오일 언급 ${extra.length}개 접기</span></span>
-              <span class="study-more-chev" aria-hidden="true">▾</span>
-            </summary>
-            <div class="study-more-list">${extra.map(it => studyCardHTML(it, false)).join("")}</div>
-          </details>`;
-        }
       } else {
-        head = `<div class="study-result-head">'${qLabel}' 이름·요약 일치 없음 · 본문 언급 ${extra.length}개</div>`;
+        // 이름 일치가 없는 효능·증상 검색이면 효능·본문 언급을 바로 보여 줌
+        head = `<div class="study-result-head">'${qLabel}' 효능·본문 일치 ${extra.length}개</div>`;
         listHTML = extra.map(it => studyCardHTML(it, false)).join("");
       }
       box.innerHTML = head + listHTML;
       bindStudyList(box);
-      const more = box.querySelector("details.study-more");
-      if (more) more.addEventListener("toggle", () => { studyFoldOpen = more.open; });
     }
 
     /* ── 2026-12-29: 건강기능식품 상세 — 한 줄 소개 · 구성 · 라벨 기능성 · 쉬운 말 · 원료 · 이런 분 · 섭취법 · 추가 구성 특가 ── */
