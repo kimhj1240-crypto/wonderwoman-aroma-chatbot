@@ -990,6 +990,8 @@ gtag('config', 'G-M38W9QQYZQ');
   .bz-login-ico{text-align:center;font-size:36px;line-height:1.1}
   .bz-login h2{margin:4px 0 0;text-align:center;font-size:20px;font-weight:800;color:#17452D;letter-spacing:-.01em}
   .bz-login-sub{margin:4px 0 12px;text-align:center;font-size:12.5px;line-height:1.55;color:#5B7567;word-break:keep-all}
+  /* 2026-12-29: 💼 비즈니스는 IPC(사업자) 회원 전용 — 로그인 화면 안내 한 줄 */
+  .bz-ipc-note{margin:-4px 0 12px;padding:7px 10px;border-radius:10px;background:#EEF5F0;border:1px solid #CDE0D2;color:#2F5D46;font-size:12px;font-weight:700;line-height:1.55;text-align:center;word-break:keep-all}
   .bz-noapi{margin:0 0 10px;padding:10px 11px;border-radius:11px;background:#EEF2FF;border:1px solid #C9D3F3;color:#38477A;font-size:12px;font-weight:700;line-height:1.55;text-align:center;word-break:keep-all}
   .bz-lab{display:block;margin:8px 0 4px;font-size:12px;font-weight:800;color:#2F5D46}
   .bz-in{display:block;width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #B9D3C3;border-radius:11px;background:#fff;font-family:inherit;font-size:15px;line-height:1.4;color:#173D2C;outline:none;-webkit-appearance:none;appearance:none}
@@ -19727,6 +19729,7 @@ gtag('config', 'G-M38W9QQYZQ');
       '<div class="bz-login-ico" aria-hidden="true">💼</div>' +
       '<h2>비즈니스</h2>' +
       '<p class="bz-login-sub">원더우먼 그룹 사업자 전용<br>산하 트리 · 내 명단관리 · 연락 알람</p>' +
+      '<p class="bz-ipc-note">비즈니스 메뉴는 IPC(사업자) 회원 전용이에요</p>' +
       (noApi ? '<div class="bz-noapi">🔧 아직 서버 주소가 연결되지 않았어요.<br>Apps Script 배포가 끝나면 열려요.</div>' : '') +
       '<label class="bz-lab" for="bzId">회원번호</label>' +
       '<input class="bz-in" id="bzId" type="text" inputmode="numeric" autocomplete="username" placeholder="회원번호" maxlength="12" value="' + esc(biz.prefillId || '') + '">' +
@@ -19907,7 +19910,7 @@ gtag('config', 'G-M38W9QQYZQ');
   }
 
   function bizAuthFail(r){
-    if (r && (r.error === 'bad_token' || r.error === 'expired' || r.error === 'token_invalid' || r.error === 'no_token')){
+    if (r && (r.error === 'bad_token' || r.error === 'expired' || r.error === 'token_invalid' || r.error === 'no_token' || r.error === 'ipc_only')){
       bizForceLogout(r.message || '다시 로그인해 주세요.');
       return true;
     }
