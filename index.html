@@ -18986,7 +18986,7 @@ gtag('config', 'G-M38W9QQYZQ');
     var out = [];
     for (var i = 0; i < PL_ITEMS.length; i++){
       var it = PL_ITEMS[i];
-      var hay = (it[0] + ' ' + (it[1] || '') + ' ' + (it[6] || '') + ' ' + plShortCat(plCatTitle(it[8]))).toLowerCase().replace(/\s+/g, '');
+      var hay = (it[0] + ' ' + (it[1] || '') + ' ' + (it[6] || '') + ' ' + plShortCat(plCatName(it[8]))).toLowerCase().replace(/\s+/g, '');
       if (hay.indexOf(s) !== -1) out.push(it);
     }
     return out;
