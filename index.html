@@ -14862,6 +14862,7 @@ gtag('config', 'G-M38W9QQYZQ');
     pendingListRow = null;
     var html = '', plain = '';
     if (result.kind === 'hello'){
+      if (typeof stripDeepLinkUrl === 'function' && /^#open=/i.test(location.hash || '')) stripDeepLinkUrl();
       html = welcomeHTML();
       addRow('bot', html);
     } else if (result.kind === 'thanks'){
@@ -14928,6 +14929,7 @@ gtag('config', 'G-M38W9QQYZQ');
     } else {
       var e = result.e;
       ga4Card(result.type, e);
+      if (e && e.id && typeof syncCardHash === 'function') syncCardHash(result.type, e.id);
       var tagHtml = '';
       if (result.labels && result.labels.length){
         tagHtml = '<div class="mtags">🔎 ' + esc(result.labels.slice(0, 3).join(' · ')) + ' 관련</div>';
@@ -22207,8 +22209,10 @@ gtag('config', 'G-M38W9QQYZQ');
     return '<button type="button" class="copy sbtn" data-label="🔗 링크 복사" data-share-link="' + esc(url) + '"' + a + '>🔗 링크 복사</button>';
   }
   function cardShareFootHTML(type, id, copyVal, title, text){
-    return '<div class="card-foot sharebar sb1 sharebot">' +
+    var url = deepLinkUrl(deepLinkKey(type, id));
+    return '<div class="card-foot sharebar sharebot">' +
       '<button type="button" class="copy sbtn" data-label="📋 내용 복사" data-copy="' + encodeURIComponent(copyVal) + '">📋 내용 복사</button>' +
+      '<button type="button" class="copy sbtn" data-label="🔗 이 화면 공유" data-share="' + esc(url) + '" data-share-title="' + esc(title || '도테라 톡톡') + '" data-share-text="' + esc(text || '') + '">🔗 이 화면 공유</button>' +
     '</div>';
   }
   function shareToast(msg){
@@ -22318,6 +22322,18 @@ gtag('config', 'G-M38W9QQYZQ');
         search = qs.length ? ('?' + qs.join('&')) : '';
       }
       history.replaceState({ ttView: 'main', ttDepth: 0 }, '', location.pathname + search);
+    } catch(e){}
+  }
+  function syncCardHash(type, id){
+    if (typeof history === 'undefined' || !history.replaceState || !id) return;
+    try {
+      var kind = (type === 'oil') ? 'oil' : 'kb';
+      var want = '#open=' + encodeURIComponent(kind) + ':' + encodeURIComponent(id);
+      if (location.hash !== want){
+        navIgnoreHash = true;
+        history.replaceState(history.state || { ttView: navTopKind() || 'card', ttDepth: navStack.length }, '', location.pathname + location.search + want);
+        if (typeof setTimeout === 'function') setTimeout(function(){ navIgnoreHash = false; }, 120); else navIgnoreHash = false;
+      }
     } catch(e){}
   }
   function ensureMainWelcome(){
