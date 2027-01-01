@@ -1039,102 +1039,6 @@
     }
     .brochure-lb-bar button { background: #2F6A4B; border-color: #2F6A4B; }
 
-    /* ══ 2027-01-01: 🔤 오일 초성 퀴즈 · 🎡 오늘의 기분 오일 뽑기 ══ */
-    .tabs.four { grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px; }
-    .tabs.four .tab-btn { font-size: 12.5px; line-height: 1.15; padding: 0 2px; white-space: nowrap; letter-spacing: -0.03em; }
-
-    .game-hero { text-align: center; padding: 8px 6px 10px; }
-    .game-hero-ico { font-size: 34px; line-height: 1; }
-    .game-title { font-family: "Jua", "Pretendard", sans-serif; font-size: 24px; line-height: 1.2; margin: 5px 0 4px; color: var(--accent); word-break: keep-all; }
-    .game-sub { font-size: 13.5px; color: var(--ink-soft); font-weight: 600; line-height: 1.5; margin: 0; word-break: keep-all; }
-
-    .cho-best {
-      background: var(--bg); border: 1px solid var(--line); border-radius: 13px;
-      padding: 10px 12px; font-size: 13px; font-weight: 700; color: var(--ink-soft);
-      text-align: center; margin: 4px 0 10px; word-break: keep-all;
-    }
-    .cho-best b { color: var(--accent); font-weight: 900; }
-
-    .cho-card {
-      background: var(--bg); border: 1.5px solid var(--line); border-radius: 20px;
-      padding: 12px 12px 14px; text-align: center; margin-bottom: 10px;
-    }
-    .cho-card .q-meta { margin-bottom: 2px; }
-    .cho-initials {
-      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-      font-size: 46px; font-weight: 900; line-height: 1.2; letter-spacing: 5px;
-      color: var(--ink); margin: 4px 0 6px; word-break: keep-all;
-    }
-    .cho-initials.mid { font-size: 37px; letter-spacing: 3px; }
-    .cho-initials.long { font-size: 30px; letter-spacing: 1.5px; }
-    .cho-hint { font-size: 14.5px; font-weight: 800; color: var(--accent); word-break: keep-all; }
-    .cho-hint::before { content: "힌트 · "; color: var(--ink-soft); font-weight: 700; font-size: 12.5px; }
-
-    .cho-photo-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-bottom: 10px; }
-    .cho-photo {
-      width: 150px; height: 150px; object-fit: contain; background: #fff;
-      border: 1px solid var(--line); border-radius: 16px; padding: 8px; box-sizing: border-box;
-      filter: blur(9px) saturate(0.9);
-    }
-    .cho-photo-cap { font-size: 11.5px; font-weight: 700; color: var(--ink-soft); }
-
-    .cho-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-    .cho-tools .pill { width: 100%; min-height: 44px; font-size: 13px; padding: 0 6px; white-space: normal; line-height: 1.2; }
-    .cho-tools .pill:disabled { opacity: 0.6; cursor: default; }
-
-    .cho-input-row { display: flex; gap: 8px; align-items: center; }
-    .cho-input { flex: 1 1 auto; min-width: 0; font-size: 16px; font-weight: 800; }
-    .cho-ok { width: auto; flex: 0 0 auto; min-height: 50px; padding: 0 18px; font-size: 15.5px; border-radius: 14px; }
-
-    .cho-feedback { margin-top: 10px; border-radius: 18px; padding: 12px; border: 1.5px solid var(--line); background: var(--bg); }
-    .cho-feedback.ok { background: var(--good-bg); border-color: var(--good); }
-    .cho-feedback.no { background: var(--bad-bg); border-color: var(--bad); }
-    .cho-fb-head { font-size: 17px; font-weight: 900; text-align: center; margin-bottom: 8px; word-break: keep-all; }
-    .cho-feedback.ok .cho-fb-head { color: var(--good); }
-    .cho-feedback.no .cho-fb-head { color: var(--bad); }
-    .cho-fb-body { display: flex; gap: 10px; align-items: center; }
-    .cho-fb-img { width: 76px; height: 76px; flex: 0 0 76px; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: 13px; padding: 4px; box-sizing: border-box; }
-    .cho-fb-info { min-width: 0; text-align: left; }
-    .cho-fb-name { font-size: 18px; font-weight: 900; color: var(--ink); line-height: 1.25; word-break: keep-all; }
-    .cho-fb-off { font-size: 11.5px; font-weight: 600; color: var(--ink-soft); margin-top: 1px; word-break: keep-all; }
-    .cho-fb-hint { font-size: 12.5px; font-weight: 700; color: var(--ink-soft); margin-top: 2px; word-break: keep-all; }
-    .cho-fb-point { font-size: 13.5px; font-weight: 900; color: var(--amber); margin-top: 3px; }
-    .cho-fb-msg { font-size: 13px; font-weight: 700; color: var(--ink-soft); text-align: center; margin: 9px 0 10px; word-break: keep-all; }
-    .cho-next { min-height: 48px; font-size: 15.5px; }
-
-    .cho-quit { background: none; border: none; color: var(--ink-soft); font-size: 13px; font-weight: 700; min-height: 44px; cursor: pointer; padding: 0 10px; }
-
-    .cho-rev { margin-top: 10px; }
-    .cho-rev-item { display: flex; gap: 9px; align-items: center; background: var(--bg); border: 1px solid var(--line); border-radius: 13px; padding: 8px 9px; margin-bottom: 6px; }
-    .cho-rev-img { width: 46px; height: 46px; flex: 0 0 46px; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 2px; box-sizing: border-box; }
-    .cho-rev-body { flex: 1 1 auto; min-width: 0; }
-    .cho-rev-ini { font-size: 11.5px; font-weight: 800; color: var(--amber); letter-spacing: 0.5px; }
-    .cho-rev-name { font-size: 14.5px; font-weight: 900; line-height: 1.25; word-break: keep-all; }
-    .cho-rev-hint { font-size: 11.5px; font-weight: 600; color: var(--ink-soft); word-break: keep-all; }
-    .cho-rev-btn { flex: 0 0 auto; min-height: 40px; padding: 0 10px; border-radius: 11px; border: 1px solid var(--line); background: var(--card); color: var(--accent); font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
-
-    /* 🎡 오늘의 기분 오일 뽑기 */
-    .pick-moods { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .pick-moods .pill { flex: 1 1 calc(50% - 3px); min-height: 44px; min-width: 0; padding: 0 4px; font-size: 13px; white-space: nowrap; }
-    .pick-moods .pill.wide { flex: 1 1 100%; }
-    .pick-draw-btn { min-height: 54px; font-size: 17px; }
-    .pick-draw-btn:disabled { opacity: 0.7; }
-    .pick-roulette { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 0 6px; }
-    .pick-roulette img { width: 150px; height: 150px; object-fit: contain; background: #fff; border: 1px dashed var(--line); border-radius: 20px; padding: 8px; box-sizing: border-box; }
-    .pick-roulette-name { font-size: 16px; font-weight: 900; color: var(--ink-soft); }
-    .pick-card { margin-top: 12px; background: var(--bg); border: 1.5px solid var(--line); border-radius: 22px; padding: 14px 12px 12px; text-align: center; }
-    .pick-card.pop { animation: pickPop 0.42s cubic-bezier(0.22, 1.3, 0.36, 1); }
-    @keyframes pickPop { 0% { opacity: 0; transform: scale(0.86) translateY(8px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
-    .pick-date { display: inline-block; font-size: 12px; font-weight: 800; color: var(--amber); background: var(--amber-soft); border-radius: 999px; padding: 4px 12px; margin-bottom: 6px; }
-    .pick-img { display: block; width: 100%; max-width: 190px; height: 190px; object-fit: contain; margin: 0 auto 4px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 8px; box-sizing: border-box; }
-    .pick-name { font-family: "Jua", "Pretendard", sans-serif; font-size: 26px; line-height: 1.25; color: var(--ink); word-break: keep-all; }
-    .pick-feature { display: inline-block; font-size: 13px; font-weight: 800; color: var(--accent); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; margin: 5px 0 10px; }
-    .pick-say-box, .pick-use-box { background: var(--card); border: 1px solid var(--line); border-radius: 15px; padding: 10px 12px; margin-bottom: 8px; text-align: left; }
-    .pick-say-label { font-size: 11.5px; font-weight: 800; color: var(--amber); margin-bottom: 3px; }
-    .pick-say { font-size: 15px; font-weight: 800; line-height: 1.5; color: var(--ink); word-break: keep-all; }
-    .pick-use { font-size: 13.5px; font-weight: 600; line-height: 1.5; color: var(--ink-soft); word-break: keep-all; }
-    .pick-card .btn { min-height: 48px; font-size: 14.5px; padding: 0 8px; }
-
 </style>
 </head>
 <body>
@@ -1146,11 +1050,9 @@
       <button class="sound-btn" id="soundToggle" aria-label="효과음">🔊</button>
     </div>
 
-    <div class="tabs four">
+    <div class="tabs">
       <button class="tab-btn active" id="tabStudy">📚 도감</button>
       <button class="tab-btn" id="tabQuiz">⚡ 퀴즈</button>
-      <button class="tab-btn" id="tabChosung">🔤 초성 퀴즈</button>
-      <button class="tab-btn" id="tabPick">🎡 오일 뽑기</button>
     </div>
 
     <!-- INTRO / LOBBY -->
@@ -1223,118 +1125,6 @@
 
       <div class="sec-title" style="margin-top:16px;"><span>🏆 TOP 10 순위표</span></div>
       <div class="lb-list" id="lbResult"></div>
-    </section>
-
-    <!-- 2027-01-01: 🔤 오일 초성 퀴즈 VIEW -->
-    <section class="panel hidden" id="choView">
-      <div id="choStart">
-        <div class="game-hero">
-          <div class="game-hero-ico">🔤</div>
-          <h2 class="game-title">오일 초성 퀴즈</h2>
-          <p class="game-sub">초성과 한 줄 힌트를 보고 제품 이름을 맞혀 보세요.<br>10문제 · 문제당 15초</p>
-        </div>
-        <div class="chip-label">난이도 고르기</div>
-        <div class="pill-row two" id="choRangePills">
-          <button type="button" class="pill active" data-range="easy">🌱 싱글·블렌드 오일</button>
-          <button type="button" class="pill" data-range="hard">🔥 전체 제품</button>
-        </div>
-        <div class="chip-label">푸는 방법 고르기</div>
-        <div class="pill-row two" id="choModePills">
-          <button type="button" class="pill active" data-mode="choice">4지선다</button>
-          <button type="button" class="pill" data-mode="typing">직접 입력</button>
-        </div>
-        <div class="cho-best" id="choBest"></div>
-        <button type="button" class="btn btn-primary" id="choStartBtn">초성 퀴즈 시작!</button>
-      </div>
-
-      <div id="choPlay" class="hidden">
-        <div class="hud">
-          <div class="stat"><div class="stat-label">문제</div><div class="stat-val" id="choNum">1/10</div></div>
-          <div class="stat"><div class="stat-label">점수</div><div class="stat-val" id="choScore">0</div></div>
-          <div class="stat"><div class="stat-label">연속</div><div class="stat-val" id="choCombo">0</div></div>
-          <div class="stat"><div class="stat-label">시간</div><div class="stat-val" id="choTime">15초</div></div>
-        </div>
-        <div class="timer-track"><div class="timer-fill" id="choTimerFill"></div></div>
-        <div class="cho-card">
-          <div class="q-meta"><span class="cat-tag" id="choCat">싱글</span><span class="q-num" id="choLevel">쉬움 · 싱글·블렌드</span></div>
-          <div class="cho-initials" id="choInitials">ㄹ ㅂ ㄷ</div>
-          <div class="cho-hint" id="choHint">수면 · 진정</div>
-        </div>
-        <div class="cho-photo-wrap hidden" id="choPhotoWrap">
-          <img class="cho-photo" id="choPhoto" alt="사진 힌트">
-          <div class="cho-photo-cap">사진 힌트 · 맞히면 20점이 빠져요</div>
-        </div>
-        <div class="cho-tools">
-          <button type="button" class="pill" id="choPhotoBtn">📷 사진 힌트 보기</button>
-          <button type="button" class="pill" id="choPassBtn">건너뛰기 →</button>
-        </div>
-        <div class="opts-grid" id="choOpts"></div>
-        <div class="cho-input-row hidden" id="choInputRow">
-          <input type="text" id="choInput" class="name-input cho-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="제품 이름을 적어 주세요" aria-label="정답 입력" />
-          <button type="button" class="btn btn-amber cho-ok" id="choSubmit">확인</button>
-        </div>
-        <div class="cho-feedback hidden" id="choFeedback"></div>
-        <div style="text-align:center;margin-top:8px;"><button type="button" class="cho-quit" id="choQuitBtn">← 그만하고 나가기</button></div>
-      </div>
-
-      <div id="choResult" class="hidden">
-        <div class="win-box">
-          <div class="win-stars" id="choStars">⭐⭐⭐</div>
-          <h2 class="win-title" id="choWinTitle">10문제 완료!</h2>
-          <div class="win-meta" id="choWinMeta"></div>
-        </div>
-        <div class="cho-best" id="choResultBest"></div>
-        <div class="btn-row">
-          <button type="button" class="btn btn-amber" id="choRetryBtn">다시 하기</button>
-          <button type="button" class="btn btn-primary" id="choShareBtn">결과 공유하기</button>
-        </div>
-        <div class="btn-row" style="margin-top:8px;">
-          <button type="button" class="btn btn-soft" id="choReviewBtn">틀린 문제 복습</button>
-          <button type="button" class="btn btn-soft" id="choHomeBtn">난이도 바꾸기</button>
-        </div>
-        <div id="choReview" class="cho-rev hidden"></div>
-      </div>
-    </section>
-
-    <!-- 2027-01-01: 🎡 오늘의 기분 오일 뽑기 VIEW -->
-    <section class="panel hidden" id="pickView">
-      <div class="game-hero">
-        <div class="game-hero-ico">🎡</div>
-        <h2 class="game-title">오늘의 기분 오일 뽑기</h2>
-        <p class="game-sub">오늘 기분에 맞는 오일 한 병을 뽑아 드려요.<br>하루 한 번, 가볍게 돌려 보세요.</p>
-      </div>
-      <div class="chip-label">오늘 기분 고르기</div>
-      <div class="pick-moods" id="pickMoods">
-        <button type="button" class="pill wide active" data-mood="all">오늘 완전 랜덤</button>
-        <button type="button" class="pill" data-mood="energy">에너지 필요</button>
-        <button type="button" class="pill" data-mood="rest">편안한 휴식</button>
-        <button type="button" class="pill" data-mood="mood">기분 전환</button>
-        <button type="button" class="pill" data-mood="focus">집중력</button>
-      </div>
-      <button type="button" class="btn btn-amber pick-draw-btn" id="pickDrawBtn">오늘의 오일 뽑기!</button>
-      <div class="pick-roulette hidden" id="pickRoulette">
-        <img id="pickRouletteImg" alt="">
-        <div class="pick-roulette-name" id="pickRouletteName">오일을 고르는 중…</div>
-      </div>
-      <div class="pick-card hidden" id="pickCard">
-        <div class="pick-date" id="pickDate">오늘의 오일</div>
-        <img class="pick-img" id="pickImg" alt="">
-        <div class="pick-name" id="pickName"></div>
-        <div class="pick-feature" id="pickFeature"></div>
-        <div class="pick-say-box">
-          <div class="pick-say-label">오늘의 한 마디</div>
-          <div class="pick-say" id="pickSay"></div>
-        </div>
-        <div class="pick-use-box">
-          <div class="pick-say-label">가볍게 이렇게 써 보세요</div>
-          <div class="pick-use" id="pickUse"></div>
-        </div>
-        <div class="btn-row" style="margin-top:10px;">
-          <button type="button" class="btn btn-amber" id="pickShareBtn">단톡방에 공유하기</button>
-          <button type="button" class="btn btn-soft" id="pickAgainBtn">다시 뽑기</button>
-        </div>
-        <button type="button" class="btn btn-primary" id="pickDetailBtn" style="margin-top:8px;">도감에서 자세히 보기 →</button>
-      </div>
     </section>
 
     <!-- STUDY ROOM VIEW -->
@@ -1639,13 +1429,11 @@
     });
 
     function showView(v) {
-      ["lobbyView", "playView", "resultView", "choView", "pickView"].forEach(id => $(id).classList.toggle("hidden", id !== v));
+      ["lobbyView", "playView", "resultView"].forEach(id => $(id).classList.toggle("hidden", id !== v));
     }
     /* ── 2026-12-27: 뒤로 가기(history) 한 단계씩 — 도감 ↔ 퀴즈 · 로비 → 플레이 → 결과 · 카드 펼침 · 브로셔 확대 ── */
     function svNow() {
       if (!$("cardView").classList.contains("hidden")) return "card";
-      if (!$("choView").classList.contains("hidden")) return "chosung";
-      if (!$("pickView").classList.contains("hidden")) return "pick";
       if (!$("studyView").classList.contains("hidden")) return "study";
       if (!$("playView").classList.contains("hidden")) return "play";
       if (!$("resultView").classList.contains("hidden")) return "result";
@@ -1691,9 +1479,10 @@
       lastStudyCardId = String(id);
       svCardPending = true;
       stopTimer();
-      ["lobbyView", "playView", "resultView", "choView", "pickView"].forEach(v => $(v).classList.add("hidden"));
+      ["lobbyView", "playView", "resultView"].forEach(v => $(v).classList.add("hidden"));
       setDetailMode(true);
-      setTabsActive("tabStudy");
+      $("tabStudy").classList.add("active");
+      $("tabQuiz").classList.remove("active");
       try { window.scrollTo(0, 0); } catch (e) {}
       return true;
     }
@@ -1703,7 +1492,6 @@
       if (!STUDY_BY_ID[sid]) return false;
       if (!showCardDetail(sid)) return false;
       ga4StudyCard(sid);
-      dropGameHash();
       const sc = svState();
       if (!sc || sc.sv === "card") svReplace("card", { id: sid });
       else svPush("card", { id: sid });
@@ -1733,13 +1521,12 @@
 
     function svRestore(st) {
       const sv = (st && typeof st.sv === "string") ? st.sv : "study";
-      if (sv !== "chosung") choLeaveView();
-      if (sv !== "pick") pickAbortRoulette();
       if (sv !== "lightbox") svCloseLightbox();
       if (sv === "study" || sv === "card") {
         stopTimer();
-        setTabsActive("tabStudy");
-        ["lobbyView", "playView", "resultView", "choView", "pickView"].forEach(id => $(id).classList.add("hidden"));
+        $("tabStudy").classList.add("active");
+        $("tabQuiz").classList.remove("active");
+        ["lobbyView", "playView", "resultView"].forEach(id => $(id).classList.add("hidden"));
         if (sv === "card" && st.id && STUDY_BY_ID[String(st.id)]) {
           if (!(currentDetailId === String(st.id) && !$("cardView").classList.contains("hidden"))) {
             showCardDetail(String(st.id));
@@ -1753,35 +1540,25 @@
       } else if (sv === "lobby") {
         stopTimer();
         setDetailMode(false);
-        setTabsActive("tabQuiz");
-        ["studyView", "choView", "pickView"].forEach(id => $(id).classList.add("hidden"));
+        $("tabQuiz").classList.add("active");
+        $("tabStudy").classList.remove("active");
+        $("studyView").classList.add("hidden");
         renderLB("lbLobby");
         showView("lobbyView");
       } else if (sv === "play") {
         setDetailMode(false);
-        setTabsActive("tabQuiz");
-        ["studyView", "choView", "pickView"].forEach(id => $(id).classList.add("hidden"));
+        $("tabQuiz").classList.add("active");
+        $("tabStudy").classList.remove("active");
+        $("studyView").classList.add("hidden");
         showView("playView");
       } else if (sv === "result") {
         stopTimer();
         setDetailMode(false);
-        setTabsActive("tabQuiz");
-        ["studyView", "choView", "pickView"].forEach(id => $(id).classList.add("hidden"));
+        $("tabQuiz").classList.add("active");
+        $("tabStudy").classList.remove("active");
+        $("studyView").classList.add("hidden");
         renderLB("lbResult");
         showView("resultView");
-      } else if (sv === "chosung") {
-        stopTimer();
-        setDetailMode(false);
-        hideMainViews();
-        $("choView").classList.remove("hidden");
-        setTabsActive("tabChosung");
-      } else if (sv === "pick") {
-        stopTimer();
-        setDetailMode(false);
-        hideMainViews();
-        $("pickView").classList.remove("hidden");
-        setTabsActive("tabPick");
-        pickSyncView();
       }
     }
     let svPopping = false;
@@ -1790,8 +1567,6 @@
       setTimeout(() => { svPopping = false; }, 160);
       /* 주소의 #card=... 해시로 넘어온 항목(Chromium은 popstate(null)을 먼저 보내고 hashchange를 잡아먹는다) — 그 카드를 열고 이 항목을 card 상태로 바꾼다 */
       if (!ev.state) {
-        const gh = readGameHash();
-        if (gh) { applyGameDeepLink(gh); return; }
         const hc = readCardHash();
         if (hc && STUDY_BY_ID[hc] && applyCardDeepLink(true)) return;
       }
@@ -2361,41 +2136,29 @@
     });
 
     function openQuizTab() {
-      choLeaveView(); pickAbortRoulette(); dropGameHash();
-      setTabsActive("tabQuiz");
+      $("tabQuiz").classList.add("active");
+      $("tabStudy").classList.remove("active");
       setDetailMode(false);
       $("studyView").classList.add("hidden");
-      $("choView").classList.add("hidden");
-      $("pickView").classList.add("hidden");
       renderLB("lbLobby");
       showView("lobbyView");
     }
     function openStudyTab() {
       stopTimer();
-      choLeaveView(); pickAbortRoulette(); dropGameHash();
-      setTabsActive("tabStudy");
-      ["lobbyView", "playView", "resultView", "choView", "pickView"].forEach(id => $(id).classList.add("hidden"));
+      $("tabStudy").classList.add("active");
+      $("tabQuiz").classList.remove("active");
+      ["lobbyView", "playView", "resultView"].forEach(id => $(id).classList.add("hidden"));
       setDetailMode(false);
       renderStudy();
     }
-    function openTabTo(tab) {
-      const cur = svNow();
-      if (cur === tab) return;
+    $("tabQuiz").onclick = () => { if (svNow() === "study") { openQuizTab(); svPush("lobby"); } };
+    $("tabStudy").onclick = () => {
+      if (svNow() === "study") return;
       svCloseLightbox();
-      if (tab === "study") {
-        const stb = svState();
-        if (stb && stb.sv !== "study" && svDepth() >= 1) history.go(-svDepth());
-        else openStudyTab();
-        return;
-      }
-      const go = () => { if (tab === "lobby") openQuizTab(); else if (tab === "chosung") openChosungTab(); else openPickTab(); };
-      if (cur === "study") { go(); svPush(tab); }
-      else { go(); svReplace(tab); }
-    }
-    $("tabStudy").onclick = () => openTabTo("study");
-    $("tabQuiz").onclick = () => openTabTo("lobby");
-    $("tabChosung").onclick = () => openTabTo("chosung");
-    $("tabPick").onclick = () => openTabTo("pick");
+      const stb = svState();
+      if (stb && stb.sv !== "study" && svDepth() >= 1) history.go(-svDepth());
+      else openStudyTab();
+    };
     $("goQuizFromStudy").onclick = () => { if (svNow() === "study") { openQuizTab(); svPush("lobby"); } };
     $("cardBackBtn").onclick = () => backToStudyList();
     renderStudy();
@@ -2528,483 +2291,6 @@
       copyCardText(btn);
     }
 
-    /* ═══════════════════════════════════════════════════════════════════
-       2027-01-01: 🔤 오일 초성 퀴즈 · 🎡 오늘의 기분 오일 뽑기
-       데이터: STUDY_DATA 333종의 검증된 한국 정식 짧은 이름·공식 사진·한 줄 특징만 재사용
-       ═══════════════════════════════════════════════════════════════════ */
-    const CHO_ITEMS = [{"k":"lavender","n":"라벤더","h":"수면 · 진정","c":"싱글","g":"easy"},{"k":"lemon","n":"레몬","h":"해독 · 정화","c":"싱글","g":"easy"},{"k":"peppermint","n":"페퍼민트","h":"각성 · 청량 · 소화","c":"싱글","g":"easy"},{"k":"teatree","n":"티트리","h":"염증","c":"싱글","g":"easy"},{"k":"frank","n":"프랑킨센스","h":"세포 재생","c":"싱글","g":"easy"},{"k":"oregano","n":"오레가노","h":"항균 · 정화","c":"싱글","g":"easy"},{"k":"onguard","n":"온가드","h":"면역","c":"블렌드","g":"easy"},{"k":"breathe","n":"이지에어","h":"호흡기","c":"블렌드","g":"easy"},{"k":"digest","n":"다이제스트젠","h":"소화","c":"블렌드","g":"easy"},{"k":"deepblue","n":"딥블루","h":"통증","c":"블렌드","g":"easy"},{"k":"serenity","n":"세레니티","h":"수면 · 진정","c":"블렌드","g":"easy"},{"k":"orange","n":"오렌지","h":"기분 전환 · 활력","c":"싱글","g":"easy"},{"k":"balance","n":"밸런스","h":"스트레스","c":"블렌드","g":"easy"},{"k":"copaiba","n":"코파이바","h":"염증 · 통증 · 진정","c":"싱글","g":"easy"},{"k":"eucalyptus","n":"유칼립투스","h":"호흡기 · 맑음","c":"싱글","g":"easy"},{"k":"rosemary","n":"로즈마리","h":"집중 · 두피 · 모발","c":"싱글","g":"easy"},{"k":"ginger","n":"진저","h":"소화 · 순환","c":"싱글","g":"easy"},{"k":"myrrh","n":"미르","h":"구강 · 피부 재생","c":"싱글","g":"easy"},{"k":"geranium","n":"로즈제라늄","h":"호르몬 · 피부","c":"싱글","g":"easy"},{"k":"ylang","n":"일랑일랑","h":"호르몬 · 마음 안정","c":"싱글","g":"easy"},{"k":"marjoram","n":"마조람","h":"근육 이완 · 수면","c":"싱글","g":"easy"},{"k":"clarycalm","n":"클래리캄","h":"여성 호르몬","c":"블렌드","g":"easy"},{"k":"adaptiv","n":"어댑티브","h":"스트레스 · 긴장 완화","c":"블렌드","g":"easy"},{"k":"cedarwood","n":"시더우드","h":"수면 · 두피 · 안정","c":"싱글","g":"easy"},{"k":"cypress","n":"사이프레스","h":"순환 · 붓기","c":"싱글","g":"easy"},{"k":"juniper","n":"주니퍼 베리","h":"해독 · 붓기 · 정화","c":"싱글","g":"easy"},{"k":"lemongrass","n":"레몬그라스","h":"근육 · 인대 · 순환","c":"싱글","g":"easy"},{"k":"chamomile","n":"로만 캐모마일","h":"수면 · 예민 진정","c":"싱글","g":"easy"},{"k":"bergamot","n":"베르가못","h":"우울 · 스트레스 완화","c":"싱글","g":"easy"},{"k":"basil","n":"바질","h":"집중 · 피로 회복","c":"싱글","g":"easy"},{"k":"thyme","n":"타임","h":"항균 · 면역 · 호흡","c":"싱글","g":"easy"},{"k":"wintergreen","n":"윈터그린","h":"통증 · 근육 이완","c":"싱글","g":"easy"},{"k":"helichrysum","n":"헬리크리섬","h":"재생 · 멍 · 지혈","c":"싱글","g":"easy"},{"k":"arborvitae","n":"아버비테","h":"정화 · 방충 · 면역","c":"싱글","g":"easy"},{"k":"patchouli","n":"파촐리","h":"피부 탄력 · 안정","c":"싱글","g":"easy"},{"k":"lime","n":"라임","h":"정화 · 활력","c":"싱글","g":"easy"},{"k":"blackpepper","n":"블랙페퍼","h":"순환 · 소화","c":"싱글","g":"easy"},{"k":"siberianfir","n":"시베리안 퍼","h":"호흡 · 안정","c":"싱글","g":"easy"},{"k":"sandalwood","n":"하와이안 샌달우드","h":"피부 보습 · 명상","c":"싱글","g":"easy"},{"k":"greenmandarin","n":"그린만다린","h":"기분 전환 · 순한 시트러스","c":"싱글","g":"easy"},{"k":"lemoneucalyptus","n":"레몬 유칼립투스","h":"정화 · 방충 · 호흡","c":"싱글","g":"easy"},{"k":"citrusbliss","n":"시트러스블리스","h":"활력","c":"블렌드","g":"easy"},{"k":"forgive","n":"포기브","h":"용서","c":"블렌드","g":"easy"},{"k":"cheer","n":"치어","h":"격려","c":"블렌드","g":"easy"},{"k":"motivate","n":"모티베이트","h":"동기 부여","c":"블렌드","g":"easy"},{"k":"elevation","n":"엘리베이트 에센스","h":"기분 상승","c":"블렌드","g":"easy"},{"k":"align","n":"얼라인","h":"집중 · 균형","c":"블렌드","g":"easy"},{"k":"purify","n":"퓨리파이","h":"탈취 · 공간 정화","c":"블렌드","g":"easy"},{"k":"c60205388","n":"평생활력","h":"기초 영양 3종","c":"건기식","g":"hard"},{"k":"c34321409","n":"마이크로플렉스","h":"비타민 · 미네랄","c":"건기식","g":"hard"},{"k":"c34311409","n":"에센셜 오메가","h":"오메가-3 · 혈행","c":"건기식","g":"hard"},{"k":"c60230404","n":"디디알 프라임","h":"세포 건강 · 항산화","c":"건기식","g":"hard"},{"k":"c60209328","n":"씨피","h":"홍삼 · 면역 · 활력","c":"건기식","g":"hard"},{"k":"c60206793","n":"테라지","h":"위 건강 · 감초","c":"건기식","g":"hard"},{"k":"c60219698","n":"젠제스트","h":"칼슘 · 식후 개운","c":"건기식","g":"hard"},{"k":"c60203506","n":"피비 어시스트","h":"유산균 · 장 건강","c":"건기식","g":"hard"},{"k":"c60222879","n":"지엑스 어시스트","h":"장 건강 · 알로에겔","c":"건기식","g":"hard"},{"k":"c60202953","n":"세레니티 레스트풀","h":"수면","c":"건기식","g":"hard"},{"k":"c35461409","n":"이지에어 목캔디","h":"목 · 호흡기","c":"건기식","g":"hard"},{"k":"c60224010","n":"메타파워 어시스트","h":"혈당 · 대사","c":"건기식","g":"hard"},{"k":"c60232275","n":"메타파워 다이어트","h":"체지방 · 대사","c":"건기식","g":"hard"},{"k":"c60221069","n":"메타파워 비들렛","h":"휴대용 · 입가심","c":"건기식","g":"hard"},{"k":"c34361409","n":"딥블루 액티브","h":"관절 · 항산화","c":"건기식","g":"hard"},{"k":"c60207910","n":"트라이즈","h":"환절기 · 코","c":"건기식","g":"hard"},{"k":"c60231864","n":"온가드 세탁세제","h":"온가드 제품군","c":"온가드 제품군","g":"hard"},{"k":"c38141309","n":"다목적 세정제","h":"온가드 제품군","c":"온가드 제품군","g":"hard"},{"k":"c60226595","n":"맑은 숲 유칼립투스","h":"유칼립투스와 성분 같은 오일","c":"방향용 오일","g":"hard"},{"k":"c60226594","n":"라벤더 피스","h":"라벤더와 성분 같은 오일","c":"방향용 오일","g":"hard"},{"k":"c60227202","n":"레몬 디톡스","h":"레몬과 성분 같은 오일","c":"방향용 오일","g":"hard"},{"k":"c60226597","n":"오렌지 해피","h":"오렌지와 성분 같은 오일","c":"방향용 오일","g":"hard"},{"k":"c60226593","n":"페퍼민트 쿨링","h":"페퍼민트와 성분 같은 오일","c":"방향용 오일","g":"hard"},{"k":"c60227200","n":"스피어민트 프레시","h":"스피어민트와 성분 같은 오일","c":"방향용 오일","g":"hard"},{"k":"c60226596","n":"편한 숨 브래스","h":"이지에어와 같은 배합","c":"방향용 오일","g":"hard"},{"k":"c60227201","n":"온가드 프로텍트","h":"온가드와 같은 배합","c":"방향용 오일","g":"hard"},{"k":"c60227287","n":"좋은 꿈 세레니티","h":"세레니티와 같은 배합","c":"방향용 오일","g":"hard"},{"k":"c60227159","n":"테라쉴드 아웃도어","h":"테라쉴드와 같은 배합","c":"방향용 오일","g":"hard"},{"k":"c60228071","n":"포레스트 배싱","h":"방향용 전용 블렌드","c":"방향용 오일","g":"hard"},{"k":"c60222703","n":"에어 리페어","h":"방향용 전용 블렌드","c":"방향용 오일","g":"hard"},{"k":"c60234310","n":"이키세 부스터 오일","h":"화장품","c":"화장품","g":"hard"},{"k":"c66000178","n":"이키세 클렌징 밤","h":"화장품","c":"화장품","g":"hard"},{"k":"c66000171","n":"이키세 페이스 워시","h":"화장품","c":"화장품","g":"hard"},{"k":"c37381309","n":"버라지 클렌저","h":"화장품","c":"화장품","g":"hard"},{"k":"c60215806","n":"버라지 토너","h":"화장품","c":"화장품","g":"hard"},{"k":"c60200766","n":"마이 버라지 키트","h":"화장품","c":"화장품","g":"hard"},{"k":"c60203377","n":"페이셜 클렌저","h":"화장품","c":"화장품","g":"hard"},{"k":"c60203557","n":"포어 리듀싱 토너","h":"화장품","c":"화장품","g":"hard"},{"k":"c60203585","n":"하이드래이팅 크림","h":"화장품","c":"화장품","g":"hard"},{"k":"c60203616","n":"에센셜 아이크림","h":"화장품","c":"화장품","g":"hard"},{"k":"coconut","n":"코코넛","h":"희석 · 보습","c":"바디케어","g":"hard"},{"k":"c60214185","n":"면역 및 항산화 키트","h":"면역 · 항산화","c":"건기식","g":"hard"},{"k":"c60205782","n":"패밀리 에센셜 키트","h":"키트","c":"키트","g":"hard"},{"k":"c60230114","n":"헤어케어 선물 세트","h":"선물 세트","c":"선물 세트","g":"hard"},{"k":"c60205625","n":"인트로 키트","h":"키트","c":"키트","g":"hard"},{"k":"c60203613","n":"타이트닝 세럼","h":"화장품","c":"화장품","g":"hard"},{"k":"c60215247","n":"테라지 더블팩","h":"위 건강 · 감초","c":"건기식","g":"hard"},{"k":"c60215198","n":"젠 컴플렉스","h":"간 건강 · 밀크씨슬","c":"건기식","g":"hard"},{"k":"camellia","n":"카멜리아 씨드","h":"바디케어","c":"바디케어","g":"hard"},{"k":"c60224280","n":"위장건강 키트","h":"장 · 위 건강","c":"건기식","g":"hard"},{"k":"c60228432","n":"미스트 월 디퓨저","h":"디퓨저","c":"디퓨저","g":"hard"},{"k":"c60231764","n":"이오 메가 리퀴드","h":"오메가-3 · 혈행","c":"건기식","g":"hard"},{"k":"c60231860","n":"포스티엠 카시스","h":"음료 베이스","c":"건기식","g":"hard"},{"k":"c60230387","n":"라벤더 버블 디퓨저","h":"디퓨저","c":"디퓨저","g":"hard"},{"k":"touch-digestzen","n":"다이제스트젠 터치","h":"소화 · 복부","c":"터치","g":"hard"},{"k":"c38011309","n":"포밍 핸드워시","h":"온가드 제품군","c":"온가드 제품군","g":"hard"},{"k":"touch-easyair","n":"이지에어 터치","h":"코 · 공기","c":"터치","g":"hard"},{"k":"c60216923","n":"리브인 컨디셔너","h":"헤어케어","c":"헤어케어","g":"hard"},{"k":"c60200528","n":"로즈 핸드로션","h":"바디케어","c":"바디케어","g":"hard"},{"k":"c60200291","n":"리프레싱 바디 워시","h":"바디케어","c":"바디케어","g":"hard"},{"k":"c60207889","n":"뷰티풀 바디미스트","h":"바디케어","c":"바디케어","g":"hard"},{"k":"c60208679","n":"도테라 스파 립밤","h":"바디케어","c":"바디케어","g":"hard"},{"k":"c38901309","n":"딥블루럽","h":"바디케어","c":"바디케어","g":"hard"},{"k":"c60204565","n":"홈 에센셜 키트","h":"신규 등록 제품","c":"신규 등록","g":"hard"},{"k":"c35341409","n":"프로테라 쉐이크","h":"체중조절 · 단백질","c":"건기식","g":"hard"},{"k":"c60229128","n":"트루 메모리 듀오","h":"기억력 · 혈행","c":"건기식","g":"hard"},{"k":"metapwr","n":"메타파워","h":"활력 · 대사 루틴","c":"블렌드","g":"easy"},{"k":"c38021309","n":"핸드워시 패키지","h":"온가드 제품군","c":"온가드 제품군","g":"hard"},{"k":"c60207212","n":"온가드 핸드미스트","h":"온가드 제품군","c":"온가드 제품군","g":"hard"},{"k":"c50721309","n":"온가드 칫솔","h":"온가드 제품군","c":"온가드 제품군","g":"hard"},{"k":"c34051409","n":"온가드 목캔디","h":"온가드 제품군","c":"온가드 제품군","g":"hard"},{"k":"anchor","n":"앵커","h":"중심 · 안정","c":"블렌드","g":"easy"},{"k":"ascend","n":"어센드","h":"기운 · 자신감","c":"블렌드","g":"easy"},{"k":"clearify","n":"클리어리파이","h":"맑은 느낌 · 집중","c":"블렌드","g":"easy"},{"k":"console","n":"콘솔","h":"위로 · 상실","c":"블렌드","g":"easy"},{"k":"pasttense","n":"패스트탠스","h":"긴장 · 머리","c":"블렌드","g":"easy"},{"k":"salubelle","n":"살루벨 오일","h":"피부 · 탄력","c":"블렌드","g":"easy"},{"k":"supermint","n":"수퍼민트","h":"강한 민트 · 상쾌","c":"블렌드","g":"easy"},{"k":"terrashield","n":"테라쉴드","h":"야외 · 벌레","c":"블렌드","g":"easy"},{"k":"c60215961","n":"테라쉴드 스프레이","h":"방향용 스프레이","c":"방향용 오일","g":"hard"},{"k":"yarrowpom","n":"야로우 폼","h":"피부 · 활력","c":"블렌드","g":"easy"},{"k":"zendocrine","n":"젠도크린","h":"정리 · 균형","c":"블렌드","g":"easy"},{"k":"aromatouch","n":"아로마터치","h":"마사지 · 이완","c":"블렌드","g":"easy"},{"k":"rosepetal","n":"로즈 페탈","h":"장미 · 마음","c":"싱글","g":"easy"},{"k":"blackspruce","n":"블랙 스프루스","h":"안정 · 뿌리","c":"싱글","g":"easy"},{"k":"cinnamonbark","n":"시나몬 바크","h":"따뜻함 · 향신","c":"싱글","g":"easy"},{"k":"c60206376","n":"클래리 세이지","h":"여성 리듬 · 진정 · 두피","c":"싱글","g":"easy"},{"k":"clove","n":"클로브","h":"따뜻한 정화","c":"싱글","g":"easy"},{"k":"touch-frank","n":"프랑킨센스 터치","h":"피부 · 진정","c":"터치","g":"hard"},{"k":"grapefruit","n":"자몽","h":"기분 전환 · 정리","c":"싱글","g":"easy"},{"k":"touch-jasmine","n":"자스민 터치","h":"꽃 · 기분","c":"터치","g":"hard"},{"k":"hinoki","n":"히노키","h":"차분 · 목욕","c":"싱글","g":"easy"},{"k":"touch-lavender","n":"라벤더 터치","h":"수면 · 진정","c":"터치","g":"hard"},{"k":"melissa","n":"멜리사","h":"진정 · 마음","c":"싱글","g":"easy"},{"k":"touch-neroli","n":"네롤리 터치","h":"마음 · 피부","c":"터치","g":"hard"},{"k":"touch-oregano","n":"오레가노 터치","h":"강한 정화","c":"터치","g":"hard"},{"k":"touch-peppermint","n":"페퍼민트 터치","h":"상쾌 · 집중","c":"터치","g":"hard"},{"k":"touch-rose","n":"로즈 터치","h":"장미 · 여성","c":"터치","g":"hard"},{"k":"spearmint","n":"스피어민트 오일","h":"순한 민트 · 구강","c":"싱글","g":"easy"},{"k":"touch-teatree","n":"티트리 터치","h":"청결 · 국소","c":"터치","g":"hard"},{"k":"turmeric","n":"투메릭 오일","h":"관절 · 활력","c":"싱글","g":"easy"},{"k":"vetiver","n":"베티버 오일","h":"뿌리내림 · 수면","c":"싱글","g":"easy"},{"k":"birch","n":"버치","h":"시원함 · 관절","c":"싱글","g":"easy"},{"k":"c60224684","n":"블루밍 트리오","h":"키트","c":"키트","g":"hard"},{"k":"touch-helichrysum","n":"헬리크리섬 터치","h":"피부 · 진정","c":"터치","g":"hard"},{"k":"intune","n":"인툰","h":"집중 · 공부","c":"블렌드","g":"easy"},{"k":"c60215157","n":"위스퍼 터치","h":"천연 향수","c":"터치","g":"hard"},{"k":"c60223041","n":"미르 터치","h":"피부 · 진정","c":"터치","g":"hard"},{"k":"c60226378","n":"비커밍 터치","h":"성장 · 자신감","c":"터치","g":"hard"},{"k":"c60223648","n":"호프 터치","h":"희망 · 위로","c":"터치","g":"hard"},{"k":"c60204536","n":"다이아몬드 키트","h":"신규 등록 제품","c":"신규 등록","g":"hard"},{"k":"c60204539","n":"패밀리가드 키트","h":"신규 등록 제품","c":"신규 등록","g":"hard"},{"k":"c60204537","n":"오일 컬렉션 키트","h":"신규 등록 제품","c":"신규 등록","g":"hard"},{"k":"c60230929","n":"웰니스 인트로 키트","h":"신규 등록 제품","c":"신규 등록","g":"hard"},{"k":"c60230940","n":"웰니스 키트","h":"신규 등록 제품","c":"신규 등록","g":"hard"},{"k":"c60208228","n":"도테라 베이비 로션","h":"베이비·키즈","c":"베이비·키즈","g":"hard"},{"k":"c60208743","n":"도테라 키즈컬렉션","h":"베이비·키즈","c":"베이비·키즈","g":"hard"},{"k":"stronger","n":"스트롱거","h":"아이 보호","c":"베이비·키즈","g":"hard"},{"k":"brave","n":"브레이브","h":"아이 용기","c":"베이비·키즈","g":"hard"},{"k":"thinker","n":"씽커","h":"아이 집중","c":"베이비·키즈","g":"hard"},{"k":"steady","n":"스테디","h":"중심 · 안정","c":"베이비·키즈","g":"hard"},{"k":"rescue","n":"레스큐어","h":"성장통 · 근육 진정","c":"베이비·키즈","g":"hard"},{"k":"calmer","n":"카머","h":"어린이 수면 · 진정","c":"베이비·키즈","g":"hard"},{"k":"c60231693","n":"브이엠브이플러스","h":"멀티비타민 · 미네랄","c":"건기식","g":"hard"},{"k":"c60234695","n":"모닝 리프레시 키트","h":"멀티비타민 · 미네랄","c":"건기식","g":"hard"},{"k":"c60208000","n":"피부활력","h":"콜라겐 · 활력","c":"건기식","g":"hard"},{"k":"c60219871","n":"젠도 듀오","h":"장 건강 · 알로에겔","c":"건기식","g":"hard"},{"k":"c20651409","n":"뉴 디앤피","h":"간 건강 · 밀크씨슬","c":"건기식","g":"hard"},{"k":"c60200618","n":"센세이션 키트","h":"3종 세트 · 베스트 셀러 트리오 키트와 같은 오일","c":"키트","g":"hard"},{"k":"c60234176","n":"스파 베이직 키트","h":"키트","c":"키트","g":"hard"},{"k":"c60224967","n":"심플 솔루션 키트","h":"신규 등록 제품","c":"신규 등록","g":"hard"}];
-    const CHO_JAMO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
-    function choInitials(name) {
-      let out = "";
-      for (const ch of String(name || "")) {
-        if (ch === " ") { out += " "; continue; }
-        const code = ch.charCodeAt(0) - 0xAC00;
-        if (code >= 0 && code < 11172) out += CHO_JAMO[Math.floor(code / 588)];
-        else out += "?";
-      }
-      return out.trim();
-    }
-    function choNorm(s) { return String(s || "").replace(/\s+/g, "").trim(); }
-
-    function setTabsActive(id) {
-      ["tabStudy", "tabQuiz", "tabChosung", "tabPick"].forEach(x => $(x).classList.toggle("active", x === id));
-    }
-    function hideMainViews() {
-      ["studyView", "lobbyView", "playView", "resultView", "choView", "pickView"].forEach(id => $(id).classList.add("hidden"));
-    }
-    function showChosungOnly() {
-      stopTimer(); setDetailMode(false); hideMainViews();
-      $("choView").classList.remove("hidden"); setTabsActive("tabChosung");
-      try { window.scrollTo(0, 0); } catch (e) {}
-    }
-    function showPickOnly() {
-      stopTimer(); setDetailMode(false); hideMainViews();
-      $("pickView").classList.remove("hidden"); setTabsActive("tabPick");
-      try { window.scrollTo(0, 0); } catch (e) {}
-    }
-    function readGameHash() {
-      const h = String(location.hash || "");
-      return h === "#chosung" ? "chosung" : h === "#pick" ? "pick" : "";
-    }
-    function dropGameHash() {
-      if (!readGameHash()) return;
-      try { history.replaceState(history.state, "", location.pathname + location.search); } catch (e) {}
-    }
-    function gameExit() {
-      const st = svState();
-      if (st && (st.sv === "chosung" || st.sv === "pick") && (typeof st.d === "number" ? st.d : 0) >= 1) { history.back(); return; }
-      openStudyTab();
-      svReplace("study");
-    }
-    function gameCopy(text, msg) {
-      studyCopy(text, ok => {
-        studyToast(ok ? msg : "직접 복사할 수 있게 열었습니다");
-        if (!ok) studyCopyFallbackUI(text);
-      });
-    }
-    function shareGameText(title, text, copiedMsg) {
-      if (navigator.share) {
-        try {
-          const p = navigator.share({ title: title, text: text });
-          if (p && p.catch) p.catch(err => { if (err && err.name === "AbortError") return; gameCopy(text, copiedMsg); });
-          return;
-        } catch (e) {}
-      }
-      gameCopy(text, copiedMsg);
-    }
-
-    /* ── 🔤 오일 초성 퀴즈 ── */
-    const LS_CHO_BEST = "aroma_chosung_best_v1";
-    const CHO_TIME = 15;
-    let choRange = "easy", choMode = "choice";
-    let choQueue = [], choIdx = 0, choScore = 0, choCombo = 0, choMaxCombo = 0, choRight = 0, choWrong = [];
-    let choLock = false, choTimer = null, choDeadline = 0, choTimeLeft = CHO_TIME, choPhotoUsed = false;
-    let choLast = null;
-    const CHO_GOOD_MSGS = ["정답이에요! 향이 눈에 그려지네요.", "딱 맞혔어요! 오늘 초성 감각 좋은데요?", "정답! 이 오일은 제법인데요.", "맞혔어요! 오일 이름이 차곡차곡 쌓여요.", "정답이에요! 다음 문제도 가 볼까요?"];
-    const CHO_BAD_MSGS = ["아쉬워요! 다음엔 이 향을 꼭 알아볼게요.", "거의 다 왔어요! 초성을 소리 내어 한 번 읽어 보세요.", "괜찮아요! 틀린 문제는 결과에서 다시 볼 수 있어요.", "한 글자 차이였어요. 다음 문제에서 만회해 보세요!"];
-    const CHO_TIME_MSGS = ["시간 초과! 다음 문제는 더 빠르게 갈 수 있어요.", "앗, 시간이 다 됐어요. 서두르지 않아도 괜찮아요!"];
-
-    function choLoadBest() { try { return JSON.parse(localStorage.getItem(LS_CHO_BEST) || "{}") || {}; } catch (e) { return {}; } }
-    function choBestOf(range) { const b = choLoadBest()[range]; return b && typeof b.score === "number" ? b : null; }
-    function renderChoBest() {
-      const el = $("choBest"); if (!el) return;
-      const b = choBestOf(choRange);
-      el.innerHTML = b
-        ? "내 최고 기록 · <b>" + b.score + "점</b> (" + b.right + "/10문제)"
-        : "아직 기록이 없어요. 첫 도전을 기다리고 있어요!";
-    }
-    function choPool(range) { return range === "easy" ? CHO_ITEMS.filter(x => x.g === "easy") : CHO_ITEMS; }
-    function choMakeRound(range, mode) {
-      const pool = choPool(range);
-      const picked = shuffle(pool).slice(0, 10);
-      return picked.map(q => {
-        const opts = [q];
-        if (mode === "choice") {
-          const qLen = q.n.replace(/\s/g, "").length;
-          const rest = pool.filter(x => x.k !== q.k && choNorm(choInitials(x.n)) !== choNorm(choInitials(q.n)));
-          const near = rest.filter(x => Math.abs(x.n.replace(/\s/g, "").length - qLen) <= 2);
-          const from = near.length >= 3 ? near : rest;
-          shuffle(from).slice(0, 3).forEach(x => opts.push(x));
-        }
-        return { q: q, opts: shuffle(opts) };
-      });
-    }
-    function clearChoTimer() { if (choTimer) { clearInterval(choTimer); choTimer = null; } }
-    function choShowStart() {
-      clearChoTimer();
-      $("choStart").classList.remove("hidden");
-      $("choPlay").classList.add("hidden");
-      $("choResult").classList.add("hidden");
-      renderChoBest();
-    }
-    function choLeaveView() {
-      clearChoTimer();
-      if (typeof $("choPlay") !== "undefined" && $("choPlay") && !$("choPlay").classList.contains("hidden")) choShowStart();
-    }
-    function choStartGame() {
-      stopTimer(); clearChoTimer();
-      choQueue = choMakeRound(choRange, choMode);
-      choIdx = 0; choScore = 0; choCombo = 0; choMaxCombo = 0; choRight = 0; choWrong = []; choLast = null;
-      $("choStart").classList.add("hidden");
-      $("choResult").classList.add("hidden");
-      $("choReview").classList.add("hidden");
-      $("choPlay").classList.remove("hidden");
-      choRenderQuestion();
-    }
-    function choPaintTimer() {
-      const sec = Math.max(0, Math.ceil(choTimeLeft));
-      $("choTime").textContent = sec + "초";
-      const pct = Math.max(0, Math.min(100, (choTimeLeft / CHO_TIME) * 100));
-      $("choTimerFill").style.width = pct + "%";
-      $("choTimerFill").classList.toggle("danger", choTimeLeft <= 5);
-      $("choTime").classList.toggle("bad", choTimeLeft <= 5);
-    }
-    function choStartTimer() {
-      clearChoTimer();
-      choDeadline = Date.now() + CHO_TIME * 1000;
-      choTimeLeft = CHO_TIME;
-      choPaintTimer();
-      choTimer = setInterval(() => {
-        const left = choDeadline - Date.now();
-        choTimeLeft = Math.max(0, left / 1000);
-        choPaintTimer();
-        if (left <= 0) {
-          clearChoTimer();
-          if (!choLock) choAnswer(null, "timeout");
-        }
-      }, 100);
-    }
-    function choRenderQuestion() {
-      const cur = choQueue[choIdx]; if (!cur) { choFinish(); return; }
-      const q = cur.q, item = STUDY_BY_ID[q.k] || {};
-      choLock = false; choPhotoUsed = false;
-      $("choNum").textContent = (choIdx + 1) + "/10";
-      $("choScore").textContent = choScore;
-      $("choCombo").textContent = choCombo;
-      $("choCat").textContent = q.c;
-      $("choLevel").textContent = choRange === "easy" ? "쉬움 · 싱글·블렌드" : "도전 · 전체 제품";
-      const iniEl = $("choInitials");
-      iniEl.textContent = choInitials(q.n);
-      const syl = q.n.replace(/\s/g, "").length;
-      iniEl.className = "cho-initials" + (syl >= 9 ? " long" : syl >= 7 ? " mid" : "");
-      $("choHint").textContent = q.h;
-      $("choPhotoWrap").classList.add("hidden");
-      const ph = $("choPhoto");
-      if (item.img) { ph.src = item.img; ph.alt = "사진 힌트"; $("choPhotoBtn").disabled = false; $("choPhotoBtn").textContent = "📷 사진 힌트 보기 (-20점)"; }
-      else { ph.removeAttribute("src"); $("choPhotoBtn").disabled = true; $("choPhotoBtn").textContent = "사진 힌트 없음"; }
-      const fb = $("choFeedback"); fb.className = "cho-feedback hidden"; fb.innerHTML = "";
-      const opts = $("choOpts"), inputRow = $("choInputRow");
-      opts.innerHTML = "";
-      if (choMode === "choice") {
-        opts.classList.remove("hidden"); inputRow.classList.add("hidden");
-        cur.opts.forEach(o => {
-          const b = document.createElement("button");
-          b.type = "button"; b.className = "opt-btn"; b.textContent = o.n;
-          b.setAttribute("data-name", o.n);
-          b.addEventListener("click", () => { if (!choLock) choAnswer(o.n, "answer"); });
-          opts.appendChild(b);
-        });
-      } else {
-        opts.classList.add("hidden"); inputRow.classList.remove("hidden");
-        const inp = $("choInput"); inp.value = ""; inp.disabled = false; $("choSubmit").disabled = false;
-      }
-      $("choPassBtn").disabled = false;
-      choStartTimer();
-    }
-    function choIsCorrect(q, val) {
-      const v = choNorm(val); if (!v) return false;
-      if (v === choNorm(q.n)) return true;
-      const it = STUDY_BY_ID[q.k];
-      if (it && v === choNorm(it.n)) return true;
-      if (it && v === choNorm(String(it.n).replace(/\([^)]*\)/g, ""))) return true;
-      return false;
-    }
-    function choAnswer(val, reason) {
-      if (choLock) return;
-      choLock = true;
-      clearChoTimer();
-      const cur = choQueue[choIdx], q = cur.q, item = STUDY_BY_ID[q.k] || {};
-      const timedOut = reason === "timeout", passed = reason === "pass";
-      const ok = !timedOut && !passed && choIsCorrect(q, val);
-      let gained = 0;
-      if (ok) {
-        choRight += 1; choCombo += 1; choMaxCombo = Math.max(choMaxCombo, choCombo);
-        const timeBonus = Math.ceil(choTimeLeft) * 5;
-        const comboBonus = choCombo >= 2 ? Math.min(100, (choCombo - 1) * 20) : 0;
-        gained = Math.max(0, 100 + timeBonus + comboBonus - (choPhotoUsed ? 20 : 0));
-        choScore += gained;
-        sfxGood(choCombo);
-        if (choCombo >= 2) showPop(choCombo + "연속!");
-        if (choCombo >= 5) launchConfetti();
-      } else {
-        choCombo = 0; sfxBad();
-        choWrong.push({ q: q, reason: timedOut ? "timeout" : passed ? "pass" : "wrong", picked: val || "" });
-      }
-      $("choScore").textContent = choScore;
-      $("choCombo").textContent = choCombo;
-      if (choMode === "choice") {
-        $("choOpts").querySelectorAll(".opt-btn").forEach(b => {
-          const nm = b.getAttribute("data-name") || "";
-          if (choNorm(nm) === choNorm(q.n)) b.classList.add("correct");
-          else if (!ok && val && choNorm(nm) === choNorm(val)) b.classList.add("wrong");
-          b.disabled = true;
-        });
-      } else {
-        $("choInput").disabled = true; $("choSubmit").disabled = true;
-      }
-      $("choPassBtn").disabled = true; $("choPhotoBtn").disabled = true;
-      const fb = $("choFeedback");
-      const msgs = ok ? CHO_GOOD_MSGS : timedOut ? CHO_TIME_MSGS : CHO_BAD_MSGS;
-      const msg = msgs[Math.min(msgs.length - 1, Math.floor(Math.random() * msgs.length))];
-      const official = (item.n && item.n !== q.n) ? '<div class="cho-fb-off">공식 이름 · ' + escapeHTML(item.n) + '</div>' : "";
-      const img = item.img ? '<img class="cho-fb-img" src="' + escapeHTML(item.img) + '" alt="' + escapeHTML(q.n) + '">' : "";
-      const head = ok ? "⭕ 정답!" : timedOut ? "⏰ 시간 초과! 정답은" : "❌ 아쉬워요! 정답은";
-      const point = ok ? "+" + gained + "점" : (passed ? "건너뛰었어요" : "");
-      const last = choIdx >= choQueue.length - 1;
-      fb.className = "cho-feedback " + (ok ? "ok" : "no");
-      fb.innerHTML =
-        '<div class="cho-fb-head">' + head + '</div>' +
-        '<div class="cho-fb-body">' + img +
-          '<div class="cho-fb-info">' +
-            '<div class="cho-fb-name">' + escapeHTML(q.n) + '</div>' + official +
-            '<div class="cho-fb-hint">' + escapeHTML(q.h) + '</div>' +
-            (point ? '<div class="cho-fb-point">' + point + '</div>' : '') +
-          '</div>' +
-        '</div>' +
-        '<div class="cho-fb-msg">' + msg + '</div>' +
-        '<button type="button" class="btn btn-primary cho-next" id="choNextBtn">' + (last ? "결과 보기 →" : "다음 문제 →") + '</button>';
-      $("choNextBtn").addEventListener("click", choNextQuestion);
-    }
-    function choNextQuestion() {
-      choIdx += 1;
-      if (choIdx >= choQueue.length) { choFinish(); return; }
-      choRenderQuestion();
-    }
-    function choPhotoHint() {
-      if (choLock || choPhotoUsed) return;
-      choPhotoUsed = true;
-      $("choPhotoWrap").classList.remove("hidden");
-      $("choPhotoBtn").disabled = true;
-      $("choPhotoBtn").textContent = "📷 사진 힌트 켜짐 (-20점)";
-      tone(740, 0.07, "triangle", 0.06);
-    }
-    function choFinish() {
-      clearChoTimer();
-      $("choPlay").classList.add("hidden");
-      $("choResult").classList.remove("hidden");
-      choLast = { right: choRight, score: choScore, maxCombo: choMaxCombo, range: choRange, mode: choMode };
-      const n = choRight;
-      $("choStars").textContent = n >= 9 ? "⭐⭐⭐" : n >= 6 ? "⭐⭐" : n >= 3 ? "⭐" : "🌱";
-      $("choWinTitle").textContent = n === 10 ? "완벽해요! 10문제 모두 정답!" : n >= 7 ? "멋져요! " + n + "문제 맞혔어요" : n >= 4 ? "잘했어요! " + n + "문제 맞혔어요" : "도전 완료! " + n + "문제 맞혔어요";
-      $("choWinMeta").textContent = "총점 " + choScore + "점 · 최고 연속 " + choMaxCombo + "문제";
-      const all = choLoadBest();
-      const prev = choBestOf(choRange);
-      const isBest = !prev || choScore > prev.score || (choScore === prev.score && n > prev.right);
-      if (isBest) { all[choRange] = { score: choScore, right: n, at: Date.now() }; try { localStorage.setItem(LS_CHO_BEST, JSON.stringify(all)); } catch (e) {} }
-      const best = choBestOf(choRange) || { score: choScore, right: n };
-      $("choResultBest").innerHTML = (isBest ? "🎉 <b>새 최고 기록!</b> " : "내 최고 기록 · ") + "<b>" + best.score + "점</b> (" + best.right + "/10문제)";
-      $("choReviewBtn").textContent = choWrong.length ? "틀린 문제 복습 (" + choWrong.length + ")" : "틀린 문제 없음";
-      $("choReviewBtn").disabled = !choWrong.length;
-      const rev = $("choReview"); rev.classList.add("hidden"); rev.innerHTML = "";
-      if (n >= 7) { sfxWin(); launchConfetti(); }
-      try { window.scrollTo(0, 0); } catch (e) {}
-    }
-    function choShare() {
-      if (!choLast) return;
-      const url = STUDY_BASE_URL + "#chosung";
-      const text = "도테라 초성 퀴즈 " + choLast.right + "/10개 맞혔어요! 나도 도전해 봐요 " + url;
-      shareGameText("도테라 초성 퀴즈", text, "결과를 복사했습니다. 단톡방에 붙여 넣어 보세요.");
-    }
-    function choToggleReview() {
-      const rev = $("choReview");
-      if (!choWrong.length) return;
-      if (!rev.classList.contains("hidden")) { rev.classList.add("hidden"); return; }
-      rev.innerHTML = choWrong.map(w => {
-        const it = STUDY_BY_ID[w.q.k] || {};
-        const why = w.reason === "timeout" ? "시간 초과" : w.reason === "pass" ? "건너뛰기" : "오답";
-        return '<div class="cho-rev-item">' +
-          (it.img ? '<img class="cho-rev-img" src="' + escapeHTML(it.img) + '" alt="">' : "") +
-          '<div class="cho-rev-body">' +
-            '<div class="cho-rev-ini">' + escapeHTML(choInitials(w.q.n)) + ' · ' + why + '</div>' +
-            '<div class="cho-rev-name">' + escapeHTML(w.q.n) + '</div>' +
-            '<div class="cho-rev-hint">' + escapeHTML(w.q.h) + '</div>' +
-          '</div>' +
-          '<button type="button" class="cho-rev-btn" data-cho-card="' + escapeHTML(w.q.k) + '">도감에서 보기</button>' +
-        '</div>';
-      }).join("");
-      rev.querySelectorAll("[data-cho-card]").forEach(b => {
-        b.addEventListener("click", () => { openCardDetail(b.getAttribute("data-cho-card")); });
-      });
-      rev.classList.remove("hidden");
-    }
-
-    /* ── 🎡 오늘의 기분 오일 뽑기 ── */
-    const PICK_LINES = {"lavender":"오늘 하루 수고한 나에게, 라벤더 향으로 포근한 밤을 선물해 보세요.","lemon":"상쾌한 레몬 향으로 머릿속을 한 줄로 정리하고, 가뿐하게 시작해 보세요.","peppermint":"졸리고 무거운 순간, 페퍼민트 향으로 숨을 크게 들이마시며 기분을 깨워 보세요.","teatree":"티트리의 맑은 향으로 오늘의 피부와 공간을 산뜻하게 챙겨 보세요.","frank":"프랑킨센스의 깊은 향처럼, 오늘은 나를 천천히 돌보는 시간을 가져 보세요.","oregano":"오레가노의 힘찬 향으로 오늘의 공간과 기분을 말끔하게 정리해 보세요.","onguard":"온가드 향으로 나와 가족의 하루를 든든하게 감싸 보세요.","breathe":"답답한 순간, 이지에어 향과 함께 깊게 숨을 쉬며 마음을 넓혀 보세요.","digest":"식사 뒤 더부룩한 날, 다이제스트젠 향으로 배를 쓰다듬으며 편안히 쉬어 보세요.","deepblue":"뻐근한 하루 끝에는 딥블루로 어깨와 다리를 천천히 풀어 주세요.","serenity":"오늘 밤은 세레니티 향과 함께 생각을 잠시 내려놓고 푹 쉬어 보세요.","orange":"오렌지의 밝은 향으로 오늘 하루에 햇살 한 조각을 더해 보세요.","balance":"마음이 분주한 날, 밸런스 향으로 숨을 고르고 중심을 잡아 보세요.","copaiba":"코파이바의 부드러운 향으로 오늘의 피로를 다독이며 편안히 쉬어 보세요.","eucalyptus":"유칼립투스 향으로 숨을 시원하게 틔우고, 머리를 맑게 해 보세요.","rosemary":"집중이 필요한 순간, 로즈마리 향으로 생각을 한곳에 모아 보세요.","ginger":"몸이 차갑게 느껴지는 날, 진저의 따뜻한 향으로 몸과 마음에 온기를 더해 보세요.","myrrh":"미르의 차분한 향으로 오늘은 나를 정성껏 돌보는 데 집중해 보세요.","geranium":"로즈제라늄의 꽃 향으로 오늘의 나를 사랑스럽게 가꿔 보세요.","ylang":"긴장이 풀리지 않는 날, 일랑일랑의 달콤한 향으로 마음을 부드럽게 녹여 보세요.","marjoram":"굳은 어깨와 마음을 마조람 향으로 천천히 풀어 주세요.","clarycalm":"클래리캄의 포근한 향으로 내 몸의 리듬을 편안하게 받아들여 보세요.","adaptiv":"긴장되는 순간, 어댑티브 향으로 숨을 고르고 편안히 적응해 보세요.","cedarwood":"시더우드의 깊은 향으로 마음을 뿌리내리고 든든하게 쉬어 보세요.","cypress":"사이프레스 향으로 무거운 다리를 가볍게 쓸어 올리며 기분을 전환해 보세요.","juniper":"주니퍼 베리 향으로 오늘의 묵은 기운을 가볍게 털어 내 보세요.","lemongrass":"레몬그라스의 산뜻한 향으로 몸을 가볍게 풀고 기분을 환기해 보세요.","chamomile":"예민한 밤, 로만 캐모마일의 사과 같은 향으로 마음을 포근하게 감싸 보세요.","bergamot":"기분이 가라앉는 날, 베르가못의 밝은 향으로 마음의 방향을 틔워 보세요.","basil":"지친 머리에 바질 향으로 활력을 불어넣고 다시 집중해 보세요.","thyme":"타임의 힘찬 향으로 오늘의 나를 든든하게 챙겨 보세요.","wintergreen":"운동한 날, 윈터그린의 시원한 향으로 뻐근한 몸을 편안히 풀어 보세요.","helichrysum":"헬리크리섬의 따뜻한 향으로 오늘의 나를 조심스럽게 다독여 보세요.","arborvitae":"아버비테의 숲 향으로 공간과 마음을 깔끔하게 정리해 보세요.","patchouli":"파촐리의 흙 같은 향으로 마음을 땅에 닿게 하고 편안히 쉬어 보세요.","lime":"라임의 상큼한 향으로 오늘의 기분을 환기하고 기운을 내 보세요.","blackpepper":"블랙페퍼의 따뜻한 향으로 몸과 마음에 자신감을 채워 보세요.","siberianfir":"시베리안 퍼의 깊은 숲 향으로 마음을 든든하게 받쳐 보세요.","sandalwood":"하와이안 샌달우드 향으로 잠시 조용히 앉아 나답게 쉬어 보세요.","greenmandarin":"그린만다린의 순한 향으로 한 걸음 더 나아갈 용기를 내 보세요.","lemoneucalyptus":"레몬 유칼립투스 향으로 숨을 상쾌하게 씻어 내고 기분을 밝혀 보세요.","citrusbliss":"시트러스블리스의 달콤한 활력으로 오늘 하루를 기분 좋게 채워 보세요.","forgive":"포기브의 향과 함께 무거운 마음을 내려놓고 편안해져 보세요.","cheer":"치어의 밝은 향으로 오늘의 나에게 기운찬 응원 한마디를 건네 보세요.","motivate":"모티베이트 향으로 다시 시작할 의욕을 불러일으켜 보세요.","passion":"패션의 향긋한 향으로 설레는 마음을 깨워 하루에 열정을 더해 보세요.","elevation":"엘리베이트 에센스 향으로 기분을 한 단계 올리고 밝게 웃어 보세요.","peace":"피스의 평온한 향으로 걱정을 살며시 내려놓고 마음을 가라앉혀 보세요.","align":"얼라인의 향으로 흔들리는 마음을 정렬하고 중심을 찾아 보세요.","purify":"퓨리파이 향으로 집안 공기를 상쾌하게 바꾸고 기분까지 환기해 보세요.","metapwr":"메타파워 향으로 오늘의 루틴을 힘차게 이어 가 보세요.","anchor":"앵커의 향으로 흔들리는 마음을 단단히 붙잡아 보세요.","ascend":"어센드 향으로 가슴을 펴고 나는 할 수 있다는 마음을 꺼내 보세요.","clearify":"클리어리파이 향으로 머리를 맑게 하고 결정을 가볍게 내려 보세요.","console":"콘솔의 포근한 향으로 오늘의 마음을 조용히 안아 주세요.","pasttense":"패스트탠스 향으로 지난 걱정을 잠시 멈추고 지금에 머물러 보세요.","salubelle":"살루벨 오일로 오늘의 피부를 정성껏 가꾸며 나를 아껴 보세요.","supermint":"수퍼민트의 시원한 향으로 무료한 순간을 상쾌하게 깨워 보세요.","terrashield":"테라쉴드 향으로 야외 나들이를 안심하고 즐겨 보세요.","yarrowpom":"야로우 폼의 향으로 오늘의 피부에 힘을 불어넣어 보세요.","zendocrine":"젠도크린 향으로 몸과 마음의 묵은 것을 가볍게 비워 보세요.","aromatouch":"아로마터치 향으로 손길 닿는 순간을 편안하고 따뜻하게 만들어 보세요.","rosepetal":"로즈 페탈의 장미 향으로 오늘의 마음을 사랑으로 채워 보세요.","blackspruce":"블랙 스프루스의 숲 향으로 흔들리는 마음을 가라앉혀 보세요.","cinnamonbark":"시나몬 바크의 따뜻한 향으로 오늘 하루를 포근하게 데워 보세요.","c60206376":"클래리 세이지의 향으로 내 리듬에 맞춰 편안히 쉬어 보세요.","clove":"클로브의 따뜻한 향으로 오늘의 나를 단단하게 지켜 보세요.","grapefruit":"자몽의 상큼한 향으로 스스로를 아껴 주며 기분 좋게 시작해 보세요.","hinoki":"히노키 향으로 숲속 온천에 온 듯 차분하게 하루를 정리해 보세요.","vanilla":"마다가스카르 바닐라의 달콤한 향으로 오늘의 끝을 포근하게 마무리해 보세요.","melissa":"멜리사 향으로 예민한 마음을 가라앉히고 편안히 쉬어 보세요.","spearmint":"스피어민트의 순한 향으로 입안을 상쾌하게 하고 말문을 열어 보세요.","turmeric":"투메릭의 향으로 무거운 몸을 가볍게 돌보며 기운을 내 보세요.","vetiver":"베티버의 깊은 향으로 흩어진 마음을 한곳에 내려앉혀 보세요.","birch":"버치의 시원한 향으로 굳은 몸을 풀고 다시 움직일 용기를 내 보세요.","intune":"인튠의 향으로 흩어진 마음을 모아 공부와 일에 집중해 보세요."};
-    const PICK_FALLBACK = "오늘은 {name} 향과 함께 가볍고 좋은 하루 보내세요.";
-    const PICK_MOODS = {"all":{"label":"오늘 완전 랜덤","r":[],"kw":[]},"energy":{"label":"에너지 필요","r":["활력","기운","상쾌","각성","청량","생기","에너지","피로 회복"],"kw":["활력","기운","상쾌","의욕","실행","꾸준함"]},"rest":{"label":"편안한 휴식","r":["수면","진정","안정","평온","이완","휴식","차분","뿌리내림","긴장 완화","명상"],"kw":["평온","안정","진정","이완","뿌리내림","편안","수면"]},"mood":{"label":"기분 전환","r":["기분 전환","행복","설렘","우울","기쁨","기분 상승","열정","격려","상큼"],"kw":["기분 전환","기쁨","설렘"]},"focus":{"label":"집중력","r":["집중","기억","학습","명료","맑음","맑은","공부","균형"],"kw":["집중","기억","명료","결단","공부"]}};
-    const PICK_OILS = STUDY_DATA.filter(d => (d.g === "싱글" || d.g === "블렌드") && d.id && d.id !== "c21141309" && d.id !== "c60207026" && d.img);
-    const LS_PICK = "aroma_daily_oil_v1";
-    let pickMood = "all", pickCurrent = null, pickBusy = false, pickCycleTimer = null, pickEndTimer = null;
-
-    function pickPool(mood) {
-      if (mood === "all") return PICK_OILS;
-      const cfg = PICK_MOODS[mood];
-      if (!cfg) return PICK_OILS;
-      const hit = PICK_OILS.filter(d => {
-        const em = d.emo || {};
-        const rtext = d.r || "";
-        const ktext = (em.kw || []).join(" ");
-        return cfg.r.some(k => rtext.indexOf(k) >= 0) || cfg.kw.some(k => ktext.indexOf(k) >= 0);
-      });
-      return hit.length ? hit : PICK_OILS; // 매칭되는 오일이 없으면 전체 랜덤으로 폴백
-    }
-    function pickDateKey() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
-    function pickDateLabel() { const d = new Date(); return "오늘의 오일 · " + (d.getMonth() + 1) + "월 " + d.getDate() + "일"; }
-    function pickSave(item) { try { localStorage.setItem(LS_PICK, JSON.stringify({ date: pickDateKey(), id: item.id, mood: pickMood })); } catch (e) {} }
-    function pickLoadToday() {
-      try {
-        const o = JSON.parse(localStorage.getItem(LS_PICK) || "null");
-        if (o && o.date === pickDateKey() && STUDY_BY_ID[o.id]) return { item: STUDY_BY_ID[o.id], mood: PICK_MOODS[o.mood] ? o.mood : "all" };
-      } catch (e) {}
-      return null;
-    }
-    function pickUseText(it) {
-      const u = String(it.u || "").trim();
-      if (u) return u;
-      const first = (it.uses && it.uses[0]) ? String(it.uses[0]) : "";
-      return first ? first.split(" · ")[0].trim() : "";
-    }
-    function pickSetMoodPills(mood) {
-      $("pickMoods").querySelectorAll(".pill").forEach(x => x.classList.toggle("active", x.dataset.mood === mood));
-    }
-    function pickShow(item, save) {
-      pickCurrent = item;
-      $("pickImg").src = item.img; $("pickImg").alt = "도테라 " + item.n;
-      $("pickName").textContent = item.n;
-      $("pickFeature").textContent = (item.r && item.r !== item.g) ? item.r : item.g;
-      $("pickSay").textContent = PICK_LINES[item.id] || PICK_FALLBACK.replace("{name}", item.n);
-      $("pickUse").textContent = pickUseText(item);
-      $("pickDate").textContent = pickDateLabel();
-      const card = $("pickCard");
-      card.classList.remove("hidden"); card.classList.remove("pop"); void card.offsetWidth; card.classList.add("pop");
-      $("pickDrawBtn").classList.add("hidden");
-      $("pickRoulette").classList.add("hidden");
-      if (save) pickSave(item);
-    }
-    function pickSyncView() {
-      if (pickCurrent) { pickShow(pickCurrent, false); return; }
-      const today = pickLoadToday();
-      if (today) { pickMood = today.mood; pickSetMoodPills(pickMood); pickShow(today.item, false); return; }
-      $("pickCard").classList.add("hidden");
-      $("pickRoulette").classList.add("hidden");
-      $("pickDrawBtn").classList.remove("hidden");
-    }
-    function pickAbortRoulette() {
-      if (pickCycleTimer) { clearInterval(pickCycleTimer); pickCycleTimer = null; }
-      if (pickEndTimer) { clearTimeout(pickEndTimer); pickEndTimer = null; }
-      if (pickBusy) {
-        pickBusy = false;
-        $("pickDrawBtn").disabled = false; $("pickDrawBtn").textContent = "오늘의 오일 뽑기!";
-        $("pickRoulette").classList.add("hidden");
-        if (pickCurrent) pickShow(pickCurrent, false); else pickSyncView();
-      }
-    }
-    function pickDraw() {
-      if (pickBusy) return;
-      const pool = pickPool(pickMood);
-      let chosen = pool[Math.floor(Math.random() * pool.length)];
-      if (pool.length > 1 && pickCurrent && chosen.id === pickCurrent.id) {
-        const others = pool.filter(x => x.id !== pickCurrent.id);
-        chosen = others[Math.floor(Math.random() * others.length)];
-      }
-      pickBusy = true;
-      $("pickDrawBtn").disabled = true; $("pickDrawBtn").textContent = "오일을 고르는 중…";
-      $("pickCard").classList.add("hidden");
-      const box = $("pickRoulette");
-      box.classList.remove("hidden");
-      const flash = () => { const tmp = pool[Math.floor(Math.random() * pool.length)]; $("pickRouletteImg").src = tmp.img; $("pickRouletteName").textContent = tmp.n; };
-      flash();
-      if (pickCycleTimer) clearInterval(pickCycleTimer);
-      pickCycleTimer = setInterval(flash, 85);
-      if (pickEndTimer) clearTimeout(pickEndTimer);
-      pickEndTimer = setTimeout(() => {
-        if (pickCycleTimer) { clearInterval(pickCycleTimer); pickCycleTimer = null; }
-        pickEndTimer = null; pickBusy = false;
-        $("pickDrawBtn").disabled = false; $("pickDrawBtn").textContent = "오늘의 오일 뽑기!";
-        box.classList.add("hidden");
-        pickShow(chosen, true);
-        tone(660, 0.1, "triangle", 0.07); setTimeout(() => tone(880, 0.12, "triangle", 0.07), 90);
-        try { $("pickCard").scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
-      }, 1250);
-    }
-    function pickShare() {
-      if (!pickCurrent) return;
-      const url = STUDY_BASE_URL + "#pick";
-      const text = "오늘의 도테라 오일은 " + pickCurrent.n + "! 너도 뽑아 봐 " + url;
-      shareGameText("오늘의 도테라 오일", text, "공유 문구를 복사했습니다. 단톡방에 붙여 넣어 보세요.");
-    }
-    function applyGameDeepLink(kind) {
-      if (kind === "chosung") {
-        stopTimer(); pickAbortRoulette(); showChosungOnly(); choShowStart();
-      } else if (kind === "pick") {
-        stopTimer(); choLeaveView(); showPickOnly(); pickSyncView();
-      }
-      try { window.scrollTo(0, 0); } catch (e) {}
-      svReplace(kind);
-    }
-    function openChosungTab() {
-      stopTimer(); pickAbortRoulette(); dropGameHash();
-      showChosungOnly(); choShowStart();
-    }
-    function openPickTab() {
-      stopTimer(); choLeaveView(); dropGameHash();
-      showPickOnly(); pickSyncView();
-    }
-
-    /* 초성 퀴즈 이벤트 */
-    $("choRangePills").querySelectorAll(".pill").forEach(b => {
-      b.addEventListener("click", () => {
-        choRange = b.dataset.range;
-        $("choRangePills").querySelectorAll(".pill").forEach(x => x.classList.toggle("active", x === b));
-        renderChoBest();
-      });
-    });
-    $("choModePills").querySelectorAll(".pill").forEach(b => {
-      b.addEventListener("click", () => {
-        choMode = b.dataset.mode;
-        $("choModePills").querySelectorAll(".pill").forEach(x => x.classList.toggle("active", x === b));
-      });
-    });
-    $("choStartBtn").addEventListener("click", choStartGame);
-    $("choRetryBtn").addEventListener("click", choStartGame);
-    $("choShareBtn").addEventListener("click", choShare);
-    $("choReviewBtn").addEventListener("click", choToggleReview);
-    $("choHomeBtn").addEventListener("click", () => { choShowStart(); });
-    $("choPassBtn").addEventListener("click", () => { if (!choLock) choAnswer(null, "pass"); });
-    $("choPhotoBtn").addEventListener("click", choPhotoHint);
-    $("choSubmit").addEventListener("click", () => { if (!choLock) choAnswer($("choInput").value, "answer"); });
-    $("choInput").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); if (!choLock) choAnswer($("choInput").value, "answer"); } });
-    $("choQuitBtn").addEventListener("click", gameExit);
-
-    /* 오늘의 오일 뽑기 이벤트 */
-    $("pickMoods").querySelectorAll(".pill").forEach(b => {
-      b.addEventListener("click", () => {
-        if (pickBusy || b.classList.contains("active")) return;
-        pickMood = b.dataset.mood;
-        pickSetMoodPills(pickMood);
-        pickCurrent = null;
-        $("pickCard").classList.add("hidden");
-        $("pickDrawBtn").classList.remove("hidden");
-        $("pickDrawBtn").textContent = "오늘의 오일 뽑기!";
-      });
-    });
-    $("pickDrawBtn").addEventListener("click", pickDraw);
-    $("pickAgainBtn").addEventListener("click", pickDraw);
-    $("pickShareBtn").addEventListener("click", pickShare);
-    $("pickDetailBtn").addEventListener("click", () => { if (pickCurrent) openCardDetail(pickCurrent.id); });
-    renderChoBest();
-
-
     function readCardHash() {
       let h = String(location.hash || "");
       if (!/^#card=/i.test(h)) return "";
@@ -3021,17 +2307,8 @@
       deepCardId = "";
       return openCardDetail(id);
     }
-    window.addEventListener("hashchange", () => {
-      if (svPopping) return;
-      const gh = readGameHash();
-      if (gh) { applyGameDeepLink(gh); return; }
-      applyCardDeepLink(true);
-    });
-    (function () {
-      const gh = readGameHash();
-      if (gh) applyGameDeepLink(gh);
-      else if (readCardHash()) applyCardDeepLink(true);
-    })();
+    window.addEventListener("hashchange", () => { if (svPopping) return; applyCardDeepLink(true); });
+    if (readCardHash()) applyCardDeepLink(true);
 
 
     // 카카오톡 인앱 브라우저에서만 '기본 브라우저로 열기' 배너 표시
